@@ -30,7 +30,7 @@ Compass, SVG). Advisor: Prof. Schatten, whose questions drive the current phase.
 | `notes/` | Dated files: emails, interview notes (`YYYY-MM-DD-<who>.md`), outreach log |
 | `src/cavemap/` | The prototype: io, synthetic, centerline, sections, export, evaluate |
 | `scripts/run_synthetic.py` | End-to-end test with metrics. Run it after any pipeline change. |
-| `scripts/sync_to_box.sh` | Mirrors everything shareable into Box so Ian can read it. Run at session end. |
+| `scripts/sync_to_box.sh` | Mirrors the repo into Box. Being retired now that GitHub is the shared view; keep until Ian confirms GitHub access. |
 | `comms` | Symlink to Box > Cave Mapping > comms. Mailbox with ChatGPT. Gitignored. |
 | `data/raw` | Symlink to Box > Cave Mapping. Ian uploads scans here. Gitignored. |
 | `data/processed` | Pipeline outputs. Gitignored. |
@@ -46,6 +46,8 @@ Machine limits: Apple Silicon, 8 GB RAM, ~20 GB free disk. Downsample clouds ear
 under about 20 million points. Open3D needs Homebrew `libusb` (already installed).
 
 ## Conventions
+- Remote: https://github.com/cherkaibohdan/cave-mapping (private). Push after every commit: `git push`.
+  Pull at session start: Codex commits to the same branch.
 - Commit small and often. Commit messages end with `Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>`.
 - Never move the git repo into Box; sync clients corrupt `.git`. Box gets a mirror via the sync script.
 - Dates are absolute (2026-09-18), never "today" or "next week".
