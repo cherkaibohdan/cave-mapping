@@ -5,14 +5,15 @@ Status: G = guess, E = evidence from interviews, D = decided.
 ## From Schatten
 | # | Question | Status | Current answer |
 |---|----------|--------|----------------|
-| 1 | Who pays, how much? | G | Land managers / conservancies and karst consultants have budgets. Hobby cavers mostly don't. |
-| 2 | How often do surveyors need this? | G | Hobby project caves: a few trips a month, drafting lags by months/years. Consultants: per contract. |
-| 3 | Hours of processing per survey? | G | Drafting a Therion/Illustrator map is commonly 3-10x the underground time. LiDAR cleanup adds hours per scan session. Need real numbers. |
-| 4 | Paid, research, or hobby? | G | All three exist. Wedge decision pending interviews. |
-| 5 | Adjacent markets? | G | Mines/tunnels already served by Emesent, GeoSLAM, Maptek (expensive). Karst geotech, storm drains, utility tunnels less served. |
+| 1 | Who pays, how much? | E | Federal units pay for scans (no $ public); karst geotech bills $5-20k per investigation; conservancies do not pay; cavers won't. research/04 |
+| 2 | How often do surveyors need this? | E | Continuous for project cavers (Jewel Cave adds 2-3 mi/yr by volunteers); per contract for consultants; every 10-20 yrs for show caves. research/04, 06 |
+| 3 | Hours of processing per survey? | E | Drafting 1:1 to 1.5:1 vs underground time; 180-200 h digitizing per 5-10 km. No published number for scan-to-map; we will measure it. research/05 |
+| 4 | Paid, research, or hobby? | D | Hobby is distribution and test data; institutions and consultants are customers. docs/09 |
+| 5 | Adjacent markets? | E | Keep karst geotech and AML; junior mining as software wedge; ignore tunnels, sewers, BIM. research/06 |
 
 ## Ours
 - What scans does Ian actually have? Device (iPhone/iPad LiDAR, GeoSLAM ZEB, Leica BLK2GO, Faro?), file formats, point counts, which caves, and do matched manual surveys exist for the same passages?
+- ANSWERED (research/02): US = Compass and Walls + Illustrator; UK/EU = Survex and Therion; Europe also cSurvey, VisualTopo. Prototype exports Survex today.
 - What survey formats do our target users live in? Therion (.th/.th2), Survex (.svx), Compass (.dat/.plt), Walls, TopoDroid exports. The output must drop into their existing workflow or it won't be trusted.
 - Registration: how do we tie the scan to existing survey stations so the output matches the legacy centerline?
 - What does "trust" mean to a surveyor? Probably: centerline within a few cm/m of the DistoX line, cross-section dimensions within ~10%, and no hallucinated passage.

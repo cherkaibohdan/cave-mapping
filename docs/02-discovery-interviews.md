@@ -23,6 +23,22 @@ Ask them to walk through a **recent, specific** survey. Avoid hypotheticals.
     Silence is fine.)
 11. Who else should I talk to?
 
+## Commercial follow-ups (added 2026-09-18)
+
+Use these to distinguish a useful tool from a purchasable deliverable. These are proposed questions,
+not findings from interviews.
+
+- On the last completed project, what cash was spent on processing/drafting, how many paid and
+  volunteer hours were involved, and who approved the spending? Ask for a redacted invoice or job-cost
+  record when available.
+- What checks and corrections would remain after receiving our editable draft, and what failure
+  would make you reject it? Time a real correction session rather than relying only on recollection.
+- What is the next funded project, who owns its budget, and what needs to happen for that person to
+  approve a scoped paid pilot? Record the response to a concrete offer and its next decision date.
+
+The offer and cost model are in `docs/10-commercial-validation.md`. Prices there are experiment
+hypotheses; this script does not authorize sending a quote.
+
 ## Record after each call in `notes/YYYY-MM-DD-<name>.md`
 - Segment, role, paid/research/hobby
 - Tools used and cost

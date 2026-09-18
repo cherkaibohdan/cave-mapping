@@ -181,6 +181,42 @@ def _extend_ends(path: np.ndarray, pts: np.ndarray, step: float, slab: float = 0
     return np.vstack([q for q in parts if len(q)])
 
 
+def recenter(path: np.ndarray, pts: np.ndarray, slab: float = 0.5, radius: float = 20.0,
+             iters: int = 3, damping: float = 0.7) -> np.ndarray:
+    """Pull each path point toward the centroid of the passage cross-section around it.
+    Skeletons zigzag in wide passages; this removes the lateral bias and the excess length."""
+    from scipy.spatial import cKDTree
+
+    tree = cKDTree(pts)
+    out = path.copy()
+    for _ in range(iters):
+        t = np.gradient(out, axis=0)
+        t /= np.linalg.norm(t, axis=1)[:, None] + 1e-12
+        new = out.copy()
+        for i, c in enumerate(out):
+            idx = tree.query_ball_point(c, radius)
+            if len(idx) < 20:
+                continue
+            q = pts[idx] - c
+            m = np.abs(q @ t[i]) <= slab
+            if m.sum() < 20:
+                continue
+            lateral = q[m] - np.outer(q[m] @ t[i], t[i])
+            # keep the contiguous blob around the current center (drop neighbouring passages)
+            rad = np.linalg.norm(lateral, axis=1)
+            order = np.argsort(rad)
+            gaps = np.diff(rad[order])
+            cut = np.where(gaps > 1.5)[0]
+            if len(cut):
+                lateral = lateral[order[: cut[0] + 1]]
+            # centroid of the wall ring approximates the section center; use the midpoint of
+            # the extents instead, which is less biased when one wall is denser than the other
+            mid = (lateral.max(axis=0) + lateral.min(axis=0)) / 2
+            new[i] = c + damping * mid
+        out = new
+    return out
+
+
 def extract_centerline(
     pts: np.ndarray,
     voxel: float = 0.5,
@@ -188,6 +224,7 @@ def extract_centerline(
     min_branch_m: float | None = None,
     n_paths: int = 1,
     smooth: float = 0.05,
+    recenter_radius: float = 20.0,
 ) -> Centerline:
     """Extract centerline polyline(s) from a wall point cloud.
 
@@ -220,6 +257,9 @@ def extract_centerline(
             break
         xyz = np.array([sub.nodes[n]["xyz"] for n in nodes])
         xyz = _extend_ends(xyz, pts, step=voxel)
+        # coarse smooth to kill voxel zigzag, recenter on the passage, then final smooth
+        xyz = _smooth_resample(xyz, max(voxel, station_spacing / 2), smooth)
+        xyz = recenter(xyz, pts, slab=max(0.5, voxel), radius=recenter_radius)
         paths.append(_smooth_resample(xyz, station_spacing, smooth))
         work.remove_nodes_from(nodes)
     return Centerline(paths=paths, graph=g, voxel=voxel)

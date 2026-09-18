@@ -28,9 +28,28 @@ runs the full pipeline, and scores the output. No real scan yet; this is the sca
 | Height mean relative error | 10.7% |
 | Reference centerline covered within 1 m | 97% |
 
+### 2026-09-18, later: first REAL data (public lava tube, Iceland)
+Dataset: Raufarhólshellir lava tube, Zenodo 22710161, CC BY 4.0, onboard SLAM map at 10 cm, 2.4M points,
+with the authors' published centerline (302 m) as reference. Run with `scripts/run_cloud.py`, voxel 0.5 m.
+
+| Metric | First run | After re-centering + stronger smoothing |
+|--------|-----------|------------------------------------------|
+| Run time | 62 s | 29 s |
+| Mean distance to reference centerline | 3.55 m | 1.00 m |
+| 95th percentile distance | 5.5 m | 1.75 m |
+| Length vs reference | +29% | +10% |
+
+What we learned: voxel skeletons zigzag in passages 10-20 m wide. Fix was a re-centering pass (snap each
+station to the midpoint of its cross-section extents) plus a stronger final spline. Remaining +10% length
+is partly real: our line covers about 35 m of passage the authors trimmed. The reference is itself an
+algorithm output, not ground truth, so 1 m agreement in a 10 m wide tube is near the floor of what the
+comparison can show. Cross-section area is currently unreliable on sparse clouds (fill-holes fails on
+10 cm sampling); widths and heights are fine.
+
 ### Known issues, in priority order
 1. ~~Skeleton stops short of passage ends~~ Fixed 2026-09-18 with tangent-walk endpoint extension.
-2. **Single-path only.** Branching caves come out as one trunk. Need to keep the full skeleton graph,
+2. **Cross-section area unreliable on sparse clouds.** Replace grid fill with an alpha-shape polygon.
+3. **Single-path only.** Branching caves come out as one trunk. Need to keep the full skeleton graph,
    name branches, and emit a Survex file with junctions.
 3. **Flood fill assumes a closed shell.** Real scans have gaps (unscanned floor under water, occluded
    alcoves) that leak. Need morphological closing tuned per scan and a leak detector.

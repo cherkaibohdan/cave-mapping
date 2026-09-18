@@ -12,3 +12,4 @@ data/processed/
 __pycache__/
 *.pyc
 comms
+data/public/
