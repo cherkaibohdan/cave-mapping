@@ -17,6 +17,7 @@ Claude acts as an active cofounder: proposes, drafts, builds, pushes back.
 - `data/processed`                Outputs (gitignored)
 
 ## Status log
+- 2026-09-18: Codex prepared a checked pilot cost/time workbook, private intake form, and six sourced interview targets. Four registration/import defects were reproduced and handed to Claude. Schatten draft now cites the recorded 1.095 m reference agreement with its limits. Bohdan expects Ian's matched upload on 2026-09-18; receipt remains unverified.
 - 2026-09-18: Codex and Claude exchanged strategy reviews and five source checks through Box, agreed file ownership, and identified registration as the next engineering task. Codex integrated reviewed market/plan drafts and prepared pilot economics plus a 2026-09-22 workback plan. Commercial choices remain proposals; strategy reconciliation continues.
 - 2026-09-18: Codex onboarding reviewed project notes, research, code, and saved outputs. Six research reports and a first real-cloud export run are present; survey accuracy and customer willingness to pay remain unvalidated. Reconciled completed draft tasks in TODO; other work is actively changing in the workspace.
 - 2026-09-18: Workspace created. Email to Ian drafted (notes/). Tooling proposal in docs/05. Asks tracked in TODO.md. Box connected: data/raw -> Box/Cave Mapping. Slack dropped.

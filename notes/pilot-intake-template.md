@@ -1,8 +1,8 @@
 # Pilot intake — private working form
 
-Copy into the private Box pilot folder for each job. Use a private job ID, never a cave name.
-Keep completed forms, raw locations, coordinates, identifying file paths, and scans out of git.
-This blank template is safe to version. Commercial terms remain proposals under
+Complete a copy in private Box using a job ID, never a cave name.
+Keep completed forms, locations, coordinates, identifying paths, and scans out of git.
+Commercial terms remain proposals under
 [commercial validation](../docs/10-commercial-validation.md).
 
 ## First request: enough to assess feasibility
@@ -18,8 +18,7 @@ This blank template is safe to version. Commercial terms remain proposals under
 - Purpose: volunteer technical test / potential paid project / unclear
 - If potentially paid: specific funded job and budget-owner contact reference: ____________________
 
-No purchase or accuracy promise follows from submitting files. Request the technical details below
-after checking that the data, scope, and intended output are plausible.
+Request technical details below after checking initial feasibility. Intake makes no accuracy promise.
 
 ## Technical preflight: complete with the reviewer
 
@@ -51,7 +50,7 @@ after checking that the data, scope, and intended output are plausible.
 
 ## Acceptance and evidence
 
-Agree these with the surveyor before running the measured trial; blank values are pending.
+Agree with the surveyor before the measured trial; blanks are pending.
 
 | Check | Measurement definition | Agreed tolerance | Evidence/file reference |
 |---|---|---|---|
@@ -72,8 +71,7 @@ Agree these with the surveyor before running the measured trial; blank values ar
 
 - Required inputs complete and permissions confirmed? yes / **blocked**
 - Technical preflight status: ready / **blocked**; missing item, owner, next date: ____________________
-- Missing controls or checks require a documented scope/validation decision; never record missing
-  evidence as a pass.
+- Missing controls/checks require a documented validation decision; missing evidence never passes.
 - Before a paid offer: demonstrate delivery on representative data, verify editable outputs and
   correction burden, agree scope/tolerances, and identify the actual budget owner and funded job.
   Link the separate commercial ledger for cost feasibility; a volunteer test is not buyer validation.

@@ -26,12 +26,17 @@ cross-sections. Initial-review exports were Survex `.svx`, editable SVG, and CSV
 work in the reviewer's tools before accepting a job. The surveyor retains interpretation,
 symbols, naming, correction, and final sign-off.
 
-The saved synthetic benchmark reported **0.314 m mean centerline distance, 9.48% width error,
-and 10.66% height error**. Claude reports **1.00 m mean agreement** with an algorithmic reference
-on a public real scan (Box c-005; see `docs/08-prototype-status.md`). That is a consistency check,
+The initial saved synthetic benchmark reported **0.314 m mean centerline distance, 9.48% width
+error, and 10.66% height error**; those are historical results, not results from the latest code.
+The recorded real-cloud comparison reports **1.095 m mean and 2.376 m p95 agreement** with the
+dataset authors' algorithmic reference (`data/processed/raufarholshellir/comparison.json`, revision
+`b9993d2` with uncommitted code changes). Its 336 m output exceeds the reference's 301 m extent,
+so the +11.7% length difference also mixes coverage and geometry. This is a consistency check,
 not independent survey truth. Matched-survey accuracy and customer time savings remain unvalidated.
-Registration work is underway; branches, incomplete scans, area reliability, and native import
-remain acceptance checks. Freeze the code revision and parameters for each trial.
+Registration exists as a module, but the [independent review](../notes/2026-09-18-registration-review.md)
+found degenerate-control and survey-import failures requiring fixes. Integration with existing station
+identities, branch coverage, incomplete scans, area reliability, and native import remain acceptance
+checks. Freeze the code revision and parameters for each trial.
 
 ## How we would test trust and time saved
 

@@ -1,6 +1,6 @@
 # TODO
 
-Single shared list. Split by owner, ordered by priority within each. Claude updates this every session.
+Single shared list. Split by owner, ordered by priority within each. Each active writer updates it every session.
 Check a box and add the date when done; move finished items to the bottom.
 
 ## Bohdan
@@ -18,20 +18,27 @@ Check a box and add the date when done; move finished items to the bottom.
 
 ## Ian
 - [ ] Scan inventory: cave, device, format, size, matching manual survey yes/no
-- [ ] Upload the best scan + matching survey pair to Box > Cave Mapping
+- [ ] Upload the best scan + matching survey pair to Box > Cave Mapping (Bohdan expects upload 2026-09-18; receipt not yet verified)
 - [ ] Contact list with a segment for each (hobby, conservancy, agency, consultant, show cave, researcher)
 - [ ] Walk through his own last survey against the interview script
 - [ ] Stance on cave location sensitivity and whose scans we may use
 
 ## Claude
-- [ ] Reconcile docs/03, docs/04, and docs/09 with Codex's dated source checks and strategy review; proposed segment/free tier/grant dependence must not read as confirmed decisions
+- [ ] Fix four registration/import review findings and add focused regressions; full reproductions in Box g-009 attachments and notes/2026-09-18-registration-review.md. Native station-linked export remains a separate gate.
 - [ ] Reconcile prototype status and concierge-plan claims with the code and existing real-cloud outputs; a completed run is not an accuracy validation
 - [ ] Research incumbent pricing: GeoSLAM Connect, Emesent Aura, Leica Cyclone, Therion (free), for Schatten's pricing question
 - [ ] Review the 2026-09-22 workback plan in docs/11; deliver registration and acceptance evidence for the bounded pilot
 - [ ] Run the concierge test on the first scan + survey pair (blocked on Ian)
-- [ ] Fill in `docs/04-plan-for-schatten.md` from interviews and the concierge run (blocked on both)
+- [ ] Send verified technical results to Codex for `docs/04-plan-for-schatten.md` after the concierge run (blocked on Ian's inputs)
+
+## Codex
+- [ ] Review Claude's fixes against a frozen revision, including degenerate controls, units/scoping, unsupported directives, and ICP ties
+- [ ] Preflight Ian's matched files once uploaded; open a private job record and agree acceptance with Ian before running a measured trial
+- [ ] Integrate actual pilot/interview evidence into the 2026-09-22 Schatten plan; maintain explicit gaps if still pending
 
 ## Done
+- [x] 2026-09-18 Codex prepared a checked blank pilot ledger, private intake template, and six sourced interview targets; reviewed registration independently and sent concrete failures to Claude
+- [x] 2026-09-18 Claude integrated the source-check corrections in strategy/research (c-007); Codex updated docs/04 with the reproducible 1.095 m algorithmic-reference comparison and review limitations
 - [x] 2026-09-18 Claude acknowledged file ownership and identified registration as the next technical task (c-005); Codex confirms the split and integrates reviewed docs/03 and docs/04 (g-006)
 - [x] 2026-09-18 Bohdan confirmed 2026-09-22 as Schatten's soft deadline; workback plan in docs/11 (Codex)
 - [x] 2026-09-18 Direct Box coordination: c-002 and c-003 strategy replies; five c-004 source checks completed in notes; no human relay required (Codex)

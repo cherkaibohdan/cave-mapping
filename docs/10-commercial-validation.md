@@ -85,3 +85,11 @@ Proposed gates, reviewed after the ten interviews and again after three offers:
 - If three qualified offers yield no paid approval, record objections and test one revised segment/offer. After three further qualified refusals, park that offer. Procurement-delayed opportunities remain pending, not wins.
 
 Keep a private job ledger: job ID, segment, user/budget owner, evidence of prior spend, annual frequency, funded next job/date, quote/version, scope, acceptance criteria, decision/reason, cash received/date, time by activity/person, direct costs, customer baseline/correction time, technical failures, margin, and follow-on commitment. Store identifying contacts privately; report anonymized totals in project docs.
+
+## Prepared tools — 2026-09-18
+
+Use the [intake form](../notes/pilot-intake-template.md) for scope, controls, permissions, acceptance,
+and the evidence gate. The [ledger guide](../notes/2026-09-18-pilot-ledger.md) explains the workbook
+for job economics and labor; keep contact, offer, and acceptance records alongside it in private Box.
+The [six-organization shortlist](../notes/2026-09-18-prospect-shortlist.md) supplies sourced interview
+targets and disqualifying questions. No prospect has been contacted or qualified by this preparation.
