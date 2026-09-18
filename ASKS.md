@@ -11,6 +11,7 @@ Mark done by moving to the bottom section with the date.
 - [ ] Ian: stance on cave location sensitivity and what data can be shared where. Owner: Ian
 - [ ] Bohdan: plan due date to Schatten and any course milestones. Owner: Bohdan
 - [ ] Bohdan: create private GitHub repo and push this folder. Owner: Bohdan
-- [ ] Bohdan: get Ian's first scan + survey pair onto this Mac under data/raw (Drive, AirDrop, anything). Owner: Bohdan
+- [ ] Bohdan: share the Box "Cave Mapping" folder with Ian (edit access) so he uploads scans directly. Owner: Bohdan
+- [ ] Bohdan: in Box Drive, right-click the Cave Mapping folder and choose Make Available Offline. Owner: Bohdan
 
 ## Done

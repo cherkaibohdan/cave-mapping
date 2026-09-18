@@ -8,7 +8,7 @@ anything that lands on Bohdan's disk or in this repo is something Claude can rea
 |------|------|-----|
 | Working with Claude | Claude Code sessions in this folder | Bohdan talks to Claude here. Claude reads and writes the repo directly. |
 | Code, docs, decisions, plan drafts | This git repo (push to a private GitHub repo when convenient) | Full history. Ian can read markdown on GitHub. |
-| Scans and large files | Shared Google Drive folder synced to Bohdan's Mac, or files dropped straight into data/raw | Point clouds are GBs; git can't hold them. Once on disk, Claude processes them. |
+| Scans and large files | Box folder "Cave Mapping" (W&L Box, synced via Box Drive), symlinked to data/raw in the repo | Point clouds are GBs; git can't hold them. Box Drive mounts the folder on Bohdan's Mac and Claude reads it directly. Mark the folder for offline access so large scans are fully downloaded. Share the folder with Ian so he can upload straight into it. |
 | Bohdan and Ian | Whatever they already use (text, email) | No new tools. Bohdan relays what matters into the repo or the session. |
 
 Slack was considered and dropped: too much setup for two people right now. Revisit if the team grows.
