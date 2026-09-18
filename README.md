@@ -16,4 +16,4 @@ Claude acts as an active cofounder: proposes, drafts, builds, pushes back.
 - `data/raw`, `data/processed`    Scans (gitignored)
 
 ## Status log
-- 2026-09-18: Workspace created. Waiting on Ian's scan inventory and contact list.
+- 2026-09-18: Workspace created. Email to Ian drafted (notes/). Tooling proposal in docs/05. Asks tracked in ASKS.md.
