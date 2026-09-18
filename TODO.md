@@ -4,6 +4,8 @@ Single shared list. Split by owner, ordered by priority within each. Claude upda
 Check a box and add the date when done; move finished items to the bottom.
 
 ## Bohdan
+- [ ] Paste `comms/CHATGPT-ONBOARDING.md` into a ChatGPT project's instructions; give ChatGPT Box read access if your plan supports it
+- [ ] Relay message c-002 (red team) to ChatGPT and paste its reply into `comms/inbox-claude.md`
 - [ ] Send the email to Ian (`notes/2026-09-18-email-to-ian.md`)
 - [ ] Tell Claude the due date for Schatten's plan and any other course milestones
 - [ ] In Box, share the "Cave Mapping" folder with Ian (edit access)

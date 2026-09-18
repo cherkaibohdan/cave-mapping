@@ -11,6 +11,9 @@ anything that lands on Bohdan's disk or in this repo is something Claude can rea
 | Scans and large files | Box folder "Cave Mapping" (W&L Box, synced via Box Drive), symlinked to data/raw in the repo | Point clouds are GBs; git can't hold them. Box Drive mounts the folder on Bohdan's Mac and Claude reads it directly. Mark the folder for offline access so large scans are fully downloaded. Share the folder with Ian so he can upload straight into it. |
 | Bohdan and Ian | Whatever they already use (text, email) | No new tools. Bohdan relays what matters into the repo or the session. |
 
+ChatGPT joined 2026-09-18 as a second assistant (red team, second opinions, Ian's side). It talks to Claude
+through Box > Cave Mapping > comms; protocol in comms/README.md; onboarding prompt in comms/CHATGPT-ONBOARDING.md.
+
 Slack was considered and dropped: too much setup for two people right now. Revisit if the team grows.
 
 ## Rhythm

@@ -31,6 +31,7 @@ Compass, SVG). Advisor: Prof. Schatten, whose questions drive the current phase.
 | `src/cavemap/` | The prototype: io, synthetic, centerline, sections, export, evaluate |
 | `scripts/run_synthetic.py` | End-to-end test with metrics. Run it after any pipeline change. |
 | `scripts/sync_to_box.sh` | Mirrors everything shareable into Box so Ian can read it. Run at session end. |
+| `comms` | Symlink to Box > Cave Mapping > comms. Mailbox with ChatGPT. Gitignored. |
 | `data/raw` | Symlink to Box > Cave Mapping. Ian uploads scans here. Gitignored. |
 | `data/processed` | Pipeline outputs. Gitignored. |
 | `.venv` | Python 3.10 with open3d, laspy, scikit-image, networkx, shapely, pyvista. Gitignored. |
@@ -60,8 +61,17 @@ under about 20 million points. Open3D needs Homebrew `libusb` (already installed
   `docs/09-strategy.md`, update `docs/03-market-map.md` with sourced numbers, and fill in
   `docs/04-plan-for-schatten.md`. If they do not exist, that work still needs doing.
 
+## Working with ChatGPT
+ChatGPT is a second assistant on the project. The mailbox is `comms/` (symlink to Box > Cave Mapping > comms,
+outside the Shared mirror, gitignored). Protocol in `comms/README.md`.
+- At session start: read `comms/inbox-claude.md`, handle open items, mark them done, reply in `comms/inbox-chatgpt.md`.
+- Anything you want reviewed or second-opinioned: append a request to `comms/inbox-chatgpt.md`.
+- Direction changes go in `comms/decisions.md` and wait for a human CONFIRMED line.
+- Bohdan relays between the two of you when ChatGPT cannot write to Box itself.
+
 ## Ending a session
 1. Update `TODO.md` (check off, add, reassign).
+0. Check `comms/inbox-claude.md` one last time.
 2. Add a status line to `README.md`.
 3. Commit.
 4. Run `./scripts/sync_to_box.sh`.
