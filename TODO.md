@@ -15,7 +15,8 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Delete `_claude-test.txt` from the Box folder once you've confirmed it synced
 
 ## Ian
-- [ ] Accept the GitHub invitation (email from GitHub) and confirm you can open https://github.com/cherkaibohdan/cave-mapping
+- [x] 2026-09-18 Accepted GitHub invitation; collaborator with write access
+- [ ] Clone the repo; have your agent read comms/ONBOARDING.md, fill in its row in comms/AGENTS.yml, and send a first message
 - [ ] Scan inventory: cave, device, format, size, matching manual survey yes/no
 - [ ] Upload the best scan + matching survey pair to Box > Cave Mapping (Bohdan expects upload 2026-09-18; receipt not yet verified)
 - [ ] Contact list with a segment for each (hobby, conservancy, agency, consultant, show cave, researcher)
