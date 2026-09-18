@@ -23,8 +23,7 @@ not make Claude always-on. A short daily or every-other-day session is enough to
 
 ## Slack setup status (2026-09-18)
 - Bohdan is on a Claude Enterprise plan, so shared-channel Claude (Claude Tag) is available.
-- Open question: is Bohdan an Owner of the Claude org, or is it administered by W&L IT? Owner role
-  is needed to pair the Slack workspace and connect GitHub. Check https://claude.ai/admin-settings.
+- Bohdan is NOT an Owner of the Claude org (administered by W&L). Shared-channel pairing and GitHub app need the W&L admin; request email drafted in notes/2026-09-18-email-to-wlu-claude-admin.md.
 - Fallback that works today regardless: each of us DMs Claude in Slack on our own account.
 - Proactive asks from Claude: Slack incoming webhook on #asks, posted from Claude Code at session end.
   Webhook URL to be stored locally outside the repo.
