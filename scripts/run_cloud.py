@@ -24,6 +24,7 @@ ap.add_argument("--downsample", type=float, default=0.1)
 ap.add_argument("--max-points", type=int, default=8_000_000)
 ap.add_argument("--name", default="scan")
 ap.add_argument("--paths", type=int, default=1)
+ap.add_argument("--smooth", type=float, default=None, help="spline smoothing; default adapts to passage width")
 a = ap.parse_args()
 out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
 
@@ -40,7 +41,7 @@ ds = voxel_downsample(pts, a.downsample)
 print(f"downsampled to {len(ds):,} pts at {a.downsample} m  ({time.time()-t1:.1f}s)")
 
 t2 = time.time()
-cl = extract_centerline(ds, voxel=a.voxel, station_spacing=a.spacing, n_paths=a.paths, smooth=2.0)
+cl = extract_centerline(ds, voxel=a.voxel, station_spacing=a.spacing, n_paths=a.paths, smooth=a.smooth)
 main = cl.paths[0]
 L = np.linalg.norm(np.diff(main, axis=0), axis=1).sum()
 print(f"centerline: {len(cl.paths)} path(s); main {len(main)} stations, {L:.1f} m; skeleton graph {cl.graph.number_of_nodes()} nodes  ({time.time()-t2:.1f}s)")

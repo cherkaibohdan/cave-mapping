@@ -182,13 +182,14 @@ def _extend_ends(path: np.ndarray, pts: np.ndarray, step: float, slab: float = 0
 
 
 def recenter(path: np.ndarray, pts: np.ndarray, slab: float = 0.5, radius: float = 20.0,
-             iters: int = 3, damping: float = 0.7) -> np.ndarray:
+             iters: int = 3, damping: float = 0.7, return_widths: bool = False):
     """Pull each path point toward the centroid of the passage cross-section around it.
     Skeletons zigzag in wide passages; this removes the lateral bias and the excess length."""
     from scipy.spatial import cKDTree
 
     tree = cKDTree(pts)
     out = path.copy()
+    widths = np.full(len(path), np.nan)
     for _ in range(iters):
         t = np.gradient(out, axis=0)
         t /= np.linalg.norm(t, axis=1)[:, None] + 1e-12
@@ -213,7 +214,31 @@ def recenter(path: np.ndarray, pts: np.ndarray, slab: float = 0.5, radius: float
             # the extents instead, which is less biased when one wall is denser than the other
             mid = (lateral.max(axis=0) + lateral.min(axis=0)) / 2
             new[i] = c + damping * mid
+            # horizontal extent of the section = passage width estimate
+            horiz = lateral - np.outer(lateral[:, 2], [0, 0, 1.0])
+            widths[i] = np.linalg.norm(horiz, axis=1).max() * 2
         out = new
+    return (out, widths) if return_widths else out
+
+
+def _gaussian_smooth_path(xyz: np.ndarray, sigma_m: np.ndarray | float, step: float = 1.0) -> np.ndarray:
+    """Resample a polyline at `step` metres and smooth each coordinate with a Gaussian along arc length.
+    sigma_m may vary per input vertex (e.g. half the local passage width); it is interpolated."""
+    seg = np.linalg.norm(np.diff(xyz, axis=0), axis=1)
+    arc = np.concatenate([[0], np.cumsum(seg)])
+    if arc[-1] < 2 * step:
+        return xyz
+    u = np.arange(0, arc[-1], step)
+    dense = np.column_stack([np.interp(u, arc, xyz[:, i]) for i in range(3)])
+    sig = np.interp(u, arc, np.broadcast_to(sigma_m, len(xyz))) if np.ndim(sigma_m) else np.full(len(u), float(sigma_m))
+    sig = np.clip(np.nan_to_num(sig, nan=np.nanmedian(sig) if np.isfinite(sig).any() else step), step / 2, 50)
+    out = np.empty_like(dense)
+    for i in range(len(u)):
+        w = np.exp(-0.5 * ((u - u[i]) / sig[i]) ** 2)
+        w /= w.sum()
+        out[i] = w @ dense
+    # keep the true endpoints (Gaussian pulls ends inward)
+    out[0], out[-1] = dense[0], dense[-1]
     return out
 
 
@@ -223,7 +248,7 @@ def extract_centerline(
     station_spacing: float = 5.0,
     min_branch_m: float | None = None,
     n_paths: int = 1,
-    smooth: float = 0.05,
+    smooth: float | None = None,
     recenter_radius: float = 20.0,
 ) -> Centerline:
     """Extract centerline polyline(s) from a wall point cloud.
@@ -257,9 +282,14 @@ def extract_centerline(
             break
         xyz = np.array([sub.nodes[n]["xyz"] for n in nodes])
         xyz = _extend_ends(xyz, pts, step=voxel)
-        # coarse smooth to kill voxel zigzag, recenter on the passage, then final smooth
-        xyz = _smooth_resample(xyz, max(voxel, station_spacing / 2), smooth)
-        xyz = recenter(xyz, pts, slab=max(0.5, voxel), radius=recenter_radius)
-        paths.append(_smooth_resample(xyz, station_spacing, smooth))
+        # coarse smooth to kill voxel zigzag, recenter on the passage (measuring width), then final smooth
+        xyz = _smooth_resample(xyz, max(voxel, station_spacing / 2), 0.05)
+        xyz, widths = recenter(xyz, pts, slab=max(0.5, voxel), radius=recenter_radius, return_widths=True)
+        if smooth is None:
+            # Principled rule: average the line over one local passage width (sigma = width/2).
+            xyz = _gaussian_smooth_path(xyz, sigma_m=widths / 2.0, step=1.0)
+            paths.append(_smooth_resample(xyz, station_spacing, 0.0))
+        else:
+            paths.append(_smooth_resample(xyz, station_spacing, smooth))
         work.remove_nodes_from(nodes)
     return Centerline(paths=paths, graph=g, voxel=voxel)

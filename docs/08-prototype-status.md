@@ -46,6 +46,22 @@ algorithm output, not ground truth, so 1 m agreement in a 10 m wide tube is near
 comparison can show. Cross-section area is currently unreliable on sparse clouds (fill-holes fails on
 10 cm sampling); widths and heights are fine.
 
+### 2026-09-18, evening: registration and principled smoothing
+- **Registration module** (`src/cavemap/register.py`, `survey_io.py`): similarity transform from matched
+  stations (Umeyama, optional uniform scale for phone-LiDAR scale drift) with per-station residuals, plus a
+  geometry-only ICP fallback labeled as such. Survex .svx reader (normal data, units, fixes, prefixes) and
+  station CSV reader. Synthetic test (`scripts/test_registration.py`): perturbed a cloud by 37 deg yaw, 2 deg
+  tilt, scale 1.03, 500 m offset; 6 stations with 10 cm click noise recovered scale 0.9713 (truth 1/1.03 =
+  0.9709), yaw to 0.01 deg, RMS residual 0.14 m. Centerline after registration 0.50 m mean from truth.
+- **Smoothing** is no longer a magic number. The line is averaged over one local passage width (Gaussian,
+  sigma = width/2, width measured per station during re-centering). Results without any per-case tuning:
+
+| Test | Mean dist | Length error |
+|------|-----------|--------------|
+| Synthetic 120 m, ~5 m wide | 0.52 m | 0.0% |
+| Synthetic 150 m after registration | 0.50 m | -0.2% |
+| Lava tube 300 m, 10-20 m wide, vs authors' line | 1.10 m | +11.7% (partly coverage beyond their trim) |
+
 ### Known issues, in priority order
 1. ~~Skeleton stops short of passage ends~~ Fixed 2026-09-18 with tangent-walk endpoint extension.
 2. **Cross-section area unreliable on sparse clouds.** Replace grid fill with an alpha-shape polygon.
@@ -53,7 +69,7 @@ comparison can show. Cross-section area is currently unreliable on sparse clouds
    name branches, and emit a Survex file with junctions.
 3. **Flood fill assumes a closed shell.** Real scans have gaps (unscanned floor under water, occluded
    alcoves) that leak. Need morphological closing tuned per scan and a leak detector.
-4. **No registration.** Real scans need to be tied to existing survey stations before comparing.
+4. ~~No registration.~~ Rigid/similarity registration done 2026-09-18. Non-rigid (piecewise) drift correction not started.
 5. **Memory.** Voxel grids at 0.4 m are fine for hundreds of meters. Kilometer-scale caves need tiling.
 6. **Synthetic caves are too clean.** Real cross-sections are irregular; the percentile extents will
    need to become proper outline tracing (alpha shapes) for the plan-view walls.
