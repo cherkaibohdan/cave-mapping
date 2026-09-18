@@ -14,7 +14,7 @@ anything that lands on Bohdan's disk or in this repo is something Claude can rea
 Slack was considered and dropped: too much setup for two people right now. Revisit if the team grows.
 
 ## Rhythm
-- ASKS.md is the single queue of what Claude needs. Claude updates it every session; Bohdan checks it and forwards Ian's items.
+- TODO.md is the single shared list for Bohdan, Ian, and Claude. Claude updates it every session; Bohdan forwards Ian's items.
 - README.md status log gets one line per working session.
 - Decisions are written down in docs/ the day they are made. Fluid direction is fine; undocumented direction is not.
 

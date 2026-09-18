@@ -17,4 +17,4 @@ Claude acts as an active cofounder: proposes, drafts, builds, pushes back.
 - `data/processed`                Outputs (gitignored)
 
 ## Status log
-- 2026-09-18: Workspace created. Email to Ian drafted (notes/). Tooling proposal in docs/05. Asks tracked in ASKS.md. Box connected: data/raw -> Box/Cave Mapping. Slack dropped.
+- 2026-09-18: Workspace created. Email to Ian drafted (notes/). Tooling proposal in docs/05. Asks tracked in TODO.md. Box connected: data/raw -> Box/Cave Mapping. Slack dropped.
