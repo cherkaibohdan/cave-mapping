@@ -31,10 +31,10 @@ interview script; answering it yourself first will sharpen it before we use it o
 Tell me what we can and can't share about cave locations and whose scans we're allowed to use. I want
 our data-handling stance decided before we ask anyone else for files.
 
-On tooling: I've set up a repo for docs, plans, and code, and I'm proposing a shared Google Drive folder
-for scans and a Slack workspace for chat. I'm using Claude as a working partner on this. It has already
-drafted the interview guide, a market map, and a skeleton of Schatten's plan, and it can process scans
-directly once they're in the shared folder. If we set up Slack, you can ask it things directly too.
+On tooling: I've set up a repo for docs, plans, and code. For scans, a shared Google Drive folder is
+easiest, or just send them however is convenient. I'm using Claude as a working partner on this. It has
+already drafted the interview guide, a market map, and a skeleton of Schatten's plan, and it can process
+scans directly once I have them on my machine.
 
 Rough timeline I'm aiming for: interviews and the concierge test over the next two weeks, plan to
 Schatten after that.
