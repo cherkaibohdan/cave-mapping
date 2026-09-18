@@ -1,43 +1,31 @@
-Subject: Cave mapping: what I need from you to get us moving
+Subject: cave mapping - stuff I need from you
 
-Hey Ian,
+Hey man,
 
-Read Schatten's reply a few times. He's basically asking us to prove two things: that a surveyor would
-trust what we generate, and that someone would pay for it. Both of those start with your data and your
-contacts, so here's what I need from you.
+Went through Schatten's reply. He basically wants us to prove two things: a surveyor would trust what
+we generate, and someone would actually pay for it. Both start with your scans and your people, so here's
+what I need:
 
-1. Scan inventory
-For every scan you have or can get: which cave or passage, what device captured it (phone LiDAR,
-GeoSLAM, BLK2GO, other), file format, rough size, and whether a manually drafted survey exists for the
-same passage. The pairs where we have both a scan and a finished survey are gold. That's how we
-measure accuracy.
+- Scan inventory. For everything you have or can get: which cave, what device (phone LiDAR, GeoSLAM,
+  BLK2GO, whatever), file format, rough size, and whether there's a hand-drafted survey of the same
+  passage. Scan + finished map of the same spot is the gold standard, that's how we measure accuracy.
+- Your best scan + map pair first. I want to run the whole scan-to-map process by hand on one cave before
+  we write real code, so Schatten gets actual numbers instead of guesses.
+- Contacts. Who could we talk to in the next 2-3 weeks? One line each on who they are: hobby caver,
+  conservancy/preserve manager, agency person, consultant, show cave, researcher. I'll write the outreach,
+  you just forward it.
+- Your last survey, start to finish. After you got out of the cave, what did you do with the data, step
+  by step? What software, roughly how many hours each step, and what was still done by hand? I've got an
+  interview script and I want you to be the first guinea pig.
+- Location sensitivity. What can we share about cave locations, and whose scans are we allowed to use?
+  Want that settled before we ask anyone else for files.
 
-2. One pair to start with
-Pick your best scan + survey pair and send it first. I want to run the full scan-to-map process by hand
-on one cave before we write any real code, so we get actual accuracy and time numbers for Schatten
-instead of guesses.
+Logistics: I made a Box folder called "Cave Mapping" and shared it with you. Just drop scans and maps in
+there. I've also got Claude set up as a working partner on this. It already wrote the interview script,
+a market map, and a skeleton of Schatten's plan, and it can chew on scans as soon as they hit the folder.
 
-3. Contacts
-A list of people we could interview in the next two or three weeks. For each, a line on who they are:
-hobby project caver, conservancy or preserve manager, agency cave specialist, consultant, show cave,
-researcher. I'll draft the outreach so you just have to forward or tweak.
+Rough plan: interviews + the hand-run test over the next two weeks, then the plan to Schatten.
 
-4. Your own workflow
-Walk me through your last survey the way Schatten described. What happened after you got out of the
-cave, step by step, what software, how many hours per step, and what you still did by hand. I have an
-interview script; answering it yourself first will sharpen it before we use it on others.
+Let me know if any of this is a pain and we'll adjust.
 
-5. Data sensitivity
-Tell me what we can and can't share about cave locations and whose scans we're allowed to use. I want
-our data-handling stance decided before we ask anyone else for files.
-
-On tooling: I've set up a repo for docs, plans, and code. For scans, a shared Google Drive folder is
-easiest, or just send them however is convenient. I'm using Claude as a working partner on this. It has
-already drafted the interview guide, a market map, and a skeleton of Schatten's plan, and it can process
-scans directly once I have them on my machine.
-
-Rough timeline I'm aiming for: interviews and the concierge test over the next two weeks, plan to
-Schatten after that.
-
-Thanks,
 Bohdan
