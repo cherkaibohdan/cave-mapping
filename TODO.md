@@ -10,6 +10,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] In Finder, right-click Box > Cave Mapping and choose Make Available Offline
 - [ ] Answer the interview script yourself if you've been on survey trips (`docs/02-discovery-interviews.md`)
 - [ ] Delete `_claude-test.txt` from the Box folder once you've confirmed it synced
+- [ ] Send the Slack pairing request to the W&L Claude admin (`notes/2026-09-18-email-to-wlu-claude-admin.md`). If approved, Claude joins shared channels; if not, nothing else changes.
 - [ ] Later: create a private GitHub repo, tell Claude the name, Claude pushes
 
 ## Ian
