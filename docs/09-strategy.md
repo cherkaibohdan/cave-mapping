@@ -1,19 +1,25 @@
-# Strategy after the first research pass (2026-09-18)
+# Strategy after the first research pass (2026-09-18, revised after Codex review g-003)
+
+Status: PROPOSAL. Not approved by Bohdan or Ian. Codex's review is in notes/2026-09-18-strategy-review.md;
+its corrections are applied below and the one open disagreement is in comms/decisions.md.
 
 Synthesis of `research/01-06` (about 300 sources) plus the prototype results in `docs/08`. Every number
 below traces to a URL in those files. Guesses are labeled.
 
 ## The one-paragraph thesis
 
-The pain is real, specific, and unsolved: nobody can turn a cave point cloud into an editable,
-native-format cave map. Users have asked for exactly this since 2019, Therion has carried it as an
-open issue since 2022, and every documented workflow ends with a human tracing raster slices by hand.
-Our prototype already produces the bones of the answer in seconds. The catch is that cave surveying is
-volunteer labor and the cave-only market is roughly one to two million dollars a year in the US. So
-caves are the wedge and the proving ground, not the business. The engine is "irregular, GPS-denied void
-in, survey-grade deliverable out." The money is in karst geotechnical void characterization, abandoned
-mine hazard mapping, and junior miners digitizing legacy workings, funded to get there by NSF SBIR and
-Virginia's matching programs.
+The pain is real and specific: no shipping tool turns a cave point cloud into a station-linked,
+editable map in a surveyor's native format. Users have asked for this since 2019 and Therion has carried
+it as an open issue since 2022. Partial automation exists (Cave Outliner produces STL-to-SVG plans and
+sections; the Mandeye paper documents a CloudCompare recipe for plans and profiles), so the claim is not
+"nobody automates anything" but "nobody closes the loop to a survey-format map tied to stations." Our
+prototype produces the bones of that in seconds; accuracy on real caves and import into real survey tools
+are not yet demonstrated. The cave-only market looks small: the bottom-up estimate is one to two million
+dollars a year in the US, built on assumed prices, so it is a hypothesis, not a finding. The working
+thesis: caves are the wedge and proving ground; the engine is "irregular GPS-denied void in, survey-grade
+deliverable out"; karst geotechnical void characterization, abandoned mine hazard mapping, and junior
+miners digitizing legacy workings are candidate businesses to test with named buyers; NSF SBIR and
+Virginia matching are candidate funding, to be verified before they enter any plan.
 
 ## What we now know
 
@@ -29,11 +35,13 @@ Virginia's matching programs.
 
 ### The money (research/04, 06)
 - Traditional cave survey costs zero cash. NSS has about 8,000 members, down from a 12,000 peak.
-- Who pays today: federal agencies for scans of flagship caves (Carlsbad, Wind, Blanchard Springs) and one
-  contracted map (Amistad via Zara Environmental). No dollar values published. Karst geotech firms charge
+- Who pays today: federal agencies for scans of flagship caves (Carlsbad, Wind, Blanchard Springs). The NPS
+  Amistad item mentions final maps completed "through contractor Zara Environmental" but does not state a
+  price or confirm a paid mapping contract. No dollar values published anywhere. Karst geotech firms charge
   $3.5k-7.5k residential and $5k-20k+ commercial per sinkhole investigation. Show caves scan episodically
   for boardwalk engineering.
-- Bottom-up US cave TAM: $1.1-1.7M/yr. Global: $6-8M/yr. Three-year obtainable: $60-150k/yr.
+- Bottom-up US cave TAM: $1.1-1.7M/yr. Global: $6-8M/yr. Three-year obtainable: $60-150k/yr. All three rest on
+  assumed per-buyer prices (research/04 section 10); they are scenarios, not demand evidence.
 - Adjacent proof that the category pays: Emesent has Hovermap at 200+ mine sites and raised US$17M in
   2026; FARO bought GeoSLAM for $45.8M; boom-mounted cavity scanners exceed $100k; Cyclone 3DR runs
   $500-7,200/yr.
@@ -55,14 +63,16 @@ Virginia's matching programs.
 - Hardest unsolved: readable maps (symbology, multi-level generalization), non-rigid fusion of drifted
   scans with legacy centerlines, and no labeled natural-cave dataset for machine learning.
 - Best public benchmark: KarstConduitCatalogue, 16 real karst caves with centerlines and DistoX tie
-  points. Needs registration at SwissUBase.
+  points. Needs registration at SwissUBase. Its centerlines are algorithm outputs, so it tests consistency,
+  not truth; only Ian's timed correction session tests usefulness.
 
 ### Our prototype (docs/08)
-- End to end in about 60 s on a real 300 m lava tube: centerline within 1.0 m mean of the published
-  reference, cross-sections, plan walls, Survex and SVG export. Synthetic tests at 0.3 m centerline error
-  and about 10% dimension error.
+- End to end in about 30 s on a real 300 m lava tube: centerline within 1.0 m mean of the authors' published
+  centerline (itself an algorithm output), cross-sections, plan walls, Survex and SVG export. Synthetic tests
+  at 0.3 m centerline error and about 10% dimension error. Not yet shown: import into a survey application,
+  registration to a real survey, branching passages. See docs/08.
 
-## Decisions I propose
+## Proposals (none decided)
 
 1. **Position as "finish the map," never "replace sketching."** The skeptic camp is real and vocal.
    Our ally is the moderate "complement, not replacement" majority.
@@ -70,12 +80,15 @@ Virginia's matching programs.
    closure and residuals in BCRA/UIS grade language, and imports into Therion, Survex, Compass, Walls.
 3. **Local-first, no coordinate upload.** Land managers restrict survey data; cavers fear footfall. This is
    a selling point, not a constraint.
-4. **Free for individual cavers, paid for institutions.** Cavers are distribution, test data, and the
-   library of validated maps. Institutions pay per project.
-5. **Design the engine for any irregular void from day one.** Project coordinates, roof thickness, volume,
-   and GIS export are the only additions karst geotech needs. Do not build cave-only abstractions.
-6. **Fund with grants, not revenue, for the first 18 months.** NSF SBIR Phase I up to $305k, next
-   deadlines Nov 4 2026 and Mar 4 2027 (Project Pitch first). VIPC matching. W&L Connolly competition.
+4. **Pricing model is OPEN.** Claude proposed free for individual cavers and paid per project for
+   institutions. Codex proposed service-first: bounded paid pilots (about $900 for 100 m of passage as an
+   experimental quote), full founder-labor accounting, and no free tier until job frequency and economics
+   are known (docs/10). Both positions are in comms/decisions.md for Bohdan and Ian.
+5. **Design the engine for any irregular void from day one.** Do not build cave-only abstractions. What
+   karst geotech buyers actually require as a deliverable is unverified; two consultant interviews decide it.
+6. **Pursue non-dilutive funding in parallel with revenue.** Candidates: NSF SBIR Phase I (reported up to
+   $305k, deadlines Nov 4 2026 and Mar 4 2027, Project Pitch first), VIPC matching, W&L Connolly competition.
+   Eligibility, amounts, and dates must be verified from primary sources before they appear in any plan.
 7. **Own the proof point.** Publish "X hours of scanning to a finished Grade-N map in Y hours" against
    the 180-200 h digitizing baseline. Instrument every pilot.
 

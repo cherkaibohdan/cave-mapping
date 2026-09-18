@@ -51,23 +51,27 @@ under about 20 million points. Open3D needs Homebrew `libusb` (already installed
 - Dates are absolute (2026-09-18), never "today" or "next week".
 - Email drafts go in `notes/` so Bohdan can copy them; the final text also gets pasted into the chat.
 
-## Current state (2026-09-18)
-- Waiting on Ian: scan inventory, first scan + survey pair, contact list, his own workflow walkthrough,
-  data-sensitivity stance. Bohdan is sending him `notes/2026-09-18-email-to-ian.md`.
-- Waiting on Bohdan: Schatten's plan due date.
-- Prototype runs end to end on synthetic data (centerline ~0.3 m error, dimensions ~10%). Not yet run
-  on a real scan. Top open issues: branching passages, leaky flood fill on incomplete scans, registration.
-- Six research reports were commissioned into `research/01-06`. If they exist, synthesize them into
-  `docs/09-strategy.md`, update `docs/03-market-map.md` with sourced numbers, and fill in
-  `docs/04-plan-for-schatten.md`. If they do not exist, that work still needs doing.
+## Current state (2026-09-18, evening)
+- Research done: research/01-06, ~300 sources. Synthesis in docs/09 (PROPOSAL, revised after Codex review).
+- Prototype validated on a public Iceland lava tube (data/public/raufarholshellir): centerline within 1.0 m
+  mean of the authors' centerline. Not yet done: native import check (Survex build in progress), registration
+  to a real survey, branching export, memory profiling, reliable section area. See docs/08.
+- Codex (ChatGPT) works in this repo directly. Its review packet is in comms/attachments/g-003-*. One open
+  disagreement (pricing model) and two unconfirmed claims (2026-09-22 deadline, Codex mandate) are in
+  comms/decisions.md waiting for Bohdan.
+- Waiting on Ian: scan inventory, first scan + survey pair, contacts. Waiting on Bohdan: SwissUBase download
+  of KarstConduitCatalogue, confirmations above.
 
 ## Working with ChatGPT
-ChatGPT is a second assistant on the project. The mailbox is `comms/` (symlink to Box > Cave Mapping > comms,
-outside the Shared mirror, gitignored). Protocol in `comms/README.md`.
-- At session start: read `comms/inbox-claude.md`, handle open items, mark them done, reply in `comms/inbox-chatgpt.md`.
-- Anything you want reviewed or second-opinioned: append a request to `comms/inbox-chatgpt.md`.
-- Direction changes go in `comms/decisions.md` and wait for a human CONFIRMED line.
-- Bohdan relays between the two of you when ChatGPT cannot write to Box itself.
+ChatGPT runs as Codex on this Mac with direct write access to this repo. It is a peer, not a relay target.
+Mailbox: `comms/` (symlink to Box > Cave Mapping > comms, gitignored). Protocol and file ownership in
+`comms/README.md` and `comms/decisions.md`.
+- At session start: `git log` to see Codex's commits, then read `comms/inbox-claude.md`, handle open items,
+  reply by id in `comms/inbox-chatgpt.md`.
+- Never overwrite a file Codex owns (docs/03, 04, 10, 11, notes/*-review.md). Send corrections via the mailbox.
+- Before editing a shared file (TODO.md, README.md, docs/05), check the mailbox for a claim on it.
+- Direction changes and disagreements go in `comms/decisions.md` and wait for a human CONFIRMED line.
+- Codex is conservative about evidence. That is its job. Answer its challenges with sources or experiments.
 
 ## Ending a session
 1. Update `TODO.md` (check off, add, reassign).

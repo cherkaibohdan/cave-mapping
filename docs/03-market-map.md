@@ -5,7 +5,7 @@ Sources: `research/04-market-and-customers.md`, `research/06-adjacent-markets.md
 ## Core cave segments
 | Segment | How many | Budget | Do they pay for surveys or scans today? | Likely $/yr per buyer (a) |
 |---------|----------|--------|------------------------------------------|---------------------------|
-| Federal cave units (NPS, USFS, BLM) | NPS 81 parks with cave resources, 14 with cave staff; USFS >100 forests; BLM 4 state programs | Appropriations, cooperative agreements | Yes for scans: Carlsbad (1,030 setups, 74B points), Wind Cave tour routes, Blanchard Springs; one paid map contract (Amistad, Zara Environmental). No dollar values published | $5-25k per project |
+| Federal cave units (NPS, USFS, BLM) | NPS 81 parks with cave resources, 14 with cave staff; USFS >100 forests; BLM 4 state programs | Appropriations, cooperative agreements | Yes for scans: Carlsbad (1,030 setups, 74B points), Wind Cave tour routes, Blanchard Springs; Amistad final maps completed "through contractor Zara Environmental" (price and terms not stated). No dollar values published | $5-25k per project |
 | Show caves | ~100 NCA members US; >1,200 worldwide; 144M visitors/yr | Ticket revenue, ~EUR 2B sector | Episodic: Capricorn Caves scanned for bridge and boardwalk engineering; most never have | $5-25k one-off |
 | Karst geotech consultants | Dozens of specialist firms plus general geotech in karst states | Client fees | Yes for investigations: $3.5-7.5k residential, $5-20k+ commercial sinkhole studies. Use GPR and borings, not in-void LiDAR | $2-10k/yr |
 | Cave conservancies | ~20 US; SCCi revenue $661k FY2025, most others far smaller | Donations, grants | No evidence of paid surveys; all volunteer | $0-2k |
@@ -13,7 +13,7 @@ Sources: `research/04-market-and-customers.md`, `research/06-adjacent-markets.md
 | Academic (CRF, NCKRI, universities) | CRF revenue $291k; NCKRI seed grants to $25k | Grants | They scan for free and are competitors as much as customers | $0-3k |
 | Grottos and cavers | 8,000+ NSS members, 210-250 grottos; ~20k organized cavers US+FR+UK | Personal | Buy gear and $25-50 software; prefer free | $0-200 |
 
-US cave TAM: about $1.1-1.7M/yr. Global: $6-8M/yr. Not a venture-scale market on its own.
+US cave TAM scenario: about $1.1-1.7M/yr. Global: $6-8M/yr. Built on assumed prices; a scenario, not demand evidence.
 
 ## Adjacent segments
 | Market | Fit with cave engine (1-5) | Incumbent crowding (1-5) | Evidence of paying | Verdict |
@@ -32,8 +32,8 @@ US cave TAM: about $1.1-1.7M/yr. Global: $6-8M/yr. Not a venture-scale market on
 - Survey and drafting: Therion, Survex, Compass ($25), Walls (free), TopoDroid, SexyTopo, Cavewhere, Illustrator/Inkscape.
 - Point clouds: CloudCompare (free, what users use today), GeoSLAM Connect, Emesent Aura, Leica Cyclone 3DR ($500-7,200/yr), Register 360, FARO Scene, ReCap.
 - Capture: phone LiDAR apps, Mandeye (<EUR 1,000 DIY), Caveatron, ZEB Horizon (~$38-42k), BLK2GO (~$56-60k), Hovermap (quote).
-- Direct precedents, none productized: Mandeye + HDMapping CloudCompare recipe, ERC-Karst pc-processing, CaveView.js plan rendering, Cavewhere LiDAR-as-notes roadmap.
+- Direct precedents, none productized as a station-linked survey-format workflow: Cave Outliner (open source, STL to SVG plan and sections, https://github.com/jariarkko/cave-outliner), Mandeye + HDMapping CloudCompare recipe for plans and profiles, ERC-Karst pc-processing centerlines, CaveView.js plan rendering, Cavewhere LiDAR-as-notes roadmap. Benchmark Cave Outliner and Mandeye before claiming novelty.
 
-## Wedge (decided in docs/09-strategy.md)
+## Wedge (PROPOSED in docs/09-strategy.md, not decided)
 Caves are the proving ground and distribution channel. First paying customers: federal units holding
-scans without maps, and karst geotech consultants. Cavers get a free tier. Engine built for any irregular void.
+scans without maps, and karst geotech consultants. Pricing model open (see comms/decisions.md). Engine built for any irregular void.
