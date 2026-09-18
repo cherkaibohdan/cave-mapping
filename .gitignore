@@ -1,0 +1,10 @@
+# Point clouds and scans are large; keep them out of git
+data/raw/
+data/processed/
+*.las
+*.laz
+*.e57
+*.ply
+*.pcd
+*.xyz
+.DS_Store
