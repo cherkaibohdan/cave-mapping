@@ -92,3 +92,32 @@ def svg_plan(path: Path, centerline: np.ndarray, left: np.ndarray, right: np.nda
     svg.append(f'<text x="10" y="{h-10:.0f}" font-size="10" font-family="sans-serif">scale: {scale_px_per_m:.0f} px/m. Draft generated from point cloud; verify before use.</text>')
     svg.append("</svg>")
     Path(path).write_text("\n".join(svg))
+
+
+def survex_network(path: Path, net, name: str = "scan") -> None:
+    """Survex file for a branching network. Junction stations J<k> are shared between branches, so the
+    legs form one connected survey. Dead ends are ordinary stations."""
+    out = [f"*begin {name}", "*units tape metres", "*units compass clino degrees",
+           "*data normal from to tape compass clino", ""]
+    for b in net.branches:
+        names = []
+        for i in range(len(b.xyz)):
+            if i == 0 and b.start_key != "end":
+                names.append(f"J{b.start_key}")
+            elif i == len(b.xyz) - 1 and b.end_key != "end":
+                names.append(f"J{b.end_key}")
+            else:
+                names.append(f"{b.name}.{i}")
+        out.append(f"; branch {b.name}: {b.start_key} -> {b.end_key}, {len(b.xyz)} stations")
+        for i in range(len(b.xyz) - 1):
+            a, c = b.xyz[i], b.xyz[i + 1]
+            d = c - a
+            tape = np.linalg.norm(d)
+            if tape < 1e-6:
+                continue
+            compass = (np.degrees(np.arctan2(d[0], d[1])) + 360) % 360
+            clino = np.degrees(np.arcsin(np.clip(d[2] / tape, -1, 1)))
+            out.append(f"{names[i]} {names[i+1]} {tape:.2f} {compass:.1f} {clino:.1f}")
+        out.append("")
+    out += [f"*end {name}", ""]
+    Path(path).write_text("\n".join(out))
