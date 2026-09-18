@@ -1,5 +1,8 @@
 # 02 — Software Landscape and Competition
 
+> **Corrections (2026-09-18):** Cyclone 3DR: Leica's shop shows Standard at $4,500/yr; the $500-7,200 range is unverified. Add precedent: Cave Outliner (https://github.com/jariarkko/cave-outliner) generates STL-to-SVG plans and cross-sections; it belongs in the competitor table as partial automation.
+
+
 *Research memo for a startup converting raw LiDAR point clouds of caves into survey maps (centerlines, passage outlines, cross-sections, dimensions, editable maps in surveyors' native formats).*
 *Compiled 2026-09-18 from web sources. Every factual claim carries a URL. Prices are quoted only where a public source states them; "not public" means the vendor requires a quote. Items marked **[uncertain]** rest on a single or indirect source.*
 

@@ -1,5 +1,8 @@
 # 04 — Market Size, Customer Segments, Who Pays, and Funding
 
+> **Corrections (2026-09-18, from Codex verification g-005/g-006):** (1) The Amistad/Zara item does not establish Zara map authorship or a paid mapping contract; read it as "NPS completed maps; Zara produced a resources report." (2) NSS peak "12,000+" is unverified; current 8,500+ (9,256 in 2016). (3) FARO-GeoSLAM price: $44.946M net of acquired cash per FARO 2022 10-K, not $45.8M. (4) All TAM/SAM/SOM figures in section 10 are scenarios on assumed prices, not demand evidence.
+
+
 Research date: 2026-09-18. Topic: who would pay for software that converts raw LiDAR point clouds of caves into survey maps, how many of them exist, what they spend today, and how a student startup in Virginia could fund itself.
 
 Method: ~45 web sources (searches + page fetches). Every number is followed by its URL. Where a figure comes from a low-quality source (paid market-report vendors, blog aggregators) or could not be verified, it is flagged **[uncertain]** or **[low-quality source]**. Nothing here is invented; where no figure exists, that is stated.

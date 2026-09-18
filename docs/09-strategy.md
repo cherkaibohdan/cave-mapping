@@ -12,7 +12,8 @@ The pain is real and specific: no shipping tool turns a cave point cloud into a 
 editable map in a surveyor's native format. Users have asked for this since 2019 and Therion has carried
 it as an open issue since 2022. Partial automation exists (Cave Outliner produces STL-to-SVG plans and
 sections; the Mandeye paper documents a CloudCompare recipe for plans and profiles), so the claim is not
-"nobody automates anything" but "nobody closes the loop to a survey-format map tied to stations." Our
+"nobody automates anything." Our working hypothesis, to be tested against Cave Outliner, Mandeye/HDMapping,
+and Maptek, is that no available tool delivers a station-linked, editable, survey-format map. Our
 prototype produces the bones of that in seconds; accuracy on real caves and import into real survey tools
 are not yet demonstrated. The cave-only market looks small: the bottom-up estimate is one to two million
 dollars a year in the US, built on assumed prices, so it is a hypothesis, not a finding. The working
@@ -25,8 +26,9 @@ Virginia matching are candidate funding, to be verified before they enter any pl
 
 ### The problem (research/05, 02)
 - Top pain, 13 independent sources: no credible workflow from point cloud to a 2D cave map.
-- Drafting takes as long as the underground work. A 5 km cave needed 450 h of survey and cartography plus
-  at least 200 h of digitizing. Maps lag data by years.
+- Drafting takes as long as the underground work (multiple practitioner sources). The often-quoted 450 h
+  survey/cartography plus 200 h digitizing for a 5 km cave is one author's illustrative estimate, not a timed
+  project; usable as a scale indicator only. Maps lag data by years.
 - Scans today become fly-throughs and models, not maps. Cartographers call them "a model, not a map"
   because they lack a centerline, stations, and symbology.
 - Registration to an existing survey and merging scans is manual. ICP "failed to converge" for a
@@ -34,17 +36,19 @@ Virginia matching are candidate funding, to be verified before they enter any pl
 - Nobody has published hours from cloud to finished map. That number is ours to own.
 
 ### The money (research/04, 06)
-- Traditional cave survey costs zero cash. NSS has about 8,000 members, down from a 12,000 peak.
+- Traditional cave survey costs zero cash. NSS advertises 8,500+ members (9,256 recorded in 2016); a peak above
+  12,000 is unverified and dropped.
 - Who pays today: federal agencies for scans of flagship caves (Carlsbad, Wind, Blanchard Springs). The NPS
-  Amistad item mentions final maps completed "through contractor Zara Environmental" but does not state a
-  price or confirm a paid mapping contract. No dollar values published anywhere. Karst geotech firms charge
+  Amistad item lists a Zara Environmental resources report and completed maps as separate bullets; it does
+  not establish that Zara authored the maps or was paid for them. No paid cave-mapping contract value is
+  public anywhere. Karst geotech firms charge
   $3.5k-7.5k residential and $5k-20k+ commercial per sinkhole investigation. Show caves scan episodically
   for boardwalk engineering.
 - Bottom-up US cave TAM: $1.1-1.7M/yr. Global: $6-8M/yr. Three-year obtainable: $60-150k/yr. All three rest on
   assumed per-buyer prices (research/04 section 10); they are scenarios, not demand evidence.
 - Adjacent proof that the category pays: Emesent has Hovermap at 200+ mine sites and raised US$17M in
-  2026; FARO bought GeoSLAM for $45.8M; boom-mounted cavity scanners exceed $100k; Cyclone 3DR runs
-  $500-7,200/yr.
+  2026; FARO bought GeoSLAM for about $44.9M net of acquired cash (2022 10-K); boom-mounted cavity scanners exceed $100k; Cyclone 3DR Standard is displayed
+  at $4,500/yr on Leica's shop (the wider $500-7,200 range is unverified).
 - Best adjacencies by fit and lack of incumbents: karst geotech void characterization (fit 5, crowding 2)
   and abandoned mine lands ($725M/yr federal grants through 2036, no 3D scan workflow found). Junior
   miners digitizing historic workings are the one adjacency with proven repeat willingness to pay.
@@ -67,8 +71,9 @@ Virginia matching are candidate funding, to be verified before they enter any pl
   not truth; only Ian's timed correction session tests usefulness.
 
 ### Our prototype (docs/08)
-- End to end in about 30 s on a real 300 m lava tube: centerline within 1.0 m mean of the authors' published
-  centerline (itself an algorithm output), cross-sections, plan walls, Survex and SVG export. Synthetic tests
+- End to end in about 25 s on a real 300 m lava tube: centerline within 1.1 m mean of the authors' published
+  centerline (itself an algorithm output; reproducible via scripts/compare_to_reference.py, artifact
+  data/processed/raufarholshellir/comparison.json), cross-sections, plan walls, Survex and SVG export. Synthetic tests
   at 0.3 m centerline error and about 10% dimension error. Not yet shown: import into a survey application,
   registration to a real survey, branching passages. See docs/08.
 

@@ -1,5 +1,8 @@
 # 05 — Pain Points and Voice of the Customer: Cave Survey, Cave LiDAR, and the Scan-to-Map Gap
 
+> **Correction (2026-09-18):** The DIVER figure (450 h + 200 h for a 5 km map) is the author's illustrative estimate; the author states she has not drawn a cave map herself. Treat as a scale indicator, not a measured baseline.
+
+
 *Research memo for a startup converting raw cave LiDAR point clouds into survey maps (centrelines, outlines, cross-sections, editable maps). Compiled 2026-09-18.*
 
 ## How to read this document
