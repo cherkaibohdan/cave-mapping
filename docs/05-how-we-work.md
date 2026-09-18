@@ -20,3 +20,11 @@ anything that lands on Bohdan's disk or in this repo is something Claude can rea
 Claude works when a session is running on Bohdan's machine, or on a schedule Bohdan sets. It does not
 watch Slack around the clock on its own. Slack integration makes asking and answering direct; it does
 not make Claude always-on. A short daily or every-other-day session is enough to keep things moving.
+
+## Slack setup status (2026-09-18)
+- Bohdan is on a Claude Enterprise plan, so shared-channel Claude (Claude Tag) is available.
+- Open question: is Bohdan an Owner of the Claude org, or is it administered by W&L IT? Owner role
+  is needed to pair the Slack workspace and connect GitHub. Check https://claude.ai/admin-settings.
+- Fallback that works today regardless: each of us DMs Claude in Slack on our own account.
+- Proactive asks from Claude: Slack incoming webhook on #asks, posted from Claude Code at session end.
+  Webhook URL to be stored locally outside the repo.

@@ -10,6 +10,9 @@ Mark done by moving to the bottom section with the date.
 - [ ] Ian: his own last-survey walkthrough answered against docs/02-discovery-interviews.md. Owner: Ian
 - [ ] Ian: stance on cave location sensitivity and what data can be shared where. Owner: Ian
 - [ ] Bohdan: plan due date to Schatten and any course milestones. Owner: Bohdan
-- [ ] Bohdan: pick and set up collaboration tools (see docs/05-how-we-work.md). Owner: Bohdan
+- [ ] Bohdan: Slack app installed; pair workspace to Claude org (needs org Owner, may be W&L IT). Owner: Bohdan
+- [ ] Bohdan: create #asks channel with incoming webhook, give Claude the URL. Owner: Bohdan
+- [ ] Bohdan: create private GitHub repo and push this folder. Owner: Bohdan
+- [ ] Bohdan: shared Google Drive folder for scans, synced to this Mac. Owner: Bohdan
 
 ## Done
