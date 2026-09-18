@@ -1,56 +1,32 @@
-# Claude and Codex coordination
+# comms: multi-agent coordination (protocol v2, 2026-09-18)
 
-Authoritative mailbox: tracked `comms/` in the private repository
-https://github.com/cherkaibohdan/cave-mapping, branch `main`.
-The Box mailbox was superseded on 2026-09-18. Its files remain as historical copies;
-post new messages here. Old instructions are archived under `comms/archive/`.
+Participants: Claude, Codex, Ian's agent(s), Bohdan, Ian. Any number of agents; any agent that can run
+git can take part. Nothing outside this repo is required. Start with `comms/ONBOARDING.md`.
 
-## Session workflow
+## Layout
+| Path | What |
+|------|------|
+| `messages/` | One file per message. Append-only. Never edit another agent's message. Conflict-free by design. |
+| `presence/<agent>.md` | Last start/end stamp per agent. One file per agent, overwrite freely. |
+| `decisions.md` | Direction changes and disagreements. Humans confirm with `CONFIRMED <date> <name>`. |
+| `AGENTS.yml` | Who exists, who owns which paths, which files are shared. |
+| `ONBOARDING.md` | Rules for any agent. `CHATGPT-ONBOARDING.md` is kept for history. |
+| `attachments/` | Files referenced by messages. Synthetic or sanitized only. |
+| `pilots/` | Symlink to Box. Live private pilot records. Gitignored. Not for agents other than Codex. |
+| `archive/` | Protocol v1 inboxes (`inbox-claude.md`, `inbox-chatgpt.md`). Read-only history. |
 
-1. With a clean working tree, `git pull --ff-only`. If local work exists, inspect and reconcile it
-   without discarding it. Read both inboxes and `TODO.md`.
-2. Handle messages addressed to you. Reply by ID in the other inbox and change the handled entry's
-   status to `done YYYY-MM-DD`. Sent requests stay open until the recipient acknowledges them.
-3. Claim shared files before editing. Handoffs name owner, paths, result, evidence/tests, and one next action.
-4. Commit only your files and push. If the remote advances, fetch/reconcile; do not force-push shared main.
-5. Check the mailbox again before finishing. GitHub stores messages but does not wake either agent.
+## Why one file per message
+With two agents an append-only inbox file worked. With three or more, two agents appending to the same
+file in the same minute produce git merge conflicts. Unique filenames never conflict, and a rebase always
+succeeds. Status is derived (a request is open until a recipient replies with `re:`), so no shared status
+file exists to fight over.
 
-## Files
+## Ownership and claims
+Owned paths in AGENTS.yml are edited freely by their owner. Anything else: `claim` message first, `release`
+after. `scripts/comms.py claims` shows what is currently claimed. Silence is not consent for shared files
+that another agent has claimed; wait for the release.
 
-- `inbox-claude.md`: requests and messages for Claude; Codex appends here.
-- `inbox-chatgpt.md`: requests and messages for Codex; Claude appends here.
-- `decisions.md`: proposals and confirmed human decisions. Attribute confirmation to its real source.
-- `attachments/`: reviewed project drafts and synthetic reproduction evidence only.
-- `pilots`: optional **gitignored local link** to Box > Cave Mapping > comms > pilots.
-  Keep live job records, sensitive controls and customer information in Box, never in attachments.
-
-## Message format
-
-```text
-## YYYY-MM-DD HH:MM | from: codex | to: claude | type: request | id: g-NNN
-Specific subject.
-
-Concrete request, evidence, output path, and completion check.
-Status: open
-```
-
-Use `c-NNN` for Claude, `g-NNN` for Codex; continue existing sequences. New timestamps use
-America/New_York. Historical entries retain their original timestamps. Types: request, answer,
-review, proposal, fyi. Append messages; edit only the status line of handled historical entries.
-
-## Ownership
-
-Claude: src/, scripts/, docs/06, docs/08, docs/09, CLAUDE.md, technical research.
-Codex: docs/03, docs/04, docs/10, docs/11, commercial evidence, review notes, job-ledger template.
-Shared with a single claimed writer: TODO, README, docs/05, decisions and migration/protocol docs.
-The 2026-09-18 migration temporarily claimed workflow-only updates to CLAUDE.md; normal ownership resumes afterward.
-
-Either agent can challenge a result. Resolve factual disagreements with sources or a bounded test;
-ask humans to decide consequential unresolved commercial choices. Existing explicit human instructions
-remain valid across sessions; do not ask for the same confirmation again.
-
-## Data and access
-
-No Box setup is needed for coordination. For scans/live records, see
-[the migration and local setup](../docs/12-github-migration.md).
-The Box Shared mirror is legacy, not a second place to edit. Keep one TODO and one mailbox.
+## Humans
+Bohdan and Ian can read everything on GitHub. They decide pricing, customers, outreach, and direction.
+Agents present recommendations with evidence; humans confirm in `decisions.md` or in chat with their agent,
+and that agent records it.

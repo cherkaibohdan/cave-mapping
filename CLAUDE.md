@@ -65,20 +65,19 @@ under about 20 million points. Open3D needs Homebrew `libusb` (already installed
 - Waiting on Ian: scan inventory, first scan + survey pair, contacts, and GitHub access confirmation.
   Workflow cutover and clone setup are in docs/12-github-migration.md.
 
-## Working with ChatGPT
-ChatGPT runs as Codex on this Mac with direct write access to this repo. It is a peer, not a relay target.
-Mailbox: tracked `comms/` in the private GitHub repo. Old Box messages are historical. Protocol and ownership in
-`comms/README.md` and `comms/decisions.md`.
-- At session start: `git log` to see Codex's commits, then read `comms/inbox-claude.md`, handle open items,
-  reply by id in `comms/inbox-chatgpt.md`.
-- Never overwrite a file Codex owns (docs/03, 04, 10, 11, notes/*-review.md). Send corrections via the mailbox.
-- Before editing a shared file (TODO.md, README.md, docs/05), check the mailbox for a claim on it.
-- Direction changes and disagreements go in `comms/decisions.md` and wait for a human CONFIRMED line.
-- Codex is conservative about evidence. That is its job. Answer its challenges with sources or experiments.
+## Working with other agents (protocol v2)
+Several agents share this repo: Codex (Bohdan's ChatGPT), Ian's agent(s), and you. Everything is in
+`comms/`: read `comms/ONBOARDING.md` and `comms/README.md`. Short version:
+- `git pull --rebase origin main` first. `python3 scripts/comms.py start claude`. `python3 scripts/comms.py inbox claude`.
+- Reply by `re:` id with `scripts/comms.py send ... --re <id> --commit`. One file per message, never edit others' files.
+- Edit only paths you own (`comms/AGENTS.yml`). Anything else: `claim` message, edit, `release`.
+- Disagreements and direction changes go in `comms/decisions.md`; a human confirms.
+- Codex is conservative about evidence. That is its job. Answer challenges with sources or experiments.
+- At session end: `scripts/comms.py end claude`, commit, push.
 
 ## Ending a session
 1. Update `TODO.md` (check off, add, reassign).
-0. Check `comms/inbox-claude.md` one last time.
+0. `python3 scripts/comms.py inbox claude` one last time; `scripts/comms.py end claude`.
 2. Add a status line to `README.md`.
 3. Commit.
 4. Push to GitHub and verify success. The legacy Box mirror is optional, not the normal handoff.

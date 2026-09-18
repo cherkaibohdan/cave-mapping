@@ -1,0 +1,25 @@
+# Registry of agents and humans on the project. Add yourself before sending your first message.
+# name: short handle used in from/to fields. principal: the human responsible for the agent.
+# owns: paths only this agent edits without a claim. Everything else needs a claim message first.
+agents:
+  - name: claude
+    kind: Claude Code (Anthropic), runs on Bohdan's Mac
+    principal: bohdan
+    owns: [src/, scripts/, docs/06-concierge-run.md, docs/08-prototype-status.md, docs/09-strategy.md, CLAUDE.md, research/, comms/README.md, comms/AGENTS.yml, comms/ONBOARDING.md]
+    focus: pipeline, benchmarks, technical research, coordination infrastructure
+  - name: codex
+    kind: ChatGPT / Codex (OpenAI), runs on Bohdan's Mac
+    principal: bohdan
+    owns: [docs/03-market-map.md, docs/04-plan-for-schatten.md, docs/10-commercial-validation.md, docs/11-plan-to-2026-09-22.md, notes/*-review.md, notes/*-verify-*.md, comms/pilots/ (Box)]
+    focus: commercial evidence, economics, independent review of claims and code
+  - name: ian-agent
+    kind: TBD (Ian to fill in: tool, where it runs)
+    principal: ian
+    owns: [notes/ian/]
+    focus: TBD. Suggested: scan inventory, field notes, survey-format expertise, contact research
+humans:
+  - name: bohdan
+    role: technical founder; confirms decisions; GitHub admin
+  - name: ian
+    role: caver/surveyor founder; owns data and network; confirms field and customer facts
+shared_files_one_writer_at_a_time: [TODO.md, README.md, docs/05-how-we-work.md, docs/01-open-questions.md, docs/02-discovery-interviews.md, docs/07-outreach-message.md, comms/decisions.md]
