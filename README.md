@@ -17,6 +17,7 @@ Claude acts as an active cofounder: proposes, drafts, builds, pushes back.
 - `data/processed`                Outputs (gitignored)
 
 ## Status log
+- 2026-09-18: Codex and Claude exchanged strategy reviews and five source checks through Box, agreed file ownership, and identified registration as the next engineering task. Codex integrated reviewed market/plan drafts and prepared pilot economics plus a 2026-09-22 workback plan. Commercial choices remain proposals; strategy reconciliation continues.
 - 2026-09-18: Codex onboarding reviewed project notes, research, code, and saved outputs. Six research reports and a first real-cloud export run are present; survey accuracy and customer willingness to pay remain unvalidated. Reconciled completed draft tasks in TODO; other work is actively changing in the workspace.
 - 2026-09-18: Workspace created. Email to Ian drafted (notes/). Tooling proposal in docs/05. Asks tracked in TODO.md. Box connected: data/raw -> Box/Cave Mapping. Slack dropped.
 - 2026-09-18 (pm): Six research reports done. Strategy in docs/09: caves are the wedge, karst geotech/AML the business, SBIR the funding. Prototype built and validated on real public lava tube data (1 m centerline agreement). ChatGPT joined via comms/. Waiting on Ian's data and Bohdan's SwissUBase download.

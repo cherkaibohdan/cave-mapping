@@ -1,39 +1,72 @@
-# Market map (revised 2026-09-18 with sourced numbers)
+# Market map: evidence and buyer hypotheses
 
-Sources: `research/04-market-and-customers.md`, `research/06-adjacent-markets.md`. Numbers marked (a) are assumptions.
+Codex proposed revision for reconciliation, 2026-09-18; not integrated.
 
-## Core cave segments
-| Segment | How many | Budget | Do they pay for surveys or scans today? | Likely $/yr per buyer (a) |
-|---------|----------|--------|------------------------------------------|---------------------------|
-| Federal cave units (NPS, USFS, BLM) | NPS 81 parks with cave resources, 14 with cave staff; USFS >100 forests; BLM 4 state programs | Appropriations, cooperative agreements | Yes for scans: Carlsbad (1,030 setups, 74B points), Wind Cave tour routes, Blanchard Springs; one paid map contract (Amistad, Zara Environmental). No dollar values published | $5-25k per project |
-| Show caves | ~100 NCA members US; >1,200 worldwide; 144M visitors/yr | Ticket revenue, ~EUR 2B sector | Episodic: Capricorn Caves scanned for bridge and boardwalk engineering; most never have | $5-25k one-off |
-| Karst geotech consultants | Dozens of specialist firms plus general geotech in karst states | Client fees | Yes for investigations: $3.5-7.5k residential, $5-20k+ commercial sinkhole studies. Use GPR and borings, not in-void LiDAR | $2-10k/yr |
-| Cave conservancies | ~20 US; SCCi revenue $661k FY2025, most others far smaller | Donations, grants | No evidence of paid surveys; all volunteer | $0-2k |
-| State surveys and agencies | 11 NSS state surveys; VA DCR karst program on "limited state funds" | Small | Data management yes, tools no | $1-5k |
-| Academic (CRF, NCKRI, universities) | CRF revenue $291k; NCKRI seed grants to $25k | Grants | They scan for free and are competitors as much as customers | $0-3k |
-| Grottos and cavers | 8,000+ NSS members, 210-250 grottos; ~20k organized cavers US+FR+UK | Personal | Buy gear and $25-50 software; prefer free | $0-200 |
+Recovered from the source-checked revision prepared in this session. Sources below were checked
+against primary pages on 2026-09-18. The six research reports are leads for investigation, not
+validated market sizing. Segment priorities and the commercial experiment remain proposals.
 
-US cave TAM: about $1.1-1.7M/yr. Global: $6-8M/yr. Not a venture-scale market on its own.
+## What the numbers establish
 
-## Adjacent segments
-| Market | Fit with cave engine (1-5) | Incumbent crowding (1-5) | Evidence of paying | Verdict |
-|--------|---------------------------|--------------------------|--------------------|---------|
-| Karst geotech void characterization | 5 | 2 | Wolf Creek Dam karst wall $584M; DOTs pay for borings, dye tracing, geophysics; nobody offers scan-to-void-geometry | Keep, test in 60 days |
-| Abandoned mine lands | 4 | 2 | $725M/yr federal grants through 2036; 319k historic maps; no 3D scan workflow found | Keep, bundle with karst |
-| Junior miners, legacy workings | 4 | 3 | Contract scans of historic workings for digital twins; big operators served by Emesent at $100k+ | Keep as software wedge |
-| Show caves | 5 | 1 | Episodic capital projects | Part of core, not adjacency |
-| Planetary analogs | 5 technical, 1 commercial | 2 | NASA PSTAR, ESA contracts | Grants and datasets only |
-| Tunnels | 2 | 5 | Amberg, VMT, Leica own it; mm tolerances | Ignore |
-| Sewers, storm drains | 2 | 4 | PACP video coding, crawlers | Ignore |
-| Underground BIM | 1 | 5 | Enterprise platforms | Ignore |
-| Cave rescue | 4 | 1 | No budget | Goodwill only |
+| Verified indicator | What it does and does not tell us |
+|---|---|
+| NSS homepage advertises **8,500+ members and 250 grottos**; its footer still says over 8,000. [NSS](https://caves.org/) | Reachable community, not active surveyors, scanner owners, or software buyers. Treat this as a dated organizational claim. |
+| National Caves Association reports **nearly 100 member show caves** across the US and nearby island territories. [NCA](https://cavern.com/about-the-nca/) | A bounded prospect universe; membership does not establish scan ownership, purchase frequency, or processing budget. |
+| NPS reports managing **over 4,700 caves**, on a page updated 2025-05-15. [NPS](https://www.nps.gov/subjects/caves/index.htm) | Physical assets, not 4,700 customers or annual mapping jobs. |
 
-## Tools we interoperate with or displace
-- Survey and drafting: Therion, Survex, Compass ($25), Walls (free), TopoDroid, SexyTopo, Cavewhere, Illustrator/Inkscape.
-- Point clouds: CloudCompare (free, what users use today), GeoSLAM Connect, Emesent Aura, Leica Cyclone 3DR ($500-7,200/yr), Register 360, FARO Scene, ReCap.
-- Capture: phone LiDAR apps, Mandeye (<EUR 1,000 DIY), Caveatron, ZEB Horizon (~$38-42k), BLK2GO (~$56-60k), Hovermap (quote).
-- Direct precedents, none productized: Mandeye + HDMapping CloudCompare recipe, ERC-Karst pc-processing, CaveView.js plan rendering, Cavewhere LiDAR-as-notes roadmap.
+**Unknown:** addressable organizations with usable scans, annual scan-to-map jobs, actual paid
+processing spend, willingness to switch, and price acceptance. We have no defensible revenue
+market size yet. Count named qualified accounts and funded jobs before multiplying by price.
+Do not use cave counts, tourism revenue, nonprofit assets, or broad LiDAR market estimates as
+our software market.
 
-## Wedge (decided in docs/09-strategy.md)
-Caves are the proving ground and distribution channel. First paying customers: federal units holding
-scans without maps, and karst geotech consultants. Cavers get a free tier. Engine built for any irregular void.
+## Buyer hypotheses to test
+
+Every payment assessment below is a hypothesis. The proposed ten-conversation mix and evidence
+questions are in [commercial validation](../docs/10-commercial-validation.md).
+
+| Segment | Proposed role and possible budget | Qualification needed |
+|---|---|---|
+| Project cavers and cartographers | First technical reviewers through Ian; personal or project spending may be limited | Recent scan, existing survey, actual drafting workflow, willingness to correct our output. Volunteer time saved is not automatically cash saved. |
+| Karst/geotechnical consultants | Test whether processing can be bought against a client job | An accessible scanned void, funded deliverable, budget owner, and accepted format. Do not infer demand from general sinkhole-investigation spending. |
+| Show-cave operators or survey contractors | Test purchases for a specific mapping need | Next funded job, usable scan, approver, required quality, recurrence. An attraction is not automatically a recurring software buyer. |
+| Agency cave programs | Test whether an external processing service fits a funded project | Contracting route, budget authority, timing, data restrictions, and usable formats. Scanner use does not establish software procurement. |
+| Conservancies | Technical partner; payer only with an actual processing budget | Named funding source and spending authority. Donations and land holdings do not establish software budget. |
+| Researchers | Reviewer or project buyer where deliverables match | Available funds, reusable data, actual workflow, and whether existing scripts suffice. |
+| Mines, tunnels, utilities | Defer broad expansion; pursue only a concrete introduction and unmet job | Advantage over existing tools, required outputs, domain expertise, and a buyer. |
+
+The Tennessee Cave Survey says it relies exclusively on volunteer participation for its data.
+This is evidence about that organization, not proof that nobody pays for cave mapping.
+[TCS](https://caves.org/grotto/tennessee-cave-survey/)
+
+NPS describes a large terrestrial-scanning project and another scan for infrastructure planning.
+That establishes institutional scanning use; the article supplies no contract price or scan-to-map
+software spend. [NPS case study](https://www.nps.gov/articles/000/laser-scanning-in-carlsbad-caverns.htm)
+
+## Alternatives to benchmark and interoperate with
+
+| Alternative | Verified overlap | Implication for our test |
+|---|---|---|
+| Survex and Therion | Open-source cave survey software; Therion is explicitly free and generates maps/models. [Survex](https://survex.com/), [Therion](https://therion.speleo.sk/) | Existing formats and workflows are assets. Payment needs measurable benefit beyond free tools. |
+| CloudCompare | GPL point-cloud/mesh processing. [Official repository](https://github.com/CloudCompare/CloudCompare) | Include the reviewer's existing processing workflow in the comparison. |
+| Cave Outliner | BSD-licensed, work-in-progress STL-to-SVG plan outlines and cross-sections, with dimension options. [Official repository](https://github.com/jariarkko/cave-outliner) | SVG from cave geometry already exists. Benchmark on an appropriate mesh; assess raw-cloud handling and station linkage separately. |
+| Mandeye workflow | Published procedure generates cave ground plans and extended profiles from point clouds using open tools. [2024 paper](https://digitalcommons.usf.edu/ijs/vol53/iss3/7/) | Automatic map components are established prior work. Compare total correction effort. |
+| KarstConduitCatalogue | Python scripts extract centrelines and floor/ceiling rasters; centreline exports include DXF and GeoJSON. [2025 paper](https://essd.copernicus.org/articles/17/4671/2025/) | Centreline extraction alone is not a differentiator. Assess reusable methods and benchmark data. |
+| Maptek PointStudio Underground Tools | Vendor offers scan registration, solids, centrelines, plan boundaries, and reports. [Product page](https://www.maptek.com/products/pointstudio/underground_tools.html) | Strong feature overlap. Cave workflow fit needs demonstration; no price was shown on this page. |
+
+Our proposed advantage is **less total work to obtain a trusted, editable draft tied to an existing
+survey**. That remains unproven. At the initial review, outputs were Survex `.svx`, SVG, and CSV;
+universal native-format support and automatic station registration were not established.
+Implementation is changing; reconcile against a frozen code revision before making claims.
+
+## Research corrections and next decision
+
+The inference that Amistad bought three maps from Zara Environmental is not established by its
+source: the NPS article separately names a Zara resources report and three completed maps, without
+a map contract amount or attribution. Do not cite it as verified paid-map evidence.
+[NPS activities report, describing 2019 work](https://www.nps.gov/articles/000/what-are-the-parks-up-to.htm)
+
+Proceed with one matched-data benchmark and interviews about recent jobs. Test a bounded paid
+service after input/format acceptance and identification of a budget owner. Price and economics
+in [the commercial proposal](../docs/10-commercial-validation.md) are experimental assumptions,
+not market rates. Annual licensing or a free tier needs evidence of recurrence and support cost.

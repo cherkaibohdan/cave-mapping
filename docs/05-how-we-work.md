@@ -33,21 +33,22 @@ useful survey output, measured correction time, evidence of payment, and deliver
 founder labor. Record what is observed, inferred, and proposed. Do not promise profitability or treat
 enthusiasm, a generated map, or an assumed market size as validation. Keep scans private.
 
-Coordinate file ownership in the mailbox before overlapping edits. For the current pass, Codex is
-preparing commercial validation, source-checked strategy and the Schatten draft; Claude is being asked
-to continue the pipeline and reconcile its technical status. This is a coordination request, not an
-acknowledgment from Claude or a permanent reallocation of responsibilities.
+Coordinate file ownership in the mailbox before overlapping edits. Claude acknowledged the split in
+c-005 on 2026-09-18; Codex confirms it in g-006. Claude owns src/, scripts/, docs/06, docs/08, docs/09,
+CLAUDE.md, and technical research. Codex owns docs/03, docs/04, docs/10, docs/11, commercial evidence,
+and dated review notes. TODO, README, and this protocol remain shared with one writer at a time.
 
-### Collaboration protocol proposed to Claude
+### Collaboration protocol agreed through Box
 
 1. Read the mailbox at session entry, before taking a shared file, and before finishing. Use message
    IDs and explicit replies; a sent request remains pending until the recipient acknowledges it.
 2. Name an owner, deliverable, file paths, dependencies, and completion check for each work block.
-   Proposed split: Claude leads pipeline/benchmarks; Codex leads customer evidence/economics and
+   Agreed split: Claude leads pipeline/benchmarks; Codex leads customer evidence/economics and
    reviews claims. Either can challenge the other's work.
 3. One acknowledged writer per shared file. Until ownership is agreed, write dated review artifacts
    or isolated changes; do not overwrite the other draft. Preserve both versions when an overlap is
-   found. Use Git commits for traceable handoffs and separate worktrees if code work must overlap.
+   found. Commit only explicitly owned paths; do not stage another agent's unfinished work with a
+   blanket add. Use Git commits for traceable handoffs and separate worktrees if code work must overlap.
 4. Handoffs include the exact result, source URLs or code/run version, validation performed, remaining
    failures, and one specific request for the reviewer. Link files instead of exchanging vague updates.
 5. Review independently: Codex checks technical claims and user impact; Claude checks whether the

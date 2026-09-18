@@ -1,54 +1,66 @@
-# Plan for Prof. Schatten (DRAFT v2, 2026-09-18, not sent)
+# Plan for Prof. Schatten — DRAFT, not sent
 
-One page. Brackets still need Ian's data or interview evidence. Numbers trace to research/.
+Codex proposed revision for reconciliation, 2026-09-18; not integrated.
 
-## 1. Who we sell to first, and what they use now
-First users are cave surveyors and preserve managers in Ian's network who already collect LiDAR scans
-([devices from Ian's inventory]) and draft maps in Therion, Compass, or Walls plus Illustrator. Today the
-scan and the map are separate workflows: scans become 3D models in CloudCompare or a vendor viewer, and
-the map is still drafted by hand from sketches and DistoX shots. Cartographers say scans are "a model,
-not a map" because they lack a centerline and stations. Drafting takes as long as the underground time,
-and maps lag data by years.
+Soft deadline for this plan: **2026-09-22, America/New_York**, confirmed by Bohdan. Commercial
+terms and direction below are proposals.
 
-First paying customers are institutions that already hold scans but have no maps from them: federal cave
-units (Carlsbad, Wind Cave, Blanchard Springs have been scanned; only one paid map contract is public) and
-karst geotechnical consultants, who bill $5-20k per void investigation using borings and geophysics.
-Individual cavers get the tool free; they are our test bed and distribution.
+## Who we would sell to first
 
-## 2. The specific work we take off their hands
-From a point cloud, registered to their existing survey stations, we generate: the centerline with
-stations, plan-view wall outlines, cross-sections at every station, dimensions and areas, and an editable
-draft map in their native format (Survex now; Therion, Compass, Walls next). The surveyor keeps the
-judgment work: symbols, floor detail the scanner cannot see, naming. We replace the tracing and
-digitizing step, which the community measures at 180-200 hours per 5-10 km of cave.
+Start with Ian as technical reviewer and recruit independent surveyors with scans and matching
+surveys. Interview karst consultants, show-cave operators/contractors, and agency budget owners
+about recent paid work. Our first buyer should have a funded mapping job, suitable data, and
+purchase authority. We have not validated current spend or recruited external testers yet.
 
-Our prototype already does this end to end in about a minute on a real 300 m lava tube from a public
-dataset, with the centerline within 1 m of the published reference.
+Free cave software is established: [Survex](https://survex.com/) processes surveys and
+[Therion](https://therion.speleo.sk/) generates maps. Geometry extraction exists in
+[Cave Outliner](https://github.com/jariarkko/cave-outliner) and
+[Maptek](https://www.maptek.com/products/pointstudio/underground_tools.html). Our hypothesis is
+that integrating a draft with the surveyor's existing work saves enough processing and correction
+time to justify payment. Interviews will establish actual tools and workflows.
 
-## 3. How we check accuracy and measure time saved
-- Ground truth: Ian's [N] caves with both a scan and a manual survey, plus KarstConduitCatalogue, a
-  public benchmark of 16 karst caves with reference centerlines and DistoX tie points.
-- Accuracy: centerline distance to the survey centerline (mean, 95th percentile), leg-length error
-  station to station, and left-right-up-down dimensions at stations versus the survey. Reported in the
-  BCRA grade language surveyors trust. Proposed thresholds: centerline within 0.5 m mean, leg lengths
-  within 3%, dimensions within 15%, [to be confirmed in interviews].
-- Time: two or three surveyors time their current drafting on one passage, then the same passage starting
-  from our draft. We log every correction they make. Nobody has published this number; it becomes our
-  headline proof point.
+## Work we propose to remove
 
-## 4. Pricing and semester testers
-Pricing hypothesis: free for individual cavers; $1,000-5,000 per cave project for institutions, since
-buyers pay 3-10x more for modeled deliverables than raw clouds and professional scan software runs
-$500-7,200 per seat per year. [Adjust with interview quotes.]
+Convert one bounded passage scan into a reviewable centerline, plan-wall draft, dimensions, and
+cross-sections. Initial-review exports were Survex `.svx`, editable SVG, and CSV. Confirm these
+work in the reviewer's tools before accepting a job. The surveyor retains interpretation,
+symbols, naming, correction, and final sign-off.
 
-Semester testers: [names from Ian's list], each with a scan and survey pair. Success this semester: three
-testers say the draft saved them time and would pay, plus one karst consultant conversation that confirms
-or kills the adjacency.
+The saved synthetic benchmark reported **0.314 m mean centerline distance, 9.48% width error,
+and 10.66% height error**. Real-cloud exports existed, but **matched-survey accuracy and time
+savings were unvalidated**. Registration was absent at the initial review; branching and incomplete
+scans remained risks. This is a recovered review snapshot: reconcile subsequent code changes and
+freeze a revision and parameters for each trial. These are not customer performance claims.
 
-Hardware: parked, and the research confirms it. Cave-capable scanners now run from free (phone) to under
-1,000 euros (DIY) to $60k (handheld). Every tier produces the same formats. The gap is software.
+## How we would test trust and time saved
 
-The honest market picture: cave-only revenue is small, roughly $1-2M/yr in the US. Caves are the proving
-ground. The same engine serves karst geotech, abandoned mine hazard mapping, and junior miners, where
-comparable underground scan software sells for tens of thousands per year. We plan to fund the first 18
-months through NSF SBIR (Phase I to $305k, deadlines Nov 4 2026 and Mar 4 2027) with Virginia matching.
+Ian supplies one scan/survey pair, control correspondences, provenance, and permission to process
+privately. Limit the first experiment to one suitable passage. Align using identified
+correspondences and report residuals; reserve independent checks where possible. Compare matched
+dimensions and passage coverage, inspect a wall overlay, and log every correction. A geometric
+centerline need not coincide with a survey traverse, so nearest-line distance alone cannot certify
+survey accuracy. Agree measurement definitions and acceptance limits before the run.
+
+Time cleanup, alignment, extraction, editing, review, and support separately. Compare the reviewer's
+complete workflow with completing our draft on comparable material; label recalled timings as
+estimates and account for learning from repeated work. Report customer time saved **after
+corrections**, alongside all founder hours and failures. Machine runtime is not labor saved.
+Hardware development stays parked.
+
+## Price, testers, and the semester result
+
+Test a manually assisted service before subscription software. The
+[commercial-validation proposal](../docs/10-commercial-validation.md) proposes **$900** for up
+to 100 m of one passage and one correction round. This is an unvalidated quote hypothesis, not a
+market price or sent offer. Its proposed 40% labor-adjusted contribution target allows nine total
+founder hours at an assumed $50/hour and $90 direct costs; acquisition and support must fit too.
+Positive contribution alone is not company profit.
+
+Ian is the proposed first tester; external participation depends on introductions. Proposed semester
+evidence: an accepted matched-data comparison, two independent organizations paying and accepting
+pilots meeting the contribution target, and one repeat purchase or funded follow-on. If users like
+it but no budget owner buys, revise the offer.
+
+Ian's matched pair and walkthrough are immediate dependencies. Deliver an evidence-backed proposal
+by **2026-09-22** even if data or interviews remain pending; identify the gaps. Semester outcomes
+are targets, not promises for that date.
