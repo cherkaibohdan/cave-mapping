@@ -1,0 +1,183 @@
+"""Centerline extraction from a cave point cloud.
+
+Baseline approach (robust, no training data):
+  1. Voxelize the cloud into an occupancy grid at `voxel` meters.
+  2. Fill the passage interior: the walls form a closed-ish shell; we flood-fill the
+     exterior and take the complement, so the passage volume becomes solid.
+  3. 3D thin the solid volume to a one-voxel-wide skeleton (Lee et al. 1994 via skimage).
+  4. Turn skeleton voxels into a graph (26-connectivity), prune short spurs, and pull out
+     the main path(s). Each path becomes a polyline centerline.
+  5. Smooth and resample to a fixed station spacing.
+
+Limitations to fix later: open-ended passages leak during flood fill (handled by padding
+and treating boundary-connected air as exterior), very large caves need tiling, and
+multi-level overlapping passages come out as a branching graph that needs naming.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import networkx as nx
+import numpy as np
+from scipy import ndimage
+from scipy.interpolate import splprep, splev
+from skimage.morphology import skeletonize
+
+
+@dataclass
+class Centerline:
+    paths: list[np.ndarray]     # list of (K,3) polylines in world meters, longest first
+    graph: nx.Graph             # skeleton graph, node attr 'xyz'
+    voxel: float
+
+
+def _voxelize(pts: np.ndarray, voxel: float, pad: int = 3):
+    origin = pts.min(axis=0) - pad * voxel
+    ijk = np.floor((pts - origin) / voxel).astype(np.int64)
+    shape = ijk.max(axis=0) + 1 + pad
+    grid = np.zeros(shape, dtype=bool)
+    grid[ijk[:, 0], ijk[:, 1], ijk[:, 2]] = True
+    return grid, origin
+
+
+def _fill_interior(wall: np.ndarray, close_iter: int = 1) -> np.ndarray:
+    """Solid passage volume = everything not reachable from outside through non-wall voxels."""
+    if close_iter > 0:
+        wall = ndimage.binary_closing(wall, iterations=close_iter)
+    air = ~wall
+    labels, n = ndimage.label(air)
+    # any air label touching the grid boundary is exterior
+    border = np.unique(
+        np.concatenate(
+            [
+                labels[0].ravel(), labels[-1].ravel(),
+                labels[:, 0].ravel(), labels[:, -1].ravel(),
+                labels[:, :, 0].ravel(), labels[:, :, -1].ravel(),
+            ]
+        )
+    )
+    exterior = np.isin(labels, border[border != 0])
+    solid = ~exterior
+    # remove tiny disconnected blobs (noise), keep components above 0.5% of the largest
+    lab, n = ndimage.label(solid)
+    if n > 1:
+        sizes = ndimage.sum(solid, lab, range(1, n + 1))
+        keep = np.where(sizes >= 0.005 * sizes.max())[0] + 1
+        solid = np.isin(lab, keep)
+    return solid
+
+
+def _skeleton_graph(skel: np.ndarray, origin: np.ndarray, voxel: float) -> nx.Graph:
+    coords = np.argwhere(skel)
+    index = {tuple(c): i for i, c in enumerate(coords)}
+    g = nx.Graph()
+    for i, c in enumerate(coords):
+        g.add_node(i, xyz=origin + (c + 0.5) * voxel)
+    offsets = [np.array(o) for o in np.ndindex(3, 3, 3) if o != (1, 1, 1)]
+    for c in coords:
+        i = index[tuple(c)]
+        for o in offsets:
+            j = index.get(tuple(c + o - 1))
+            if j is not None and j > i:
+                g.add_edge(i, j, weight=float(np.linalg.norm(o - 1)) * voxel)
+    return g
+
+
+def _prune_spurs(g: nx.Graph, min_len: float) -> nx.Graph:
+    """Iteratively remove leaf branches shorter than min_len meters."""
+    g = g.copy()
+    changed = True
+    while changed:
+        changed = False
+        leaves = [n for n in g.nodes if g.degree(n) == 1]
+        for leaf in leaves:
+            if leaf not in g:
+                continue
+            path = [leaf]
+            cur = leaf
+            length = 0.0
+            while True:
+                nbrs = [n for n in g.neighbors(cur) if n not in path]
+                if len(nbrs) != 1:
+                    break
+                nxt = nbrs[0]
+                length += g.edges[cur, nxt]["weight"]
+                if g.degree(nxt) != 2:
+                    break
+                path.append(nxt)
+                cur = nxt
+            if length < min_len and len(path) < g.number_of_nodes():
+                g.remove_nodes_from(path)
+                changed = True
+    return g
+
+
+def _longest_path(g: nx.Graph) -> list[int]:
+    """Approximate diameter path: double sweep from an arbitrary leaf."""
+    if g.number_of_nodes() == 0:
+        return []
+    start = next(iter(g.nodes))
+    d = nx.single_source_dijkstra_path_length(g, start)
+    a = max(d, key=d.get)
+    d2, paths = nx.single_source_dijkstra(g, a)
+    b = max(d2, key=d2.get)
+    return paths[b]
+
+
+def _smooth_resample(xyz: np.ndarray, spacing: float, smooth: float) -> np.ndarray:
+    if len(xyz) < 4:
+        return xyz
+    # remove duplicate consecutive points
+    keep = np.r_[True, np.linalg.norm(np.diff(xyz, axis=0), axis=1) > 1e-9]
+    xyz = xyz[keep]
+    seg = np.linalg.norm(np.diff(xyz, axis=0), axis=1)
+    total = seg.sum()
+    u = np.concatenate([[0], np.cumsum(seg)]) / total
+    k = min(3, len(xyz) - 1)
+    tck, _ = splprep(xyz.T, u=u, s=smooth * len(xyz), k=k)
+    n = max(2, int(total / spacing) + 1)
+    out = np.array(splev(np.linspace(0, 1, n), tck)).T
+    return out
+
+
+def extract_centerline(
+    pts: np.ndarray,
+    voxel: float = 0.5,
+    station_spacing: float = 5.0,
+    min_branch_m: float | None = None,
+    n_paths: int = 1,
+    smooth: float = 0.05,
+) -> Centerline:
+    """Extract centerline polyline(s) from a wall point cloud.
+
+    voxel: grid resolution in meters. 0.3-0.5 works for walking passages; use smaller for
+      crawls but memory grows as 1/voxel^3.
+    station_spacing: output station interval in meters.
+    min_branch_m: prune skeleton spurs shorter than this (default 4*voxel... scaled by passage size).
+    n_paths: how many main paths to return (1 = trunk only).
+    """
+    grid, origin = _voxelize(pts, voxel)
+    solid = _fill_interior(grid)
+    if solid.sum() == 0:
+        raise RuntimeError("interior fill produced nothing; try a larger voxel or check the cloud is a closed passage")
+    skel = skeletonize(solid)
+    g = _skeleton_graph(skel, origin, voxel)
+    if min_branch_m is None:
+        # spurs shorter than roughly a passage width are noise
+        min_branch_m = max(4 * voxel, 0.5 * np.cbrt(solid.sum()) * voxel * 0.3)
+    g = _prune_spurs(g, min_branch_m)
+
+    paths = []
+    work = g.copy()
+    for _ in range(n_paths):
+        if work.number_of_nodes() == 0:
+            break
+        comp = max(nx.connected_components(work), key=len)
+        sub = work.subgraph(comp).copy()
+        nodes = _longest_path(sub)
+        if len(nodes) < 2:
+            break
+        xyz = np.array([sub.nodes[n]["xyz"] for n in nodes])
+        paths.append(_smooth_resample(xyz, station_spacing, smooth))
+        work.remove_nodes_from(nodes)
+    return Centerline(paths=paths, graph=g, voxel=voxel)
