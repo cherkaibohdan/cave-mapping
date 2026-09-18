@@ -1,6 +1,6 @@
 # Point clouds and scans are large; keep them out of git
-data/raw/
-data/processed/
+/data/raw
+/data/processed
 *.las
 *.laz
 *.e57
@@ -11,5 +11,6 @@ data/processed/
 .venv/
 __pycache__/
 *.pyc
-comms
-data/public/
+# Live private records stay in Box; coordination files are versioned
+/comms/pilots
+/data/public

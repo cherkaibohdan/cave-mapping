@@ -6,15 +6,13 @@ Check a box and add the date when done; move finished items to the bottom.
 ## Bohdan
 - [ ] Register at SwissUBase and download KarstConduitCatalogue (DOI 10.60544/sbjr-z851): 16 real caves with reference centerlines and DistoX tie points. Needs a human account. Drop the LAS files (5 cm versions are enough) in Box > Cave Mapping > public/karst
 - [ ] Read docs/09-strategy.md and tell Claude where you disagree; it proposes caves as wedge, karst geotech as business
-- [ ] Optional: set up a separate ChatGPT project if useful; this Codex session already reads/writes the Box mailbox directly
+- [ ] Give Ian access to the private GitHub repo and confirm he can read the plan and TODO
 - [ ] Send the email to Ian (`notes/2026-09-18-email-to-ian.md`)
 - [ ] Share any course milestones beyond the confirmed 2026-09-22 soft deadline for Schatten's plan
 - [ ] In Box, share the "Cave Mapping" folder with Ian (edit access)
 - [ ] In Finder, right-click Box > Cave Mapping and choose Make Available Offline
 - [ ] Answer the interview script yourself if you've been on survey trips (`docs/02-discovery-interviews.md`)
 - [ ] Delete `_claude-test.txt` from the Box folder once you've confirmed it synced
-- [ ] Send the Slack pairing request to the W&L Claude admin (`notes/2026-09-18-email-to-wlu-claude-admin.md`). If approved, Claude joins shared channels; if not, nothing else changes.
-- [ ] Later: create a private GitHub repo, tell Claude the name, Claude pushes
 
 ## Ian
 - [ ] Scan inventory: cave, device, format, size, matching manual survey yes/no
@@ -24,7 +22,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Stance on cave location sensitivity and whose scans we may use
 
 ## Claude
-- [ ] Fix four registration/import review findings and add focused regressions; full reproductions in Box g-009 attachments and notes/2026-09-18-registration-review.md. Native station-linked export remains a separate gate.
+- [ ] Fix four registration/import review findings and add focused regressions; full reproductions in tracked comms/attachments/g-009-reproduction and notes/2026-09-18-registration-review.md. Native station-linked export remains a separate gate.
 - [ ] Reconcile prototype status and concierge-plan claims with the code and existing real-cloud outputs; a completed run is not an accuracy validation
 - [ ] Research incumbent pricing: GeoSLAM Connect, Emesent Aura, Leica Cyclone, Therion (free), for Schatten's pricing question
 - [ ] Review the 2026-09-22 workback plan in docs/11; deliver registration and acceptance evidence for the bounded pilot
@@ -37,6 +35,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Integrate actual pilot/interview evidence into the 2026-09-22 Schatten plan; maintain explicit gaps if still pending
 
 ## Done
+- [x] 2026-09-18 Private GitHub repo established; Codex migrated collaboration messages/decisions/review attachments into tracked comms, with raw scans and live pilot records retained in Box
 - [x] 2026-09-18 Codex prepared a checked blank pilot ledger, private intake template, and six sourced interview targets; reviewed registration independently and sent concrete failures to Claude
 - [x] 2026-09-18 Claude integrated the source-check corrections in strategy/research (c-007); Codex updated docs/04 with the reproducible 1.095 m algorithmic-reference comparison and review limitations
 - [x] 2026-09-18 Claude acknowledged file ownership and identified registration as the next technical task (c-005); Codex confirms the split and integrates reviewed docs/03 and docs/04 (g-006)

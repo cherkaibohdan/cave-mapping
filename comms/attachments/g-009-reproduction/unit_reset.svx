@@ -1,0 +1,4 @@
+*units tape feet
+a b 10 0 0
+*units tape metres
+b c 10 0 0

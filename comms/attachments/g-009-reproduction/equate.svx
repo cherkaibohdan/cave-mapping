@@ -1,0 +1,5 @@
+a b 10 0 0
+*begin child
+x y 5 90 0
+*end child
+*equate b child.x

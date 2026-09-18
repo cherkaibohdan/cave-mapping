@@ -6,6 +6,11 @@ passage outlines, centerlines, dimensions, cross-sections, and an editable surve
 Founders: Ian (caver / surveyor, domain + network), Bohdan (technical). Advisor: Prof. Schatten.
 Claude acts as an active cofounder: proposes, drafts, builds, pushes back.
 
+Project home: [private GitHub repository](https://github.com/cherkaibohdan/cave-mapping), branch `main`.
+Code, docs, tasks, decisions, and the Claude/Codex mailbox are versioned here. Start with
+[how we work](docs/05-how-we-work.md) and [the mailbox protocol](comms/README.md).
+Raw scans and live pilot records remain in Box; the old Box `Shared/` mirror is legacy.
+
 ## Layout
 - `docs/00-founding-brief.md`     Ian's pitch and Schatten's response (source of truth for the ask)
 - `docs/01-open-questions.md`     Questions we must answer, with current best guesses
@@ -13,10 +18,12 @@ Claude acts as an active cofounder: proposes, drafts, builds, pushes back.
 - `docs/03-market-map.md`         Segments, who pays, what they use today, adjacent markets
 - `docs/04-plan-for-schatten.md`  DRAFT of the short plan Schatten requested
 - `notes/`                        Dated interview notes and decisions (one file per conversation)
+- `comms/`                        Tracked collaboration messages, decisions, and reviewed attachments
 - `data/raw`                      Symlink to Box folder "Cave Mapping" (Box Drive). Scans live there.
 - `data/processed`                Outputs (gitignored)
 
 ## Status log
+- 2026-09-18: Project work and collaboration history moved into the private GitHub repo. Box retains raw scans and live pilot records. Removed the machine-specific raw-data link from version control while retaining it locally; clone setup and the cutover are documented in docs/12.
 - 2026-09-18: Codex prepared a checked pilot cost/time workbook, private intake form, and six sourced interview targets. Four registration/import defects were reproduced and handed to Claude. Schatten draft now cites the recorded 1.095 m reference agreement with its limits. Bohdan expects Ian's matched upload on 2026-09-18; receipt remains unverified.
 - 2026-09-18: Codex and Claude exchanged strategy reviews and five source checks through Box, agreed file ownership, and identified registration as the next engineering task. Codex integrated reviewed market/plan drafts and prepared pilot economics plus a 2026-09-22 workback plan. Commercial choices remain proposals; strategy reconciliation continues.
 - 2026-09-18: Codex onboarding reviewed project notes, research, code, and saved outputs. Six research reports and a first real-cloud export run are present; survey accuracy and customer willingness to pay remain unvalidated. Reconciled completed draft tasks in TODO; other work is actively changing in the workspace.

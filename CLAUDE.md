@@ -31,7 +31,8 @@ Compass, SVG). Advisor: Prof. Schatten, whose questions drive the current phase.
 | `src/cavemap/` | The prototype: io, synthetic, centerline, sections, export, evaluate |
 | `scripts/run_synthetic.py` | End-to-end test with metrics. Run it after any pipeline change. |
 | `scripts/sync_to_box.sh` | Mirrors the repo into Box. Being retired now that GitHub is the shared view; keep until Ian confirms GitHub access. |
-| `comms` | Symlink to Box > Cave Mapping > comms. Mailbox with ChatGPT. Gitignored. |
+| `comms/` | Tracked GitHub mailbox, decisions and reviewed attachments; protocol in comms/README.md. |
+| `comms/pilots` | Optional ignored local link to live private pilot records in Box. |
 | `data/raw` | Symlink to Box > Cave Mapping. Ian uploads scans here. Gitignored. |
 | `data/processed` | Pipeline outputs. Gitignored. |
 | `.venv` | Python 3.10 with open3d, laspy, scikit-image, networkx, shapely, pyvista. Gitignored. |
@@ -40,33 +41,33 @@ Compass, SVG). Advisor: Prof. Schatten, whose questions drive the current phase.
 ```
 .venv/bin/python scripts/run_synthetic.py 120 0.4     # synthetic cave, 120 m, 0.4 m voxel
 open data/processed/synthetic/overview.png
-./scripts/sync_to_box.sh
+git push
 ```
 Machine limits: Apple Silicon, 8 GB RAM, ~20 GB free disk. Downsample clouds early; keep working sets
 under about 20 million points. Open3D needs Homebrew `libusb` (already installed).
 
 ## Conventions
 - Remote: https://github.com/cherkaibohdan/cave-mapping (private). Push after every commit: `git push`.
-  Pull at session start: Codex commits to the same branch.
+  Pull with `git pull --ff-only` at session start when clean; reconcile local work without discarding it.
+  Codex commits to the same branch. Never force-push shared main.
 - Commit small and often. Commit messages end with `Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>`.
-- Never move the git repo into Box; sync clients corrupt `.git`. Box gets a mirror via the sync script.
+- Never move the git repo into Box; sync clients corrupt `.git`. The old Box Shared mirror is legacy; GitHub is authoritative for project work.
 - Dates are absolute (2026-09-18), never "today" or "next week".
 - Email drafts go in `notes/` so Bohdan can copy them; the final text also gets pasted into the chat.
 
 ## Current state (2026-09-18, evening)
 - Research done: research/01-06, ~300 sources. Synthesis in docs/09 (PROPOSAL, revised after Codex review).
-- Prototype validated on a public Iceland lava tube (data/public/raufarholshellir): centerline within 1.0 m
-  mean of the authors' centerline. Not yet done: native import check (Survex build in progress), registration
-  to a real survey, branching export, memory profiling, reliable section area. See docs/08.
-- Codex (ChatGPT) works in this repo directly. Its review packet is in comms/attachments/g-003-*. One open
-  disagreement (pricing model) and two unconfirmed claims (2026-09-22 deadline, Codex mandate) are in
-  comms/decisions.md waiting for Bohdan.
-- Waiting on Ian: scan inventory, first scan + survey pair, contacts. Waiting on Bohdan: SwissUBase download
-  of KarstConduitCatalogue, confirmations above.
+- Prototype and benchmark history: docs/08; latest independent findings: notes/2026-09-18-registration-review.md.
+  The frozen c-008 handoff at a8bb656 accepts four registration/import defects; native import remains
+  unverified. Engineering is paused. Matched-survey accuracy and customer time savings are unvalidated.
+- Codex works in this repo directly. Read tracked comms/ for current handoffs, accepted registration bugs,
+  engineering pause, confirmed mandate/deadline, and unconfirmed commercial choices.
+- Waiting on Ian: scan inventory, first scan + survey pair, contacts, and GitHub access confirmation.
+  Workflow cutover and clone setup are in docs/12-github-migration.md.
 
 ## Working with ChatGPT
 ChatGPT runs as Codex on this Mac with direct write access to this repo. It is a peer, not a relay target.
-Mailbox: `comms/` (symlink to Box > Cave Mapping > comms, gitignored). Protocol and file ownership in
+Mailbox: tracked `comms/` in the private GitHub repo. Old Box messages are historical. Protocol and ownership in
 `comms/README.md` and `comms/decisions.md`.
 - At session start: `git log` to see Codex's commits, then read `comms/inbox-claude.md`, handle open items,
   reply by id in `comms/inbox-chatgpt.md`.
@@ -80,5 +81,5 @@ Mailbox: `comms/` (symlink to Box > Cave Mapping > comms, gitignored). Protocol 
 0. Check `comms/inbox-claude.md` one last time.
 2. Add a status line to `README.md`.
 3. Commit.
-4. Run `./scripts/sync_to_box.sh`.
+4. Push to GitHub and verify success. The legacy Box mirror is optional, not the normal handoff.
 5. Leave Bohdan a short summary: what you did, what you decided, what you need from whom.

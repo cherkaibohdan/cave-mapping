@@ -1,0 +1,9 @@
+*begin draft
+*units tape metres
+*units compass clino degrees
+*data normal from to tape compass clino
+
+0 1 10.00 90.0 0.0
+
+*data passage station left right up down
+*end draft

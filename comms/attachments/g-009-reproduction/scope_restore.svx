@@ -1,0 +1,5 @@
+*begin
+*units tape feet
+a b 10 0 0
+*end
+b c 10 0 0

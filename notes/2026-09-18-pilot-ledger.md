@@ -7,7 +7,9 @@ assumptions. They imply nine total labor hours; positive contribution is not com
 
 Template: `outputs/01a0b58b-8cb9-73b1-9074-d197b582c4be/cave-pilot-ledger.xlsx` in the local repo.
 Editable private copy: Box > Cave Mapping > comms > pilots > pilot-ledger.xlsx.
-Keep actual job entries there, outside the regenerated Shared mirror and git. Use private IDs, with
+The local `comms/pilots` link points there and is gitignored; a fresh clone must set it up as described
+in [the migration guide](../docs/12-github-migration.md). Keep actual job entries there, outside the legacy
+Shared mirror and git. Use private IDs, with
 contact, quote, acceptance, spend evidence, and technical records in separate private intake/job files.
 The workbook covers economics and time, not the complete customer record.
 
