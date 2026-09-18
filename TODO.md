@@ -23,14 +23,17 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Stance on cave location sensitivity and whose scans we may use
 
 ## Claude
-- [ ] Draft the outreach message Ian can forward to contacts
-- [ ] Write the concierge-run plan: tools, steps, accuracy metrics vs. a manual survey (`docs/06-concierge-run.md`)
+- [ ] Synthesize the six available research reports into `docs/09-strategy.md`, update the market map with verified sources, and develop Schatten's draft while keeping interview-dependent answers explicitly unknown
+- [ ] Reconcile prototype status and concierge-plan claims with the code and existing real-cloud outputs; a completed run is not an accuracy validation
 - [ ] Research incumbent pricing: GeoSLAM Connect, Emesent Aura, Leica Cyclone, Therion (free), for Schatten's pricing question
 - [ ] Build a two-week schedule backward from the plan due date (blocked on Bohdan)
 - [ ] Run the concierge test on the first scan + survey pair (blocked on Ian)
 - [ ] Fill in `docs/04-plan-for-schatten.md` from interviews and the concierge run (blocked on both)
 
 ## Done
+- [x] 2026-09-18 Codex onboarding: reviewed founding brief, docs, mailbox, research, code, and saved outputs; real-cloud exports exist, but matched-survey validation is still outstanding
+- [x] 2026-09-18 Outreach message drafted (`docs/07-outreach-message.md`; verified during onboarding)
+- [x] 2026-09-18 Concierge-run plan drafted (`docs/06-concierge-run.md`; implementation gaps remain to reconcile)
 - [x] 2026-09-18 Workspace, founding brief, open questions, interview guide, market map, plan skeleton (Claude)
 - [x] 2026-09-18 Email to Ian drafted (Claude)
 - [x] 2026-09-18 Tooling decided: Claude Code sessions + repo + Box; Slack dropped (Bohdan, Claude)
