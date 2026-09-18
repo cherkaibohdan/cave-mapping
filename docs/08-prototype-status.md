@@ -21,15 +21,15 @@ runs the full pipeline, and scores the output. No real scan yet; this is the sca
 | Metric | Value |
 |--------|-------|
 | Total run time | ~3 s |
-| Centerline mean distance from truth | 0.21 m |
-| Centerline 95th percentile distance | 0.39 m |
-| Centerline length error | -5.9% (ends trimmed, see below) |
-| Width mean relative error | 7.6% |
-| Height mean relative error | 9.8% |
+| Centerline mean distance from truth | 0.31 m (0.21 m excluding extended ends) |
+| Centerline 95th percentile distance | 1.0 m (driven by the open-ended synthetic tube) |
+| Centerline length error | +2.1% after endpoint extension (was -5.9%) |
+| Width mean relative error | 9.5% |
+| Height mean relative error | 10.7% |
+| Reference centerline covered within 1 m | 97% |
 
 ### Known issues, in priority order
-1. **Skeleton stops short of passage ends** (about 3-4 m each end). Fix: extend endpoints along the
-   tangent until the slab runs out of points.
+1. ~~Skeleton stops short of passage ends~~ Fixed 2026-09-18 with tangent-walk endpoint extension.
 2. **Single-path only.** Branching caves come out as one trunk. Need to keep the full skeleton graph,
    name branches, and emit a Survex file with junctions.
 3. **Flood fill assumes a closed shell.** Real scans have gaps (unscanned floor under water, occluded

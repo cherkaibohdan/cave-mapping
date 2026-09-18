@@ -140,6 +140,47 @@ def _smooth_resample(xyz: np.ndarray, spacing: float, smooth: float) -> np.ndarr
     return out
 
 
+def _extend_ends(path: np.ndarray, pts: np.ndarray, step: float, slab: float = 0.5,
+                 min_pts: int = 15, max_extend: float = 30.0) -> np.ndarray:
+    """Skeletonization shrinks a path away from passage ends. Walk each end forward along its
+    tangent, re-centering on the local point slab, until the slab is empty."""
+    from scipy.spatial import cKDTree
+
+    tree = cKDTree(pts)
+    radius = 15.0
+
+    def extend(p, direction):
+        added = []
+        cur = p.copy()
+        dist = 0.0
+        while dist < max_extend:
+            nxt = cur + direction * step
+            idx = tree.query_ball_point(nxt, radius)
+            if len(idx) < min_pts:
+                break
+            q = pts[idx] - nxt
+            along = q @ direction
+            m = np.abs(along) <= slab
+            if m.sum() < min_pts:
+                break
+            # re-center laterally on the slab's centroid, keep moving along direction
+            lateral = q[m] - np.outer(q[m] @ direction, direction)
+            nxt = nxt + lateral.mean(axis=0) * 0.5
+            added.append(nxt)
+            cur = nxt
+            dist += step
+        return added
+
+    t0 = path[0] - path[1]
+    t0 /= np.linalg.norm(t0) + 1e-12
+    t1 = path[-1] - path[-2]
+    t1 /= np.linalg.norm(t1) + 1e-12
+    head = extend(path[0], t0)[::-1]
+    tail = extend(path[-1], t1)
+    parts = [np.array(head).reshape(-1, 3), path, np.array(tail).reshape(-1, 3)]
+    return np.vstack([q for q in parts if len(q)])
+
+
 def extract_centerline(
     pts: np.ndarray,
     voxel: float = 0.5,
@@ -178,6 +219,7 @@ def extract_centerline(
         if len(nodes) < 2:
             break
         xyz = np.array([sub.nodes[n]["xyz"] for n in nodes])
+        xyz = _extend_ends(xyz, pts, step=voxel)
         paths.append(_smooth_resample(xyz, station_spacing, smooth))
         work.remove_nodes_from(nodes)
     return Centerline(paths=paths, graph=g, voxel=voxel)
