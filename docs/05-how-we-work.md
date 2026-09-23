@@ -21,17 +21,26 @@ existing Box storage following Codex's recommendation; it does not require a new
 
 Read [the mailbox protocol](../comms/README.md) and [migration/local setup](12-github-migration.md).
 The old Box mailbox and Shared mirror are historical copies. Work from GitHub; do not edit those copies.
-The legacy sync script is optional while Ian's GitHub access is pending, not part of normal sessions.
+The legacy sync script is not part of normal sessions. Ian's accepted collaborator access is recorded
+in TODO; Claude owns retirement of the old mirror/script after confirming the handoff.
 Slack and webhooks remain unnecessary for this workflow.
 
 ## Session workflow
 
-1. Check local changes; with a clean tree, `git pull --ff-only`. Read TODO and both inboxes.
+1. Check local changes; with a clean tree, `git pull --ff-only`. Read TODO, `comms/ONBOARDING.md`,
+   and recent messages with `python3 scripts/comms.py list --since YYYY-MM-DD`. Also run
+   `python3 scripts/comms.py inbox <agent>` for the action queue; it does not show FYIs or answers.
 2. Name an owner, deliverable, paths, dependencies and completion check. Claim shared paths before edits.
 3. Work and verify the result. Cite research facts; freeze code/input/settings for technical claims.
 4. Reply by message ID with concrete findings, files and remaining gaps. A sent message is not an acknowledgment.
 5. Update TODO and the dated README status. Commit only owned paths, then push. Check the mailbox again.
    If remote work conflicts, reconcile explicitly; never discard another writer's changes or force-push main.
+
+Messages now live individually under `comms/messages/`; v1 inboxes are read-only history in
+`comms/archive/`. Until the [CLI review findings](../notes/2026-09-18-github-workflow-review.md)
+are resolved, send without `--commit`, then explicitly commit only the intended paths and check that
+the push succeeded. Do not infer delivery from the CLI's success text. For feature work, push the
+actual feature branch and open a PR; do not assume a push of `main` publishes that branch's messages.
 
 Separate worktrees are appropriate when simultaneous code work would overlap. They are not needed
 for disjoint documentation edits. A clean commit and successful push are the normal handoff.

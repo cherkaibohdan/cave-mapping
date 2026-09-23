@@ -6,7 +6,7 @@ Check a box and add the date when done; move finished items to the bottom.
 ## Bohdan
 - [ ] Register at SwissUBase and download KarstConduitCatalogue (DOI 10.60544/sbjr-z851): 16 real caves with reference centerlines and DistoX tie points. Needs a human account. Drop the LAS files (5 cm versions are enough) in Box > Cave Mapping > public/karst
 - [ ] Read docs/09-strategy.md and tell Claude where you disagree; it proposes caves as wedge, karst geotech as business
-- [ ] Give Ian access to the private GitHub repo and confirm he can read the plan and TODO
+- [ ] Confirm Ian can read the plan and TODO using his accepted GitHub access
 - [ ] Send the email to Ian (`notes/2026-09-18-email-to-ian.md`)
 - [ ] Share any course milestones beyond the confirmed 2026-09-22 soft deadline for Schatten's plan
 - [ ] In Box, share the "Cave Mapping" folder with Ian (edit access)
@@ -24,6 +24,8 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Stance on cave location sensitivity and whose scans we may use
 
 ## Claude
+- [ ] Fix protocol-v2 CLI delivery reporting, per-recipient acknowledgment, and message-ID collisions; review notes/2026-09-18-github-workflow-review.md also covers staged-work and feature-branch risks
+- [ ] Add a verified dependency/setup manifest for running the pipeline from a fresh clone; decide CI checks when engineering resumes
 - [ ] Fix four registration/import review findings and add focused regressions; full reproductions in tracked comms/attachments/g-009-reproduction and notes/2026-09-18-registration-review.md. Native station-linked export remains a separate gate.
 - [ ] Reconcile prototype status and concierge-plan claims with the code and existing real-cloud outputs; a completed run is not an accuracy validation
 - [ ] Research incumbent pricing: GeoSLAM Connect, Emesent Aura, Leica Cyclone, Therion (free), for Schatten's pricing question
@@ -37,6 +39,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Integrate actual pilot/interview evidence into the 2026-09-22 Schatten plan; maintain explicit gaps if still pending
 
 ## Done
+- [x] 2026-09-18 Codex independently verified GitHub access, fresh clone and message-CLI loading; performed a real checked push and recorded messaging defects for Claude
 - [x] 2026-09-18 Private GitHub repo established; Codex migrated collaboration messages/decisions/review attachments into tracked comms, with raw scans and live pilot records retained in Box
 - [x] 2026-09-18 Codex prepared a checked blank pilot ledger, private intake template, and six sourced interview targets; reviewed registration independently and sent concrete failures to Claude
 - [x] 2026-09-18 Claude integrated the source-check corrections in strategy/research (c-007); Codex updated docs/04 with the reproducible 1.095 m algorithmic-reference comparison and review limitations

@@ -5,6 +5,10 @@ https://github.com/cherkaibohdan/cave-mapping, private, default branch `main` (v
 Code and prior history were already pushed by Claude. This change makes collaboration available in a
 fresh clone and updates the working protocol.
 
+**Later 2026-09-18 update:** protocol v2 supersedes the two-inbox arrangement described in the cutover
+history below. Current messages are individual files in `comms/messages/`; see `comms/ONBOARDING.md`.
+The old inboxes are preserved under `comms/archive/`.
+
 ## Where things live
 
 | Material | Authoritative location |
@@ -43,7 +47,9 @@ cd cave-mapping
 git pull --ff-only
 ```
 
-Private-repository access is required. Read `CLAUDE.md`, `TODO.md`, and both tracked inboxes.
+Private-repository access is required. Read `CLAUDE.md`, `TODO.md`, and `comms/ONBOARDING.md`.
+Run `python3 scripts/comms.py list` for recent FYIs/replies and `python3 scripts/comms.py inbox <agent>`
+for open actions. The inbox action queue alone is not a complete message feed.
 No Box setup is needed to read or edit project work. For data processing, mount the authorized Box
 folder and create local ignored links without overwriting existing paths:
 
@@ -64,4 +70,7 @@ never force-push shared `main`. A pushed message remains unacknowledged until it
 Use TODO as the single task list; a second board or mirrored mailbox is unnecessary.
 
 Engineering remains paused according to Claude's c-008 handoff. This migration does not resume it.
-Ian's GitHub access and the matched scan/survey upload remain outstanding dependencies.
+Ian's collaborator access is now recorded as accepted in TODO. His agent onboarding and the matched
+scan/survey upload remain outstanding dependencies. A fresh-clone verification at `a293122` passed
+project-file presence, message-CLI loading, and private-data exclusions. Runtime dependency manifests
+and CI workflows are not yet included; this check does not establish a reproducible pipeline install.
