@@ -53,3 +53,16 @@ def test_no_grid_allocation_beyond_budget():
     import pytest
     with pytest.raises(ValueError, match='raster exceeds'):
         detect_mesh_candidates(*terrain_fixture(), cell=0.001, max_grid_cells=1000)
+
+
+def test_candidate_geometry_is_independent_of_random_surface_sampling():
+    mesh, classification, points, faces = terrain_fixture()
+    expected = detect_mesh_candidates(mesh, classification, points, faces)
+    # Sparse, empty and shuffled compatibility samples must have no influence:
+    # the observed triangles and exact raster are the geometric evidence.
+    for selection in (slice(0, 0), slice(None, None, 200), slice(None, None, -1)):
+        actual = detect_mesh_candidates(mesh, classification, points[selection], faces[selection])
+        assert [f.id for f in actual.features] == [f.id for f in expected.features]
+        for a, b in zip(actual.features, expected.features):
+            np.testing.assert_array_equal(a.points, b.points)
+            assert a.evidence == b.evidence

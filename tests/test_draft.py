@@ -48,3 +48,50 @@ def test_model_scale_is_explicit_and_sections_scale_consistently(tmp_path):
     sections = json.loads((tmp_path / 'out/sections.json').read_text())['sections']
     assert all(s['area'] == pytest.approx(4) for s in sections)
     assert r['transform']['unit_scale'] == 2
+
+
+def test_registration_preserves_target_frame_and_does_not_fit_check_points(tmp_path):
+    source = tmp_path / 'room.obj'
+    room = trimesh.creation.box(extents=[2, 1, 1])
+    source.write_text(trimesh.exchange.obj.export_obj(room))
+    # Controls are explicitly after unit scaling; a 90-degree yaw and translation
+    # let us verify the frame without relying on the registration implementation.
+    points = np.array([[0,0,0], [2,0,0], [0,2,0], [0,0,1]], float)
+    rotated = np.column_stack((-points[:,1], points[:,0], points[:,2]))
+    target = rotated + [500, 800, 12]
+    target[-1,2] += .2
+    controls = {'schema': 'terra-controls-1', 'coordinate_convention': 'z-up-after-unit-scale',
+                'target_coordinate_convention': 'z-up-metres',
+                'target_frame': 'synthetic local survey metres', 'controls': [
+                    {'id': f's{i}', 'scan': a.tolist(), 'survey': b.tolist(),
+                     'role': 'fit' if i < 3 else 'check'}
+                    for i,(a,b) in enumerate(zip(points,target))]}
+    report = build_mesh_draft(source, tmp_path / 'out',
+                              DraftConfig(unit_scale=2, max_samples=30000), controls=controls)
+    assert report['registration']['fit']['max_m'] < 1e-9
+    assert report['registration']['held_out_checks']['max_m'] == pytest.approx(.2)
+    # Transformed room bounds are [499,798,11] to [501,802,13]. The local
+    # translation must be reversible, including the target's absolute origin.
+    np.testing.assert_allclose(report['transform']['local_translation_after_registration'],
+                               [-499, -798, -11], atol=1e-8)
+    assert report['config']['controls_sha256'] == report['registration']['controls_sha256']
+    sections = json.loads((tmp_path / 'out/sections.json').read_text())['sections']
+    assert all(s['area'] == pytest.approx(4) for s in sections)
+    svg = (tmp_path / 'out/draft.svg').read_text()
+    assert 'user control frame' in svg and 'in control frame' in svg
+    assert report['evidence']['independent_survey_accuracy'] == 'unvalidated'
+    # Bind reviews to controls even when only an absolute translation changes;
+    # a map recentered at zero can otherwise look identical in both frames.
+    old_hash = report['config']['controls_sha256']
+    for row in controls['controls']:
+        row['survey'][0] += 10
+    changed = build_mesh_draft(source, tmp_path / 'shifted',
+                               DraftConfig(unit_scale=2, max_samples=30000), controls=controls)
+    assert changed['config']['controls_sha256'] != old_hash
+
+
+def test_scale_fitting_without_explicit_controls_is_rejected_before_loading(tmp_path):
+    with pytest.raises(ValueError, match='requires explicit controls'):
+        build_mesh_draft(tmp_path / 'missing.obj', tmp_path / 'out',
+                         DraftConfig(registration_scale=True))
+    assert not (tmp_path / 'out').exists()

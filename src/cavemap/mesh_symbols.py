@@ -14,7 +14,8 @@ from shapely.geometry import Polygon
 from shapely.ops import unary_union
 from skimage import measure
 
-from .outline import _grid, _per_cell
+from .outline import _grid
+from .mesh_raster import rasterize_surfaces
 
 
 @dataclass
@@ -43,14 +44,6 @@ class MeshCandidates:
 def _id(kind, points):
     key = np.round(points, 5).astype('<f8').tobytes()
     return kind + '-' + hashlib.sha256(key).hexdigest()[:12]
-
-
-def _surface_grid(points, shape, origin, cell):
-    if len(points) == 0:
-        return np.full(shape, np.nan), np.zeros(shape, bool)
-    ij = _grid(points[:, :2], cell, origin, shape)
-    grid = _per_cell(ij, points[:, 2], shape, 0.5)
-    return grid, np.isfinite(grid)
 
 
 def _near_fill(grid, max_distance_cells):
@@ -142,7 +135,7 @@ def _gradient_changes(surface, support, origin, cell, kind, min_step=0.18):
     return features
 
 
-def detect_mesh_candidates(mesh, classification, sampled_points, sampled_faces,
+def detect_mesh_candidates(mesh, classification, sampled_points=None, sampled_faces=None,
                            cell=0.08, prominence=0.12, background_window=1.5,
                            max_grid_cells=2_000_000) -> MeshCandidates:
     """Detect observed protrusion footprints and surface-change candidates.
@@ -158,10 +151,11 @@ def detect_mesh_candidates(mesh, classification, sampled_points, sampled_faces,
     shape = tuple((np.ceil((mesh.vertices[:, :2].max(0) - origin) / cell) + 2).astype(int))
     if np.prod(shape, dtype=np.int64) > max_grid_cells:
         raise ValueError('candidate raster exceeds cell budget; increase --cell or crop the mesh')
-    fp = sampled_points[classification.floor[sampled_faces]]
-    cp = sampled_points[classification.ceiling[sampled_faces]]
-    floor, fs = _surface_grid(fp, shape, origin, cell)
-    ceiling, cs = _surface_grid(cp, shape, origin, cell)
+    # Compatibility arguments are retained for callers, but candidates no longer
+    # depend on random surface samples. Heights are exact triangle intersections.
+    raster = rasterize_surfaces(mesh, classification, origin, shape, cell)
+    floor, fs = raster.floor, raster.floor_support
+    ceiling, cs = raster.ceiling, raster.ceiling_support
     filled, near = _near_fill(floor, 0.2 / cell)
     size = max(3, int(round(background_window / cell)) | 1)
     baseline = _local_floor_reference(floor, fs, cell, background_window)
@@ -170,7 +164,7 @@ def detect_mesh_candidates(mesh, classification, sampled_points, sampled_faces,
     residual = mesh.vertices[:, 2] - local_base
     face_values = residual[mesh.faces]
     mask = classification.floor & (face_values.max(1) >= prominence)
-    # Stay inside actual sampled floor support, with only a bounded sampling-gap fill.
+    # Stay inside resolved floor support, with a bounded reference neighborhood.
     centers_ij = _grid(mesh.face_centers[:, :2], cell, origin, shape)
     mask &= near[centers_ij[:, 0], centers_ij[:, 1]]
     # Boundary extrapolation can create false bumps on slopes. Require floor
@@ -218,4 +212,5 @@ def detect_mesh_candidates(mesh, classification, sampled_points, sampled_faces,
     return MeshCandidates(features, floor, ceiling, fs, cs, origin, cell,
                           {**counts, 'floor_support_model_m2': float(fs.sum() * cell ** 2),
                            'ceiling_support_model_m2': float(cs.sum() * cell ** 2),
-                           'candidate_method': 'mesh-protrusions-v1'}, warnings)
+                           'candidate_method': 'mesh-protrusions-v2-exact-raster',
+                           'surface_raster': raster.stats}, warnings)

@@ -18,6 +18,8 @@ from .mesh_geometry import load_mesh, mesh_from_arrays, classify_surfaces, sampl
 from .mesh_sections import slice_mesh, profile_mesh
 from .mesh_symbols import detect_mesh_candidates
 from .outline import plan_outlines
+from .draft_review import write_review_html
+from .mesh_registration import fit_controls
 
 
 @dataclass(frozen=True)
@@ -31,10 +33,14 @@ class DraftConfig:
     max_grid_cells: int = 2_000_000
     section_count: int = 3
     profile_heading: float | None = None
+    y_up: bool | None = None
+    candidate_prominence: float = 0.12
+    candidate_window: float = 1.5
+    registration_scale: bool = False
     seed: int = 0
 
     def validate(self):
-        for key in ('cell', 'candidate_cell', 'unit_scale', 'sample_density'):
+        for key in ('cell', 'candidate_cell', 'unit_scale', 'sample_density', 'candidate_prominence', 'candidate_window'):
             if not np.isfinite(getattr(self, key)) or getattr(self, key) <= 0:
                 raise ValueError(f'{key} must be finite and positive')
         if not 1000 <= self.max_samples <= 2_000_000:
@@ -45,6 +51,10 @@ class DraftConfig:
             raise ValueError('section_count must be between 0 and 12')
         if self.profile_heading is not None and not np.isfinite(self.profile_heading):
             raise ValueError('profile_heading must be finite')
+        if self.y_up not in (None, True, False):
+            raise ValueError('y_up must be true, false or automatic (None)')
+        if self.candidate_window <= self.candidate_cell:
+            raise ValueError('candidate_window must exceed candidate_cell')
 
 
 def _json(value):
@@ -78,19 +88,25 @@ def _section_dict(section):
     return data
 
 
-def build_mesh_draft(scan, output, config=DraftConfig()):
+def build_mesh_draft(scan, output, config=DraftConfig(), *, controls=None):
     """Build local SVG, feature/section JSON and an auditable run manifest.
 
     Keeps actual source geometry private. No network calls or external services.
     Coordinates are translated into a local Z-up frame; the transform is reported.
     """
     config.validate()
+    if config.registration_scale and controls is None:
+        raise ValueError('registration_scale requires explicit controls')
     started = time.perf_counter()
     timings = {}
-    mesh = load_mesh(scan)
-    offset = mesh.vertices.min(0) * config.unit_scale
+    mesh = load_mesh(scan, y_up=config.y_up)
     source_stats = dict(mesh.stats)
-    mesh = mesh_from_arrays(mesh.vertices * config.unit_scale - offset, mesh.faces)
+    vertices = mesh.vertices * config.unit_scale
+    registration = fit_controls(controls, allow_scale=config.registration_scale) if controls is not None else None
+    if registration is not None:
+        vertices = registration.transform.apply(vertices)
+    offset = vertices.min(0)
+    mesh = mesh_from_arrays(vertices - offset, mesh.faces)
     _grid_guard(mesh.vertices, config.cell, config.max_grid_cells)
     _grid_guard(mesh.vertices, config.candidate_cell, config.max_grid_cells)
     timings['load_seconds'] = time.perf_counter() - started
@@ -107,6 +123,8 @@ def build_mesh_draft(scan, output, config=DraftConfig()):
     at = time.perf_counter()
     candidates = detect_mesh_candidates(mesh, surfaces, points, face_ids,
                                         cell=config.candidate_cell,
+                                        prominence=config.candidate_prominence,
+                                        background_window=config.candidate_window,
                                         max_grid_cells=config.max_grid_cells)
     timings['candidates_seconds'] = time.perf_counter() - at
     at = time.perf_counter()
@@ -125,8 +143,12 @@ def build_mesh_draft(scan, output, config=DraftConfig()):
     warnings.append('Surface roles are tested at triangle centroids; sub-triangle overhangs may remain unresolved.')
     if not config.scale_confirmed:
         warnings.append('Model units are treated as metres; physical scale has not been independently verified.')
-    warnings.extend(['Axes are local scan axes; geographic north and survey registration are unverified.',
-                     'No measured station ties or independent survey controls were supplied.'])
+    if registration is None:
+        warnings.extend(['Axes are local scan axes; geographic north and survey registration are unverified.',
+                         'No measured station ties or independent survey controls were supplied.'])
+    else:
+        warnings.extend(['Mesh is aligned to the user-supplied control frame; control provenance requires verification.',
+                         'Registration fit residuals are not independent accuracy evidence.'])
     if requested > count:
         warnings.append(f'Sampling capped at {count} points; requested density was not achieved.')
     for key in ('vertical', 'steep'):
@@ -150,7 +172,8 @@ def build_mesh_draft(scan, output, config=DraftConfig()):
     _write_json(out / 'features.json', feature_data)
     _write_json(out / 'sections.json', {'sections': [_section_dict(s) for s in sections],
                                        'profile': _section_dict(profile)})
-    write_draft_svg(out / 'draft.svg', outlines, candidates, sections, profile, warnings)
+    write_draft_svg(out / 'draft.svg', outlines, candidates, sections, profile, warnings,
+                    registered=registration is not None)
     timings['total_seconds'] = time.perf_counter() - started
     peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     # macOS reports bytes; Linux reports KiB. This is process lifetime peak.
@@ -164,18 +187,29 @@ def build_mesh_draft(scan, output, config=DraftConfig()):
         revision, dirty = 'unknown', None
     manifest = {'schema': 'terra-draft-1', 'source_sha256': _sha(scan),
                 'source_format': Path(scan).suffix.lower(), 'revision': revision, 'working_tree_dirty': dirty,
-                'config': asdict(config), 'source_geometry': source_stats,
-                'transform': {'rotation': 'GLB/glTF Y-up to Z-up; other formats retain axes',
-                              'unit_scale': config.unit_scale, 'translation_after_scale': -offset},
+                'config': {**asdict(config), 'controls_sha256': registration.report['controls_sha256'] if registration else None},
+                'source_geometry': source_stats,
+                'transform': {'rotation': 'Y-up to Z-up' if source_stats['y_up_to_z_up'] else 'input axes retained',
+                              'rotation_matrix': [[1,0,0],[0,0,-1],[0,1,0]] if source_stats['y_up_to_z_up'] else np.eye(3),
+                              'unit_scale': config.unit_scale, 'local_translation_after_registration': -offset,
+                              'order': ['scene instances', 'axis rotation', 'unit scale',
+                                        'explicit control similarity (if supplied)', 'local translation']},
+                'registration': registration.report if registration is not None else None,
                 'surfaces': surfaces.stats, 'outlines': outlines.stats,
                 'candidates': candidates.stats, 'sample_count': count,
                 'section_count': len(sections), 'closed_section_count': sum(s.area is not None for s in sections),
                 'timings': timings, 'process_peak_rss_mb': peak_mb,
                 'warnings': list(dict.fromkeys(warnings)),
                 'evidence': {'independent_survey_accuracy': 'unvalidated',
+                             'review_scope': 'candidate decisions only; outlines, profiles and sections require separate review',
                              'physical_scale_verified': config.scale_confirmed,
                              'customer_finishing_time': 'unmeasured'},
                 'outputs': {name: _sha(out / name) for name in ('draft.svg', 'features.json', 'sections.json')}}
+    write_review_html(out / 'review.html', (out / 'draft.svg').read_text(), feature_data, manifest)
+    manifest['outputs']['review.html'] = _sha(out / 'review.html')
+    manifest['timings']['total_seconds'] = time.perf_counter() - started
+    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    manifest['process_peak_rss_mb'] = peak / (1024 ** 2 if platform.system() == 'Darwin' else 1024)
     _write_json(out / 'manifest.json', manifest)
     return manifest
 
@@ -186,7 +220,7 @@ ET.register_namespace('', SVG)
 ET.register_namespace('inkscape', INK)
 
 
-def write_draft_svg(path, outlines, candidates, sections, profile, warnings, pixels_per_m=28):
+def write_draft_svg(path, outlines, candidates, sections, profile, warnings, pixels_per_m=28, registered=False):
     """Layered SVG with actual scan-frame coordinates, plan, profile and sections."""
     bounds = outlines.extent + outlines.walls
     p = np.vstack(bounds) if bounds else np.array([[0., 0.], [1., 1.]])
@@ -264,12 +298,17 @@ def write_draft_svg(path, outlines, candidates, sections, profile, warnings, pix
     # Explicitly empty semantic layers are deliberate: no unsupported material
     # classification or randomized fill is substituted for missing evidence.
     annotations = layer('annotations')
-    text(annotations, 40, 28, 'TERRA / CANDIDATE DRAFT', 18)
-    text(annotations, 40, 49, 'Nominal metres · local scan axes · scale and survey registration unverified', 11)
+    plan_notes = ET.SubElement(annotations, f'{{{SVG}}}g', {'id': 'plan-annotations'})
+    profile_notes = ET.SubElement(annotations, f'{{{SVG}}}g', {'id': 'profile-annotations'})
+    section_notes = ET.SubElement(annotations, f'{{{SVG}}}g', {'id': 'section-annotations'})
+    text(plan_notes, 40, 28, 'TERRA / CANDIDATE DRAFT', 18)
+    frame_label = 'user control frame; provenance unverified' if registered else 'local scan axes; registration unverified'
+    text(plan_notes, 40, 49, f'Nominal metres · {frame_label}', 11)
     if 'vertical' in outlines.stats:
-        text(annotations, 40, 69, 'Plan unsuitable for this vertical scan — extent only; use profile below.', 12)
-    text(annotations, 40, profile_y - 20,
-         f'PROFILE / projected silhouette · heading {profile.heading_degrees:.1f}° in scan frame', 13)
+        text(plan_notes, 40, 69, 'Plan unsuitable for this vertical scan — extent only; use profile below.', 12)
+    heading_frame = 'control' if registered else 'scan'
+    text(profile_notes, 40, profile_y - 20,
+         f'PROFILE / projected silhouette · heading {profile.heading_degrees:.1f}° in {heading_frame} frame', 13)
     profile_tr = f'translate({40 - pmn[0]*s:.6f},{profile_y + pmx[1]*s:.6f}) scale({s}, {-s})'
     profile_layer = layer('profile', profile_tr)
     for poly, closed in zip(profile.polylines, profile.closed):
@@ -277,7 +316,7 @@ def write_draft_svg(path, outlines, candidates, sections, profile, warnings, pix
     section_layer = layer('sections')
     marker_layer = layer('section-locations', tr)
     x = 40.
-    text(annotations, 40, sections_y - 28, 'TRUE MESH CROSS-SECTIONS / gaps stay open', 13)
+    text(section_notes, 40, sections_y - 28, 'TRUE MESH CROSS-SECTIONS / gaps stay open', 13)
     for i, section in enumerate(sections):
         q = np.vstack(section.polylines) if section.polylines else np.zeros((1, 2))
         qmn, qmx = q.min(0), q.max(0)
@@ -286,15 +325,16 @@ def write_draft_svg(path, outlines, candidates, sections, profile, warnings, pix
         for poly, closed in zip(section.polylines, section.closed):
             line(g, poly, closed)
         area = f'{section.area:.2f} nominal m²' if section.area is not None else 'area unavailable (open/uncertain)'
-        text(annotations, x, sections_y + heights[i] + 20, f'S{i+1}: {area}', 10)
+        text(section_notes, x, sections_y + heights[i] + 20, f'S{i+1}: {area}', 10)
         a = section.origin[:2]
         v = section.horizontal_axis[:2]
         line(marker_layer, [a + qmn[0] * v, a + qmx[0] * v], stroke='#387a99', **{'stroke-dasharray': '3 3'})
         label_pos = np.array([40 + (a[0]-mn[0])*s, 80 + (mx[1]-a[1])*s])
-        text(annotations, *label_pos, f'S{i+1}', 10)
+        text(plan_notes, *label_pos, f'S{i+1}', 10)
         x += widths[i]
     text(annotations, 40, height - 66, 'Candidates are editable suggestions. Raised surfaces are not confirmed rocks; smoothness is not sediment.', 11)
-    text(annotations, 40, height - 46, 'No measured survey stations supplied. See manifest.json for omissions, transform, limits and provenance.', 11)
+    source_note = 'User-supplied control registration; fit is not independent accuracy.' if registered else 'No measured survey stations supplied.'
+    text(annotations, 40, height - 46, source_note + ' See manifest.json for transform and provenance.', 11)
     scale_length = 1.0 if plan_w < 200 else 5.0
     bar = ET.SubElement(annotations, f'{{{SVG}}}path', {'d': f'M 40 {height-26} h {scale_length*s}',
                                                       'stroke': '#111', 'stroke-width': '3'})

@@ -10,6 +10,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from cavemap.draft import DraftConfig, build_mesh_draft
+from cavemap.mesh_registration import read_controls
 
 
 def main():
@@ -23,12 +24,24 @@ def main():
     parser.add_argument('--max-samples', type=int, default=500_000)
     parser.add_argument('--sections', type=int, default=3)
     parser.add_argument('--profile-heading', type=float, help='profile horizontal axis clockwise from local scan +Y (degrees)')
+    parser.add_argument('--up-axis', choices=('auto', 'y', 'z'), default='auto',
+                        help='auto means Y-up for GLB/glTF, Z-up for other meshes')
+    parser.add_argument('--prominence', type=float, default=0.12, help='minimum candidate relief in nominal metres')
+    parser.add_argument('--reference-window', type=float, default=1.5, help='local floor reference width in nominal metres')
+    parser.add_argument('--controls', type=Path, help='explicit terra-controls-1 JSON; fit and check stations remain separate')
+    parser.add_argument('--fit-scale', action='store_true', help='allow uniform scale in explicit control registration')
     args = parser.parse_args()
     config = DraftConfig(cell=args.cell, candidate_cell=args.candidate_cell, unit_scale=args.unit_scale,
                          scale_confirmed=args.scale_confirmed, max_samples=args.max_samples,
-                         section_count=args.sections, profile_heading=args.profile_heading)
+                         section_count=args.sections, profile_heading=args.profile_heading,
+                         y_up={'auto': None, 'y': True, 'z': False}[args.up_axis],
+                         candidate_prominence=args.prominence, candidate_window=args.reference_window,
+                         registration_scale=args.fit_scale)
     try:
-        manifest = build_mesh_draft(args.scan, args.out, config)
+        if args.fit_scale and args.controls is None:
+            raise ValueError('--fit-scale requires explicit --controls')
+        controls = read_controls(args.controls) if args.controls else None
+        manifest = build_mesh_draft(args.scan, args.out, config, controls=controls)
     except (ValueError, OSError) as error:
         parser.exit(2, f'Cannot build draft: {error}\n')
     print(json.dumps({'status': 'draft_requires_review', 'seconds': round(manifest['timings']['total_seconds'], 2),

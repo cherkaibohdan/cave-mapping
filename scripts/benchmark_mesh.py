@@ -90,7 +90,7 @@ def main():
         print(json.dumps({k: row[k] for k in ('case', 'status', 'seconds', 'peak_rss_mb', 'runtime_gate', 'memory_gate') if k in row}), flush=True)
     completed = [r for r in rows if r['status'] == 'completed']
     success = len(completed) == len(rows) and all(r['runtime_gate'] and r['memory_gate'] and r['stability']['gate_pass'] for r in completed)
-    print(json.dumps({'completed': len(completed), 'total': len(rows), 'engineering_gates_pass': success,
+    print(json.dumps({'completed': len(completed), 'total': len(rows), 'robustness_gates_pass': success,
                       'independent_accuracy': 'unvalidated', 'same_scan_annotation_score': 'not_measured'}))
     return 0 if success else 1
 

@@ -21,7 +21,7 @@ Every benchmark must include failures and omissions. Freeze the test inputs, par
 
 ## What these gates do not establish
 
-The supplied hand maps were drafted from the same scans. Aligning them to generated maps can measure drafting resemblance and symbol precision/recall, but cannot establish independent survey accuracy. Manual annotations need a stated counting protocol, frozen coverage and uncertain labels; missing annotations are not zero errors.
+The main supplied hand-map reference was drafted from the same scan. The provenance of other references, including the pit profile added on 2026-09-23, remains unconfirmed. Aligning a same-scan reference to generated maps can measure drafting resemblance and symbol precision/recall, but cannot establish independent survey accuracy. Manual annotations need a stated counting protocol, frozen coverage and uncertain labels; missing annotations are not zero errors.
 
 Independent accuracy requires station/control provenance and held-out measurements. Commercial usefulness requires a surveyor to finish the map, accept it, and measure the entire job. The proposed business gate remains at least 50% combined labor saved on each of three comparable accepted jobs, with evidence of payment/repeat demand recorded separately (docs/10-commercial-validation.md). No software benchmark substitutes for those observations.
 
