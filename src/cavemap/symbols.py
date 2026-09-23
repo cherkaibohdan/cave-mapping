@@ -26,6 +26,7 @@ from .outline import PlanOutlines, _grid, _per_cell
 @dataclass
 class Symbols:
     breakdown: list[np.ndarray] = field(default_factory=list)          # rock outlines (K,2)
+    rubble: list[np.ndarray] = field(default_factory=list)             # small rock glyphs filling rough floor
     floor_steps: list[tuple[np.ndarray, np.ndarray]] = field(default_factory=list)   # (line, downhill unit vectors)
     ceiling_steps: list[tuple[np.ndarray, np.ndarray]] = field(default_factory=list)
     slopes: list[tuple[np.ndarray, np.ndarray]] = field(default_factory=list)        # (point, downhill dir)
@@ -128,11 +129,13 @@ def detect_symbols(pts: np.ndarray, po: PlanOutlines, bump_m: float = 0.12, step
         if len(xy) >= 4:
             sym.breakdown.append(xy)
 
-    # floor and ceiling steps
-    sym.floor_steps = _steep_lines(smooth, inside, cell, origin, step_deg, spacing_m=0.4, min_len_m=0.6)
+    # floor and ceiling steps, kept away from the wall edge (floor curving up into a wall is not a step)
+    core = ndimage.binary_erosion(inside, iterations=max(1, int(round(0.2 / cell))))
+    sym.floor_steps = _steep_lines(smooth, core, cell, origin, step_deg, spacing_m=0.8, min_len_m=0.8)
     csmooth = ndimage.gaussian_filter(ndimage.median_filter(raw_ceil, size=k), sigma=0.3 / cell)
-    sym.ceiling_steps = _steep_lines(csmooth, roofed, cell, origin, step_deg + 10, spacing_m=0.6,
-                                     min_len_m=0.8, upward=True)
+    roofed_core = core & (headroom > 0.3)
+    sym.ceiling_steps = _steep_lines(csmooth, roofed_core, cell, origin, step_deg + 10, spacing_m=1.2,
+                                     min_len_m=1.0, upward=True)
 
     # slope arrows on moderate slopes, one per ~1.2 m grid cell
     gy, gx = np.gradient(smooth, cell)
@@ -141,13 +144,30 @@ def detect_symbols(pts: np.ndarray, po: PlanOutlines, bump_m: float = 0.12, step
     step = max(1, int(round(1.2 / cell)))
     for i in range(step // 2, shape[0], step):
         for j in range(step // 2, shape[1], step):
-            if inside[i, j] and slope_deg[0] < sl_deg[i, j] < slope_deg[1] and resid[i, j] < bump_m:
+            if core[i, j] and slope_deg[0] < sl_deg[i, j] < slope_deg[1] and resid[i, j] < bump_m:
                 d = -np.array([gx[i, j], gy[i, j]]); d /= np.linalg.norm(d) + 1e-9
                 sym.slopes.append((origin + (np.array([i, j]) + 0.5) * cell, d))
 
+    # rubble fields: rough floor at small scale (breakdown too small or dense to separate into blocks)
+    fine = raw_floor - ndimage.gaussian_filter(raw_floor, sigma=0.25 / cell)
+    rough_fine = ndimage.generic_filter(fine, np.std, size=5)
+    rubble = core & (rough_fine > 0.07) & (rough_fine < 0.6)
+    rubble = ndimage.binary_opening(rubble, iterations=1) & ~bumps
+    rng_r = np.random.default_rng(seed + 1)
+    spacing = 0.28
+    xs = np.arange(0, shape[0] * cell, spacing); ys = np.arange(0, shape[1] * cell, spacing)
+    for x in xs:
+        for y in ys:
+            q = np.array([x, y]) + rng_r.uniform(-0.08, 0.08, 2)
+            ii, jj = int(q[0] / cell), int(q[1] / cell)
+            if 0 <= ii < shape[0] and 0 <= jj < shape[1] and rubble[ii, jj]:
+                nv = rng_r.integers(5, 8); ang = np.sort(rng_r.uniform(0, 2 * np.pi, nv))
+                rad = rng_r.uniform(0.06, 0.12) * rng_r.uniform(0.7, 1.2, nv)
+                sym.rubble.append(origin + q + np.column_stack([np.cos(ang) * rad, np.sin(ang) * rad]))
+
     # sediment stipple: smooth, gentle floor
     rough = ndimage.generic_filter(resid, np.std, size=5)
-    sed = inside & (rough < 0.025) & (sl_deg < slope_deg[0]) & ~ndimage.binary_dilation(bumps, iterations=2)
+    sed = core & (rough < 0.025) & (sl_deg < slope_deg[0]) & ~ndimage.binary_dilation(bumps, iterations=2)
     sed = ndimage.binary_opening(sed, iterations=2)
     rng = np.random.default_rng(seed)
     cells = np.argwhere(sed)
@@ -156,7 +176,7 @@ def detect_symbols(pts: np.ndarray, po: PlanOutlines, bump_m: float = 0.12, step
         sym.sediment = origin + (pick + rng.random(pick.shape)) * cell
 
     area = lambda m: round(float(m.sum() * cell * cell), 1)
-    sym.stats = {"breakdown_blocks": len(sym.breakdown), "floor_step_lines": len(sym.floor_steps),
+    sym.stats = {"breakdown_blocks": len(sym.breakdown), "rubble_area_m2": area(rubble), "floor_step_lines": len(sym.floor_steps),
                  "ceiling_step_lines": len(sym.ceiling_steps), "slope_arrows": len(sym.slopes),
                  "sediment_area_m2": area(sed), "interior_area_m2": area(inside)}
     return sym
@@ -169,14 +189,16 @@ def draw_map(ax, po: PlanOutlines, sym: Symbols, transform=lambda P: P, lw=1.0, 
         S = transform(sym.sediment); ax.scatter(S[:, 0], S[:, 1], s=0.6 * lw, c=ink, linewidths=0)
     for R in sym.breakdown:
         Q = transform(np.vstack([R, R[:1]])); ax.plot(Q[:, 0], Q[:, 1], color=ink, lw=0.8 * lw)
+    for R in sym.rubble:
+        Q = transform(np.vstack([R, R[:1]])); ax.plot(Q[:, 0], Q[:, 1], color=ink, lw=0.55 * lw)
     for line, d in sym.floor_steps:
         Q = transform(line); ax.plot(Q[:, 0], Q[:, 1], color=ink, lw=1.1 * lw)
-        for t in range(0, len(line), 3):
+        for t in range(0, len(line), 5):
             a = line[t]; b = a + d[t] * 0.18
             A, B = transform(np.array([a, b])); ax.plot([A[0], B[0]], [A[1], B[1]], color=ink, lw=1.0 * lw)
     for line, d in sym.ceiling_steps:
         Q = transform(line); ax.plot(Q[:, 0], Q[:, 1], color=ink, lw=0.9 * lw, ls=(0, (4, 3)))
-        for t in range(0, len(line), 5):
+        for t in range(0, len(line), 8):
             a = line[t]
             for s in (-0.5, 0.5):
                 v = d[t] * 0.2 + np.array([-d[t][1], d[t][0]]) * 0.1 * s * 2
