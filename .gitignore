@@ -14,3 +14,4 @@ __pycache__/
 # Live private records stay in Box; coordination files are versioned
 /comms/pilots
 /data/public
+data/private/
