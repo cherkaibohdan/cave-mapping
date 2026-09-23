@@ -79,6 +79,34 @@ to data/private/ian/scans (gitignored). Room outline mode runs on all seven in ~
   interior-carving step (walkable minus dilated wall cells, largest components) is unstable. Fix the interior
   definition first, then crawls. Contact sheet: data/processed/ian_contact_sheet.png (private).
 
+### 2026-09-23, later: outline interior rebuilt from column evidence (crawls work)
+`plan_outlines` no longer carves wall cells out of a walkable mask. Per 2D column it measures the first
+vertical void above the floor (headroom, averaged over open columns within ~0.5 m), sets the wall height
+h = min(1.0 m, headroom/2) (waist height in walking passage, mid-gap in crawls), and marks a column
+interior only if it is open at h with floor below and roof above. Emptiness is counted in distinct 5 cm
+height slots, so stray points do not block a column at any cell size. Interior = close 0.3 m, fill holes
+(keep pillars >= 1 m2 that are mostly wall evidence), grow one cell into scanned wall cells. Floor with no
+roof joins only where enclosed (entrance skylights), so ground outside an entrance is not drawn.
+Pits (vertical extent > 1.4 x sqrt(plan area) and > 4 m) return no walls and stats['vertical'].
+Evaluation: `scripts/eval_outlines.py` (outputs in data/processed/outline_eval, private).
+
+| Scan | Wall m2 before | after | Spread over cell 0.08/0.10/0.12, before / after |
+|------|----|----|----|
+| Mulberry Main | 11.6 | 9.8 | 145% / 8% |
+| Mulberry Extension | 6.6 | 6.2 | 9% / 7% |
+| Opa's Cavern | 22.8 | 27.8 | 8% / 3% |
+| Llewellyn entrance room | 82.9 | 184.9 | 7% / 1% |
+| Llewellyn bottom (crawl) | 3.5 | 43.9 | 12% / 4% |
+| Goon Cave top | 13.5 | 30.7 | 25% / 8% |
+| Goon Cave bottom | 0.3 | 8.3 | 90% / 5% |
+| Puffball (pit) | 5.8 | flagged vertical | 149% / n.a. |
+
+Llewellyn entrance room grew because the old outline treated the edge of the entrance skylight as a wall;
+cross-sections show the new outline sits on the real waist-height walls (evidence image in outline_eval).
+Still open: Mulberry Main loses its steep climb at the far end (flagged 'steep'); Goon Cave bottom is two
+chambers stepping down and is drawn in plan, but needs a profile view to check; no ground truth yet, so
+"correct" means matches the cross-sections by eye, not a surveyed outline.
+
 ### Known issues, in priority order
 1. ~~Skeleton stops short of passage ends~~ Fixed 2026-09-18 with tangent-walk endpoint extension.
 2. **Cross-section area unreliable on sparse clouds.** Replace grid fill with an alpha-shape polygon.
