@@ -5,7 +5,7 @@ scan and map pair from Ian. Supersedes the thesis in docs/09 where they differ. 
 proposals until Bohdan and Ian confirm them in comms/decisions.md. Source for every figure is in research/.
 
 ## One line
-Scan a cave with a phone or handheld scanner; get back an editable, survey-ready draft map the same day.
+An editable drafting assistant that helps cave surveyors turn existing scans into finished maps faster. (Same-day mapping is the ambition, not a current capability.)
 
 ## Problem
 - Capture got fast; mapping did not. Phone LiDAR and handheld scanners record a cave in minutes to hours, but
@@ -51,10 +51,11 @@ Paying candidates, in order of evidence:
    First targets: Ativo Ambiental, Brandt Meio Ambiente, Vale speleology with FCCM. Sell software, not signed maps.
 2. US federal and state cave managers (NPS, USFS, BLM, state programs). They commission and hold scans of
    flagship caves; maps from them lag. Slow procurement.
-3. Karst geotechnical and engineering firms (sinkholes and voids under roads, buildings, dams). Bill $5k-20k+
-   per investigation today with borings and geophysics; accessible voids need geometry deliverables.
+3. Karst geotechnical and engineering firms (sinkholes and voids under roads, buildings, dams). Candidate only;
+   their spend on accessible-void geometry is unverified (the $5k-20k range was removed per Codex g-020).
 4. Show caves rebuilding trails, bridges, and lighting. Episodic projects.
-5. Abandoned and legacy mine workings. Large federal hazard budgets; no standard 3D scan-to-map workflow found.
+5. Abandoned and legacy mine workings. Federal reclamation budgets exist (OSMRE FY2026 $679.4m per Codex g-020),
+   but that is not scan-to-map demand.
 
 ## Business model (experiment, not decided)
 - Next 60 days: bounded, paid, manually assisted pilots. Working quote hypothesis about $900 for up to 100 m of
