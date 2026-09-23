@@ -93,3 +93,128 @@ and the evidence gate. The [ledger guide](../notes/2026-09-18-pilot-ledger.md) e
 for job economics and labor; keep contact, offer, and acceptance records alongside it in private Box.
 The [six-organization shortlist](../notes/2026-09-18-prospect-shortlist.md) supplies sourced interview
 targets and disqualifying questions. No prospect has been contacted or qualified by this preparation.
+
+## G3/G5 trial protocol — 2026-09-22
+
+This implements the proposed G3 drafting-resemblance and G5 time-saving gates in
+[the operating plan](14-operating-plan.md). It changes no prices or commercial commitments.
+These are tests to run, not completed gates or claims about current product capabilities.
+
+### 1. Freeze three scoped trials before measuring
+
+Codex maintains the protocol/log; Ian confirms field provenance and recruits a cartographer;
+the cartographer agrees the deliverable and judges acceptance; Claude records the assisted build.
+Use private IDs T01–T03, covering three representative scopes, including one difficult input
+(for example, incomplete coverage, an open chamber, or awkward branching). Record why each was
+selected and every exclusion. A crop cannot silently remove the difficulty being tested.
+Three trials provide an initial decision signal, not a representative market or accuracy estimate.
+
+For each trial, complete the private intake form and freeze an acceptance sheet containing:
+
+- Input versions, device/app if known, scale/frame evidence, permissions and overlapping coverage.
+- Included passages/rooms/levels, excluded regions, known gaps and the intended use of the map.
+- Required outputs, editable format, target application/version, station ties and section locations.
+- Final quality checks, measurement method, numerical tolerances where needed, and reviewer/date.
+- Both workflows, operators/experience, training allowance, order, timing boundaries and stop limit.
+- Code/settings, baseline application versions, reference provenance and planned evidence files.
+
+Use the same starting information and final acceptance criteria for both workflows. Record any
+unavoidable difference. Finish shared preparation before either arm only if both would need it;
+record and add its person-minutes to each arm's total, rather than treating preparation as free.
+If inputs or criteria are missing, mark the trial not ready; do not start a purported G5 test.
+After starting, scope/build changes create a dated amendment and a new attempt, preserving old logs.
+
+### 2. Choose a fair baseline and limit practice effects
+
+Observe the cartographer's actual workflow, then select the strongest relevant existing workflow
+they can competently use for the agreed task. Consider the current workflow plus CaveWhere,
+Cave Outliner, or other available tools where relevant; record the choice and why alternatives
+were unsuitable. Do not force a deliberately slow tracing baseline or assume advertised features work.
+Record familiarization time for both arms separately and in first-use totals; subsequent-use
+results must disclose what training/setup was reused. Recalled hours are discovery evidence only.
+
+Prefer comparable passages with similar coverage, complexity and deliverables, allocating the
+workflow/order before starting. Counterbalance baseline-first and assisted-first across trials
+or operators. If reusing the same passage, preserve both attempts, prevent copying a prior draft,
+and record prior exposure; counterbalancing reduces but does not remove learning effects.
+Report passage/operator differences and order effects; three trials cannot reliably estimate them.
+If comparability is not defensible, call the time comparison not evaluable instead of a G5 pass.
+
+### 3. Separate G3 resemblance, G4 accuracy and final quality
+
+G3 compares the draft with the supplied map only over confirmed overlapping coverage. Document
+alignment method and mark controls used to fit it; preserve the initial draft, overlay and every
+requested correction. Record whether the reference is scan-derived, independently surveyed or
+unknown. Agreement with a drawing measures resemblance, not independent dimensional accuracy.
+
+G4 requires independent check stations/dimensions withheld from fitting and their uncertainty;
+report those errors separately from fitted-control residuals. If absent, G4 remains unvalidated.
+No residual or visual overlay automatically establishes a survey grade. G3/G5 may assess a scoped
+drafting task without passing G4 only if that limitation is explicit in its agreed intended use.
+
+Before timing, the reviewer agrees what constitutes an accepted final map. Checks include:
+
+- Reopen, edit, save and reopen the delivered file in the actual target application/version.
+- Confirm scale, orientation, station identity/ties and coverage/topology against supplied evidence.
+- Check required walls, dimensions, sections and profile; identify gaps and omitted regions visibly.
+- Confirm required interpretation/symbols and corrections are complete for the agreed deliverable.
+- Apply pre-agreed tolerances and record unresolved defects, rejection reasons and reviewer sign-off.
+
+Do not assume an exported file passes these checks. A draft needing further work is unfinished;
+the clock includes bringing it to the same agreed final quality as the baseline. Where practical,
+have a second cartographer review anonymized outputs without workflow labels; record any unblinding.
+
+### 4. Time the entire delivered workflow
+
+Start at the agreed input handoff and stop at accepted final delivery or the predeclared stop limit.
+Record active human minutes by person/role and activity for both arms: intake/setup, obtaining or
+checking controls, calibration/registration, cleanup, processing supervision, drafting, manual
+correction, import/export repairs, QA, revisions, support and retries. Required case-specific code
+or automation repairs count as delivery labor even if reusable later. Log general product R&D
+outside the trial separately; do not retroactively relabel unsuccessful delivery work as R&D.
+
+Keep customer/cartographer minutes, founder/concierge minutes, and their combined person-minutes.
+Count concurrent people separately; never count the same person's overlapping intervals twice.
+Record unattended machine runtime, elapsed wall time and waiting separately; passive compute is
+not active labor. Calls count for every participant. Every failed attempt and its support remain
+attached to the case; the accepted retry does not reset labor to zero. Record direct tool/compute
+costs and paid/volunteer status for the existing economics ledger, without treating volunteers as free.
+
+### 5. Predeclare the G5 decision and retain failures
+
+For comparable, accepted baseline and assisted outputs, with a positive measured baseline:
+
+```text
+B = all baseline active person-minutes (customer + provider + shared preparation + failed attempts)
+A = all assisted active person-minutes (customer + provider + shared preparation + failed attempts)
+combined labor saved (%) = 100 * (B - A) / B
+customer labor saved (%) = 100 * (B_customer - A_customer) / B_customer, if B_customer > 0
+```
+
+Proposed G5 pass: **at least 50% combined labor saved on each of the three comparable, accepted
+trials**, including the difficult case. Report customer savings and founder delivery labor beside
+that result; moving work to a concierge does not establish total time saved. Do not average away
+a failing case. Use first-use totals for this G5 gate; report subsequent-use totals separately
+with their setup allocation rather than selecting whichever result looks better.
+
+An assisted result rejected or unfinished at the agreed limit is a failed trial, with elapsed work
+reported and no accepted-result savings claim. An accepted result below 50% is also a G5 failure.
+Missing/corrupt logs, an unaccepted baseline or incomparable scopes make the comparison not
+evaluable: it does not pass and remains in the report. Record why, all labor incurred, and the
+replacement attempt if any. Additional trials do not erase the original three or their outcomes.
+
+### 6. Private records and a reproducible report
+
+Keep completed records and artifacts in private Box/ignored storage using anonymized IDs. Suggested
+time-row schema: `trial_id, attempt_id, arm, person_id, role, activity, start, stop, active_minutes,
+machine_minutes, elapsed_minutes, outcome, evidence_ref, note`. Retain the underlying timestamps
+and distinguish elapsed trial duration from summed task durations when activities overlap.
+
+Each trial manifest links private input/output hashes, scope/acceptance versions, reference and
+control provenance, build revision plus dirty diff, exact commands/settings, application versions,
+machine, operator/order, preparation allocation, timing log, correction list and acceptance record.
+The comparison report includes all attempts, exclusions, failures, G3 observations, separate G4
+status, both labor totals, costs, practice/comparability limitations and gate outcome. Link the
+economic job ledger; commercial G6/payment is separate. Commit only anonymized summaries without
+raw scans, coordinates, cave names, identifying paths or private file links. Preserve originals
+so a second reviewer can reconstruct every total and understand why any case failed or was excluded.
