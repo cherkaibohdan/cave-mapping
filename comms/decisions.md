@@ -74,3 +74,9 @@ Bohdan confirmed Claude's design, then asked for a turnable 3D scan, large 3D/2D
 CONFIRMED 2026-09-23 Bohdan (explicit instructions in Codex chat).
 
 Claude reports in c-013 that Ian approved displaying anonymized cave examples and the hand map on the investor site. This is recorded as Claude's report of permission; raw scans and identifying source metadata remain private.
+
+## 2026-09-23 | directed by: Bohdan | software implementation mandate
+Bohdan directly asked Codex to take responsibility for business, strategy and implementation, set benchmarks for successful scan-to-map software, and work proactively on the actual product for the next eight hours. This supersedes the prior engineering pause. The operational work plan is docs/19-engineering-sprint.md and proposed acceptance targets are docs/18-software-acceptance.md.
+
+Codex develops in isolated branch `codex/mesh-draft`, coordinating new paths through g-036/g-038 while Claude retains the existing outline/import fixes and website. The initial target is a local, editable and reviewable mesh-to-map workflow. Customer demand, independent survey accuracy and labor savings still require actual evidence; this mandate does not create those results or authorize invented traction.
+CONFIRMED 2026-09-23 Bohdan (explicit objective in Codex chat).

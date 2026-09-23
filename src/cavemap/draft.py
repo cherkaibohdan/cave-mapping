@@ -1,0 +1,302 @@
+"""One local mesh-to-editable-draft workflow with explicit evidence and omissions."""
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass
+import hashlib
+import json
+from pathlib import Path
+import platform
+import resource
+import subprocess
+import time
+import xml.etree.ElementTree as ET
+
+import numpy as np
+
+from .io import voxel_downsample
+from .mesh_geometry import load_mesh, mesh_from_arrays, classify_surfaces, sample_mesh_surface
+from .mesh_sections import slice_mesh, profile_mesh
+from .mesh_symbols import detect_mesh_candidates
+from .outline import plan_outlines
+
+
+@dataclass(frozen=True)
+class DraftConfig:
+    cell: float = 0.10
+    candidate_cell: float = 0.08
+    unit_scale: float = 1.0
+    scale_confirmed: bool = False
+    sample_density: float = 400.0
+    max_samples: int = 500_000
+    max_grid_cells: int = 2_000_000
+    section_count: int = 3
+    profile_heading: float | None = None
+    seed: int = 0
+
+    def validate(self):
+        for key in ('cell', 'candidate_cell', 'unit_scale', 'sample_density'):
+            if not np.isfinite(getattr(self, key)) or getattr(self, key) <= 0:
+                raise ValueError(f'{key} must be finite and positive')
+        if not 1000 <= self.max_samples <= 2_000_000:
+            raise ValueError('max_samples must be between 1000 and 2000000')
+        if not 1 <= self.max_grid_cells <= 4_000_000:
+            raise ValueError('max_grid_cells must be between 1 and 4000000')
+        if not 0 <= self.section_count <= 12:
+            raise ValueError('section_count must be between 0 and 12')
+        if self.profile_heading is not None and not np.isfinite(self.profile_heading):
+            raise ValueError('profile_heading must be finite')
+
+
+def _json(value):
+    if isinstance(value, np.ndarray):
+        return value.tolist()
+    if isinstance(value, (np.integer, np.floating, np.bool_)):
+        return value.item()
+    raise TypeError(type(value).__name__)
+
+
+def _write_json(path, value):
+    path.write_text(json.dumps(value, default=_json, indent=2, allow_nan=False) + '\n')
+
+
+def _sha(path):
+    digest = hashlib.sha256()
+    with Path(path).open('rb') as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _grid_guard(vertices, cell, limit):
+    shape = np.ceil(np.ptp(vertices[:, :2], axis=0) / cell) + 8
+    if not np.isfinite(shape).all() or np.prod(shape) > limit:
+        raise ValueError('plan raster exceeds cell budget; increase --cell or crop the mesh')
+
+
+def _section_dict(section):
+    data = asdict(section)
+    return data
+
+
+def build_mesh_draft(scan, output, config=DraftConfig()):
+    """Build local SVG, feature/section JSON and an auditable run manifest.
+
+    Keeps actual source geometry private. No network calls or external services.
+    Coordinates are translated into a local Z-up frame; the transform is reported.
+    """
+    config.validate()
+    started = time.perf_counter()
+    timings = {}
+    mesh = load_mesh(scan)
+    offset = mesh.vertices.min(0) * config.unit_scale
+    source_stats = dict(mesh.stats)
+    mesh = mesh_from_arrays(mesh.vertices * config.unit_scale - offset, mesh.faces)
+    _grid_guard(mesh.vertices, config.cell, config.max_grid_cells)
+    _grid_guard(mesh.vertices, config.candidate_cell, config.max_grid_cells)
+    timings['load_seconds'] = time.perf_counter() - started
+    at = time.perf_counter()
+    surfaces = classify_surfaces(mesh)
+    timings['classification_seconds'] = time.perf_counter() - at
+    requested = max(10_000, int(np.ceil(mesh.face_areas.sum() * config.sample_density)))
+    count = min(requested, config.max_samples)
+    points, face_ids = sample_mesh_surface(mesh, count, seed=config.seed)
+    at = time.perf_counter()
+    outline_points = voxel_downsample(points, min(0.05, config.cell / 2))
+    outlines = plan_outlines(outline_points, cell=config.cell)
+    timings['outline_seconds'] = time.perf_counter() - at
+    at = time.perf_counter()
+    candidates = detect_mesh_candidates(mesh, surfaces, points, face_ids,
+                                        cell=config.candidate_cell,
+                                        max_grid_cells=config.max_grid_cells)
+    timings['candidates_seconds'] = time.perf_counter() - at
+    at = time.perf_counter()
+    profile = profile_mesh(mesh.vertices, mesh.faces, heading_degrees=config.profile_heading)
+    axis = np.asarray(profile.horizontal_axis)
+    along = mesh.vertices @ axis
+    sections = []
+    for position in np.linspace(np.percentile(along, 10), np.percentile(along, 90), config.section_count):
+        origin = mesh.vertices.mean(0)
+        origin += (position - np.dot(origin, axis)) * axis
+        # Plane normal is horizontal; true mesh intersections are vertical sections.
+        section = slice_mesh(mesh.vertices, mesh.faces, origin, axis)
+        sections.append(section)
+    timings['sections_profile_seconds'] = time.perf_counter() - at
+    warnings = list(candidates.warnings)
+    warnings.append('Surface roles are tested at triangle centroids; sub-triangle overhangs may remain unresolved.')
+    if not config.scale_confirmed:
+        warnings.append('Model units are treated as metres; physical scale has not been independently verified.')
+    warnings.extend(['Axes are local scan axes; geographic north and survey registration are unverified.',
+                     'No measured station ties or independent survey controls were supplied.'])
+    if requested > count:
+        warnings.append(f'Sampling capped at {count} points; requested density was not achieved.')
+    for key in ('vertical', 'steep'):
+        if key in outlines.stats:
+            warnings.append(outlines.stats[key])
+    if 'vertical' in outlines.stats:
+        # Floor candidates from stacked columns should not masquerade as a plan.
+        candidates.stats['suppressed_for_vertical_view'] = len(candidates.features)
+        candidates.features = []
+        for kind in ('breakdown', 'rubble', 'floor-change', 'ceiling-change'):
+            candidates.stats[kind] = 0
+        warnings.append('Plan symbols suppressed for this vertical scan; inspect the profile and sections.')
+    warnings.extend(getattr(profile, 'warnings', []))
+    for i, section in enumerate(sections, 1):
+        warnings.extend(f'Section S{i}: {w}' for w in section.warnings)
+    out = Path(output)
+    out.mkdir(parents=True, exist_ok=True)
+    feature_data = {'schema': 'terra-candidates-1', 'frame': 'local-z-up',
+                    'unit': 'nominal-metre', 'all_features_require_review': True,
+                    'features': [asdict(f) for f in candidates.features]}
+    _write_json(out / 'features.json', feature_data)
+    _write_json(out / 'sections.json', {'sections': [_section_dict(s) for s in sections],
+                                       'profile': _section_dict(profile)})
+    write_draft_svg(out / 'draft.svg', outlines, candidates, sections, profile, warnings)
+    timings['total_seconds'] = time.perf_counter() - started
+    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    # macOS reports bytes; Linux reports KiB. This is process lifetime peak.
+    peak_mb = peak / (1024 ** 2 if platform.system() == 'Darwin' else 1024)
+    try:
+        revision = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=Path(__file__).resolve().parents[2],
+                                  text=True, capture_output=True, check=True).stdout.strip()
+        dirty = bool(subprocess.run(['git', 'status', '--porcelain'], cwd=Path(__file__).resolve().parents[2],
+                                    text=True, capture_output=True, check=True).stdout)
+    except (OSError, subprocess.CalledProcessError):
+        revision, dirty = 'unknown', None
+    manifest = {'schema': 'terra-draft-1', 'source_sha256': _sha(scan),
+                'source_format': Path(scan).suffix.lower(), 'revision': revision, 'working_tree_dirty': dirty,
+                'config': asdict(config), 'source_geometry': source_stats,
+                'transform': {'rotation': 'GLB/glTF Y-up to Z-up; other formats retain axes',
+                              'unit_scale': config.unit_scale, 'translation_after_scale': -offset},
+                'surfaces': surfaces.stats, 'outlines': outlines.stats,
+                'candidates': candidates.stats, 'sample_count': count,
+                'section_count': len(sections), 'closed_section_count': sum(s.area is not None for s in sections),
+                'timings': timings, 'process_peak_rss_mb': peak_mb,
+                'warnings': list(dict.fromkeys(warnings)),
+                'evidence': {'independent_survey_accuracy': 'unvalidated',
+                             'physical_scale_verified': config.scale_confirmed,
+                             'customer_finishing_time': 'unmeasured'},
+                'outputs': {name: _sha(out / name) for name in ('draft.svg', 'features.json', 'sections.json')}}
+    _write_json(out / 'manifest.json', manifest)
+    return manifest
+
+
+SVG = 'http://www.w3.org/2000/svg'
+INK = 'http://www.inkscape.org/namespaces/inkscape'
+ET.register_namespace('', SVG)
+ET.register_namespace('inkscape', INK)
+
+
+def write_draft_svg(path, outlines, candidates, sections, profile, warnings, pixels_per_m=28):
+    """Layered SVG with actual scan-frame coordinates, plan, profile and sections."""
+    bounds = outlines.extent + outlines.walls
+    p = np.vstack(bounds) if bounds else np.array([[0., 0.], [1., 1.]])
+    mn, mx = p.min(0), p.max(0)
+    s = pixels_per_m
+    plan_w, plan_h = np.maximum((mx - mn) * s, [100, 100])
+    profile_points = np.vstack(profile.polylines) if profile.polylines else np.zeros((1, 2))
+    pmn, pmx = profile_points.min(0), profile_points.max(0)
+    pro_w, pro_h = np.maximum((pmx - pmn) * s, [100, 80])
+    widths, heights = [], []
+    for section in sections:
+        q = np.vstack(section.polylines) if section.polylines else np.zeros((1, 2))
+        widths.append(max(220, np.ptp(q[:, 0]) * s + 50))
+        heights.append(max(60, np.ptp(q[:, 1]) * s))
+    width = max(800., plan_w + 80, pro_w + 80, sum(widths) + 40)
+    profile_y = plan_h + 160
+    sections_y = profile_y + pro_h + 110
+    height = sections_y + max(heights, default=0) + 180
+    root = ET.Element(f'{{{SVG}}}svg', {'width': str(round(width)), 'height': str(round(height)),
+                                       'viewBox': f'0 0 {width:.4f} {height:.4f}'})
+    ET.SubElement(root, f'{{{SVG}}}title').text = 'Terra — editable candidate map from scan'
+    ET.SubElement(root, f'{{{SVG}}}desc').text = 'All inferred features require surveyor review. ' + ' '.join(warnings)
+    ET.SubElement(root, f'{{{SVG}}}rect', {'width': '100%', 'height': '100%', 'fill': 'white'})
+
+    def layer(name, transform=None):
+        attrs = {'id': name, f'{{{INK}}}groupmode': 'layer', f'{{{INK}}}label': name,
+                 'fill': 'none', 'stroke': '#111', 'stroke-width': f'{1.3/s:.8f}'}
+        if transform:
+            attrs['transform'] = transform
+        return ET.SubElement(root, f'{{{SVG}}}g', attrs)
+
+    def text(parent, x, y, value, size=12):
+        ET.SubElement(parent, f'{{{SVG}}}text', {'x': f'{x:.4f}', 'y': f'{y:.4f}',
+                       'font-family': 'sans-serif', 'font-size': str(size), 'fill': '#222', 'stroke': 'none'}).text = value
+
+    def line(parent, points, close=False, **attrs):
+        if len(points) < 2:
+            return
+        commands = 'M ' + ' L '.join(f'{x:.6f},{y:.6f}' for x, y in points)
+        if close:
+            commands += ' Z'
+        # Use explicit scaled widths rather than SVG2 non-scaling-stroke, which
+        # some native editors/renderers ignore and turn into metre-wide lines.
+        if 'stroke-width' in attrs:
+            attrs['stroke-width'] = f'{float(attrs["stroke-width"])/s:.8f}'
+        if 'stroke-dasharray' in attrs:
+            attrs['stroke-dasharray'] = ' '.join(f'{float(n)/s:.8f}' for n in attrs['stroke-dasharray'].split())
+        ET.SubElement(parent, f'{{{SVG}}}path', {'d': commands, **attrs})
+
+    tr = f'translate({40 - mn[0]*s:.6f},{80 + mx[1]*s:.6f}) scale({s}, {-s})'
+    extent_layer = layer('observed-extent', tr)
+    for polygon in outlines.extent:
+        line(extent_layer, polygon, True, stroke='#888', **{'stroke-dasharray': '4 4'})
+    walls = layer('walls', tr)
+    for polygon in outlines.walls:
+        line(walls, polygon, True, **{'stroke-width': '2'})
+    layers = {kind: layer(kind, tr) for kind in
+              ('breakdown', 'rubble', 'floor-change', 'ceiling-change', 'slope', 'sediment')}
+    for feature in candidates.features:
+        group = ET.SubElement(layers[feature.kind], f'{{{SVG}}}g',
+                              {'id': feature.id, 'data-review-status': 'candidate'})
+        polygon = feature.kind in ('breakdown', 'rubble')
+        attrs = {}
+        if feature.kind == 'ceiling-change':
+            attrs['stroke-dasharray'] = '4 3'
+        line(group, feature.points, polygon, **attrs)
+        for hole in feature.holes:
+            line(group, hole, True)
+        if feature.directions is not None:
+            last = None
+            for point, direction in zip(feature.points, feature.directions):
+                if last is None or np.linalg.norm(point - last) >= 0.22:
+                    line(group, [point, point + 0.15 * direction])
+                    last = point
+    # Explicitly empty semantic layers are deliberate: no unsupported material
+    # classification or randomized fill is substituted for missing evidence.
+    annotations = layer('annotations')
+    text(annotations, 40, 28, 'TERRA / CANDIDATE DRAFT', 18)
+    text(annotations, 40, 49, 'Nominal metres · local scan axes · scale and survey registration unverified', 11)
+    if 'vertical' in outlines.stats:
+        text(annotations, 40, 69, 'Plan unsuitable for this vertical scan — extent only; use profile below.', 12)
+    text(annotations, 40, profile_y - 20,
+         f'PROFILE / projected silhouette · heading {profile.heading_degrees:.1f}° in scan frame', 13)
+    profile_tr = f'translate({40 - pmn[0]*s:.6f},{profile_y + pmx[1]*s:.6f}) scale({s}, {-s})'
+    profile_layer = layer('profile', profile_tr)
+    for poly, closed in zip(profile.polylines, profile.closed):
+        line(profile_layer, poly, closed)
+    section_layer = layer('sections')
+    marker_layer = layer('section-locations', tr)
+    x = 40.
+    text(annotations, 40, sections_y - 28, 'TRUE MESH CROSS-SECTIONS / gaps stay open', 13)
+    for i, section in enumerate(sections):
+        q = np.vstack(section.polylines) if section.polylines else np.zeros((1, 2))
+        qmn, qmx = q.min(0), q.max(0)
+        g = ET.SubElement(section_layer, f'{{{SVG}}}g', {'id': f'section-{i+1}',
+             'transform': f'translate({x-qmn[0]*s:.6f},{sections_y+qmx[1]*s:.6f}) scale({s},{-s})'})
+        for poly, closed in zip(section.polylines, section.closed):
+            line(g, poly, closed)
+        area = f'{section.area:.2f} nominal m²' if section.area is not None else 'area unavailable (open/uncertain)'
+        text(annotations, x, sections_y + heights[i] + 20, f'S{i+1}: {area}', 10)
+        a = section.origin[:2]
+        v = section.horizontal_axis[:2]
+        line(marker_layer, [a + qmn[0] * v, a + qmx[0] * v], stroke='#387a99', **{'stroke-dasharray': '3 3'})
+        label_pos = np.array([40 + (a[0]-mn[0])*s, 80 + (mx[1]-a[1])*s])
+        text(annotations, *label_pos, f'S{i+1}', 10)
+        x += widths[i]
+    text(annotations, 40, height - 66, 'Candidates are editable suggestions. Raised surfaces are not confirmed rocks; smoothness is not sediment.', 11)
+    text(annotations, 40, height - 46, 'No measured survey stations supplied. See manifest.json for omissions, transform, limits and provenance.', 11)
+    scale_length = 1.0 if plan_w < 200 else 5.0
+    bar = ET.SubElement(annotations, f'{{{SVG}}}path', {'d': f'M 40 {height-26} h {scale_length*s}',
+                                                      'stroke': '#111', 'stroke-width': '3'})
+    text(annotations, 48 + scale_length*s, height - 22, f'{scale_length:g} nominal m', 10)
+    ET.ElementTree(root).write(path, encoding='utf-8', xml_declaration=True)
