@@ -1,9 +1,26 @@
 # Plan for Prof. Schatten — DRAFT, not sent
 
-2026-09-18. Source-checked revision integrated after the c-005 file-ownership agreement. Business hypotheses remain unconfirmed.
+Updated 2026-09-22 after private sample inspection; earlier benchmark evidence below remains historical. Business hypotheses remain unconfirmed.
 
 Soft deadline for this plan: **2026-09-22, America/New_York**, confirmed by Bohdan. Commercial
 terms and direction below are proposals.
+
+## Evidence update — 2026-09-22
+
+Bohdan supplied a reconstructed GLB surface mesh and a finished PDF map locally. The existing
+loader successfully produced 150,000 finite points; this verifies input compatibility only.
+The PDF includes plan/profile, symbols and field interpretation. Visual coverage may differ
+between the files; device/app, physical scale, matched extent and independent map provenance
+still need confirmation. No scan-to-map accuracy or customer-time result is claimed. Details
+and limitations are in the [private-sample business review](../notes/2026-09-22-business-review.md).
+
+The proposed product is an editable drafting base tied to the surveyor's stations, with missing
+or uncertain geometry identified and interpretation left to the surveyor. These are acceptance
+requirements, not capabilities proven by the loader check. Observe the reported ten-hour job,
+then compare total accepted-map effort against the user's workflow and relevant alternatives.
+Proposed initial gate: at least 50% total human-time reduction at agreed quality on three scoped
+trials, followed by two independent paying buyers and a repeat purchase or funded follow-on.
+These are early validation targets; they do not establish a profitable company or market size.
 
 ## Who we would sell to first
 
@@ -18,6 +35,12 @@ Free cave software is established: [Survex](https://survex.com/) processes surve
 [Maptek](https://www.maptek.com/products/pointstudio/underground_tools.html). Our hypothesis is
 that integrating a draft with the surveyor's existing work saves enough processing and correction
 time to justify payment. Interviews will establish actual tools and workflows.
+
+[CaveWhere's 2026.4 notes](https://github.com/Cavewhere/cavewhere/blob/master/release_notes/2026.4.md)
+also describe GLB import and survey-station calibration; the
+[official download page](https://cavewhere.com/downloads/) offers 2026.4.3. This overlaps scan
+integration but does not establish automatic untraced vector-wall extraction. Benchmark existing
+tools before claiming differentiation; consider integration with them as an initial delivery route.
 
 ## Work we propose to remove
 
@@ -62,11 +85,16 @@ market price or sent offer. Its proposed 40% labor-adjusted contribution target 
 founder hours at an assumed $50/hour and $90 direct costs; acquisition and support must fit too.
 Positive contribution alone is not company profit.
 
+The $900 illustration is not a price recommendation for the locally supplied sample. Its scope,
+buyer, accepted deliverables and actual delivery cost have not been established. Test per-job
+payment first; recurring subscriptions depend on measured project frequency and repeat demand.
+
 Ian is the proposed first tester; external participation depends on introductions. Proposed semester
 evidence: an accepted matched-data comparison, two independent organizations paying and accepting
 pilots meeting the contribution target, and one repeat purchase or funded follow-on. If users like
 it but no budget owner buys, revise the offer.
 
-Ian's matched pair and walkthrough are immediate dependencies. Deliver an evidence-backed proposal
-by **2026-09-22** even if data or interviews remain pending; identify the gaps. Semester outcomes
-are targets, not promises for that date.
+Input provenance, matched coverage/controls and Ian's workflow walkthrough are immediate
+dependencies. As of **2026-09-22**, local sample inspection is complete; a measured mapping trial,
+customer interviews and paid pilots remain pending. Semester outcomes are targets, not promises
+for that date. This draft has not been sent to Prof. Schatten.

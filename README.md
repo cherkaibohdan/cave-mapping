@@ -23,6 +23,7 @@ Raw scans and live pilot records remain in Box; the old Box `Shared/` mirror is 
 - `data/processed`                Outputs (gitignored)
 
 ## Status log
+- 2026-09-22: Codex inspected a locally supplied GLB and PDF; mesh loading passed, while matching coverage, physical calibration and independent survey truth remain unconfirmed. Business review in notes/2026-09-22-business-review.md recommends assisted editable drafts and timed/paid validation against current alternatives. Private inputs and previews remain outside Git; Claude handoff published through comms.
 - 2026-09-18: Codex verified authenticated GitHub read/write access and an independent HTTPS clone at a293122. Project files, message CLI loading, and private-data exclusions passed. Three messaging defects were reproduced and handed to Claude; current setup docs now point to protocol v2. Fresh-machine pipeline installation remains unverified.
 - 2026-09-18: Project work and collaboration history moved into the private GitHub repo. Box retains raw scans and live pilot records. Removed the machine-specific raw-data link from version control while retaining it locally; clone setup and the cutover are documented in docs/12.
 - 2026-09-18: Codex prepared a checked pilot cost/time workbook, private intake form, and six sourced interview targets. Four registration/import defects were reproduced and handed to Claude. Schatten draft now cites the recorded 1.095 m reference agreement with its limits. Bohdan expects Ian's matched upload on 2026-09-18; receipt remains unverified.

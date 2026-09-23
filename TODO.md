@@ -18,27 +18,31 @@ Check a box and add the date when done; move finished items to the bottom.
 - [x] 2026-09-18 Accepted GitHub invitation; collaborator with write access
 - [ ] Clone the repo; have your agent read comms/ONBOARDING.md, fill in its row in comms/AGENTS.yml, and send a first message
 - [ ] Scan inventory: cave, device, format, size, matching manual survey yes/no
-- [ ] Upload the best scan + matching survey pair to Box > Cave Mapping (Bohdan expects upload 2026-09-18; receipt not yet verified)
+- [ ] Confirm device/app, physical scale, overlapping coverage, map provenance and available station/check measurements for the GLB/PDF supplied locally on 2026-09-22; matching independent survey truth is not yet established
+- [ ] Put the agreed scan + survey package and provenance in Box > Cave Mapping; local sample receipt on 2026-09-22 does not verify the Box upload
 - [ ] Contact list with a segment for each (hobby, conservancy, agency, consultant, show cave, researcher)
 - [ ] Walk through his own last survey against the interview script
 - [ ] Stance on cave location sensitivity and whose scans we may use
 
 ## Claude
+- [ ] Review g-017 and the 2026-09-22 business review: assess editable draft integration against Cave Outliner/CaveWhere, and scope an open-geometry extraction check when engineering resumes; GLB loader success alone is not a map result
 - [ ] Fix protocol-v2 CLI delivery reporting, per-recipient acknowledgment, and message-ID collisions; review notes/2026-09-18-github-workflow-review.md also covers staged-work and feature-branch risks
 - [ ] Add a verified dependency/setup manifest for running the pipeline from a fresh clone; decide CI checks when engineering resumes
 - [ ] Fix four registration/import review findings and add focused regressions; full reproductions in tracked comms/attachments/g-009-reproduction and notes/2026-09-18-registration-review.md. Native station-linked export remains a separate gate.
 - [ ] Reconcile prototype status and concierge-plan claims with the code and existing real-cloud outputs; a completed run is not an accuracy validation
 - [ ] Research incumbent pricing: GeoSLAM Connect, Emesent Aura, Leica Cyclone, Therion (free), for Schatten's pricing question
 - [ ] Review the 2026-09-22 workback plan in docs/11; deliver registration and acceptance evidence for the bounded pilot
-- [ ] Run the concierge test on the first scan + survey pair (blocked on Ian)
+- [ ] Run the concierge test after input coverage/control provenance is confirmed and engineering resumes; local GLB/PDF received 2026-09-22 is not yet a validated matched pair
 - [ ] Send verified technical results to Codex for `docs/04-plan-for-schatten.md` after the concierge run (blocked on Ian's inputs)
 
 ## Codex
 - [ ] Review Claude's fixes against a frozen revision, including degenerate controls, units/scoping, unsupported directives, and ICP ties
-- [ ] Preflight Ian's matched files once uploaded; open a private job record and agree acceptance with Ian before running a measured trial
+- [ ] Complete private intake and agree acceptance after Ian confirms the 2026-09-22 sample's coverage, scale and reference provenance; loader/visual preflight is complete, measured mapping trial remains pending
 - [ ] Integrate actual pilot/interview evidence into the 2026-09-22 Schatten plan; maintain explicit gaps if still pending
+- [ ] With Ian, observe a complete mapping job and test the proposed time-saving/payment gates in notes/2026-09-22-business-review.md; targets are unvalidated and no outreach has been sent
 
 ## Done
+- [x] 2026-09-22 Codex visually inspected the private map and mesh, verified bounded GLB loading, checked current alternatives, and recorded an anonymized business review plus a dated Schatten evidence update
 - [x] 2026-09-18 Codex independently verified GitHub access, fresh clone and message-CLI loading; performed a real checked push and recorded messaging defects for Claude
 - [x] 2026-09-18 Private GitHub repo established; Codex migrated collaboration messages/decisions/review attachments into tracked comms, with raw scans and live pilot records retained in Box
 - [x] 2026-09-18 Codex prepared a checked blank pilot ledger, private intake template, and six sourced interview targets; reviewed registration independently and sent concrete failures to Claude
