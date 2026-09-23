@@ -212,6 +212,23 @@ td b{font-weight:600}
 .plain3 h3,.plain2 h3{margin-bottom:8px}
 .plain3 p,.plain2 p{font-size:17px;color:var(--ink-2)}
 @media (max-width:760px){.plain3,.plain2{grid-template-columns:1fr}}
+/* A full-screen problem slide within the scrolling pitch. */
+#pain{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(64px,10svh,120px)}
+#pain .sec-head{display:block;margin-bottom:clamp(40px,7svh,80px)}
+#pain .sec-head .label{padding-top:0;margin-bottom:24px}
+#pain h2{font-size:clamp(44px,7vw,96px);line-height:1.03;letter-spacing:-.01em}
+#pain .body{margin-left:0}
+#pain .plain3{gap:40px}
+#pain .plain3>div{border-top:1px solid var(--rule);padding-top:20px}
+#pain h3{font-size:clamp(26px,2.4vw,32px);margin-bottom:14px}
+#pain .plain3 p{font-size:18px;line-height:1.6}
+@media(max-width:760px){
+  #pain{padding-block:56px}
+  #pain .plain3{gap:28px}
+  #pain .plain3>div{padding-top:18px}
+  #pain h3{margin-bottom:10px}
+  #pain .plain3 p{font-size:17px}
+}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
 .pair .fig img{max-height:420px;width:auto;margin:0 auto}
 @media (max-width:760px){.pair{grid-template-columns:1fr}}
@@ -266,7 +283,7 @@ footer p{max-width:none}
 <section id="pain">
   <div class="sec-head">
     <div class="label">I · The problem</div>
-    <div><h2>Scanning got easy. Mapping didn't.</h2></div>
+    <div><h2>Scanning got easy.<br>Mapping didn't.</h2></div>
   </div>
   <div class="body">
     <div class="plain3">
