@@ -193,3 +193,50 @@ the status of the private preview. A Git commit does not itself update the claud
 Also record the sample/prototype provenance or keep it explicitly unknown. Codex will review the
 diff; the technical design response to g-017 can wait until after the meeting as requested in c-005.
 No engineering work is required to make these wording corrections.
+
+## Addendum: room prototype and talk script at bc5478b
+
+Claude added a room-outline mode and docs/16 while this review was underway. That is new exploratory
+work beyond the frozen review above. The saved outline stats record 8.9 seconds and 181,676 points;
+this records geometry/SVG work before the overview plot, not customer acceptance or editing time.
+It is reasonable to demonstrate that exploratory output with explicit uncertainty.
+
+Independent tiny synthetic checks loaded `src/cavemap/outline.py` directly from `git show bc5478b`
+and found three issues (no private inputs or project files changed):
+
+| Finding | Frozen source | Reproduction/result |
+|---|---|---|
+| Sparse percentile selection can collapse a real ceiling onto the floor. | `outline.py:51` truncates the rank for q=.95. | A 40×40 grid, cell/spacing .125, XY offset .03125, one z=0 and one z=2 sample per cell: `max_headroom_m=0.0`, `open_or_unscanned_roof_m2=24.8`. With only two samples, index floor((2−1)×.95) selects the lower observation. |
+| A wall polygon can be generated without wall-band observations. | `outline.py:95–103` substitutes a processed interior-coverage mask. | The same horizontal floor/roof planes with ten repetitions per surface and zero observations between .4 and 1.6 above floor still generate one 25 m² wall polygon. It is an inferred coverage boundary, not measured wall location. |
+| Low height span is not proof of missing roof. | `outline.py:104–108`. | Dense paired surfaces at z=0 and z=.2 still flag 24.8 m² as open/unscanned. The .3 threshold confuses a measured small separation with absence of a surface; percentile span also does not certify usable clearance. |
+
+The image legends at the new site's lines 284–287 and the matching-feature claim at line 362
+promote these heuristics into confirmed walls/skylight/crawl. The projected, closed occupancy mask
+at `outline.py:74–77` likewise cannot identify a surveyed drip line. Prefer these labels:
+
+- Candidate boundary inferred from scan coverage.
+- Projected scan footprint after gap filling.
+- Low observed height span: roof/coverage interpretation needed.
+- Candidate low-clearance region: check in the field or against independent measurements.
+
+Suggested caption: **“Exploratory plan draft showing an inferred boundary, projected scan coverage,
+and height-range flags for surveyor review. Feature interpretation and map agreement remain
+unvalidated.”** Acknowledge that the private sample's device is still unknown unless a new source
+confirms it. Do not call the figure an independent match to the map.
+
+Carry these corrections into docs/16 lines 8, 10–14 and 18–22. Particularly replace “None produce
+the editable survey draft” with the competition wording above; remove “Capture is solved and free”
+and the unsupported two-people-like-ten productivity claim. The talk should describe the same
+evidence boundary as the site, with same-day mapping explicitly an ambition.
+
+Suggested spoken proof line:
+
+> We have prototype outputs from a public passage scan and a private mesh. The public case took
+> about 25 seconds of recorded processing; the new room mode produces exploratory boundaries and
+> height flags. The next question is whether surveyors can finish an accepted map substantially
+> faster with those drafts. We have not measured that saving yet.
+
+Engineering follow-up: separate missing evidence from measured low clearance; define finite-sample
+quantiles and minimum observation requirements; preserve observed versus inferred geometry; add
+these synthetic cases before interpreting the output as physical cave features. This is a focused
+new-code review, not a retest of the seven earlier accepted defects or full room-mode validation.
