@@ -179,6 +179,15 @@ td b{font-weight:600}
 .qa summary::after{content:"+";font:500 18px/1 var(--mono);color:var(--tape)}
 .qa details[open] summary::after{content:"−"}
 .qa details p{padding-bottom:18px;color:var(--ink-2);font-size:15px}
+
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:28px;align-items:center}
+.duo .fig img{max-height:420px;width:auto;margin:0 auto}
+.duo-text h3{margin-bottom:10px}
+.duo-text p{font-size:15px;color:var(--ink-2)}
+.key{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px;font-size:14px;color:var(--ink-2)}
+.key i{display:inline-block;width:22px;height:10px;margin-right:10px;vertical-align:0;border-radius:1px}
+.key i.dash{height:0;border-top:2px dashed #7A8288;vertical-align:3px}
+@media (max-width:760px){.duo{grid-template-columns:1fr}}
 footer{padding-block:36px 48px;font:400 12px/1.6 var(--mono);color:var(--ink-3);border-top:1px solid var(--rule);margin-top:64px}
 footer p{max-width:none}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
@@ -256,18 +265,34 @@ footer p{max-width:none}
     <div class="label">3 · Proof</div>
     <div>
       <h2>It already runs on real caves.</h2>
-      <p>Unedited output on a public 300 m lava-tube scan, drafted in about 25 seconds on a laptop.</p>
+      <p>Two real scans, two shapes cavers deal with: a long passage and a room. Both drafted automatically on a laptop, output unedited.</p>
     </div>
   </div>
   <div class="body">
     <figure>
       <div class="fig"><img src="lava-tube-plan.png" alt="Plan view of a 300 metre lava tube: teal scan points, black drafted walls, pink centerline with numbered stations, 50 metre scale bar" width="1611" height="560"></div>
-      <figcaption>Raufarhólshellir lava tube, Iceland (public data, Patel et al., CC BY 4.0). Teal: scan. Black: drafted walls. Pink: centerline and stations.</figcaption>
+      <figcaption><b>Passage mode.</b> 300 m lava tube, Iceland, from a research scanner (public data, Patel et al., CC BY 4.0). Walls, centerline and survey stations in about 25 seconds.</figcaption>
     </figure>
+    <div class="duo">
+      <figure>
+        <div class="fig"><img src="room-outline.png" alt="Plan view of a cave entrance room from a phone scan: black wall outline wrapping around an open skylight shaded amber, dashed maximum extent, crawl zone shaded pink, 5 metre scale bar" width="1031" height="1168"></div>
+      </figure>
+      <div class="duo-text">
+        <h3>Room mode, from a caver's phone</h3>
+        <p>A working caver's phone scan of a cave entrance room, turned into a plan in about 10 seconds with no manual input.</p>
+        <ul class="key">
+          <li><i style="background:#16191C"></i>Walls at waist height above the floor</li>
+          <li><i class="dash"></i>Maximum extent (drip line)</li>
+          <li><i style="background:#E0A800;opacity:.5"></i>No roof: the skylight open to the surface</li>
+          <li><i style="background:#D6336C;opacity:.5"></i>Crawl, under 1 m of headroom</li>
+        </ul>
+        <p class="muted" style="font-size:13px">Cave identity withheld: cavers keep locations private.</p>
+      </div>
+    </div>
     <div class="metrics">
-      <div><b>~25 s</b><span>2.4 million points to a finished draft</span></div>
-      <div><b>1.1 m</b><span>mean agreement with the dataset authors' centerline</span></div>
-      <div><b>1st</b><span>real caver's scan and hand-drawn map now in testing</span></div>
+      <div><b>~10–25 s</b><span>from scan to draft, on a laptop</span></div>
+      <div><b>1.1 m</b><span>mean agreement with the lava-tube authors' centerline</span></div>
+      <div><b>2</b><span>modes: passages and rooms, from research scanners and phones</span></div>
     </div>
   </div>
 </section>
@@ -334,7 +359,7 @@ footer p{max-width:none}
     <details><summary>How big is the market?</summary>
       <p>Caves alone are small: our bottom-up scenario is about $1 to 2 million a year in the US, on assumed prices. Caves are the proving ground. The same engine serves mining licensing, karst engineering, and legacy mine workings, where budgets are far larger; US federal abandoned-mine hazard grants alone run about $725 million a year through 2036. We haven't measured our share of those yet.</p></details>
     <details><summary>How accurate is it, really?</summary>
-      <p>On the public lava tube, our centerline is within 1.1 m on average of the dataset authors' line, which is itself algorithm-made. So it's a consistency check. Registration to survey stations recovers rotation to 0.01 degrees in tests. The real test, our draft against a surveyor's own hand-drawn map, is running now on the first real cave pair.</p></details>
+      <p>On the public lava tube, our centerline is within 1.1 m on average of the dataset authors' line, which is itself algorithm-made. So it's a consistency check. Registration to survey stations recovers rotation to 0.01 degrees in tests. Room mode on a caver's phone scan found the room walls, the skylight, and the crawl leading out, all matching the features on that cave's hand-drawn map. The next test is a measured comparison against a cave with independent survey stations.</p></details>
     <details><summary>How will you make money?</summary>
       <p>Paid pilots first, about $900 for up to 100 m of passage, with every hour logged. Then per-project pricing for firms and agencies (we'll test $1k to $5k) and a subscription for frequent users. For reference, pro scan software such as Cyclone 3DR lists at $4,500 a year per seat; caving software sells for $0 to $50.</p></details>
     <details><summary>Who's on the team?</summary>
