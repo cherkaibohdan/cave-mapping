@@ -8,8 +8,10 @@ positions; cavern's closed coordinates can be loaded via CSV export when availab
 
 Parser contract for .svx: commands that change station identity or geometry and are not implemented
 here (*equate, *declination, *include, *calibrate, *cs, ...) raise NotImplementedError naming the
-command and line, rather than being silently skipped. Station names are case-sensitive, matching
-Survex's default `*case preserve`; names are qualified with their *begin prefixes (e.g. `sub.1`).
+command and line, rather than being silently skipped. Station names are lowercased, matching Survex's
+default `*case tolower` (https://survex.com/docs/manual/datafile.htm#case); names are qualified with their
+*begin prefixes (e.g. `sub.1`). Stations that cannot be connected to the first fixed/initial station raise
+ValueError unless allow_disconnected=True.
 """
 from __future__ import annotations
 
@@ -93,13 +95,13 @@ def _angle(value, factor_unit):
     return value * factor * ANGLE_UNITS[unit]
 
 
-def read_svx(path: str | Path) -> tuple[dict[str, np.ndarray], list[tuple[str, str, float]]]:
+def read_svx(path: str | Path, allow_disconnected: bool = False) -> tuple[dict[str, np.ndarray], list[tuple[str, str, float]]]:
     """Return (station -> xyz, legs as (from, to, tape in metres)).
 
     Handles *data normal with column reordering (and passage/nosurvey, which are skipped), *units per
     quantity (tape/length, compass/bearing, clino/gradient; metres/feet/yards, degrees/grads/minutes,
     clino percent, optional factor), *fix, *begin/*end prefixes with settings saved and restored, and
-    comments. Station names are case-sensitive (Survex default). Unsupported geometry- or
+    comments. Station names are lowercased (Survex default *case tolower). Unsupported geometry- or
     identity-bearing commands raise NotImplementedError naming the command and line.
     """
     legs = []
@@ -186,11 +188,16 @@ def read_svx(path: str | Path) -> tuple[dict[str, np.ndarray], list[tuple[str, s
             elif to in coords and frm not in coords:
                 coords[frm] = coords[to] - d
                 changed = True
+    unresolved = sorted({n for a, b, *_ in legs for n in (a, b)} - set(coords))
+    if unresolved and not allow_disconnected:
+        raise ValueError(f"{len(unresolved)} station(s) not connected to the survey's first/fixed station: "
+                         f"{', '.join(unresolved[:10])}{' ...' if len(unresolved) > 10 else ''}")
     return coords, [(a, b, t) for a, b, t, _, _ in legs]
 
 
 def _full(prefix, name):
-    return ".".join([p for p in prefix if p] + [name]) if prefix else name
+    full = ".".join([p for p in prefix if p] + [name]) if prefix else name
+    return full.lower()
 
 
 def _vec(tape, compass_deg, clino_deg):

@@ -52,7 +52,7 @@ def _per_cell(ij, vals, shape, q):
     out = np.full(shape[0] * shape[1], np.nan)
     starts = np.r_[0, np.flatnonzero(np.diff(flat)) + 1]
     ends = np.r_[starts[1:], len(flat)]
-    k = (starts + (ends - starts - 1) * q).astype(int)
+    k = (starts + np.round((ends - starts - 1) * q)).astype(int)
     out[flat[starts]] = vals[k]
     return out.reshape(shape)
 
