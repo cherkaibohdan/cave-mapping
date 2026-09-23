@@ -62,6 +62,16 @@ comparison can show. Cross-section area is currently unreliable on sparse clouds
 | Synthetic 150 m after registration | 0.50 m | -0.2% |
 | Lava tube 300 m, 10-20 m wide, vs authors' line | 1.10 m | +11.7% (partly coverage beyond their trim) |
 
+### 2026-09-23: seven real phone scans from Ian (five caves)
+Ian pushed branch ian-initial-work with GLB scans and hand-drawn maps for five caves (LFS). Extracted privately
+to data/private/ian/scans (gitignored). Room outline mode runs on all seven in ~10 s each.
+- Clean walls: Mulberry Mine main and extension passages, Opa's Cavern, Llewellyn entrance room.
+- Fails: crawls (Llewellyn back passage; headroom below the 0.4-1.6 m wall band) and vertical pits
+  (Puffball, Goon Cave bottom; need profile view, not plan).
+- A headroom-relative wall band was tried and reverted: wall area swung 0.3-93 m2 across scans because the
+  interior-carving step (walkable minus dilated wall cells, largest components) is unstable. Fix the interior
+  definition first, then crawls. Contact sheet: data/processed/ian_contact_sheet.png (private).
+
 ### Known issues, in priority order
 1. ~~Skeleton stops short of passage ends~~ Fixed 2026-09-18 with tangent-walk endpoint extension.
 2. **Cross-section area unreliable on sparse clouds.** Replace grid fill with an alpha-shape polygon.

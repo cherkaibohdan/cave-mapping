@@ -44,9 +44,11 @@ Beachhead users (free or cheap; supply data, validation, and word of mouth): US 
 projects reached through Ian's network.
 
 Paying candidates, in order of evidence:
-1. Brazil mining environmental licensing. Cave surveys feed licensing in iron-ore districts; firms already sell
-   laser and SLAM cave topography; ICS 2025 papers compare laser and conventional surveys there. Paid,
-   regulated, recurring. Needs verification of rule, volume, and rates. Strongest new lead.
+1. Brazil mining environmental licensing (verified in research/09). Every cave within 250 m of a licensed project
+   must be mapped (MG: georeferenced, BCRA 4C/5D). ~28,400 registered caves, ~11,400 in mining titles, ~1,300-2,700
+   new per year; Vale has 25 in-house speleologists and 1,758 mapped caves in Carajás (median 17.5 m). SLAM capture
+   is common; drafting is still manual in AutoCAD/ZWCAD. Small, concentrated niche: a design-partner market.
+   First targets: Ativo Ambiental, Brandt Meio Ambiente, Vale speleology with FCCM. Sell software, not signed maps.
 2. US federal and state cave managers (NPS, USFS, BLM, state programs). They commission and hold scans of
    flagship caves; maps from them lag. Slow procurement.
 3. Karst geotechnical and engineering firms (sinkholes and voids under roads, buildings, dams). Bill $5k-20k+
