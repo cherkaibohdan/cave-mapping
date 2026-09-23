@@ -97,6 +97,6 @@ budgets are far larger; our addressable share is unmeasured until named buyers a
 | A cave-software project adds scan import | Move fast; integrate rather than compete where possible |
 | Location secrecy blocks data sharing | Local-first processing; no coordinates leave the user's machine |
 
-## The ask (to set before investor meetings)
-Raise amount, use of funds, and structure are founder decisions not yet made. Suggested use-of-funds categories:
-real-data validation and pilots, one engineer-month of product work, field and travel for Brazil and US pilots.
+## Funding stance (2026-09-22, Bohdan)
+Not raising. Investor conversations are to share the idea and build interest, not to ask for money.
+Investor materials use no personal names for now.
