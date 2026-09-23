@@ -43,6 +43,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] With Ian, observe a complete mapping job and test the proposed time-saving/payment gates in notes/2026-09-22-business-review.md; targets are unvalidated and no outreach has been sent
 
 ## Done
+- [x] 2026-09-23 Codex extended the full-screen treatment to every pitch section, retaining normal scroll view and all existing content; solution examples reflow responsively, with no presentation controls
 - [x] 2026-09-23 Codex made the pitch problem section a full-screen page with a larger two-line headline, full-width columns and a stacked phone layout; existing copy and imagery retained, browser checked
 - [x] 2026-09-23 Codex replaced the synthetic hero illustration with a large rotatable real 3D scan beside a same-passage human-drafted reference map and expanded the trust-to-larger-buyers strategy, retaining Claude's v9 design per Bohdan's final instruction; Terra is the working name
 - [x] 2026-09-22 Codex updated the discovery interview guide and G3/G5 acceptance protocol; independently replayed 37 passing regressions at 628381b and reported remaining case/scoping issues to Claude
