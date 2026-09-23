@@ -3,15 +3,16 @@
 Site: https://claude.ai/artifact/E3bH8vjTywB4DmQbD6NqCi (private; share from the page's Share menu first).
 No funding ask. No personal names. Present from the site top to bottom.
 
-| Clock | On screen | Say (about) |
-|-------|-----------|-------------|
-| 0:00 | Opening, sketch | "A phone can scan a cave in an afternoon. Making the map still takes days of hand tracing." Click **Scan**, then **Draft**. "We do that step." |
-| 0:45 | 1 · Problem | Maps are how cavers navigate, rescuers plan, land managers protect, engineers find voids. Few people can draft. Read the quote. |
-| 1:45 | 2 · Product | Four steps. Stress trust: "their stations, their software, a draft they finish, not a black box." |
-| 2:45 | 3 · Proof | Lava tube: research scanner, 300 m, 25 seconds. Then the room: "a caver's phone. It found the walls, the skylight open to the sky, and the crawl leading out. Ten seconds, no hands." |
-| 4:00 | 4 · Who pays | "Cavers are volunteers; they're our channel. The money is organizations that need maps for a job." Brazil licensing first, then engineers, land managers. |
-| 4:50 | 5 · Next 90 days | Accuracy on a surveyed cave, time saved measured both ways, paid pilots. |
-| 5:30 | 6 · Where this goes | "Every scanned space, mapped the same day." Stop talking. |
+Structure set by Bohdan (2026-09-23): I pain point and proof of it, II solution, III market, IV challenges, V next steps.
+
+| Clock | Part | Say (about) |
+|-------|------|-------------|
+| 0:00 | Opening sketch | "A phone can scan a cave in an afternoon. The map still takes days." Click Scan, then Draft. |
+| 0:30 | I · Pain point | Why maps matter (navigate, rescue, protect, find voids). Proof it's real: 13 independent sources describe the gap; about an hour of drafting per hour underground; the fix has been an open request since 2022. Read one quote. |
+| 1:45 | II · Solution | Four steps; the word is trust (their stations, their software, a draft they finish). Show the lava tube (25 s), then the phone-scan room: walls, skylight, crawl found in 10 s with no hands. |
+| 3:30 | III · Market | Cavers are volunteers and our channel; organizations pay: Brazil mining licensing, engineering firms, land managers. Caves alone are small (our scenario $1-2M US); the engine extends to mines and voids. |
+| 4:30 | IV · Challenges | Accuracy not yet measured; volunteers don't pay; Cavewhere moving; location secrecy; service margins. One-line answer to each. |
+| 5:15 | V · Next steps | 90 days: accuracy on a surveyed cave, time saved measured both ways, 3 paid pilot offers. Close: "Every scanned space, mapped the same day." |
 
 ## Likely questions (answers are in the site's Backup section)
 - **Who's paid you?** Nobody yet. Paid pilots are the next 90 days; we'd rather show you evidence than projections.
