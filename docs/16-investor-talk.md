@@ -9,7 +9,7 @@ Structure set by Bohdan (2026-09-23): I pain point and proof of it, II solution,
 |-------|------|-------------|
 | 0:00 | Opening sketch | "A phone can scan a cave in an afternoon. The map still takes days." Click Scan, then Draft. |
 | 0:30 | I · Pain point | Why maps matter (navigate, rescue, protect, find voids). Proof it's real: 13 independent sources describe the gap; about an hour of drafting per hour underground; the fix has been an open request since 2022. Read one quote. |
-| 1:45 | II · Solution | Four steps; the word is trust (their stations, their software, a draft they finish). Show the lava tube (25 s), then the phone-scan room: walls, skylight, crawl found in 10 s with no hands. |
+| 1:45 | II · Solution | Four steps; the word is trust (their stations, their software, a draft they finish). Show our pink outline over the hand-drawn map first ("the computer's draft over the surveyor's drawing, at the map's own scale"), then the lava tube (25 s), then the phone-scan room: walls, skylight, crawl found in 10 s with no hands. |
 | 3:30 | III · Market | Cavers are volunteers and our channel; organizations pay: Brazil mining licensing, engineering firms, land managers. Caves alone are small (our scenario $1-2M US); the engine extends to mines and voids. |
 | 4:30 | IV · Challenges | Accuracy not yet measured; volunteers don't pay; Cavewhere moving; location secrecy; service margins. One-line answer to each. |
 | 5:15 | V · Next steps | 90 days: accuracy on a surveyed cave, time saved measured both ways, 3 paid pilot offers. Close: "Every scanned space, mapped the same day." |
