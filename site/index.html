@@ -201,6 +201,16 @@ td b{font-weight:600}
 .risks b{color:var(--ink);font-weight:600}
 @media (max-width:760px){.risks{grid-template-columns:1fr}}
 .ask p{margin:0}
+
+.plain3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.plain2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
+.plain3 h3,.plain2 h3{margin-bottom:8px}
+.plain3 p,.plain2 p{font-size:17px;color:var(--ink-2)}
+@media (max-width:760px){.plain3,.plain2{grid-template-columns:1fr}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+.pair .fig img{max-height:420px;width:auto;margin:0 auto}
+@media (max-width:760px){.pair{grid-template-columns:1fr}}
+.facts-list{margin:28px 0 0;padding-left:20px;display:grid;gap:8px;font-size:17px}
 footer{padding-block:36px 48px;font:400 12px/1.6 var(--mono);color:var(--ink-3);border-top:1px solid var(--rule);margin-top:64px}
 footer p{max-width:none}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
@@ -213,7 +223,7 @@ footer p{max-width:none}
     Cave Mapping
   </div>
   <nav aria-label="Sections">
-    <a href="#pain">Pain</a><a href="#solution">Solution</a><a href="#market">Market</a><a href="#challenges">Challenges</a><a href="#next">Next</a><a href="#qa">Q&amp;A</a>
+    <a href="#pain">Problem</a><a href="#solution">Solution</a><a href="#market">Market</a><a href="#challenges">Challenges</a><a href="#next">Next</a>
   </nav>
   <span class="stamp">Investor preview · Sept 2026</span>
 </header>
@@ -222,13 +232,8 @@ footer p{max-width:none}
   <div>
     <div class="label">Scan-to-survey software for caves and underground voids</div>
     <h1 style="margin-top:14px">Scans in.<br><em>Survey maps</em> out.</h1>
-    <p class="lede">We turn a cave scan into an editable survey map automatically, in the formats surveyors already use.</p>
-    <div class="facts">
-      <div class="fact"><b>&lt;30 s</b><span>scan to draft map on a laptop</span></div>
-      <div class="fact"><b>1.1 m</b><span>mean agreement on a public 300 m cave scan</span></div>
-      
+    <p class="lede">Cavers can scan a cave with a phone. We're building the software that turns that scan into a draft map a surveyor can finish.</p>
     </div>
-  </div>
   <div class="sheet">
     <div class="sheet-head">
       <div class="legend"><span><i style="background:var(--scan)"></i>scan points</span><span><i style="background:var(--tape)"></i>stations</span><span><i style="background:var(--ink)"></i>drafted walls</span></div>
@@ -244,21 +249,14 @@ footer p{max-width:none}
 
 <section id="pain">
   <div class="sec-head">
-    <div class="label">I · The pain point</div>
-    <div>
-      <h2>Capture got fast. Mapping didn't.</h2>
-      <p>Maps are how cavers navigate, how rescuers plan, how land managers protect caves, and how engineers find voids under roads. A phone can scan a cave in an afternoon. Turning that scan into a map is still days of hand tracing, and few people can do it.</p>
-    </div>
+    <div class="label">I · The problem</div>
+    <div><h2>Scanning got easy. Mapping didn't.</h2></div>
   </div>
   <div class="body">
-    <div class="proofs">
-      <div><b>13</b><span>independent forum threads, papers and articles since 2019 describe the same gap: no workable path from scan to map</span></div>
-      <div><b>≈1 : 1</b><span>hours drafting for every hour underground, by cartographers' own accounts</span></div>
-      <div><b>2022</b><span>year cave-mapping software's scan request was opened. Still unsolved.</span></div>
-    </div>
-    <div class="cols2" style="margin-top:36px">
-      <blockquote><p>“Is there currently a sensible workflow for deriving a 2D paper survey from a 3D model? I've not seen it ever actually done!”</p><cite>UK caver, ukcaving.com forum, 2024</cite></blockquote>
-      <blockquote><p>“The hardware is ready but the software is pretty garbage for most people to wanna deal with.”</p><cite>US caver, r/caving, 2025</cite></blockquote>
+    <div class="plain3">
+      <div><h3>Scans are fast</h3><p>Cavers now capture caves in 3D with phones and handheld scanners.</p></div>
+      <div><h3>Maps are still drawn by hand</h3><p>A skilled cartographer traces every wall, rock and slope. It takes days, and few people can do it.</p></div>
+      <div><h3>A scan isn't a map</h3><p>Survey software can't use a raw scan, so the 3D data mostly sits unused.</p></div>
     </div>
   </div>
 </section>
@@ -267,82 +265,55 @@ footer p{max-width:none}
   <div class="sec-head">
     <div class="label">II · Our solution</div>
     <div>
-      <h2>A 90% draft the surveyor can finish.</h2>
-      <p>Surveyors only trust maps tied to their own stations, in their own software. So that's what we produce: editable geometry with an accuracy report, not a black box.</p>
+      <h2>A draft map, generated from the scan.</h2>
+      <p>Our prototype reads a phone scan and draws the walls and the standard cave-map symbols automatically. The surveyor reviews and finishes it.</p>
     </div>
   </div>
   <div class="body">
-    <ol class="steps">
-      <li><span class="st">Step 1</span><h3>Load the scan</h3><p>Phone or scanner, any common format.</p></li>
-      <li><span class="st">Step 2</span><h3>Tie to the survey</h3><p>Lock onto existing survey stations and correct drift.</p></li>
-      <li><span class="st">Step 3</span><h3>Draft the map</h3><p>Walls, rooms, centerline, cross-sections.</p></li>
-      <li><span class="st">Step 4</span><h3>Finish and export</h3><p>Open in their survey software; add symbols and names.</p></li>
-    </ol>
-    <h3 style="margin:40px 0 14px">It already runs on real caves</h3>
-    <figure style="margin-bottom:28px">
-      <div class="fig" style="background:#fff"><img src="overlay-map.png" alt="A hand-drawn cave survey map of a winding passage with our automatically generated outline drawn over it in pink, following the same bends" width="951" height="439"></div>
-      <figcaption><b>Our draft over the surveyor's map.</b> Pink: walls generated automatically from a phone scan, unedited. Black: the survey team's hand-drawn map, at its own printed scale; our outline was only rotated and positioned, not stretched. It follows the same passage and bends, with offsets up to about half a metre. The map was drafted from the same scan, so this compares drafting, not survey accuracy. Cave identity withheld.</figcaption>
-    </figure>
     <figure>
-      <div class="fig"><img src="lava-tube-plan.png" alt="Plan view of a 300 metre lava tube: teal scan points, black drafted walls, pink centerline with numbered stations, 50 metre scale bar" width="1611" height="560"></div>
-      <figcaption><b>Passage mode.</b> 300 m lava tube, Iceland, research scanner (public data, Patel et al., CC BY 4.0). Walls, centerline and stations in about 25 seconds.</figcaption>
+      <div class="fig" style="background:#fff"><img src="draft-vs-hand.png" alt="Top: a surveyor's hand-drawn map of a cave passage. Bottom: our automatic draft of the same passage from a phone scan, at the same scale and orientation." width="1506" height="952"></div>
+      <figcaption><b>Top:</b> the survey team's hand-drawn map. <b>Bottom:</b> our automatic draft from their phone scan, same scale and orientation, unedited. Same passage shape; our symbols are still sparser than a cartographer's.</figcaption>
     </figure>
-    <div class="duo">
-      <figure>
-        <div class="fig"><img src="room-outline.png" alt="Plan view of a cave entrance room from a phone scan: black wall outline wrapping around an open skylight shaded amber, dashed maximum extent, crawl zone shaded pink, 5 metre scale bar" width="1031" height="1168"></div>
-      </figure>
-      <div class="duo-text">
-        <h3>Room mode, from a caver's phone</h3>
-        <p>A working caver's phone scan of a cave entrance room, turned into a plan in about 10 seconds with no manual input.</p>
-        <ul class="key">
-          <li><i style="background:#16191C"></i>Walls at waist height above the floor</li>
-          <li><i class="dash"></i>Maximum extent (drip line)</li>
-          <li><i style="background:#E0A800;opacity:.5"></i>No roof: the skylight open to the surface</li>
-          <li><i style="background:#D6336C;opacity:.5"></i>Crawl, under 1 m of headroom</li>
-        </ul>
-        <p class="muted" style="font-size:13px">Cave identity withheld: cavers keep locations private.</p>
-      </div>
+    <div class="pair">
+      <figure><div class="fig" style="background:#fff"><img src="draft-room.png" alt="Automatic draft of a cave room: walls, rocks, sediment stipple, slope arrows and ceiling-change marks" width="903" height="823"></div>
+        <figcaption>A cave room, drafted automatically: walls, rocks, sediment, slopes and ceiling changes.</figcaption></figure>
+      <figure><div class="fig" style="background:#fff"><img src="draft-passage.png" alt="Automatic draft of a cave with a room and passage: walls and scattered rubble" width="831" height="1549"></div>
+        <figcaption>A second cave: walls and rubble. Each draft took seconds on a laptop.</figcaption></figure>
     </div>
+    <ul class="facts-list">
+      <li>Works on real phone scans from five caves.</li>
+      <li>Exports open in Survex, standard cave-survey software.</li>
+      <li>Every symbol is a suggestion the surveyor can keep or delete.</li>
+    </ul>
+    <p class="note">Cave identities withheld; cavers keep locations private.</p>
   </div>
 </section>
 
 <section id="market">
   <div class="sec-head">
     <div class="label">III · The market</div>
-    <div>
-      <h2>Cavers are the channel. Institutions pay.</h2>
-      <p>Cave surveying is mostly volunteer work, so cavers get it cheap and give us data and trust. The money is with organizations that need maps for a job.</p>
-    </div>
+    <div><h2>Who needs cave maps.</h2></div>
   </div>
   <div class="body">
-    <div class="buyers">
-      <div><h3>Mining licensing in Brazil</h3><p>By law, every cave within 250 m of a licensed project must be mapped. About 11,000 registered caves sit in mining areas. Teams already scan them, then redraw every map by hand in CAD.</p></div>
-      <div><h3>Engineering firms</h3><p>Voids and sinkholes under roads, buildings and dams. Investigations bill $5k to $20k+ today.</p></div>
-      <div><h3>Land managers</h3><p>Parks and forests must inventory significant caves. Flagship caves are scanned; the maps lag.</p></div>
+    <div class="plain3">
+      <div><h3>Cavers</h3><p>They make most cave maps, mostly as volunteers. Our first users and testers.</p></div>
+      <div><h3>Mining in Brazil</h3><p>The law requires mapping caves near licensed mines. Teams already scan them, then redraw the maps by hand.</p></div>
+      <div><h3>Engineers and land managers</h3><p>Voids under roads and dams; caves in parks and forests. Candidates we'll test.</p></div>
     </div>
-    <div class="scale" style="margin-top:30px">
-      <div class="bar"><span class="name">US caves alone</span><span class="val">~$1–2M / yr (our scenario)</span></div>
-      <div class="bar"><span class="name">Caves worldwide</span><span class="val">~$6–8M / yr (our scenario)</span></div>
-      <div class="bar"><span class="name">US abandoned-mine hazard grants</span><span class="val">~$725M / yr, 2022–2036</span></div>
-    </div>
-    <p class="note">Caves are the proving ground; the same engine maps mines and engineered voids, where budgets are far larger. Cave figures are bottom-up scenarios on assumed prices; the mine figure is federal spending for context, not our share.</p>
   </div>
 </section>
 
 <section id="challenges">
   <div class="sec-head">
     <div class="label">IV · Challenges</div>
-    <div>
-      <h2>What could stop us, and our answer.</h2>
-    </div>
+    <div><h2>What we still have to prove.</h2></div>
   </div>
   <div class="body">
-    <div class="risks">
-      <div><h3>Accuracy isn't proven yet</h3><p>Output looks right on real scans; measured accuracy against survey stations is untested. <b>Answer:</b> tie every draft to stations and publish residuals.</p></div>
-      <div><h3>Volunteers don't pay</h3><p>Most cave mapping is unpaid. <b>Answer:</b> sell to licensing, engineering and agencies; keep cavers as the channel.</p></div>
-      <div><h3>Existing tools are moving</h3><p>Cavewhere now imports scans with survey ties. <b>Answer:</b> it still needs hand tracing; we generate the draft, and can plug into it.</p></div>
-      <div><h3>Cavers guard locations</h3><p>Sharing scans is sensitive. <b>Answer:</b> processing runs on the user's own machine; nothing has to leave it.</p></div>
-      <div><h3>Services can eat margin</h3><p>Early pilots will need hands-on help. <b>Answer:</b> log every hour and automate the biggest cost first.</p></div>
+    <div class="plain2">
+      <div><h3>Accuracy</h3><p>We haven't yet compared our drafts with an independent survey.</p></div>
+      <div><h3>Time saved</h3><p>We haven't yet timed a surveyor finishing our draft versus drawing from scratch.</p></div>
+      <div><h3>Who pays</h3><p>Cavers are volunteers. Paying customers are organizations we haven't signed.</p></div>
+      <div><h3>Existing tools</h3><p>Some cave software now imports scans for manual tracing. We have to be clearly faster.</p></div>
     </div>
   </div>
 </section>
@@ -350,50 +321,23 @@ footer p{max-width:none}
 <section id="next">
   <div class="sec-head">
     <div class="label">V · Next steps</div>
-    <div>
-      <h2>What we'll prove in the next 90 days.</h2>
-    </div>
+    <div><h2>What we're doing next.</h2></div>
   </div>
   <div class="body">
     <ol class="plan">
-      <li><span><b>Accuracy.</b> Our draft against a cave with independent survey stations, error numbers published.</span><span class="proof">Error report</span></li>
-      <li><span><b>Time saved.</b> One surveyor drafts the same passage with and without us.</span><span class="proof">Hours, both ways</span></li>
-      <li><span><b>Paid pilots.</b> Ten buyer conversations, three written offers, starting with Brazil and engineering firms.</span><span class="proof">Signed or declined</span></li>
+      <li><span><b>Richer drafts.</b> More complete symbols, cross-sections, and side views for vertical pits.</span><span class="proof">In progress</span></li>
+      <li><span><b>Measured tests.</b> Compare with an independent survey; time a surveyor with and without our draft.</span><span class="proof">Next</span></li>
+      <li><span><b>First customers.</b> Conversations with mapping teams in Brazil and the US; small paid pilots.</span><span class="proof">Next</span></li>
     </ol>
     <div class="ask" style="margin-top:40px">
-      <div>
-        <div class="label">Where this goes</div>
-        <h2 style="margin-top:12px">Every scanned space, mapped the same day.</h2>
-      </div>
-      <div><p>Scanners are already in every caver's pocket. The missing piece is software people trust. Caves are where we prove it; the same engine maps any underground space a person can walk into.</p></div>
+      <div><div class="label">Where this goes</div><h2 style="margin-top:12px">Every scanned cave, mapped the same day.</h2></div>
+      <div><p>That's the goal. Today we have a working prototype on real scans, and a clear list of what to prove next.</p></div>
     </div>
-  </div>
-</section>
-
-<section id="qa">
-  <div class="sec-head">
-    <div class="label">For questions</div>
-    <div><h2>Backup.</h2></div>
-  </div>
-  <div class="body qa">
-    <details><summary>Who else does this?</summary>
-      <p>Today most people trace scan screenshots by hand in Illustrator or Therion. Cavewhere, a popular open-source cave app, added scan import with survey ties in its 2026.4 release, so cartographers can now line a scan up with their survey and trace over it. Cave Outliner, an open-source script, draws outlines and sections from a mesh. Mining and tunnel suites extract centerlines for engineered tunnels at enterprise prices. What we haven't found anywhere is the draft itself: walls, centerline, and sections generated automatically as editable survey data. That's the step that takes days, and it's the one we're testing against these tools.</p></details>
-    <details><summary>How big is the market?</summary>
-      <p>Caves alone are small: our bottom-up scenario is about $1 to 2 million a year in the US, on assumed prices. The sharpest paid niche is Brazil: about 28,000 registered caves, 44% in mining areas, and roughly 1,300 to 2,700 new caves registered a year, each needing a map to a set survey grade for licensing. Vale alone has 25 in-house cave specialists. It's a focused design-partner market rather than a huge one. Beyond caves, the same engine serves engineering and legacy mines; US federal abandoned-mine hazard grants alone run about $725 million a year through 2036. We haven't measured our share of those yet.</p></details>
-    <details><summary>How accurate is it, really?</summary>
-      <p>On the public lava tube, our centerline is within 1.1 m on average of the dataset authors' line, which is itself algorithm-made. So it's a consistency check. Registration to survey stations recovers rotation to 0.01 degrees in tests. Room mode on a caver's phone scan found the room walls, the skylight, and the crawl leading out, all matching the features on that cave's hand-drawn map. The next test is a measured comparison against a cave with independent survey stations.</p></details>
-    <details><summary>How will you make money?</summary>
-      <p>Paid pilots first, about $900 for up to 100 m of passage, with every hour logged. Then per-project pricing for firms and agencies (we'll test $1k to $5k) and a subscription for frequent users. For reference, pro scan software such as Cyclone 3DR lists at $4,500 a year per seat; caving software sells for $0 to $50.</p></details>
-    <details><summary>Who's on the team?</summary>
-      <p>A caver and cave surveyor who brings scans, maps, and relationships with surveyors and preserve managers, and an engineer who builds the pipeline. AI agents handle research, code review, and engineering in parallel, which keeps costs low. The prototype went from idea to real cave data within a week.</p></details>
-    <details><summary>What about cave-location secrecy?</summary>
-      <p>Cavers guard locations closely. Processing runs on the user's own machine, so scans and coordinates never have to leave it.</p></details>
   </div>
 </section>
 
 <footer>
-  <p>Cave Mapping, working name. Prototype site, September 2026. Confidential; please don't share without asking.</p>
-  <p>Figures trace to our research files and are labeled as scenarios where they are estimates. Quotes are from public forums, attributed by role. Lava tube data: Patel et al., Zenodo record 22710161, CC BY 4.0.</p>
+  <p>Cave Mapping, working name. Prototype, September 2026. Confidential; please don't share without asking.</p>
 </footer>
 </div>
 
