@@ -62,6 +62,13 @@ comparison can show. Cross-section area is currently unreliable on sparse clouds
 | Synthetic 150 m after registration | 0.50 m | -0.2% |
 | Lava tube 300 m, 10-20 m wide, vs authors' line | 1.10 m | +11.7% (partly coverage beyond their trim) |
 
+### 2026-09-23: native import check (gate G2, first half)
+Survex 1.4.22 cavern (built from source, ~/.local/bin/cavern) processed three of our exported .svx files with
+0 warnings and 0 errors: lava tube (71 stations, 336.18 m, equal to our computed centerline length), synthetic
+branching network (43 stations, shared junctions), and the Llewellyn entrance-room centerline (17 stations).
+Survex lowercases station names by default; harmless for loading. Exported SVGs parse as valid XML with named
+layers. Still to check: opening the SVG in Inkscape/Illustrator by a human, and Therion/Compass/Walls export.
+
 ### 2026-09-23: seven real phone scans from Ian (five caves)
 Ian pushed branch ian-initial-work with GLB scans and hand-drawn maps for five caves (LFS). Extracted privately
 to data/private/ian/scans (gitignored). Room outline mode runs on all seven in ~10 s each.
