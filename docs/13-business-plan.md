@@ -72,6 +72,7 @@ budgets are far larger; our addressable share is unmeasured until named buyers a
 - Partial automation: Cave Outliner (mesh to plan and section outlines), Mandeye/HDMapping recipe, research code.
 - Mining and tunnel suites (Maptek, Leica Cyclone 3DR, Emesent Aura) extract centerlines and sections for
   engineered tunnels; enterprise-priced, CAD output, no cave formats or symbology.
+- Cavewhere 2026.4 added GLB scan import with survey ties and calibration (release_notes/2026.4.md, found by Codex 2026-09-22). No automatic vector wall, centerline, or section extraction found in its notes. It is now the closest workflow to beat and a possible integration partner.
 - Likely fast followers: Cavewhere, Ariane's Line.
 - Our angle: station-linked, editable, survey-format output with a stated accuracy report. A hypothesis to
   prove against the above, not a claim of novelty.
