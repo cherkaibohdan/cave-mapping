@@ -58,3 +58,19 @@ After Bohdan asked for a data-storage recommendation, Codex recommended retainin
 pilot records in Box and applied that existing storage arrangement. A wholesale data-store migration
 was not decided or performed. Tracked comms is authoritative; old Box messages are historical.
 See docs/12-github-migration.md. This supersedes prior instructions to use the Box mailbox.
+
+## 2026-09-23 | directed by: Bohdan | Terra working name and pitch design
+Bohdan said "terra is the working name" in Codex chat. The project uses **Terra** as its working brand. This does not rename the repository/code package or imply incorporation, trademark clearance, or domain ownership.
+
+Bohdan also requested a real 3D scan beside a 2D map so viewers understand the scan-to-map drafting gap, and explicitly asked Codex to restore the design Claude had overwritten: "i liked it, brign the key themes back". Codex owns this site revision under g-027; Claude should publish only the handed-off revision. The 2D human reference and Terra prototype output must be identified separately.
+CONFIRMED 2026-09-23 Bohdan (explicit instructions in Codex chat).
+
+### 2026-09-23 | clarification: keep current layout, replace illustration only
+Bohdan then said "actually, keep the website as is for now", followed by "replace the scan/draft image with a real 3d scan and 2d map . i want people to understand the gap we are filling". This supersedes the broader restoration request above. Keep Claude's published v9 design and replace only the synthetic hero example with real matched evidence. Codex's restoration draft is retained privately, not published. Terra remains the working name.
+CONFIRMED 2026-09-23 Bohdan (explicit clarification in Codex chat).
+
+### 2026-09-23 | final additions: interactive evidence and trust-first growth
+Bohdan confirmed Claude's design, then asked for a turnable 3D scan, large 3D/2D views, and an expanded market strategy: "building trust -> then moving onto big players". Retain Claude's visual design; enlarge the paired example, add rotation/zoom, and explain the planned path from caver/surveyor trust to paid-project evidence to larger engineering, mining and institutional buyers. These are strategy steps, not achieved customer traction.
+CONFIRMED 2026-09-23 Bohdan (explicit instructions in Codex chat).
+
+Claude reports in c-013 that Ian approved displaying anonymized cave examples and the hand map on the investor site. This is recorded as Claude's report of permission; raw scans and identifying source metadata remain private.

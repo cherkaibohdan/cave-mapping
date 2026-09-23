@@ -1,3 +1,8 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cave Mapping</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -214,7 +219,20 @@ td b{font-weight:600}
 footer{padding-block:36px 48px;font:400 12px/1.6 var(--mono);color:var(--ink-3);border-top:1px solid var(--rule);margin-top:64px}
 footer p{max-width:none}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+
+/* Real matched evidence replaces the synthetic scan/draft illustration. */
+.real-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.real-pair figure{margin:0;min-width:0}.real-image{display:block;width:100%;padding:0;border:1px solid var(--rule);border-radius:3px;background:#fff;cursor:zoom-in;overflow:hidden}.real-image img{display:block;width:100%;height:auto;aspect-ratio:15/8;object-fit:contain}.real-pair figcaption{font-size:13px;line-height:1.4;margin-top:10px}.real-pair figcaption b{display:block;font:600 23px/1.1 var(--display);color:var(--ink)}.real-pair figcaption span{display:block;margin-top:5px;color:var(--ink-2)}.drafting-gap{font-size:14px;line-height:1.5;margin-top:18px;padding-top:14px;border-top:1px solid var(--rule);color:var(--ink-2)}.drafting-gap b{color:var(--tape)}
+#evidence-zoom{border:1px solid var(--rule);border-radius:5px;padding:46px 22px 22px;background:var(--panel);color:var(--ink);width:1100px;max-width:94vw;max-height:94vh}#evidence-zoom::backdrop{background:#000b}#evidence-zoom img{display:block;width:100%;max-height:68vh;object-fit:contain;background:#fff}#evidence-zoom p{max-width:none;margin-top:14px;font-size:13px;color:var(--ink-2)}#close-evidence{position:absolute;right:10px;top:6px;min-width:36px;min-height:34px;border:0;background:transparent;color:var(--ink);font-size:27px;cursor:pointer}
+@media(max-width:420px){.real-pair{gap:9px}.real-pair figcaption b{font-size:20px}.real-pair figcaption span{font-size:12px}}
+
+/* Large, interactive scan and map, within the existing pitch design. */
+.hero>div:first-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 48px;align-items:center}.hero>div:first-child>.label{grid-column:1/-1}.hero .lede{margin-top:14px}.scan-map-example{grid-column:1/-1;padding:24px}.real-pair{gap:24px}.real-image img{height:360px;aspect-ratio:auto}.scan-frame{position:relative;height:360px;overflow:hidden;border:1px solid var(--rule);border-radius:3px;background:#f6f5f1}.scan-frame canvas,.scan-fallback{display:block;width:100%;height:100%;object-fit:contain}.scan-frame canvas{position:absolute;inset:0;touch-action:none;cursor:grab;visibility:hidden}.scan-frame.scan-ready canvas{visibility:visible}.scan-frame.scan-ready .scan-fallback{visibility:hidden}.scan-frame.dragging canvas{cursor:grabbing}.scan-toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}.scan-toolbar>span{font:11px/1.5 var(--mono);color:var(--ink-2)}.scan-buttons{display:flex;gap:5px}.scan-buttons button{border:1px solid var(--rule);background:var(--panel-2);color:var(--ink);border-radius:3px;min-width:32px;min-height:30px;cursor:pointer;font:12px var(--mono);padding:5px 8px}.scan-buttons button:disabled{opacity:.4;cursor:default}.real-pair figcaption{margin-top:12px}.market-strategy .label{display:block;color:var(--tape);margin-bottom:12px}.strategy-path{max-width:none;margin-top:28px;padding-top:20px;border-top:1px solid var(--rule);font:14px/1.6 var(--mono);color:var(--ink)}.strategy-path span{margin:0 10px;color:var(--tape)}
+@media(max-width:860px){.hero>div:first-child{grid-template-columns:1fr;gap:0}.hero .lede{max-width:55ch}.scan-map-example{padding:18px}.real-image img,.scan-frame{height:300px}}
+@media(max-width:600px){.real-pair{grid-template-columns:1fr;gap:24px}.real-image img,.scan-frame{height:300px}.scan-map-example{padding:14px}.strategy-path{font-size:12px}}
 </style>
+</head>
+<body>
 
 <div class="wrap">
 <header class="top">
@@ -234,16 +252,14 @@ footer p{max-width:none}
     <h1 style="margin-top:14px">Scans in.<br><em>Survey maps</em> out.</h1>
     <p class="lede">Cavers can scan a cave with a phone. We're building the software that turns that scan into a draft map a surveyor can finish.</p>
     </div>
-  <div class="sheet">
-    <div class="sheet-head">
-      <div class="legend"><span><i style="background:var(--scan)"></i>scan points</span><span><i style="background:var(--tape)"></i>stations</span><span><i style="background:var(--ink)"></i>drafted walls</span></div>
-      <div class="toggle" role="group" aria-label="View">
-        <button id="b-scan" aria-pressed="false" type="button">Scan</button>
-        <button id="b-draft" aria-pressed="true" type="button">Draft</button>
-      </div>
+  <div class="sheet scan-map-example">
+    <div class="sheet-head"><div class="label">Same passage. Two very different jobs.</div></div>
+    <div class="real-pair">
+      <figure><div id="scan-frame" class="scan-frame"><img class="scan-fallback" src="scan-3d.png" width="1440" height="768" alt="Real textured 3D passage scan; interactive view is loading."><canvas id="scan-viewer" data-src="scan-preview.bin" tabindex="0" role="img" aria-label="Interactive real 3D cave scan. Drag to rotate; scroll or pinch to zoom. Keyboard: arrow keys rotate, plus and minus zoom, zero resets."></canvas></div><div class="scan-toolbar"><span id="scan-status" aria-live="polite">Loading real 3D scan…</span><div class="scan-buttons" aria-label="3D scan controls"><button type="button" data-scan-action="in" aria-label="Zoom in" disabled>+</button><button type="button" data-scan-action="out" aria-label="Zoom out" disabled>−</button><button type="button" data-scan-action="reset" aria-label="Reset scan view" disabled>Reset</button></div></div><figcaption><b>3D scan</b><span>Real scan geometry and recorded colors.</span></figcaption></figure>
+      <figure><button type="button" class="real-image" data-image="survey-reference.png" data-caption="Human-drafted reference map of the same passage, cropped to omit identifying information. The team drafted this map from the scan. It illustrates the finished deliverable, not our current automated output or an independent accuracy test." aria-label="Enlarge the human-drafted 2D map"><img src="survey-reference.png" width="1440" height="768" alt="Human-drafted 2D map of the same passage, with interpreted wall lines, rock symbols and passage details."></button><figcaption><b>2D survey map</b><span>Interpreted and drawn by a person.</span></figcaption></figure>
     </div>
-    <canvas id="cave" width="1280" height="800" aria-label="Illustration of a cave passage as scan points and as a drafted plan map"></canvas>
-    <p class="caption">Illustration drawn in your browser from a synthetic passage. Real output is shown under Evidence.</p>
+    <p class="drafting-gap"><b>The gap: manual drafting.</b> We're building the editable draft between scan and finished map.</p>
+    <p class="caption">Same passage: interactive scan preview + human-drafted reference. Click the 2D map to enlarge. Cave identity withheld.</p>
   </div>
 </div>
 
@@ -292,14 +308,16 @@ footer p{max-width:none}
 <section id="market">
   <div class="sec-head">
     <div class="label">III · The market</div>
-    <div><h2>Who needs cave maps.</h2></div>
+    <div><h2>Earn trust. Prove value. Grow.</h2><p>Start with the people who know caves. Build evidence that larger buyers can trust.</p></div>
   </div>
   <div class="body">
-    <div class="plain3">
-      <div><h3>Cavers</h3><p>They make most cave maps, mostly as volunteers. Our first users and testers.</p></div>
-      <div><h3>Mining in Brazil</h3><p>The law requires mapping caves near licensed mines. Teams already scan them, then redraw the maps by hand.</p></div>
-      <div><h3>Engineers and land managers</h3><p>Voids under roads and dams; caves in parks and forests. Candidates we'll test.</p></div>
+    <div class="plain3 market-strategy">
+      <div><span class="label">01 · Build trust</span><h3>Start with cavers.</h3><p>Build alongside surveyors. Keep drafts editable, cave data private, and every suggested feature open to review.</p></div>
+      <div><span class="label">02 · Prove the value</span><h3>Turn trust into evidence.</h3><p>Run scoped paid pilots with specialist mapping teams. Measure time saved, corrections, and whether they return for another project.</p></div>
+      <div><span class="label">03 · Reach bigger buyers</span><h3>Bring proof to big players.</h3><p>Use accepted maps and repeat projects to approach engineering firms, mine operators, and public agencies with larger mapping needs.</p></div>
     </div>
+    <p class="strategy-path">Trusted by surveyors <span aria-hidden="true">→</span> Proven on real jobs <span aria-hidden="true">→</span> Larger contracts</p>
+    <p class="caption">Our planned path; paid demand and larger-buyer partnerships still need validation.</p>
   </div>
 </section>
 
@@ -341,79 +359,22 @@ footer p{max-width:none}
 </footer>
 </div>
 
+<dialog id="evidence-zoom" aria-label="Real scan and map evidence"><button type="button" id="close-evidence" aria-label="Close enlarged evidence">×</button><img id="evidence-image" alt=""><p id="evidence-caption"></p></dialog>
 <script>
-(function(){
-  const cv=document.getElementById('cave'); if(!cv) return;
-  const ctx=cv.getContext('2d'); const W=cv.width, H=cv.height;
-  const css=getComputedStyle(document.documentElement);
-  const col=n=>css.getPropertyValue(n).trim();
-  // deterministic RNG
-  let s=7; const rnd=()=>{s=(s*16807)%2147483647;return (s-1)/2147483646;};
-  const gauss=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
-  // synthetic passage: centerline + width profile, with a side branch
-  const N=240, cl=[], wd=[];
-  for(let i=0;i<N;i++){const t=i/(N-1);
-    const x=90+t*(W-180), y=H*0.5+Math.sin(t*5.2)*H*0.17+Math.sin(t*13)*H*0.035;
-    cl.push([x,y]); wd.push(34+26*Math.sin(t*7+1)+18*Math.sin(t*17)+ (Math.abs(t-0.62)<0.06?40*(1-Math.abs(t-0.62)/0.06):0));}
-  const br=[]; const bi=Math.floor(N*0.62);
-  for(let i=0;i<70;i++){const t=i/69; br.push([cl[bi][0]+t*150+Math.sin(t*6)*12, cl[bi][1]-t*260]);}
-  function norms(P){return P.map((p,i)=>{const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)];const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;return [-dy/L,dx/L];});}
-  const n1=norms(cl), n2=norms(br);
-  const L=[],R=[],BL=[],BR=[];
-  cl.forEach((p,i)=>{L.push([p[0]+n1[i][0]*wd[i],p[1]+n1[i][1]*wd[i]]);R.push([p[0]-n1[i][0]*wd[i],p[1]-n1[i][1]*wd[i]]);});
-  br.forEach((p,i)=>{const w=26+8*Math.sin(i/9);BL.push([p[0]+n2[i][0]*w,p[1]+n2[i][1]*w]);BR.push([p[0]-n2[i][0]*w,p[1]-n2[i][1]*w]);});
-  // scan points sampled along walls with noise, plus floor clutter
-  const pts=[];
-  function wallPts(A,count){for(let k=0;k<count;k++){const i=Math.floor(rnd()*(A.length-1)),f=rnd();const x=A[i][0]+(A[i+1][0]-A[i][0])*f,y=A[i][1]+(A[i+1][1]-A[i][1])*f;pts.push([x+gauss()*5,y+gauss()*5]);}}
-  wallPts(L,2600);wallPts(R,2600);wallPts(BL.slice(6),900);wallPts(BR.slice(6),900);
-  for(let k=0;k<2200;k++){const i=Math.floor(rnd()*N),f=(rnd()*2-1)*0.9;pts.push([cl[i][0]+n1[i][0]*wd[i]*f+gauss()*3,cl[i][1]+n1[i][1]*wd[i]*f+gauss()*3]);}
-  for(let k=0;k<500;k++){const i=Math.floor(rnd()*br.length),f=(rnd()*2-1)*0.8;pts.push([br[i][0]+n2[i][0]*24*f,br[i][1]+n2[i][1]*24*f]);}
-  let mode='draft', a=1, target=1, raf=null;
-  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function line(P,c,w,alpha){ctx.globalAlpha=alpha;ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineJoin='round';ctx.beginPath();P.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();ctx.globalAlpha=1;}
-  function draw(){
-    const ink=col('--ink'),scan=col('--scan'),tape=col('--tape'),rule=col('--rule'),panel=col('--panel'),ink3=col('--ink-3');
-    ctx.fillStyle=panel;ctx.fillRect(0,0,W,H);
-    // survey grid
-    ctx.strokeStyle=rule;ctx.lineWidth=1;ctx.globalAlpha=.6;
-    for(let x=40;x<W;x+=80){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
-    for(let y=40;y<H;y+=80){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
-    ctx.globalAlpha=1;
-    // points fade as draft appears
-    ctx.fillStyle=scan;ctx.globalAlpha=0.18+0.62*(1-a);
-    for(const p of pts){ctx.fillRect(p[0],p[1],2.2,2.2);}
-    ctx.globalAlpha=1;
-    if(a>0.01){
-      line(L,ink,4,a);line(R,ink,4,a);line(BL.slice(4),ink,3.4,a);line(BR.slice(4),ink,3.4,a);
-      const main=cl, stn=[]; for(let i=0;i<N;i+=20) stn.push(main[i]); stn.push(main[N-1]);
-      line(main,tape,2.4,a);line([cl[bi],...br.slice(1)],tape,2,a);
-      ctx.globalAlpha=a;ctx.fillStyle=tape;ctx.font='500 22px "IBM Plex Mono",monospace';
-      stn.forEach((p,k)=>{ctx.beginPath();ctx.arc(p[0],p[1],6,0,Math.PI*2);ctx.fill();ctx.fillText('A'+k,p[0]+9,p[1]-10);});
-      [br[34],br[69]].forEach((p,k)=>{ctx.beginPath();ctx.arc(p[0],p[1],5.5,0,Math.PI*2);ctx.fill();ctx.fillText('B'+(k+1),p[0]+9,p[1]-8);});
-      // cross-section ticks
-      ctx.strokeStyle=ink;ctx.lineWidth=2;
-      [60,150].forEach(i=>{const p=cl[i],n=n1[i],w=wd[i]+22;ctx.setLineDash([8,6]);ctx.beginPath();ctx.moveTo(p[0]+n[0]*w,p[1]+n[1]*w);ctx.lineTo(p[0]-n[0]*w,p[1]-n[1]*w);ctx.stroke();ctx.setLineDash([]);});
-      ctx.globalAlpha=1;
-    }
-    // north arrow + scale bar
-    ctx.fillStyle=ink;ctx.strokeStyle=ink;ctx.lineWidth=3;
-    ctx.beginPath();ctx.moveTo(W-70,120);ctx.lineTo(W-70,52);ctx.stroke();
-    ctx.beginPath();ctx.moveTo(W-70,40);ctx.lineTo(W-82,68);ctx.lineTo(W-58,68);ctx.closePath();ctx.fill();
-    ctx.font='600 26px "Barlow Condensed",sans-serif';ctx.fillText('N',W-78,150);
-    const sx=70,sy=H-50;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(sx+200,sy);ctx.stroke();
-    ctx.lineWidth=2;[0,100,200].forEach(d=>{ctx.beginPath();ctx.moveTo(sx+d,sy-9);ctx.lineTo(sx+d,sy+9);ctx.stroke();});
-    ctx.fillStyle=ink3;ctx.font='400 20px "IBM Plex Mono",monospace';ctx.fillText('0',sx-6,sy-16);ctx.fillText('10 m',sx+178,sy-16);
-  }
-  function step(){a+= (target-a)*0.12; if(Math.abs(target-a)<0.005){a=target;draw();raf=null;return;} draw(); raf=requestAnimationFrame(step);}
-  function set(m){mode=m;target=m==='draft'?1:0;
-    document.getElementById('b-scan').setAttribute('aria-pressed',String(m==='scan'));
-    document.getElementById('b-draft').setAttribute('aria-pressed',String(m==='draft'));
-    if(reduce){a=target;draw();return;} if(!raf) raf=requestAnimationFrame(step);}
-  document.getElementById('b-scan').addEventListener('click',()=>set('scan'));
-  document.getElementById('b-draft').addEventListener('click',()=>set('draft'));
-  draw();
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(draw);
-  const mq=window.matchMedia('(prefers-color-scheme: dark)'); mq.addEventListener&&mq.addEventListener('change',draw);
-  new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+(()=>{
+  const dialog=document.getElementById('evidence-zoom');
+  const image=document.getElementById('evidence-image');
+  const caption=document.getElementById('evidence-caption');
+  let opener;
+  document.querySelectorAll('[data-image]').forEach(button=>button.addEventListener('click',()=>{
+    opener=button;image.src=button.dataset.image;image.alt=button.querySelector('img').alt;
+    caption.textContent=button.dataset.caption;dialog.showModal();
+  }));
+  document.getElementById('close-evidence').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('close',()=>opener?.focus());
 })();
 </script>
+
+<script src="scan-viewer.js" defer></script>
+</body>
+</html>

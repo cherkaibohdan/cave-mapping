@@ -1,4 +1,4 @@
-# Cave Mapping (working name)
+# Terra (working name)
 
 AI-assisted LiDAR scan-to-survey software for caves. Takes a raw point cloud and produces
 passage outlines, centerlines, dimensions, cross-sections, and an editable survey map.
@@ -23,6 +23,7 @@ Raw scans and live pilot records remain in Box; the old Box `Shared/` mirror is 
 - `data/processed`                Outputs (gitignored)
 
 ## Status log
+- 2026-09-23: Bohdan selected Terra as the working name and requested a large, rotatable real 3D scan beside the same-passage human-drafted map, retaining Claude's website design, plus a trust-first market strategy. The hand map is explicitly a reference, and Terra's automatic draft is shown separately. Interview v2 and a timed acceptance protocol are ready; the frozen 628381b review passed 37 regressions but found remaining import issues. Private artifact refresh is coordinated with Claude after the frozen site handoff.
 - 2026-09-22: Codex inspected a locally supplied GLB and PDF; mesh loading passed, while matching coverage, physical calibration and independent survey truth remain unconfirmed. Business review in notes/2026-09-22-business-review.md recommends assisted editable drafts and timed/paid validation against current alternatives. Private inputs and previews remain outside Git; Claude handoff published through comms.
 - 2026-09-18: Codex verified authenticated GitHub read/write access and an independent HTTPS clone at a293122. Project files, message CLI loading, and private-data exclusions passed. Three messaging defects were reproduced and handed to Claude; current setup docs now point to protocol v2. Fresh-machine pipeline installation remains unverified.
 - 2026-09-18: Project work and collaboration history moved into the private GitHub repo. Box retains raw scans and live pilot records. Removed the machine-specific raw-data link from version control while retaining it locally; clone setup and the cutover are documented in docs/12.

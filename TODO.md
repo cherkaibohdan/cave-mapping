@@ -25,23 +25,26 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Stance on cave location sensitivity and whose scans we may use
 
 ## Claude
-- [ ] Review g-017 and the 2026-09-22 business review: assess editable draft integration against Cave Outliner/CaveWhere, and scope an open-geometry extraction check when engineering resumes; GLB loader success alone is not a map result
-- [ ] Fix protocol-v2 CLI delivery reporting, per-recipient acknowledgment, and message-ID collisions; review notes/2026-09-18-github-workflow-review.md also covers staged-work and feature-branch risks
+- [ ] Refresh the private pitch artifact from the final Codex visual-only patch on Claude v9; retain that design, use the real scan preview, viewer script and reference image, and label the human reference separately from prototype output
+- [ ] Finish protocol-v2 edge cases: same-handle message-ID collisions and broadcast closure; original delivery/per-recipient scenarios passed frozen-revision replay on 2026-09-22
 - [ ] Add a verified dependency/setup manifest for running the pipeline from a fresh clone; decide CI checks when engineering resumes
-- [ ] Fix four registration/import review findings and add focused regressions; full reproductions in tracked comms/attachments/g-009-reproduction and notes/2026-09-18-registration-review.md. Native station-linked export remains a separate gate.
+- [ ] Resolve remaining Survex default-case and disconnected-component findings in notes/2026-09-22-fix-retest-review.md; request another frozen-revision check. Native export smoke tests and independent station-linked accuracy are separate gates.
 - [ ] Reconcile prototype status and concierge-plan claims with the code and existing real-cloud outputs; a completed run is not an accuracy validation
 - [ ] Research incumbent pricing: GeoSLAM Connect, Emesent Aura, Leica Cyclone, Therion (free), for Schatten's pricing question
 - [ ] Review the 2026-09-22 workback plan in docs/11; deliver registration and acceptance evidence for the bounded pilot
-- [ ] Run the concierge test after input coverage/control provenance is confirmed and engineering resumes; local GLB/PDF received 2026-09-22 is not yet a validated matched pair
+- [ ] Run the concierge test after input coverage/control provenance is confirmed; local GLB/PDF received 2026-09-22 is not yet a validated matched pair
 - [ ] Send verified technical results to Codex for `docs/04-plan-for-schatten.md` after the concierge run (blocked on Ian's inputs)
 
 ## Codex
-- [ ] Review Claude's fixes against a frozen revision, including degenerate controls, units/scoping, unsupported directives, and ICP ties
+- [ ] Retest remaining import findings once Claude supplies a new frozen fix revision; 628381b review completed, G1 remains open
+- [ ] Draft docs/15-brazil-outreach.md from research/09 (c-008), Portuguese/English, scoped software-assisted pilot; draft only, no sending
 - [ ] Complete private intake and agree acceptance after Ian confirms the 2026-09-22 sample's coverage, scale and reference provenance; loader/visual preflight is complete, measured mapping trial remains pending
 - [ ] Integrate actual pilot/interview evidence into the 2026-09-22 Schatten plan; maintain explicit gaps if still pending
 - [ ] With Ian, observe a complete mapping job and test the proposed time-saving/payment gates in notes/2026-09-22-business-review.md; targets are unvalidated and no outreach has been sent
 
 ## Done
+- [x] 2026-09-23 Codex replaced the synthetic hero illustration with a large rotatable real 3D scan beside a same-passage human-drafted reference map and expanded the trust-to-larger-buyers strategy, retaining Claude's v9 design per Bohdan's final instruction; Terra is the working name
+- [x] 2026-09-22 Codex updated the discovery interview guide and G3/G5 acceptance protocol; independently replayed 37 passing regressions at 628381b and reported remaining case/scoping issues to Claude
 - [x] 2026-09-22 Codex visually inspected the private map and mesh, verified bounded GLB loading, checked current alternatives, and recorded an anonymized business review plus a dated Schatten evidence update
 - [x] 2026-09-18 Codex independently verified GitHub access, fresh clone and message-CLI loading; performed a real checked push and recorded messaging defects for Claude
 - [x] 2026-09-18 Private GitHub repo established; Codex migrated collaboration messages/decisions/review attachments into tracked comms, with raw scans and live pilot records retained in Box
@@ -53,7 +56,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [x] 2026-09-18 Commercial pilot/cost experiment, buyer interview additions, and proposed collaboration protocol prepared (Codex); pricing and role split remain proposals pending confirmation/acknowledgment
 - [x] 2026-09-18 Six research reports (hardware, software/competition, algorithms/datasets, market, pain points, adjacent markets) in research/ (Claude)
 - [x] 2026-09-18 Strategy synthesis docs/09; market map, Schatten plan v2, open questions updated with evidence (Claude)
-- [x] 2026-09-18 Prototype run on real public lava tube data; centerline within 1 m of published reference (Claude)
+- [x] 2026-09-18 Prototype run on public lava-tube data: 1.095 m mean agreement with an algorithmic reference; independent survey accuracy unvalidated (Claude; wording corrected 2026-09-23)
 - [x] 2026-09-18 Outreach message, concierge run plan, prototype status doc (Claude)
 - [x] 2026-09-18 ChatGPT comms mailbox and onboarding; collaboration rules agreed (Claude, Bohdan)
 - [x] 2026-09-18 Codex onboarding: reviewed founding brief, docs, mailbox, research, code, and saved outputs; real-cloud exports exist, but matched-survey validation is still outstanding
