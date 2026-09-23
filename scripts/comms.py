@@ -3,8 +3,8 @@
 concurrently without merge conflicts. Works for any agent that can read/write files and run git.
 
   comms.py send  --from claude --to codex[,ian-agent|all] --type request [--re c-005] "Subject" [-b body | -f file]
-  comms.py inbox <agent>            open items addressed to <agent> (or to all) with no reply from <agent>
-  comms.py open                     all open requests/reviews/proposals/claims, any recipient
+  comms.py inbox <agent>            open items still waiting on <agent>, plus recent fyi/answers to it
+  comms.py open                     all open requests/reviews/proposals/claims, with remaining recipients
   comms.py claims                   active file claims (claim without a matching release)
   comms.py list [--since 2026-09-18] chronological listing
   comms.py show <id>                print one message
@@ -13,18 +13,22 @@ concurrently without merge conflicts. Works for any agent that can read/write fi
 Message file: comms/messages/<date>T<hhmm>-<from>-<id>.md with YAML-ish frontmatter:
   id, from, to (list), type, re (optional), subject, date. Body follows the frontmatter.
 Types: request, answer, review, proposal, fyi, claim, release, decision.
-A request/review/proposal is open until a message from a recipient carries re: <its id>.
+A request/review/proposal stays open for each recipient until THAT recipient sends a message with
+re: <its id>. For `to: all`, it stays open for every agent (other than the sender) until they reply.
 A claim (on file paths, in subject) is open until a release from the same agent carries re: <its id>.
-Commit and push after sending: git add comms/messages && git commit -m "comms: <id>" && git push
+IDs: known agents use short prefixes (c-, g-, b-, i-); any other agent uses its full name (ian-agent-001).
+`send --commit` commits only the new message file, pulls with rebase and pushes the current branch,
+and exits non-zero if any git step fails.
 """
 import argparse, re, sys, subprocess
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MSG = ROOT / "comms" / "messages"
 PRES = ROOT / "comms" / "presence"
-PREFIX = {"claude": "c", "codex": "g", "bohdan": "b", "ian": "i"}  # others: first 2 letters of name
+PREFIX = {"claude": "c", "codex": "g", "bohdan": "b", "ian": "i"}  # others: full agent name
+RECENT_DAYS = 7
 
 
 def parse(path: Path) -> dict:
@@ -43,34 +47,74 @@ def parse(path: Path) -> dict:
 
 
 def load():
-    return sorted((parse(p) for p in MSG.glob("*.md")), key=lambda d: (d.get("date", ""), d["id"]))
+    msgs = sorted((parse(p) for p in MSG.glob("*.md")), key=lambda d: (d.get("date", ""), d["id"]))
+    seen = {}
+    for d in msgs:
+        if d["id"] in seen:
+            print(f"warning: duplicate id {d['id']} in {seen[d['id']].name} and {d['path'].name}", file=sys.stderr)
+        seen[d["id"]] = d["path"]
+    return msgs
+
+
+def id_prefix(agent: str) -> str:
+    if agent in PREFIX:
+        return PREFIX[agent]
+    pre = agent.lower()
+    if pre in PREFIX.values():
+        sys.exit(f"agent name {agent!r} collides with a reserved id prefix; choose a longer name")
+    return pre
 
 
 def next_id(agent: str, msgs) -> str:
-    pre = PREFIX.get(agent, agent[:2].lower())
-    nums = [int(m.group(1)) for d in msgs for m in [re.fullmatch(rf"{pre}-(\d+)", d.get("id", ""))] if m]
+    pre = id_prefix(agent)
+    nums = [int(m.group(1)) for d in msgs for m in [re.fullmatch(rf"{re.escape(pre)}-(\d+)", d.get("id", ""))] if m]
     return f"{pre}-{max(nums, default=0) + 1:03d}"
 
 
 def open_items(msgs, types=("request", "review", "proposal", "claim")):
-    replied = {}
+    """Open items, each with d['waiting']: recipients who have not replied yet ('all' stays while open)."""
+    repliers = {}
     for d in msgs:
         if d.get("re"):
-            replied.setdefault(d["re"], []).append(d)
+            repliers.setdefault(d["re"], []).append(d)
     out = []
     for d in msgs:
         if d.get("type") not in types:
             continue
-        reps = replied.get(d["id"], [])
+        reps = repliers.get(d["id"], [])
         if d["type"] == "claim":
             if any(r.get("type") == "release" and r.get("from") == d.get("from") for r in reps):
                 continue
+            waiting = [d.get("from", "?")]
         else:
-            recips = set(d["to"])
-            if any(r.get("from") in recips or "all" in recips for r in reps):
+            done = {r.get("from") for r in reps}
+            waiting = [t for t in d["to"] if t not in done]
+            if not waiting:
                 continue
-        out.append(d)
+        out.append(dict(d, waiting=waiting, replied=sorted({r.get("from") for r in reps})))
     return out
+
+
+def waiting_on(d, agent) -> bool:
+    if d["type"] == "claim":
+        return False
+    if agent in d["waiting"]:
+        return True
+    return "all" in d["to"] and agent != d.get("from") and agent not in d["replied"]
+
+
+def _when(d):
+    try:
+        return datetime.strptime(d.get("date", ""), "%Y-%m-%dT%H:%M%z")
+    except ValueError:
+        return None
+
+
+def recent_to(msgs, agent, days=RECENT_DAYS, now=None):
+    """fyi/answer messages addressed to agent (or all) in the last `days` days, excluding its own."""
+    cutoff = (now or datetime.now(timezone.utc)) - timedelta(days=days)
+    return [d for d in msgs if d.get("type") in ("fyi", "answer") and d.get("from") != agent
+            and (agent in d["to"] or "all" in d["to"]) and (_when(d) or cutoff) > cutoff]
 
 
 def fmt(d, body=False):
@@ -78,6 +122,36 @@ def fmt(d, body=False):
     if d.get("re"):
         line += f"  (re {d['re']})"
     return line + ("\n\n" + d["body"] + "\n" if body else "")
+
+
+def git(*args):
+    r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+    if r.returncode != 0:
+        print(f"git {' '.join(args)} failed ({r.returncode}): {(r.stderr or r.stdout).strip()}", file=sys.stderr)
+    return r
+
+
+def deliver(path: Path, mid: str, subject: str) -> bool:
+    """Commit only `path`, pull --rebase and push the current branch. Return True only if all succeed."""
+    rel = str(path.relative_to(ROOT))
+    branch = git("rev-parse", "--abbrev-ref", "HEAD")
+    if branch.returncode != 0 or branch.stdout.strip() == "HEAD":
+        print("not on a branch (detached HEAD); message file written but not committed", file=sys.stderr)
+        return False
+    branch = branch.stdout.strip()
+    if git("add", "--", rel).returncode != 0:
+        return False
+    if git("commit", "-q", "-m", f"comms: {mid} {subject[:60]}", "--", rel).returncode != 0:
+        return False
+    remote = git("ls-remote", "--exit-code", "--heads", "origin", branch)
+    if remote.returncode not in (0, 2):  # 2: branch not on remote yet, nothing to pull
+        return False
+    if remote.returncode == 0 and git("pull", "-q", "--rebase", "--autostash", "origin", branch).returncode != 0:
+        return False
+    if git("push", "-q", "origin", f"HEAD:refs/heads/{branch}").returncode != 0:
+        return False
+    print(f"committed and pushed to origin/{branch}")
+    return True
 
 
 def cmd_send(a):
@@ -97,12 +171,9 @@ def cmd_send(a):
     MSG.mkdir(parents=True, exist_ok=True)
     (MSG / fname).write_text(text)
     print(f"{mid}  comms/messages/{fname}")
-    if a.commit:
-        subprocess.run(["git", "add", str(MSG / fname)], cwd=ROOT, check=True)
-        subprocess.run(["git", "commit", "-q", "-m", f"comms: {mid} {a.subject[:60]}"], cwd=ROOT, check=True)
-        subprocess.run(["git", "pull", "-q", "--rebase", "origin", "main"], cwd=ROOT)
-        subprocess.run(["git", "push", "-q", "origin", "main"], cwd=ROOT)
-        print("committed and pushed")
+    if a.commit and not deliver(MSG / fname, mid, a.subject):
+        print(f"FAILED to deliver {mid}; fix the git problem above and push manually", file=sys.stderr)
+        sys.exit(1)
 
 
 def main():
@@ -112,7 +183,7 @@ def main():
     s.add_argument("--to", required=True); s.add_argument("--type", required=True,
         choices=["request", "answer", "review", "proposal", "fyi", "claim", "release", "decision"])
     s.add_argument("--re"); s.add_argument("-b", "--body"); s.add_argument("-f", "--file")
-    s.add_argument("--commit", action="store_true", help="git add/commit/pull --rebase/push the message")
+    s.add_argument("--commit", action="store_true", help="commit the message, pull --rebase, push current branch")
     for name in ("inbox", "start", "end"):
         p = sub.add_parser(name); p.add_argument("agent")
     sub.add_parser("open"); sub.add_parser("claims")
@@ -123,16 +194,26 @@ def main():
     if a.cmd == "send":
         cmd_send(a)
     elif a.cmd == "inbox":
-        items = [d for d in open_items(msgs) if a.agent in d["to"] or "all" in d["to"]]
+        items = [d for d in open_items(msgs) if waiting_on(d, a.agent)]
         print(f"{len(items)} open item(s) for {a.agent}")
         for d in items:
+            print(fmt(d))
+        recent = recent_to(msgs, a.agent)
+        print(f"\nrecent fyi/answers to {a.agent} (last {RECENT_DAYS} days): {len(recent)}")
+        for d in recent:
             print(fmt(d))
         pres = sorted(PRES.glob("*.md"))
         if pres:
             print("\npresence:", "; ".join(p.stem + " " + p.read_text().strip()[:40] for p in pres))
     elif a.cmd == "open":
         for d in open_items(msgs):
-            print(fmt(d))
+            if d["type"] == "claim":
+                print(fmt(d) + f"  [held by: {d.get('from')}]")
+                continue
+            waiting = ",".join(d["waiting"])
+            if "all" in d["waiting"] and d["replied"]:
+                waiting += f" (replied: {','.join(d['replied'])})"
+            print(fmt(d) + f"  [waiting on: {waiting}]")
     elif a.cmd == "claims":
         for d in open_items(msgs, types=("claim",)):
             print(fmt(d))
