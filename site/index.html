@@ -1,0 +1,500 @@
+<title>Cave Mapping</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --ground:#F2F3F1; --panel:#FFFFFF; --panel-2:#E9ECEA; --ink:#15191C; --ink-2:#51595F; --ink-3:#7D868C;
+  --rule:#D3D8D6; --tape:#C4285F; --tape-soft:#F7DCE6; --scan:#1C8A97; --scan-soft:#D6EEF0;
+  --ok:#2F7D4F; --ok-soft:#DCEFE3; --warn:#9A6A00; --warn-soft:#F5EACB;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"IBM Plex Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ground:#0D1012; --panel:#151A1D; --panel-2:#1C2226; --ink:#E6EAE8; --ink-2:#A3ACB1; --ink-3:#77818A;
+    --rule:#283035; --tape:#F2709F; --tape-soft:#3A1B27; --scan:#4FC4D0; --scan-soft:#123238;
+    --ok:#6CCB92; --ok-soft:#153323; --warn:#E3B447; --warn-soft:#3A2F10;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#0D1012; --panel:#151A1D; --panel-2:#1C2226; --ink:#E6EAE8; --ink-2:#A3ACB1; --ink-3:#77818A;
+  --rule:#283035; --tape:#F2709F; --tape-soft:#3A1B27; --scan:#4FC4D0; --scan-soft:#123238;
+  --ok:#6CCB92; --ok-soft:#153323; --warn:#E3B447; --warn-soft:#3A2F10;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font:16px/1.6 var(--body);margin:0;padding-inline:20px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--tape);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:.005em;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,4.6vw,48px)}
+h3{font-size:24px;font-weight:600}
+p{margin:0;max-width:66ch}
+.mono{font-family:var(--mono)}
+.label{font:500 12px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--ink-3)}
+.muted{color:var(--ink-2)}
+
+/* header */
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:22px;border-bottom:1px solid var(--rule)}
+.mark{display:flex;align-items:center;gap:10px;font:700 22px/1 var(--display);letter-spacing:.04em;text-transform:uppercase}
+.mark svg{flex:none}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{font:500 13px/1 var(--mono);text-decoration:none;color:var(--ink-2);letter-spacing:.04em}
+nav a:hover{color:var(--tape)}
+.stamp{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tape);border:1px solid var(--tape);padding:6px 8px;border-radius:2px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center;padding-block:56px 40px}
+.hero h1{font-size:clamp(46px,7vw,84px);font-weight:700;letter-spacing:-.005em}
+.hero h1 em{font-style:normal;color:var(--tape)}
+.hero .lede{font-size:19px;margin-top:22px;color:var(--ink-2)}
+.hero .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px}
+.fact b{display:block;font:600 28px/1 var(--display);color:var(--ink)}
+.fact span{font:400 13px/1.3 var(--body);color:var(--ink-2)}
+.sheet{background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:14px}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.toggle{display:inline-flex;border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+.toggle button{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:transparent;color:var(--ink-2);border:0;padding:9px 12px;cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
+canvas#cave{display:block;width:100%;height:auto;aspect-ratio:16/10;background:var(--panel)}
+.caption{font:400 12px/1.4 var(--mono);color:var(--ink-3);margin-top:8px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font:400 12px/1 var(--mono);color:var(--ink-2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+
+/* sections */
+section{padding-block:64px;border-top:1px solid var(--rule)}
+.sec-head{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;margin-bottom:32px}
+.sec-head .label{padding-top:12px}
+.sec-head p{margin-top:14px;color:var(--ink-2);font-size:17px}
+.body{margin-left:224px}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding-block:36px 28px;gap:28px}
+  .sec-head{grid-template-columns:1fr;gap:6px}
+  .sec-head .label{padding-top:0}
+  .body{margin-left:0}
+  nav{display:none}
+}
+
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+@media (max-width:760px){.cols3,.cols2{grid-template-columns:1fr}}
+.point h3{margin-bottom:8px}
+.point p{color:var(--ink-2);font-size:15px}
+
+blockquote{margin:0;padding:18px 0 0;border-top:2px solid var(--ink)}
+blockquote p{font:500 20px/1.4 var(--body);color:var(--ink);max-width:none}
+blockquote cite{display:block;font:400 12px/1.4 var(--mono);color:var(--ink-3);font-style:normal;margin-top:10px}
+
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--rule);border-radius:4px;background:var(--panel)}
+.steps li{padding:20px 18px;border-left:1px solid var(--rule)}
+.steps li:first-child{border-left:0}
+.steps .st{font:500 12px/1 var(--mono);color:var(--tape);letter-spacing:.06em}
+.steps h3{font-size:22px;margin:10px 0 6px}
+.steps p{font-size:14px;color:var(--ink-2)}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr}.steps li:nth-child(3){border-left:0}.steps li:nth-child(n+3){border-top:1px solid var(--rule)}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}.steps li{border-left:0}.steps li+li{border-top:1px solid var(--rule)}}
+
+.outputs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font:500 12px/1 var(--mono);padding:8px 10px;border:1px solid var(--rule);border-radius:3px;background:var(--panel);color:var(--ink-2)}
+.chip.hot{border-color:var(--tape);color:var(--tape)}
+.note{margin-top:18px;font-size:15px;color:var(--ink-2)}
+
+figure{margin:0}
+.fig{background:#F6F7F5;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.fig img{display:block;width:100%;height:auto}
+figcaption{font:400 12px/1.5 var(--mono);color:var(--ink-3);margin-top:10px;max-width:none}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:26px;border-top:1px solid var(--rule)}
+.metrics div{padding:16px 16px 0 0}
+.metrics b{display:block;font:600 34px/1 var(--display);font-variant-numeric:tabular-nums}
+.metrics span{font-size:13px;color:var(--ink-2)}
+@media (max-width:560px){.metrics{grid-template-columns:1fr}}
+
+.status{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:0;border-top:1px solid var(--rule)}
+.status li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.pill{justify-self:start;align-self:start;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 7px;border-radius:2px}
+.pill.done{background:var(--ok-soft);color:var(--ok)}
+.pill.next{background:var(--warn-soft);color:var(--warn)}
+.pill.open{background:var(--panel-2);color:var(--ink-2)}
+
+.tbl{overflow-x:auto;border:1px solid var(--rule);border-radius:4px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:13px 14px;border-bottom:1px solid var(--rule)}
+th{font:500 11px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);background:var(--panel-2)}
+tr:last-child td{border-bottom:0}
+td b{font-weight:600}
+.ev{display:inline-flex;gap:3px}
+.ev i{width:8px;height:14px;background:var(--rule);border-radius:1px}
+.ev i.on{background:var(--tape)}
+
+.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--rule);border-radius:4px;background:var(--panel)}
+.price > div{padding:22px 20px;border-left:1px solid var(--rule)}
+.price > div:first-child{border-left:0}
+.price .when{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tape)}
+.price h3{margin:10px 0 6px}
+.price p{font-size:14px;color:var(--ink-2)}
+@media (max-width:760px){.price{grid-template-columns:1fr}.price > div{border-left:0}.price > div+div{border-top:1px solid var(--rule)}}
+
+.scale{margin-top:10px}
+.bar{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.bar .name{flex:0 0 230px;font-size:15px}
+.bar .track{flex:1;height:10px;background:var(--panel-2);border-radius:1px;position:relative}
+.bar .fill{position:absolute;inset:0 auto 0 0;background:var(--scan)}
+.bar .fill.t{background:var(--tape)}
+.bar .val{flex:0 0 220px;font:400 13px/1.3 var(--mono);color:var(--ink-2);text-align:right}
+@media (max-width:640px){.bar{flex-wrap:wrap}.bar .name{flex-basis:100%}.bar .val{flex-basis:auto;text-align:left}}
+
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.person h3{margin-bottom:4px}
+.person .role{font:500 12px/1.3 var(--mono);color:var(--tape);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.person p{font-size:15px;color:var(--ink-2)}
+@media (max-width:760px){.team{grid-template-columns:1fr}}
+
+.plan{list-style:none;counter-reset:m;padding:0;margin:0;border-top:1px solid var(--rule)}
+.plan li{counter-increment:m;display:grid;grid-template-columns:48px minmax(0,1fr) 170px;gap:16px;padding:16px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.plan li::before{content:counter(m,decimal-leading-zero);font:500 13px/1 var(--mono);color:var(--tape)}
+.plan b{font-weight:600}
+.plan .proof{font:400 12px/1.4 var(--mono);color:var(--ink-3)}
+@media (max-width:640px){.plan li{grid-template-columns:36px minmax(0,1fr)}.plan .proof{grid-column:2}}
+
+.ask{background:var(--ink);color:var(--ground);border-radius:4px;padding:36px 32px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px}
+.ask h2{color:var(--ground)}
+.ask p{color:color-mix(in srgb,var(--ground) 78%,var(--ink))}
+.ask ul{margin:0;padding-left:18px;display:grid;gap:10px;font-size:15px;color:color-mix(in srgb,var(--ground) 85%,var(--ink))}
+.ask .label{color:var(--tape)}
+@media (max-width:760px){.ask{grid-template-columns:1fr;padding:28px 22px}}
+
+footer{padding-block:36px 48px;font:400 12px/1.6 var(--mono);color:var(--ink-3);border-top:1px solid var(--rule);margin-top:64px}
+footer p{max-width:none}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="mark">
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 18 C7 9, 11 20, 15 11 S 22 7, 23 5" fill="none" stroke="var(--tape)" stroke-width="2.4" stroke-linecap="round"/><circle cx="3" cy="18" r="2.4" fill="var(--tape)"/><circle cx="15" cy="11" r="2.4" fill="var(--tape)"/><circle cx="23" cy="5" r="2.4" fill="var(--tape)"/></svg>
+    Cave Mapping
+  </div>
+  <nav aria-label="Sections">
+    <a href="#problem">Problem</a><a href="#product">Product</a><a href="#evidence">Evidence</a><a href="#market">Market</a><a href="#plan">Plan</a>
+  </nav>
+  <span class="stamp">Investor preview · Sept 2026</span>
+</header>
+
+<div class="hero">
+  <div>
+    <div class="label">Scan-to-survey software for caves and underground voids</div>
+    <h1 style="margin-top:14px">Scans in.<br><em>Survey maps</em> out.</h1>
+    <p class="lede">A phone or handheld scanner can record a cave in an afternoon. Turning that scan into a map still means days of tracing by hand. We draft the map automatically, in the formats surveyors already use, and leave the judgment calls to the surveyor.</p>
+    <div class="facts">
+      <div class="fact"><b>&lt;30 s</b><span>scan to draft map on a laptop</span></div>
+      <div class="fact"><b>1.1 m</b><span>mean agreement on a public 300 m cave scan</span></div>
+      <div class="fact"><b>1st</b><span>real scan and hand-drafted map pair received</span></div>
+    </div>
+  </div>
+  <div class="sheet">
+    <div class="sheet-head">
+      <div class="legend"><span><i style="background:var(--scan)"></i>scan points</span><span><i style="background:var(--tape)"></i>stations</span><span><i style="background:var(--ink)"></i>drafted walls</span></div>
+      <div class="toggle" role="group" aria-label="View">
+        <button id="b-scan" aria-pressed="false" type="button">Scan</button>
+        <button id="b-draft" aria-pressed="true" type="button">Draft</button>
+      </div>
+    </div>
+    <canvas id="cave" width="1280" height="800" aria-label="Illustration of a cave passage as scan points and as a drafted plan map"></canvas>
+    <p class="caption">Illustration drawn in your browser from a synthetic passage. Real output is shown under Evidence.</p>
+  </div>
+</div>
+
+<section id="problem">
+  <div class="sec-head">
+    <div class="label">The problem</div>
+    <div>
+      <h2>Capture got fast. Mapping didn't.</h2>
+      <p>A cave isn't really known until it is mapped. Plan maps are how cavers navigate, how rescue teams plan, how land managers protect caves, and how engineers find voids under roads and buildings. The scan is only the raw material.</p>
+    </div>
+  </div>
+  <div class="body">
+    <div class="cols3">
+      <div class="point"><h3>Drafting is the bottleneck</h3><p>Cartographers put drafting at roughly as long as the time spent underground. Large caves go years without an updated map because few people can draft.</p></div>
+      <div class="point"><h3>A scan is a model, not a map</h3><p>Point clouds have no centerline, no survey stations, and no symbols. Survey software can't use them, so people export a picture and trace it in Illustrator.</p></div>
+      <div class="point"><h3>Nobody is solving it</h3><p>The cave-software projects have had scan support open as a feature request since 2022. No scan threads on the main survey-software list since 2020.</p></div>
+    </div>
+    <div class="cols2" style="margin-top:40px">
+      <blockquote><p>“Is there currently a sensible workflow for deriving a 2D paper survey from a 3D model? I've not seen it ever actually done!”</p><cite>UK caver, ukcaving.com forum, 2024</cite></blockquote>
+      <blockquote><p>“I think the hardware is ready but the software is pretty garbage for most people to wanna deal with.”</p><cite>US caver, r/caving, 2025 (spelling lightly corrected)</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="product">
+  <div class="sec-head">
+    <div class="label">The product</div>
+    <div>
+      <h2>A 90% draft the surveyor can finish.</h2>
+      <p>Cartographers trust maps tied to their own survey stations, in their own software. So that is what we produce: editable geometry with an accuracy report, not a 3D viewer.</p>
+    </div>
+  </div>
+  <div class="body">
+    <ol class="steps">
+      <li><span class="st">Step 1</span><h3>Load the scan</h3><p>Phone LiDAR meshes and scanner point clouds: GLB, OBJ, LAS, LAZ, PLY, PCD.</p></li>
+      <li><span class="st">Step 2</span><h3>Tie to the survey</h3><p>Register to the team's existing survey stations, correcting rotation and scale drift, with residuals reported.</p></li>
+      <li><span class="st">Step 3</span><h3>Draft the geometry</h3><p>Centerline with stations, passage walls, room outlines, cross-sections, and an extended profile.</p></li>
+      <li><span class="st">Step 4</span><h3>Export and finish</h3><p>Open in the software they already use. The surveyor adds symbols, floor detail, and names.</p></li>
+    </ol>
+    <div class="outputs">
+      <span class="chip hot">Survex .svx</span><span class="chip hot">SVG for Illustrator</span><span class="chip">Therion (next)</span><span class="chip">Compass (next)</span><span class="chip">Walls (next)</span><span class="chip">CSV dimensions</span><span class="chip">GIS outline (next)</span>
+    </div>
+    <p class="note">Processing runs locally. Cave locations are sensitive in the caving community, so scans and coordinates never have to leave the user's machine.</p>
+  </div>
+</section>
+
+<section id="evidence">
+  <div class="sec-head">
+    <div class="label">Evidence so far</div>
+    <div>
+      <h2>A working prototype on real data.</h2>
+      <p>Early and honest: the pipeline runs end to end on real scans. The next test is accuracy against a surveyor's own map, and time saved for a real user.</p>
+    </div>
+  </div>
+  <div class="body">
+    <figure>
+      <div class="fig"><img src="lava-tube-plan.png" alt="Plan view of a 300 metre lava tube: teal scan points, black drafted walls, pink centerline with numbered stations, 50 metre scale bar" width="1611" height="560"></div>
+      <figcaption>Unedited prototype output on a public LiDAR scan of the Raufarhólshellir lava tube, Iceland (Patel et al., Zenodo, CC BY 4.0). Teal: scan. Black: drafted walls. Pink: centerline and stations. Two wall crossings near bends are known defects a surveyor would fix.</figcaption>
+    </figure>
+    <div class="metrics">
+      <div><b>~25 s</b><span>2.4 million points to centerline, sections, walls, and Survex file</span></div>
+      <div><b>1.1 m</b><span>mean distance to the dataset authors' centerline in a 10 to 20 m wide tube</span></div>
+      <div><b>0.01°</b><span>rotation recovered when registering a scan to survey stations (synthetic test)</span></div>
+    </div>
+    <ul class="status">
+      <li><span class="pill done">Done</span><span>Pipeline: scan to centerline, walls, cross-sections, Survex and SVG export, branching passages.</span></li>
+      <li><span class="pill done">Done</span><span>Registration to existing survey stations, with scale correction for phone scans.</span></li>
+      <li><span class="pill done">Done</span><span>First matched pair from a working caver: a phone scan and the hand-drafted map made from it.</span></li>
+      <li><span class="pill next">Next</span><span>Room outline mode. The first real pair showed chambers need outlines, not centerlines.</span></li>
+      <li><span class="pill next">Next</span><span>Accuracy against the drafted map, and a timed test: one surveyor drafting with and without our draft.</span></li>
+      <li><span class="pill open">Open</span><span>Import verified in surveyors' own software; no paying customer yet.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="customers">
+  <div class="sec-head">
+    <div class="label">Customers</div>
+    <div>
+      <h2>Cavers are the channel. Institutions pay.</h2>
+      <p>Most cave surveying is volunteer work, so we don't plan to charge individual cavers much. They give us data, validation, and word of mouth. The paying buyers are the organizations that need maps for a job.</p>
+    </div>
+  </div>
+  <div class="body">
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Buyer</th><th>Why they need maps</th><th>What we know</th><th>Evidence</th></tr></thead>
+        <tbody>
+          <tr><td><b>Brazil mining licensing</b></td><td>Cave surveys feed environmental licensing in iron-ore districts</td><td>Firms already sell laser and SLAM cave surveys; 2025 congress papers compare laser and traditional surveys there</td><td><span class="ev" aria-label="Evidence 3 of 4"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td></tr>
+          <tr><td><b>Karst engineering firms</b></td><td>Voids and sinkholes under roads, buildings, and dams</td><td>Sinkhole investigations bill $5k to $20k+ today using drilling and geophysics</td><td><span class="ev" aria-label="Evidence 2 of 4"><i class="on"></i><i class="on"></i><i></i><i></i></span></td></tr>
+          <tr><td><b>Cave land managers</b></td><td>Federal and state duty to inventory significant caves</td><td>Parks have commissioned scans of flagship caves; maps from them lag</td><td><span class="ev" aria-label="Evidence 2 of 4"><i class="on"></i><i class="on"></i><i></i><i></i></span></td></tr>
+          <tr><td><b>Show caves</b></td><td>Trail, bridge, and lighting rebuilds</td><td>Episodic scans for engineering; about 100 US operators</td><td><span class="ev" aria-label="Evidence 1 of 4"><i class="on"></i><i></i><i></i><i></i></span></td></tr>
+          <tr><td><b>Legacy mine workings</b></td><td>Hazard mapping before closure or development</td><td>Large federal hazard budgets; no standard scan-to-map workflow found</td><td><span class="ev" aria-label="Evidence 1 of 4"><i class="on"></i><i></i><i></i><i></i></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Evidence bars show how much we have verified from public sources, not interest from named buyers. Buyer interviews start now.</p>
+  </div>
+</section>
+
+<section id="model">
+  <div class="sec-head">
+    <div class="label">Business model</div>
+    <div>
+      <h2>Start with paid pilots. Automate what they teach us.</h2>
+      <p>We'll learn pricing from real offers, not assumptions. Every founder hour on a pilot is logged so we know the true cost to deliver.</p>
+    </div>
+  </div>
+  <div class="body">
+    <div class="price">
+      <div><span class="when">Next 60 days</span><h3>Paid pilot</h3><p>One bounded job: up to 100 m of passage turned into an editable draft with an accuracy report. Working quote about $900, as an experiment.</p></div>
+      <div><span class="when">After pilots repeat</span><h3>Per project</h3><p>Pricing per cave or per void investigation for firms and agencies. Working range $1k to $5k per project, to be tested.</p></div>
+      <div><span class="when">At scale</span><h3>Subscription</h3><p>Self-serve app for frequent users; low-cost access for volunteer survey teams to keep the channel open.</p></div>
+    </div>
+    <p class="note">Reference points: professional scan software such as Leica Cyclone 3DR lists at $4,500 a year per seat. Caving software sells for $0 to $50. We price between them, for organizations.</p>
+  </div>
+</section>
+
+<section id="market">
+  <div class="sec-head">
+    <div class="label">Market</div>
+    <div>
+      <h2>Caves prove it. Underground voids scale it.</h2>
+      <p>The same engine works on any irregular, GPS-denied space. Caves are where we prove accuracy and earn trust; the larger budgets sit in licensing, engineering, and mining.</p>
+    </div>
+  </div>
+  <div class="body">
+    <div class="scale">
+      <div class="bar"><span class="name">US cave-only market</span><span class="val">~$1–2M / yr scenario</span></div>
+      <div class="bar"><span class="name">Global cave market</span><span class="val">~$6–8M / yr scenario</span></div>
+      <div class="bar"><span class="name">US abandoned-mine hazard grants</span><span class="val">~$725M / yr, 2022–2036</span></div>
+    </div>
+    <p class="note">The cave figures are our bottom-up scenarios built on assumed prices, not measured demand. The mine figure is federal grant spending for context, not our addressable share.</p>
+  </div>
+</section>
+
+<section id="competition">
+  <div class="sec-head">
+    <div class="label">Competition</div>
+    <div>
+      <h2>Tools draw pictures. We draft surveys.</h2>
+      <p>Pieces of this exist. Nobody we've found delivers a station-linked, editable map in survey formats. That's the hypothesis we're testing in the field.</p>
+    </div>
+  </div>
+  <div class="body">
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Today's option</th><th>What it does</th><th>Where it stops</th></tr></thead>
+        <tbody>
+          <tr><td><b>Manual tracing</b></td><td>Export scan slices, trace in Illustrator or Therion</td><td>Days of skilled work per cave</td></tr>
+          <tr><td><b>Cave Outliner, research scripts</b></td><td>Outlines and sections from a mesh</td><td>No survey stations, no survey formats, no accuracy report</td></tr>
+          <tr><td><b>Mining and tunnel suites</b></td><td>Centerlines and sections for engineered tunnels</td><td>Enterprise-priced, CAD output, no cave conventions</td></tr>
+          <tr><td><b>Cave survey apps</b></td><td>Draft from compass-and-tape data</td><td>Scan import still on the roadmap</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="sec-head">
+    <div class="label">Team</div>
+    <div>
+      <h2>A caver and an engineer, with AI doing the grind.</h2>
+    </div>
+  </div>
+  <div class="body">
+    <div class="team">
+      <div class="person"><div class="role">Field and customers</div><h3>Ian</h3><p>Caver and cave surveyor. Brings the scans, the maps, and relationships with surveyors and preserve managers across the US.</p></div>
+      <div class="person"><div class="role">Product and engineering</div><h3>Bohdan</h3><p>Leads product and engineering. Went from idea to a prototype running on real cave scans within a week.</p></div>
+      <div class="person"><div class="role">Force multiplier</div><h3>AI agents</h3><p>Research, code review, and engineering run in parallel under founder direction, with an audit trail in our repo. Low burn, fast iteration.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="sec-head">
+    <div class="label">Next 90 days</div>
+    <div>
+      <h2>What we'll prove next.</h2>
+    </div>
+  </div>
+  <div class="body">
+    <ol class="plan">
+      <li><span><b>Accuracy on real caves.</b> Room outlines, overlay on the surveyor's own map, published error numbers.</span><span class="proof">Proof: error report</span></li>
+      <li><span><b>Time saved.</b> A surveyor drafts one passage with and without our draft; every correction logged.</span><span class="proof">Proof: hours, both ways</span></li>
+      <li><span><b>Ten buyer conversations.</b> Brazil licensing firms, karst engineers, one agency, show caves.</span><span class="proof">Proof: interview notes</span></li>
+      <li><span><b>Three paid pilot offers.</b> Put a written offer in front of budget owners.</span><span class="proof">Proof: signed or declined, with reasons</span></li>
+      <li><span><b>Non-dilutive funding.</b> NSF SBIR Project Pitch ahead of the November 4, 2026 Phase I deadline.</span><span class="proof">Proof: submitted pitch</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="ask" style="border-top:0">
+  <div class="ask">
+    <div>
+      <div class="label">What we're looking for</div>
+      <h2 style="margin-top:12px">Help turning a working prototype into paid pilots.</h2>
+      <p style="margin-top:16px">We're early, and we'd rather show you evidence than projections. Over the next 90 days we'll know whether surveyors trust the drafts and whether buyers pay for them.</p>
+    </div>
+    <div>
+      <ul>
+        <li>Pre-seed conversations. Amount and terms to be discussed with the founders.</li>
+        <li>Introductions to mining and environmental-licensing firms in Brazil.</li>
+        <li>Introductions to karst geotechnical and engineering firms.</li>
+        <li>Advisors from geospatial, survey, or mining software.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Cave Mapping, working name. Prototype site, September 2026. Confidential; please don't share without asking.</p>
+  <p>Figures trace to our research files and are labeled as scenarios where they are estimates. Quotes are from public forums, attributed by role. Lava tube data: Patel et al., Zenodo record 22710161, CC BY 4.0.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  const cv=document.getElementById('cave'); if(!cv) return;
+  const ctx=cv.getContext('2d'); const W=cv.width, H=cv.height;
+  const css=getComputedStyle(document.documentElement);
+  const col=n=>css.getPropertyValue(n).trim();
+  // deterministic RNG
+  let s=7; const rnd=()=>{s=(s*16807)%2147483647;return (s-1)/2147483646;};
+  const gauss=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
+  // synthetic passage: centerline + width profile, with a side branch
+  const N=240, cl=[], wd=[];
+  for(let i=0;i<N;i++){const t=i/(N-1);
+    const x=90+t*(W-180), y=H*0.5+Math.sin(t*5.2)*H*0.17+Math.sin(t*13)*H*0.035;
+    cl.push([x,y]); wd.push(34+26*Math.sin(t*7+1)+18*Math.sin(t*17)+ (Math.abs(t-0.62)<0.06?40*(1-Math.abs(t-0.62)/0.06):0));}
+  const br=[]; const bi=Math.floor(N*0.62);
+  for(let i=0;i<70;i++){const t=i/69; br.push([cl[bi][0]+t*150+Math.sin(t*6)*12, cl[bi][1]-t*260]);}
+  function norms(P){return P.map((p,i)=>{const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)];const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;return [-dy/L,dx/L];});}
+  const n1=norms(cl), n2=norms(br);
+  const L=[],R=[],BL=[],BR=[];
+  cl.forEach((p,i)=>{L.push([p[0]+n1[i][0]*wd[i],p[1]+n1[i][1]*wd[i]]);R.push([p[0]-n1[i][0]*wd[i],p[1]-n1[i][1]*wd[i]]);});
+  br.forEach((p,i)=>{const w=26+8*Math.sin(i/9);BL.push([p[0]+n2[i][0]*w,p[1]+n2[i][1]*w]);BR.push([p[0]-n2[i][0]*w,p[1]-n2[i][1]*w]);});
+  // scan points sampled along walls with noise, plus floor clutter
+  const pts=[];
+  function wallPts(A,count){for(let k=0;k<count;k++){const i=Math.floor(rnd()*(A.length-1)),f=rnd();const x=A[i][0]+(A[i+1][0]-A[i][0])*f,y=A[i][1]+(A[i+1][1]-A[i][1])*f;pts.push([x+gauss()*5,y+gauss()*5]);}}
+  wallPts(L,2600);wallPts(R,2600);wallPts(BL.slice(6),900);wallPts(BR.slice(6),900);
+  for(let k=0;k<2200;k++){const i=Math.floor(rnd()*N),f=(rnd()*2-1)*0.9;pts.push([cl[i][0]+n1[i][0]*wd[i]*f+gauss()*3,cl[i][1]+n1[i][1]*wd[i]*f+gauss()*3]);}
+  for(let k=0;k<500;k++){const i=Math.floor(rnd()*br.length),f=(rnd()*2-1)*0.8;pts.push([br[i][0]+n2[i][0]*24*f,br[i][1]+n2[i][1]*24*f]);}
+  let mode='draft', a=1, target=1, raf=null;
+  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function line(P,c,w,alpha){ctx.globalAlpha=alpha;ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineJoin='round';ctx.beginPath();P.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();ctx.globalAlpha=1;}
+  function draw(){
+    const ink=col('--ink'),scan=col('--scan'),tape=col('--tape'),rule=col('--rule'),panel=col('--panel'),ink3=col('--ink-3');
+    ctx.fillStyle=panel;ctx.fillRect(0,0,W,H);
+    // survey grid
+    ctx.strokeStyle=rule;ctx.lineWidth=1;ctx.globalAlpha=.6;
+    for(let x=40;x<W;x+=80){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    for(let y=40;y<H;y+=80){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+    ctx.globalAlpha=1;
+    // points fade as draft appears
+    ctx.fillStyle=scan;ctx.globalAlpha=0.18+0.62*(1-a);
+    for(const p of pts){ctx.fillRect(p[0],p[1],2.2,2.2);}
+    ctx.globalAlpha=1;
+    if(a>0.01){
+      line(L,ink,4,a);line(R,ink,4,a);line(BL.slice(4),ink,3.4,a);line(BR.slice(4),ink,3.4,a);
+      const main=cl, stn=[]; for(let i=0;i<N;i+=20) stn.push(main[i]); stn.push(main[N-1]);
+      line(main,tape,2.4,a);line([cl[bi],...br.slice(1)],tape,2,a);
+      ctx.globalAlpha=a;ctx.fillStyle=tape;ctx.font='500 22px "IBM Plex Mono",monospace';
+      stn.forEach((p,k)=>{ctx.beginPath();ctx.arc(p[0],p[1],6,0,Math.PI*2);ctx.fill();ctx.fillText('A'+k,p[0]+9,p[1]-10);});
+      [br[34],br[69]].forEach((p,k)=>{ctx.beginPath();ctx.arc(p[0],p[1],5.5,0,Math.PI*2);ctx.fill();ctx.fillText('B'+(k+1),p[0]+9,p[1]-8);});
+      // cross-section ticks
+      ctx.strokeStyle=ink;ctx.lineWidth=2;
+      [60,150].forEach(i=>{const p=cl[i],n=n1[i],w=wd[i]+22;ctx.setLineDash([8,6]);ctx.beginPath();ctx.moveTo(p[0]+n[0]*w,p[1]+n[1]*w);ctx.lineTo(p[0]-n[0]*w,p[1]-n[1]*w);ctx.stroke();ctx.setLineDash([]);});
+      ctx.globalAlpha=1;
+    }
+    // north arrow + scale bar
+    ctx.fillStyle=ink;ctx.strokeStyle=ink;ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(W-70,120);ctx.lineTo(W-70,52);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(W-70,40);ctx.lineTo(W-82,68);ctx.lineTo(W-58,68);ctx.closePath();ctx.fill();
+    ctx.font='600 26px "Barlow Condensed",sans-serif';ctx.fillText('N',W-78,150);
+    const sx=70,sy=H-50;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(sx+200,sy);ctx.stroke();
+    ctx.lineWidth=2;[0,100,200].forEach(d=>{ctx.beginPath();ctx.moveTo(sx+d,sy-9);ctx.lineTo(sx+d,sy+9);ctx.stroke();});
+    ctx.fillStyle=ink3;ctx.font='400 20px "IBM Plex Mono",monospace';ctx.fillText('0',sx-6,sy-16);ctx.fillText('10 m',sx+178,sy-16);
+  }
+  function step(){a+= (target-a)*0.12; if(Math.abs(target-a)<0.005){a=target;draw();raf=null;return;} draw(); raf=requestAnimationFrame(step);}
+  function set(m){mode=m;target=m==='draft'?1:0;
+    document.getElementById('b-scan').setAttribute('aria-pressed',String(m==='scan'));
+    document.getElementById('b-draft').setAttribute('aria-pressed',String(m==='draft'));
+    if(reduce){a=target;draw();return;} if(!raf) raf=requestAnimationFrame(step);}
+  document.getElementById('b-scan').addEventListener('click',()=>set('scan'));
+  document.getElementById('b-draft').addEventListener('click',()=>set('draft'));
+  draw();
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(draw);
+  const mq=window.matchMedia('(prefers-color-scheme: dark)'); mq.addEventListener&&mq.addEventListener('change',draw);
+  new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+})();
+</script>
