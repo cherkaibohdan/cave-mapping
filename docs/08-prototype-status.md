@@ -66,8 +66,8 @@ comparison can show. Cross-section area is currently unreliable on sparse clouds
 Survex 1.4.22 cavern (built from source, ~/.local/bin/cavern) processed three of our exported .svx files with
 0 warnings and 0 errors: lava tube (71 stations, 336.18 m, equal to our computed centerline length), synthetic
 branching network (43 stations, shared junctions), and the Llewellyn entrance-room centerline (17 stations).
-Survex lowercases station names by default; harmless for loading. Exported SVGs parse as valid XML with named
-layers. Still to check: opening the SVG in Inkscape/Illustrator by a human, and Therion/Compass/Walls export.
+Survex lowercases station names by default; harmless for loading. Passage SVGs parsed as valid XML. The room-outline SVG did NOT (raw '<' in a layer label); fixed the same day with
+escaping and a regression test (tests/test_outline_svg.py). Still to check: opening the SVG in Inkscape/Illustrator by a human, and Therion/Compass/Walls export.
 
 ### 2026-09-23: seven real phone scans from Ian (five caves)
 Ian pushed branch ian-initial-work with GLB scans and hand-drawn maps for five caves (LFS). Extracted privately

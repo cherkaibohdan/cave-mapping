@@ -120,6 +120,10 @@ def plan_outlines(pts: np.ndarray, cell: float = 0.1, band: tuple[float, float] 
                         walls, extent, lowz, openz, stats)
 
 
+def _esc(t: str) -> str:
+    return str(t).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
+
+
 def outlines_svg(path, po: PlanOutlines, px_per_m: float = 20.0, title: str = "") -> None:
     """Editable SVG in layers a cartographer expects: extent (dashed), walls (solid), low-ceiling zones,
     floor contours at 1 m, scale bar and north arrow. Layer ids match Illustrator/Inkscape layer names."""
@@ -134,7 +138,7 @@ def outlines_svg(path, po: PlanOutlines, px_per_m: float = 20.0, title: str = ""
     out += [f'<path d="{d(P)}"/>' for P in po.extent] + ['</g>']
     out.append('<g id="open-roof" inkscape:groupmode="layer" inkscape:label="no roof detected (open to sky or unscanned)" fill="#f5b700" fill-opacity="0.12" stroke="#b58700" stroke-width="0.8" stroke-dasharray="2,2">')
     out += [f'<path d="{d(P)}"/>' for P in po.open_zones] + ['</g>']
-    out.append('<g id="low-ceiling" inkscape:groupmode="layer" inkscape:label="low ceiling (<1 m)" fill="#d6336c" fill-opacity="0.12" stroke="#d6336c" stroke-width="0.8">')
+    out.append('<g id="low-ceiling" inkscape:groupmode="layer" inkscape:label="low ceiling (under 1 m)" fill="#d6336c" fill-opacity="0.12" stroke="#d6336c" stroke-width="0.8">')
     out += [f'<path d="{d(P)}"/>' for P in po.low_zones] + ['</g>']
     # floor contours
     fl = po.floor
@@ -156,6 +160,6 @@ def outlines_svg(path, po: PlanOutlines, px_per_m: float = 20.0, title: str = ""
                f'<line x1="20" y1="{H+20:.0f}" x2="{20+sb:.0f}" y2="{H+20:.0f}" stroke="black" stroke-width="3"/>'
                f'<text x="{20+sb/2:.0f}" y="{H+35:.0f}" text-anchor="middle">5 m</text>'
                f'<path d="M {W-30:.0f},20 L {W-38:.0f},40 L {W-22:.0f},40 Z" fill="black"/><text x="{W-34:.0f}" y="55">N*</text>'
-               f'<text x="20" y="16">{title} draft from scan. N* = scan frame north, not verified. Verify before use.</text></g>')
+               f'<text x="20" y="16">{_esc(title)} draft from scan. N* = scan frame north, not verified. Verify before use.</text></g>')
     out.append('</svg>')
     open(path, "w").write("\n".join(out))
