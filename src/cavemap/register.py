@@ -5,6 +5,7 @@ Two modes:
      example by clicking flagged stations in the cloud, or by dwell events in the SLAM trajectory.
      We solve a similarity transform (rotation, translation, optional uniform scale) by Umeyama and
      report per-station residuals. Scale is allowed because phone LiDAR shows 2-5% scale drift.
+     Degenerate controls (repeated, collinear, collapsed, non-finite) raise ValueError.
   2. Geometry-only (fallback): align our extracted centerline to the survey centerline with
      PCA initialisation + point-to-point ICP. Reported separately and labeled as such, because the
      fit itself is not independent evidence of accuracy.
@@ -46,29 +47,76 @@ class Transform:
         }
 
 
-def umeyama(src: np.ndarray, dst: np.ndarray, with_scale: bool = True) -> Transform:
-    """Least-squares similarity transform mapping src -> dst (Umeyama 1991). Needs >= 3 pairs."""
-    src = np.asarray(src, float); dst = np.asarray(dst, float)
-    assert len(src) == len(dst) >= 3, "need at least 3 matched stations"
+def _fit_similarity(src: np.ndarray, dst: np.ndarray, with_scale: bool) -> Transform:
+    """Umeyama (1991) least-squares fit. Checks only that the result is finite with positive scale."""
     mu_s, mu_d = src.mean(0), dst.mean(0)
     xs, xd = src - mu_s, dst - mu_d
+    var_s = (xs ** 2).sum() / len(src)
+    if not var_s > 0:
+        raise ValueError("source points have zero spread; transform is undefined")
     cov = xd.T @ xs / len(src)
     U, D, Vt = np.linalg.svd(cov)
     S = np.eye(3)
     if np.linalg.det(U) * np.linalg.det(Vt) < 0:
         S[2, 2] = -1
     R = U @ S @ Vt
-    var_s = (xs ** 2).sum() / len(src)
     s = float((D * np.diag(S)).sum() / var_s) if with_scale else 1.0
     t = mu_d - s * R @ mu_s
+    if not (np.isfinite(s) and s > 0 and np.all(np.isfinite(R)) and np.all(np.isfinite(t))):
+        raise ValueError(f"fit produced a degenerate transform (scale={s}); controls do not constrain it")
     T = Transform(R=R, t=t, s=s, method="stations" + ("+scale" if with_scale else ""))
     T.residuals = np.linalg.norm(T.apply(src) - dst, axis=1)
     return T
 
 
+def _check_controls(P: np.ndarray, name: str, min_spread_ratio: float, dup_tol: float) -> None:
+    """Raise ValueError unless P holds distinct, finite, non-collinear points."""
+    if not np.all(np.isfinite(P)):
+        raise ValueError(f"{name} controls contain non-finite coordinates")
+    dists = np.linalg.norm(P[:, None, :] - P[None, :, :], axis=2)
+    i, j = np.nonzero(np.triu(dists <= dup_tol, k=1))
+    if len(i):
+        raise ValueError(f"{name} controls {int(i[0])} and {int(j[0])} are repeated points; "
+                         "each control must be a distinct station")
+    sv = np.linalg.svd(P - P.mean(0), compute_uv=False)
+    if sv[1] / sv[0] < min_spread_ratio:
+        raise ValueError(f"{name} controls are collinear or nearly collinear (spread ratio {sv[1] / sv[0]:.2g}"
+                         f" < {min_spread_ratio}); roll about their line is unconstrained. "
+                         "Add a control off the line.")
+
+
+def umeyama(src: np.ndarray, dst: np.ndarray, with_scale: bool = True,
+            min_spread_ratio: float = 0.01, dup_tol: float = 1e-6) -> Transform:
+    """Least-squares similarity transform mapping src -> dst (Umeyama 1991).
+
+    Both sets must be (N, 3) with N >= 3 distinct, finite, non-collinear points (planar is fine).
+    `min_spread_ratio` is the smallest accepted ratio of the second to the first singular value of the
+    centred controls. Degenerate controls raise ValueError instead of returning a fit whose residuals
+    look perfect. Fit residuals are not independent accuracy evidence; hold out check stations.
+    """
+    src = np.asarray(src, float); dst = np.asarray(dst, float)
+    if src.ndim != 2 or src.shape[1] != 3 or src.shape != dst.shape:
+        raise ValueError(f"src and dst must both be (N, 3) arrays, got {src.shape} and {dst.shape}")
+    if len(src) < 3:
+        raise ValueError(f"need at least 3 matched stations, got {len(src)}")
+    _check_controls(src, "source", min_spread_ratio, dup_tol)
+    _check_controls(dst, "destination", min_spread_ratio, dup_tol)
+    return _fit_similarity(src, dst, with_scale)
+
+
 def icp_polyline(src_line: np.ndarray, dst_line: np.ndarray, iters: int = 50, with_scale: bool = False,
-                 step: float = 0.5) -> Transform:
-    """Geometry-only fallback: align one polyline to another. PCA init, then point-to-point ICP."""
+                 step: float = 0.5, min_corr: int = 3) -> Transform:
+    """Geometry-only fallback: align one polyline to another. PCA init, then point-to-point ICP.
+
+    Trimming keeps correspondences at or below the 90th-percentile distance, so tied distances (for
+    example already-aligned lines) survive. Raises ValueError for invalid input or if fewer than
+    `min_corr` correspondences remain. For a straight line, roll about the line is unconstrained.
+    """
+    src_line = np.asarray(src_line, float); dst_line = np.asarray(dst_line, float)
+    for name, P in (("source", src_line), ("destination", dst_line)):
+        if P.ndim != 2 or P.shape[1] != 3 or len(P) < 2 or not np.all(np.isfinite(P)):
+            raise ValueError(f"{name} polyline must be a finite (N>=2, 3) array, got shape {P.shape}")
+
     def densify(p):
         out = [p[0]]
         for a, b in zip(p[:-1], p[1:]):
@@ -77,10 +125,13 @@ def icp_polyline(src_line: np.ndarray, dst_line: np.ndarray, iters: int = 50, wi
         return np.array(out)
 
     A, B = densify(src_line), densify(dst_line)
+    if min(len(A), len(B)) < min_corr:
+        raise ValueError(f"polylines too short: need at least {min_corr} points after densifying")
     # PCA initialisation: align principal axes and centroids, try both directions of the main axis
     def pca_frame(P):
         c = P.mean(0); w, v = np.linalg.eigh(np.cov((P - c).T)); return c, v[:, ::-1]
     ca, va = pca_frame(A); cb, vb = pca_frame(B)
+    treeB = cKDTree(B)
     best = None
     for flip in (1, -1):
         va_f = va.copy(); va_f[:, 0] *= flip; va_f[:, 2] = np.cross(va_f[:, 0], va_f[:, 1])
@@ -88,17 +139,19 @@ def icp_polyline(src_line: np.ndarray, dst_line: np.ndarray, iters: int = 50, wi
         if np.linalg.det(R0) < 0:
             R0[:, 2] *= -1
         cur = Transform(R=R0, t=cb - R0 @ ca, s=1.0, method="icp")
-        treeB = cKDTree(B)
         for _ in range(iters):
-            moved = cur.apply(A)
-            d, idx = treeB.query(moved)
-            keep = d < np.percentile(d, 90)  # trim outliers / unmatched ends
-            T = umeyama(A[keep], B[idx[keep]], with_scale=with_scale)
-            if np.allclose(T.t, cur.t, atol=1e-4) and np.allclose(T.R, cur.R, atol=1e-6):
-                cur = T; break
+            d, idx = treeB.query(cur.apply(A))
+            if d.max() <= 1e-9:
+                break  # already aligned
+            keep = d <= np.percentile(d, 90)  # trim outliers / unmatched ends; ties are kept
+            if keep.sum() < min_corr:
+                raise ValueError(f"only {int(keep.sum())} ICP correspondences after trimming; need {min_corr}")
+            T = _fit_similarity(A[keep], B[idx[keep]], with_scale=with_scale)
+            converged = np.allclose(T.t, cur.t, atol=1e-4) and np.allclose(T.R, cur.R, atol=1e-6)
             cur = T
-        moved = cur.apply(A)
-        d, _ = treeB.query(moved)
+            if converged:
+                break
+        d, _ = treeB.query(cur.apply(A))
         cur.residuals = d
         cur.method = "icp_geometry_only"
         if best is None or cur.rms < best.rms:
