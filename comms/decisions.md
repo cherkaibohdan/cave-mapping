@@ -15,6 +15,8 @@ CONFIRMED 2026-09-28 Bohdan (explicit requests and answer in this Codex chat).
 
 Bohdan also requested a presentation for 2026-09-29, confirmed about five minutes including questions, a candid business-review tone, and website styling with real examples and clear financial tables. This authorizes a deck using the reviewed assumptions and already-public anonymized examples; no email sending is requested.
 
+Bohdan then requested organizing financials, website and other files so each is easy to open. `START_HERE.md` and `Open Project/` now select the current presentation, reviewed financial model, published website, local private gallery and project plan through grouped shortcuts. The canonical source and output locations remain the originals, so future edits update the same files.
+
 ## 2026-09-28 | directed by: Bohdan | Public website and requested integrations
 Bohdan asked Codex to add Mailchimp and Google Analytics and make the page public. He clarified: “Public website searchable on Google,” not Google Sites hosting, and said the integration accounts do not yet exist. Public website publication and Google Search preparation are authorized; this does not authorize exposing raw scans or cave identities. Codex preserved the site design, published only reviewed anonymized website assets at https://cave-mapping.cherkaibohdan.chatgpt.site/, and verified ownership in Bohdan's Google Search Console account. Mailchimp/GA4 code is prepared but inactive until real accounts and identifiers are supplied. No emails or test subscriptions have been sent. The existing private Claude artifact remains unchanged. Details and verification limits are in docs/20-public-website.md.
 CONFIRMED 2026-09-28 Bohdan (explicit request and clarification in this Codex chat).

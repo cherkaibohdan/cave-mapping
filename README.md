@@ -1,7 +1,8 @@
 # Terra (working name)
 
-AI-assisted LiDAR scan-to-survey software for caves. Takes a raw point cloud and produces
-passage outlines, centerlines, dimensions, cross-sections, and an editable survey map.
+A platform for underground explorers, starting with LiDAR-to-map drafting. The current prototype produces editable passage outlines, centerlines, dimensions and cross-sections. Expedition records, shared knowledge and landscape analysis are later phases, not implemented products.
+
+**Open the current files:** [Start Here](START_HERE.md) or the grouped [Open Project](<Open Project>) folder. The index points to the presentation, reviewed financial model, live website, private maps and project tasks.
 
 Founders: Ian (caver / surveyor, domain + network), Bohdan (technical). Advisor: Prof. Schatten.
 Claude acts as an active cofounder: proposes, drafts, builds, pushes back.
@@ -23,6 +24,7 @@ Raw scans and live pilot records remain in Box; the old Box `Shared/` mirror is 
 - `data/processed`                Outputs (gitignored)
 
 ## Status log
+- 2026-09-28: Built a seven-slide September 29 deck (six main slides plus one backup) with four-minute speaker notes, approved public map examples and editable financial tables. All slides rendered and reviewed; package checks and independent financial reconciliation passed. Created a current-file index and grouped shortcuts for the presentation, financials, website, private maps and plans.
 - 2026-09-28: Published the explorer-platform vision as the website's headline and first section, with six milestones and explicit prototype/planned/research status. Mapping remains the working core; later features, broader demand and platform pricing are unvalidated (docs/20, docs/27).
 - 2026-09-28: Prepared the September 29 service financial model, evidence-based decision memo and four-minute class brief (docs/26). Base assumptions lose $116.70 per $900 job after acquisition/delivery labor; recorded customer/payment/time evidence is still absent. Recommendation: bounded validation, no launch/scale GO. Original financial workbook and website work preserved.
 - 2026-09-28: Reached checkpoint e2e358d and reran all eight original scans for the five-map private gallery. Native Therion sheets now include editable profiles and cross-sections; automatic mesh SVGs are unchanged. Constrained network smoothing preserves branches/loops, but accuracy gates still fail and volume-inference proposals were rejected. Verification: 616 tests pass, 11 known failure cases; docs/25.

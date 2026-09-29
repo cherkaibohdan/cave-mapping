@@ -10,7 +10,7 @@ Bohdan requested Mailchimp signup, Google Analytics, and a public website discov
 - Deployment: `appgdep_6aba996103ec819195a427c1c0740d64`, succeeded 2026-09-28; access mode is public.
 - The existing Claude artifact is unchanged. This address serves the latest local page and its real interactive example.
 - Added page descriptions, canonical URLs, favicon, robots.txt, sitemap.xml, privacy details, and Google Search Console's HTML verification tag.
-- Google Search Console confirmed ownership by HTML tag in Bohdan's signed-in account on 2026-09-28. Indexing/submission status is recorded below after the check.
+- Google Search Console confirmed ownership by HTML tag in Bohdan's signed-in account on 2026-09-28. Search indexing and sitemap submission remain unverified.
 
 ### Vision and milestones update — 2026-09-28
 

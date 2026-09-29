@@ -1,0 +1,18 @@
+{
+  "job": {
+    "revenue": 900,
+    "fees": 26.700000000000003,
+    "direct": 90,
+    "delivery": 600,
+    "acquisition": 300,
+    "contribution": -116.70000000000005,
+    "margin": -0.1296666666666667
+  },
+  "annual": {
+    "jobs": 8,
+    "revenue": 7200,
+    "cash": -33.600000000000364,
+    "economic": -31233.6
+  },
+  "main_script_seconds": 240
+}

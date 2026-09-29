@@ -4,13 +4,15 @@ Prepared 2026-09-28 for the 2026-09-29 business-model checkpoint. The financial 
 
 Materials: [decision memo](../docs/26-september-29-business-decision.md), [editable financial model](../outputs/01a0ea6b-b26a-7ec1-94e0-706edc8f0a50/Terra-Business-Model-2026-09-29.xlsx), and [public demo](https://cave-mapping.cherkaibohdan.chatgpt.site).
 
+For the confirmed five-minute slot, use the [final presentation](../outputs/01a0ea6b-b26a-7ec1-94e0-706edc8f0a50/Terra-September-29-Presentation.pptx) and its [slide-matched speaker notes](../outputs/01a0ea6b-b26a-7ec1-94e0-706edc8f0a50/september29-deck/speaker-notes.md): six main slides, four minutes of speaking, one minute for questions, plus one optional financial backup. The script below is supporting background, not an additional talk. [Start Here](../START_HERE.md) collects the current project files.
+
 ## Four-minute presentation
 
 ### 0:00–0:40 — The problem and proposed customer
 
-“We are building software that turns an existing cave scan into an editable map draft. Scanning captures geometry, but a surveyor still has to interpret it, check it, add details, and finish the map.
+“Terra's vision is a platform for underground explorers: maps first, then expedition notes, route history and shared knowledge. Surface LiDAR and geology could later suggest exploration leads. Only the mapping prototype exists so far.
 
-“Ian brings firsthand surveying experience and real scans and maps. Our proposed buyers are organizations with scans and funded mapping jobs: survey firms, cave managers, or environmental consultancies. We have not established who will pay or how often.”
+“The financial model tests one part: a scoped mapping service. Ian brings surveying experience and real scans and maps. Proposed buyers are organizations with funded mapping jobs. We have not established who will pay, how often, or a business model for the wider platform.”
 
 ### 0:40–1:15 — What exists and what the business must prove
 
@@ -46,7 +48,9 @@ Materials: [decision memo](../docs/26-september-29-business-decision.md), [edita
 
 ## Optional sixty-second demo
 
-Use only the hero and Solution sections of the already published, anonymized [website](https://cave-mapping.cherkaibohdan.chatgpt.site). Do not open private map galleries, raw scans, file pickers, or source folders in class. The public examples illustrate the workflow; do not describe an older public image as the latest checkpoint output. Use this brief and the reviewed model for commercial status: the local website's references to charging organizations and testing with pilot customers are ahead of the recorded evidence.
+For the five-minute slot including questions, use the deck's brief image comparison inside the four-minute script. The longer demo below is an alternative if more time becomes available, not an addition to that script.
+
+Use only the hero and Mapping sections of the published, anonymized [website](https://cave-mapping.cherkaibohdan.chatgpt.site). Do not open private map galleries, raw scans, file pickers, or source folders in class. The public examples illustrate the workflow; do not describe an older public image as the latest checkpoint output. Website version 2 leads with the phased explorer-platform vision and labels scoped paid mapping as a proposed experiment; no paid pilots are recorded.
 
 1. **0:00–0:20 — Rotate the public scan preview.** “This is an anonymized scan preview. It records the shape of the passage. The finished-looking map beside it was drawn by a person. It is our reference for the desired deliverable, not our automatic output.”
 2. **0:20–0:40 — Scroll to the draft comparison under Solution.** “In this comparison, the top map is the human reference and the bottom image is an actual software draft. Suggested symbols need review. We now also support manual symbol edits and native map exports; automatic finishing remains unvalidated.”

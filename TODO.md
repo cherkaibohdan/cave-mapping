@@ -4,6 +4,7 @@ Single shared list. Split by owner, ordered by priority within each. Each active
 Check a box and add the date when done; move finished items to the bottom.
 
 ## Bohdan
+- [ ] Rehearse the 2026-09-29 presentation from START_HERE.md: six main slides with four minutes of notes, then one minute for questions. Use the financial backup only if asked.
 - [ ] Review the September 29 model and decision in docs/26; confirm actual time/cost inputs and choose the proposed 40-hour/$250 validation cap before any spending or external offer.
 - [ ] Set up Mailchimp and Google Analytics accounts for the public site; provide the generated Mailchimp embed and GA4 Web measurement ID (docs/20-public-website.md). Signup and analytics remain inactive until connected and verified.
 - [ ] Register at SwissUBase and download KarstConduitCatalogue (DOI 10.60544/sbjr-z851): 16 real caves with reference centerlines and DistoX tie points. Needs a human account. Drop the LAS files (5 cm versions are enough) in Box > Cave Mapping > public/karst
@@ -58,6 +59,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] With Ian, observe a complete mapping job and test the proposed time-saving/payment gates in notes/2026-09-22-business-review.md; targets are unvalidated and no outreach has been sent
 
 ## Done
+- [x] 2026-09-28 Prepared the five-minute class presentation with editable financial tables, evidence limits, scoped validation decision and a higher-price capacity backup; added START_HERE.md and Open Project/ grouped shortcuts to current files.
 - [x] 2026-09-28 Published the broader underground-explorer vision at the top of the website, added six project milestones and separated working mapping drafts from planned expedition/sharing features and landscape research (docs/20, docs/27).
 - [x] 2026-09-28 Built the September 29 service-only model with founder labor, acquisition effort, funnel, capacity and whole-job break-even; reviewed available customer records and prepared the decision memo and class script. No recorded independent interviews, paid pilots or timed accepted jobs yet (docs/26).
 - [x] 2026-09-28 Reran all eight original scans at checkpoint e2e358d and built a fresh five-map gallery with editable native profiles/sections. Automatic mesh SVGs remain unchanged; all eight native sheets compile. Network smoothing now constrains bends without moving junctions; 616 tests pass and 11 current topology cases remain expected-failing (docs/25).

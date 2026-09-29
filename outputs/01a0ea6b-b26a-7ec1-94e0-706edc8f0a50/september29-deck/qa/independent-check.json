@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "sha256": "b57da5865697b95c529ae040a46bdddea1a4c63d3d23a2d762c559e8db2143ec",
+  "slides": 7,
+  "native_table_slides": [
+    4,
+    5,
+    7
+  ],
+  "embedded_notes": 7,
+  "main_speech_seconds": 240,
+  "job_contribution_usd": "-116.70",
+  "annual_cash_usd": "-33.60",
+  "annual_economic_usd": "-31233.60",
+  "higher_price_break_even_jobs": 43,
+  "higher_price_capacity_jobs": 26,
+  "source_images_byte_identical": true,
+  "all_slides_visually_inspected": true,
+  "native_powerpoint_verified": false,
+  "limitation": "Editable package, Artifact Tool reimport, rendered geometry and exact arithmetic checked; native PowerPoint font rendering has not been tested."
+}
