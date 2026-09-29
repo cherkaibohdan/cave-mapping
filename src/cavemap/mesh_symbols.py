@@ -13,9 +13,11 @@ from scipy import ndimage
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 from skimage import measure
+from skimage.draw import polygon as raster_polygon
 
 from .outline import _grid
 from .mesh_raster import rasterize_surfaces
+from .candidate_support import recover_candidate_surface
 
 
 @dataclass
@@ -97,7 +99,11 @@ def _clip_triangle(triangle, values, level):
         if ina != inb:
             t = (level - va) / (vb - va)
             out.append((a + t * (b - a))[:2])
-    return np.asarray(out)
+    # Shared-edge interpolation in opposite winding can differ by one floating
+    # point bit. Collapse that numerical seam before polygon union; otherwise a
+    # nearly zero-width crack can become a visible simplification artifact.
+    # 1e-10 model units is far below the explicit sub-cell boundary tolerance.
+    return np.round(np.asarray(out), 10)
 
 
 def _gradient_changes(surface, support, origin, cell, kind, min_step=0.18):
@@ -140,8 +146,10 @@ def detect_mesh_candidates(mesh, classification, sampled_points=None, sampled_fa
                            max_grid_cells=2_000_000) -> MeshCandidates:
     """Detect observed protrusion footprints and surface-change candidates.
 
-    Faces with ambiguous surface roles are excluded. Roles are queried at face
-    centroids, so an unresolved change inside a large triangle can be missed.
+    Locally anchored, paired lower triangles may supplement sparse classified
+    support for protrusion detection only. Measurement roles are not changed.
+    Roles are queried at face centroids, so an unresolved change inside a large
+    triangle can be missed.
     Footprints are unions of *clipped original triangles*, not random symbols.
     The scale parameters are model metres; physical calibration is external.
     """
@@ -154,16 +162,18 @@ def detect_mesh_candidates(mesh, classification, sampled_points=None, sampled_fa
     # Compatibility arguments are retained for callers, but candidates no longer
     # depend on random surface samples. Heights are exact triangle intersections.
     raster = rasterize_surfaces(mesh, classification, origin, shape, cell)
-    floor, fs = raster.floor, raster.floor_support
+    support = recover_candidate_surface(mesh, classification, raster, origin, shape, cell,
+                                        max_anchor_distance=min(0.75, background_window / 2))
+    floor, fs = support.surface, support.support
     ceiling, cs = raster.ceiling, raster.ceiling_support
-    filled, near = _near_fill(floor, 0.2 / cell)
+    _, near = _near_fill(floor, 0.2 / cell)
     size = max(3, int(round(background_window / cell)) | 1)
     baseline = _local_floor_reference(floor, fs, cell, background_window)
     vertex_ij = (mesh.vertices[:, :2] - origin) / cell - 0.5
     local_base = ndimage.map_coordinates(baseline, vertex_ij.T, order=1, mode='nearest')
     residual = mesh.vertices[:, 2] - local_base
     face_values = residual[mesh.faces]
-    mask = classification.floor & (face_values.max(1) >= prominence)
+    mask = support.faces & (face_values.max(1) >= prominence)
     # Stay inside resolved floor support, with a bounded reference neighborhood.
     centers_ij = _grid(mesh.face_centers[:, :2], cell, origin, shape)
     mask &= near[centers_ij[:, 0], centers_ij[:, 1]]
@@ -179,12 +189,25 @@ def detect_mesh_candidates(mesh, classification, sampled_points=None, sampled_fa
             if polygon.is_valid and polygon.area > 1e-9:
                 pieces.append(polygon)
     features = []
+    boundary_omissions = 0
+    represented = np.zeros(shape, bool)
+    xy_bounds = np.r_[mesh.vertices[:, :2].min(0), mesh.vertices[:, :2].max(0)]
     if pieces:
         union = unary_union(pieces)
         polygons = [union] if union.geom_type == 'Polygon' else list(union.geoms)
         polygons = sorted(polygons, key=lambda p: (p.centroid.x, p.centroid.y))
         for polygon in polygons:
             if polygon.geom_type != 'Polygon' or not 0.006 <= polygon.area <= 4.0:
+                continue
+            # A protrusion cut by the observed plan bounding edge is not an
+            # enclosed observed footprint. This also avoids drawing the upper
+            # side of a long floor step as a block where it exits the scan.
+            # Interior scan holes can still hide an open feature; omission here
+            # is conservative, not a completeness guarantee.
+            bounds = np.asarray(polygon.bounds)
+            if (np.any(bounds[:2] <= xy_bounds[:2] + 1e-8)
+                    or np.any(bounds[2:] >= xy_bounds[2:] - 1e-8)):
+                boundary_omissions += 1
                 continue
             # Simplification removes sub-cell mesh noise; the original projected
             # boundary remains in the same place within this explicit tolerance.
@@ -197,11 +220,18 @@ def detect_mesh_candidates(mesh, classification, sampled_points=None, sampled_fa
                                                 'status': 'candidate', 'area_model_m2': float(polygon.area),
                                                 'threshold_model_m': prominence,
                                                 'boundary_tolerance_model_m': cell * 0.2,
+                                                'support_method': support.stats['method'],
                                                 'semantic_note': 'raised floor surface; rock identity unverified'}))
+            patch = np.zeros(shape, bool)
+            ij = (points - origin) / cell - 0.5
+            patch[raster_polygon(ij[:, 0], ij[:, 1], shape=shape)] = True
+            for ring in polygon.interiors:
+                ij = (np.asarray(ring.coords) - origin) / cell - 0.5
+                patch[raster_polygon(ij[:, 0], ij[:, 1], shape=shape)] = False
+            represented |= patch
     # Suppress change marks around protrusions already represented as footprints.
-    bumps = (filled - baseline) >= prominence
-    transition_support = fs & ~ndimage.binary_dilation(bumps, iterations=2)
-    features.extend(_gradient_changes(floor, transition_support, origin, cell, 'floor-change'))
+    transition_support = raster.floor_support & ~ndimage.binary_dilation(represented, iterations=2)
+    features.extend(_gradient_changes(raster.floor, transition_support, origin, cell, 'floor-change'))
     features.extend(_gradient_changes(ceiling, cs, origin, cell, 'ceiling-change'))
     counts = {kind: sum(f.kind == kind for f in features)
               for kind in ('breakdown', 'rubble', 'floor-change', 'ceiling-change')}
@@ -209,8 +239,13 @@ def detect_mesh_candidates(mesh, classification, sampled_points=None, sampled_fa
                 'Stacked or unobserved surfaces can be omitted; absence of a candidate is not absence of a feature.']
     if not fs.any():
         warnings.append('No confidently paired floor surface; floor candidates omitted.')
-    return MeshCandidates(features, floor, ceiling, fs, cs, origin, cell,
-                          {**counts, 'floor_support_model_m2': float(fs.sum() * cell ** 2),
+    if support.recovered.any():
+        warnings.append('Rough lower-surface continuation is used only for candidate relief; measurement floor roles are unchanged.')
+    return MeshCandidates(features, raster.floor, ceiling, raster.floor_support, cs, origin, cell,
+                          {**counts, 'floor_support_model_m2': float(raster.floor_support.sum() * cell ** 2),
                            'ceiling_support_model_m2': float(cs.sum() * cell ** 2),
-                           'candidate_method': 'mesh-protrusions-v2-exact-raster',
+                           'candidate_support_model_m2': float(fs.sum() * cell ** 2),
+                           'candidate_method': 'mesh-protrusions-v3-anchored-support',
+                           'open_bounding_edge_omissions': boundary_omissions,
+                           'candidate_support': support.stats,
                            'surface_raster': raster.stats}, warnings)
