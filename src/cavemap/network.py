@@ -14,6 +14,7 @@ import numpy as np
 
 from .centerline import (_voxelize, _fill_interior, _skeleton_graph, _prune_spurs, _extend_ends,
                          _smooth_resample, recenter, _gaussian_smooth_path, _segment_in_volume,
+                         _constrain_moves, _supported_resample,
                          _points, _positive_number, _positive_integer)
 from skimage.morphology import skeletonize
 
@@ -47,6 +48,7 @@ class Network:
     graph: nx.Graph
     dropped_m: float = 0.0               # skeleton length removed by explicit spur pruning
     warnings: list[str] = field(default_factory=list)
+    diagnostics: dict = field(default_factory=dict)
 
     def total_length(self) -> float:
         return float(sum(np.linalg.norm(np.diff(b.xyz, axis=0), axis=1).sum() for b in self.branches))
@@ -153,6 +155,11 @@ def extract_network(pts: np.ndarray, voxel: float = 0.5, station_spacing: float 
     if dropped_m > 0:
         warnings.append(f"Spur pruning removed {dropped_m:.3f} m of skeleton; omitted branches require review.")
     branches = []
+    diagnostics = {'smoothing_moves_limited_by_volume': 0,
+                   'observed_surface_contact_segments': 0,
+                   'smoothed_segments_outside_volume': 0,
+                   'maximum_station_leg_m': 0., 'navigation_validated': False}
+    air_support = solid & ~grid
     for bi, (a, b, nodes) in enumerate(raw):
         xyz = np.array([g.nodes[n]["xyz"] for n in nodes], dtype=float)
         original = xyz.copy()
@@ -167,15 +174,27 @@ def extract_network(pts: np.ndarray, voxel: float = 0.5, station_spacing: float 
             xyz = ext
         raw_length = float(np.linalg.norm(np.diff(xyz, axis=0), axis=1).sum())
         spacing = min(station_spacing, raw_length / 3) if is_loop else station_spacing
+        # Constrain every stage while junction endpoints remain fixed. Replacing
+        # endpoints only after unconstrained smoothing can introduce new chords.
+        if not all(_segment_in_volume(x, y, solid, origin, voxel) for x, y in zip(xyz[:-1], xyz[1:])):
+            raise RuntimeError(f"branch B{bi} has skeleton legs outside reconstructed volume; review voxel topology")
         if len(xyz) >= 4:
-            xyz = _smooth_resample(xyz, min(max(voxel, spacing / 2), raw_length / 3)
-                                   if is_loop else max(voxel, spacing / 2), 0.05)
-        xyz, widths = recenter(xyz, pts, slab=max(0.5, voxel), radius=recenter_radius, return_widths=True,
-                               volume=solid, origin=origin, voxel=voxel)
-        width_points = xyz.copy()
+            # Output spacing must not erase the local tangent samples used by
+            # recentering; long requested survey legs still need bend evidence.
+            coarse_spacing = min(max(voxel, spacing / 2), 4 * voxel)
+            if is_loop:
+                coarse_spacing = min(coarse_spacing, raw_length / 3)
+            candidate = _smooth_resample(xyz, coarse_spacing, 0.05)
+            xyz = _constrain_moves(xyz, candidate, solid, origin, voxel, diagnostics)
+            xyz = _supported_resample(xyz, coarse_spacing, solid, origin, voxel)
+        candidate, widths = recenter(xyz, pts, slab=max(0.5, voxel), radius=recenter_radius, return_widths=True,
+                                    volume=solid, origin=origin, voxel=voxel)
+        width_points = candidate.copy()
+        xyz = _constrain_moves(xyz, candidate, solid, origin, voxel, diagnostics)
         if len(xyz) >= 4:
-            xyz = _gaussian_smooth_path(xyz, sigma_m=widths / 2.0, step=min(1.0, raw_length / 3) if is_loop else 1.0)
-            xyz = _smooth_resample(xyz, spacing, 0.0)
+            candidate = _gaussian_smooth_path(xyz, sigma_m=widths / 2.0, step=min(1.0, raw_length / 3) if is_loop else 1.0)
+            xyz = _constrain_moves(xyz, candidate, solid, origin, voxel, diagnostics)
+        xyz = _supported_resample(xyz, spacing, solid, origin, voxel)
         if not a_end:
             xyz[0] = junctions[jid[a]]
         if not b_end:
@@ -199,6 +218,15 @@ def extract_network(pts: np.ndarray, voxel: float = 0.5, station_spacing: float 
             widths = widths[nearest]
         branches.append(Branch(name=f"B{bi}", start_key="end" if a_end else jid[a],
                                end_key="end" if b_end else jid[b], xyz=xyz, widths=widths))
+        diagnostics['maximum_station_leg_m'] = max(diagnostics['maximum_station_leg_m'],
+            float(np.linalg.norm(np.diff(xyz, axis=0), axis=1).max()))
+        diagnostics['observed_surface_contact_segments'] += sum(
+            not _segment_in_volume(x, y, air_support, origin, voxel) for x, y in zip(xyz[:-1], xyz[1:]))
     # Keep stable raw names: warnings and station identities refer to those names.
     branches.sort(key=lambda branch: -np.linalg.norm(np.diff(branch.xyz, axis=0), axis=1).sum())
-    return Network(branches=branches, junctions=junctions, graph=g, dropped_m=dropped_m, warnings=warnings)
+    if diagnostics['smoothing_moves_limited_by_volume']:
+        warnings.append('Network smoothing retained supported bends; extra stations preserve narrow turns.')
+    if diagnostics['observed_surface_contact_segments']:
+        warnings.append('Network legs touch observed surface voxels; volume support does not establish free-air clearance.')
+    return Network(branches=branches, junctions=junctions, graph=g, dropped_m=dropped_m,
+                   warnings=warnings, diagnostics=diagnostics)

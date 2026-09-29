@@ -29,6 +29,7 @@ def fix_skeleton(monkeypatch, skeleton_graph):
     monkeypatch.setattr(network, "recenter", lambda xyz, *args, **kwargs: (xyz.copy(), np.ones(len(xyz))))
     monkeypatch.setattr(network, "_smooth_resample", lambda xyz, *args, **kwargs: xyz.copy())
     monkeypatch.setattr(network, "_gaussian_smooth_path", lambda xyz, *args, **kwargs: xyz.copy())
+    monkeypatch.setattr(network, "_supported_resample", lambda xyz, *args, **kwargs: xyz.copy())
 
 
 def extract_fixed(monkeypatch, skeleton_graph, **kwargs):
@@ -145,13 +146,15 @@ def test_station_list_rejects_conflicting_shared_junction_coordinates():
         result.station_list()
 
 
-def test_smoothing_that_cuts_unsupported_volume_falls_back_to_real_graph(monkeypatch):
+def test_smoothing_that_cuts_unsupported_volume_is_constrained(monkeypatch):
     g = graph([[5, 5, 5], [10, 5, 5], [10, 10, 5], [15, 10, 5]], [(0, 1), (1, 2), (2, 3)])
     fix_skeleton(monkeypatch, g)
     monkeypatch.setattr(network, "_smooth_resample", lambda xyz, *args: np.array([xyz[0], [50., 50., 50.], xyz[-1]]))
     result = extract_network(np.array([[1., 1, 1], [2, 2, 2]]), min_branch_m=0)
-    np.testing.assert_array_equal(result.branches[0].xyz, np.array([g.nodes[i]["xyz"] for i in range(4)]))
-    assert any("retained original skeleton" in warning for warning in result.warnings)
+    points = result.branches[0].xyz
+    assert np.all(points >= 0) and np.all(points < 40)
+    np.testing.assert_array_equal(points[[0, -1]], [g.nodes[0]['xyz'], g.nodes[3]['xyz']])
+    assert result.diagnostics['smoothing_moves_limited_by_volume'] > 0
 
 
 @pytest.mark.parametrize("kwargs", [{"station_spacing": 0}, {"voxel": np.nan},
@@ -167,3 +170,75 @@ def test_unsupported_original_skeleton_cannot_be_exported_by_fallback(monkeypatc
     monkeypatch.setattr(network, "_segment_in_volume", lambda *args: False)
     with pytest.raises(RuntimeError, match="outside reconstructed volume"):
         extract_network(np.array([[1., 1, 1], [2, 2, 2]]), min_branch_m=0)
+
+
+def supported_geometry_fixture(monkeypatch, paths):
+    """Supply analytic narrow corridors but exercise real branch smoothing.
+
+    Reconstruction and endpoint extension are held fixed, so this checks the
+    geometric network stage independently of wall filling and skeletonization.
+    """
+    from scipy import ndimage
+    points, edges, identifiers = [], [], {}
+    for corners in paths:
+        sampled = []
+        for a, b in zip(corners[:-1], corners[1:]):
+            a, b = np.array(a), np.array(b)
+            n = int(np.max(np.abs(b - a)))
+            sampled.extend(np.linspace(a, b, n + 1)[:-1])
+        sampled.append(np.asarray(corners[-1]))
+        ids = []
+        for point in sampled:
+            key = tuple(point)
+            if key not in identifiers:
+                identifiers[key] = len(points)
+                points.append(point + .5)
+            ids.append(identifiers[key])
+        edges.extend(zip(ids[:-1], ids[1:]))
+    g = graph(points, edges)
+    axis = np.zeros((40, 40, 25), bool)
+    axis[tuple(np.floor(points).astype(int).T)] = True
+    volume = ndimage.binary_dilation(axis, iterations=1)
+    wall = volume & ~ndimage.binary_erosion(volume)
+    cloud = np.argwhere(wall).astype(float) + .5
+    monkeypatch.setattr(network, '_voxelize', lambda *args, **kwargs: (wall, np.zeros(3)))
+    monkeypatch.setattr(network, '_fill_interior', lambda grid: volume.copy())
+    monkeypatch.setattr(network, 'skeletonize', lambda solid: axis.copy())
+    monkeypatch.setattr(network, '_skeleton_graph', lambda *args: g.copy())
+    monkeypatch.setattr(network, '_extend_ends', lambda xyz, *args, **kwargs: xyz.copy())
+    return g, volume, cloud
+
+
+@pytest.mark.parametrize('spacing', [5., 50.])
+@pytest.mark.parametrize('paths,cycles,leaves', [
+    ([[(8, 6, 8), (8, 26, 8), (22, 26, 8), (22, 6, 8)]], 0, 2),
+    ([[(8, 6, 8), (8, 26, 8), (22, 26, 8), (22, 6, 8), (8, 6, 8)]], 1, 0),
+    ([[(5, 15, 8), (15, 15, 8), (25, 15, 8)],
+      [(15, 15, 8), (15, 28, 8)]], 0, 3),
+])
+def test_real_smoothing_preserves_narrow_branches_loops_and_hairpins(monkeypatch, spacing, paths, cycles, leaves):
+    g, volume, cloud = supported_geometry_fixture(monkeypatch, paths)
+    result = extract_network(cloud, voxel=1., station_spacing=spacing, min_branch_m=0.)
+    exported = exported_graph(result)
+    assert nx.is_connected(exported)
+    assert exported.number_of_edges() - exported.number_of_nodes() + 1 == cycles
+    assert sum(degree == 1 for _, degree in exported.degree()) == leaves
+    # Verify all shared station coordinates and junctions, not only graph shape.
+    result.station_list()
+    for branch in result.branches:
+        if branch.start_key != 'end':
+            np.testing.assert_array_equal(branch.xyz[0], result.junctions[branch.start_key])
+        if branch.end_key != 'end':
+            np.testing.assert_array_equal(branch.xyz[-1], result.junctions[branch.end_key])
+        assert branch.widths is not None and len(branch.widths) == len(branch.xyz)
+        for a, b in zip(branch.xyz[:-1], branch.xyz[1:]):
+            length = np.linalg.norm(b - a)
+            assert 0 < length <= spacing + 1e-7
+            # Independent dense sampling, deliberately not the support helper.
+            sample = np.linspace(a, b, max(2, int(np.ceil(length / .01)) + 1))
+            assert volume[tuple(np.floor(sample).astype(int).T)].all()
+    # Useful station reduction while retaining the route around the barrier.
+    assert exported.number_of_nodes() < g.number_of_nodes()
+    raw_length = sum(d['weight'] for _, _, d in g.edges(data=True))
+    assert .9 * raw_length <= result.total_length() <= 1.05 * raw_length
+    assert not any('retained original skeleton' in warning for warning in result.warnings)

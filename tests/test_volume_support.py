@@ -97,3 +97,141 @@ def test_connected_hairpin_does_not_gain_a_shortcut_across_rock():
         np.array([10.5, 20.5, 7.5]), np.array([23.5, 20.5, 7.5]),
         reconstructed, np.zeros(3), 1.,
     )
+
+
+@pytest.mark.parametrize('degrees', [
+    pytest.param(degrees, marks=pytest.mark.xfail(
+        strict=True,
+        reason='Known defect: closing bridges the rock gap in this rotated connected hairpin.',
+    )) if degrees != 45 else degrees
+    for degrees in (0, 15, 30, 45, 60, 90)
+])
+def test_rotated_hairpin_keeps_rock_gap_and_real_passage_air(degrees):
+    # Sample the same analytic U in differently oriented voxel frames, rather
+    # than merely permuting an axis-aligned array. The gap is exactly two model
+    # units wide; its staircase discretization changes with orientation.
+    i, j, k = np.indices((61, 61, 21))
+    angle = np.deg2rad(degrees)
+    x = (i - 30)*np.cos(angle) + (j - 30)*np.sin(angle) + 17
+    y = -(i - 30)*np.sin(angle) + (j - 30)*np.cos(angle) + 20
+    arms = (((5 <= x) & (x < 16)) | ((18 <= x) & (x < 29))) & (5 <= y) & (y < 36)
+    join = (5 <= x) & (x < 29) & (29 <= y) & (y < 36)
+    passage = (arms | join) & (3 <= k) & (k < 18)
+    wall = passage & ~ndimage.binary_erosion(passage)
+    rock_gap = (16 <= x) & (x < 18) & (10 <= y) & (y < 25) & (5 <= k) & (k < 16)
+    core = ndimage.binary_erosion(passage, iterations=3)
+    assert rock_gap.any() and core.any()
+
+    reconstructed = _fill_interior(wall)
+
+    assert not reconstructed[rock_gap].any()
+    assert reconstructed[core].all(), 'Rejecting every inferred interior would hide a geometry regression'
+
+
+def test_small_observed_wall_gap_can_be_repaired_to_recover_the_interior():
+    passage = np.zeros((41, 41, 25), dtype=bool)
+    passage[5:36, 5:36, 3:22] = True
+    wall = passage & ~ndimage.binary_erosion(passage, iterations=3)
+    wall[5:8, 20, 12] = False
+
+    # The missing samples make this air region leak until the small wall hole
+    # is repaired. A fix which disables all closing would fail this case.
+    assert not _fill_interior(wall, close_iter=0)[20, 20, 12]
+    reconstructed = _fill_interior(wall)
+
+    assert reconstructed[20, 20, 12]
+
+
+@pytest.mark.parametrize('opening_axis', [0, 1, 2])
+def test_open_passage_end_is_not_fabricated_as_an_enclosed_chamber(opening_axis):
+    passage = np.zeros((35, 35, 35), dtype=bool)
+    passage[5:30, 5:30, 5:30] = True
+    wall = passage & ~ndimage.binary_erosion(passage)
+    opening = [slice(None), slice(None), slice(None)]
+    opening[opening_axis] = 5
+    wall[tuple(opening)] = False
+
+    reconstructed = _fill_interior(wall)
+
+    assert not reconstructed[10:25, 10:25, 10:25].any()
+
+
+@pytest.mark.parametrize('width', [1, 2])
+@pytest.mark.xfail(
+    strict=True,
+    reason='Known defect: morphological closing erases an observed narrow rock pillar.',
+)
+def test_thin_full_height_pillar_does_not_disappear_into_passage_support(width):
+    passage = np.zeros((41, 41, 25), dtype=bool)
+    passage[5:36, 5:36, 3:22] = True
+    passage[16:16+width, 16:16+width, :] = False
+    wall = passage & ~ndimage.binary_erosion(passage)
+
+    reconstructed = _fill_interior(wall)
+
+    assert reconstructed[10, 16, 12]
+    assert not reconstructed[16:16+width, 16:16+width, 5:20].any()
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason='Known defect: repairing a sampling hole can also bridge the rock gap between nearby arms.',
+)
+def test_repairing_inner_hairpin_wall_does_not_bridge_the_adjacent_rock_gap():
+    passage = np.zeros((41, 41, 25), dtype=bool)
+    passage[5:16, 5:36, 3:22] = True
+    passage[18:29, 5:36, 3:22] = True
+    passage[5:29, 29:36, 3:22] = True
+    wall = passage & ~ndimage.binary_erosion(passage, iterations=3)
+    wall[13:16, 20, 12] = False
+    assert not _fill_interior(wall, close_iter=0)[10, 20, 12]
+
+    reconstructed = _fill_interior(wall)
+
+    assert reconstructed[10, 20, 12], 'Useful repair must still recover the actual passage interior'
+    assert not reconstructed[16:18, 20, 12].any()
+    assert not _segment_in_volume(
+        np.array([10.5, 20.5, 12.5]), np.array([23.5, 20.5, 12.5]),
+        reconstructed, np.zeros(3), 1.,
+    )
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason='Known inference defect: closing can seal narrow rock-column necks and invent an interior room.',
+)
+def test_bulging_rock_column_does_not_become_an_enclosed_air_pocket():
+    # The bulb is rock connected to the exterior through narrow necks above
+    # and below. Added closure caps can trap its middle as a false air region.
+    passage = np.zeros((41, 41, 25), dtype=bool)
+    passage[5:36, 5:36, 3:22] = True
+    passage[16:18, 16:18, :] = False
+    passage[13:21, 13:21, 8:17] = False
+    wall = passage & ~ndimage.binary_erosion(passage)
+    assert not _fill_interior(wall, close_iter=0)[16, 16, 12]
+
+    reconstructed = _fill_interior(wall)
+
+    assert reconstructed[10, 16, 12]
+    assert not reconstructed[16, 16, 12]
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason='Known inference defect: floodfill treats a nested closed rock interior as another passage region.',
+)
+def test_enclosed_boulder_in_a_chamber_is_not_an_air_region():
+    # Both surfaces are observable from the chamber: its outer walls and the
+    # outside of a large boulder. The inside of that boulder is solid rock even
+    # though it is a bounded complement component of the observed surfaces.
+    chamber = np.zeros((41, 41, 41), dtype=bool)
+    chamber[3:38, 3:38, 3:38] = True
+    rock = np.zeros_like(chamber)
+    rock[13:28, 13:28, 13:28] = True
+    wall = ((chamber & ~ndimage.binary_erosion(chamber))
+            | (rock & ~ndimage.binary_erosion(rock)))
+
+    reconstructed = _fill_interior(wall)
+
+    assert reconstructed[8, 20, 20]
+    assert not reconstructed[14:27, 14:27, 14:27].any()
