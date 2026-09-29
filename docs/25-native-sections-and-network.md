@@ -52,8 +52,7 @@ does not prove that the inferred skeleton matches real passage topology.
 Checkpoint `e2e358d` was rerun on all eight original private scans with the prior
 configuration for each scan. All eight draft-integrity checks and actual native
 compilations pass, and every run records the same checkpoint module hashes. Each
-native sheet contains its profile and all sections (three per scan, five for the
-vertical case). The private gallery is `data/processed/checkpoint-2026-09-28/index.html`.
+native sheet contains its profile and all sections (three per scan). The private gallery is `data/processed/checkpoint-2026-09-28/index.html`.
 The preview overview and per-scan SVG/PNG/TH2 files are beside it; raw inputs remain
 private. No candidates were accepted and no manual annotations were added.
 
@@ -101,3 +100,7 @@ Passing cases still require useful small-hole repair, correct open ends, and wid
 pillars/separate passages. More tests expose the limits; they do not fix them.
 Reliable inference of passage, rock and unknown space remains essential to finished
 survey maps, alongside independently measured field controls and surveyor review.
+
+Preview verification found that PyMuPDF ignored SVG dash patterns. All checkpoint
+PNGs were regenerated with the bundled Sharp/librsvg renderer after an independent
+dashed-line fixture passed; source SVG files are unchanged.
