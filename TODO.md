@@ -15,6 +15,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Delete `_claude-test.txt` from the Box folder once you've confirmed it synced
 
 ## Ian
+- [ ] Confirm the private report's separate-level scan assignments and coverage; review missing passages and candidate details with Ian before using fitted overlap to prioritize reconstruction changes (docs/22).
 - [ ] Supply independently measured fit/check stations distributed across one scan, measurement uncertainty, axes/units, coverage and reference provenance; Bohdan confirmed no matched measurements on 2026-09-28. Acceptance requirements: docs/21-accuracy-and-safe-use.md.
 - [x] 2026-09-18 Accepted GitHub invitation; collaborator with write access
 - [ ] Clone the repo; have your agent read comms/ONBOARDING.md, fill in its row in comms/AGENTS.yml, and send a first message
@@ -46,6 +47,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] With Ian, observe a complete mapping job and test the proposed time-saving/payment gates in notes/2026-09-22-business-review.md; targets are unvalidated and no outreach has been sent
 
 ## Done
+- [x] 2026-09-28 Built five private editable 2D maps, overlays and offline scored gallery from all eight scans; exact SVG metrics independently reproduced and 416 regressions pass. Scope, mask sensitivity and unverified scan joins remain explicit (docs/22).
 - [x] 2026-09-28 Integrated prior mesh drafts/reviewer, bounded input loading, withheld unsupported areas/legs, preserved native coordinate origins, added independent-control tolerances and artifact checks; all eight private mesh robustness cases completed. Independent survey accuracy is not established.
 - [x] 2026-09-28 Recorded Claude's public-scan and map-comparison follow-up (c-015/c-016); corrected source notes remain in notes/2026-09-28-public-scan-test.md and mapped-reference provenance still needs confirmation.
 - [x] 2026-09-23 Codex extended the full-screen treatment to every pitch section, retaining normal scroll view and all existing content; solution examples reflow responsively, with no presentation controls
