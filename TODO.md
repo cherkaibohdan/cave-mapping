@@ -5,6 +5,7 @@ Check a box and add the date when done; move finished items to the bottom.
 
 ## Bohdan
 - [ ] Rehearse the 2026-09-29 presentation from START_HERE.md: six main slides with four minutes of notes, then one minute for questions. Use the financial backup only if asked.
+- [ ] Decide whether show caves get their own row in the Oct 15 interview plan (notes/2026-09-29-alltrails-and-commercial-caving.md §3).
 - [ ] Review the September 29 model and decision in docs/26; confirm actual time/cost inputs and choose the proposed 40-hour/$250 validation cap before any spending or external offer.
 - [ ] Set up Mailchimp and Google Analytics accounts for the public site; provide the generated Mailchimp embed and GA4 Web measurement ID (docs/20-public-website.md). Signup and analytics remain inactive until connected and verified.
 - [ ] Register at SwissUBase and download KarstConduitCatalogue (DOI 10.60544/sbjr-z851): 16 real caves with reference centerlines and DistoX tie points. Needs a human account. Drop the LAS files (5 cm versions are enough) in Box > Cave Mapping > public/karst
@@ -18,6 +19,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Delete `_claude-test.txt` from the Box folder once you've confirmed it synced
 
 ## Ian
+- [ ] Do you know the Wuests (Natural Bridge Caverns), Bill Steele, or anyone at Cumberland Caverns? Would a show cave let us scan a newly found passage as a paid pilot? (notes/2026-09-29-alltrails-and-commercial-caving.md)
 - [ ] For the business decision, log a full baseline/correction job and identify independent budget owners with funded work; record actual spend, frequency, acceptance and paid versus volunteer labor (docs/26).
 - [ ] Confirm the private report's separate-level scan assignments, coverage and competing third-map placements; review apparent gaps and candidate details before using fitted overlap to prioritize reconstruction changes (docs/22).
 - [ ] Supply independently measured fit/check stations distributed across one scan, measurement uncertainty, axes/units, coverage and reference provenance; Bohdan confirmed no matched measurements on 2026-09-28. Acceptance requirements: docs/21-accuracy-and-safe-use.md.
