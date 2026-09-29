@@ -215,6 +215,25 @@ const neg = (t) => ({ t, color: C.tapeInk });
   footer(s, "Base: 8 / 20 / 30 jobs, 2 / 6 / 12 projects, 0 / 2 / 5 licenses, 40 / 150 / 350 caver subs");
   s.addNotes("Fixed costs are tiny, about 6,300 a year, so cash break-even is 9 whole jobs (8 still lose 36 dollars). The hard part is paying ourselves: 85 jobs a year. Low and High scenarios are in the spreadsheet.");
 }
+/* subscription */
+{
+  const s = slide(false);
+  label(s, "The platform question", M, 0.7, 6, true);
+  h2(s, "Will cavers pay a subscription?\nSome will. Not enough, alone.", M, 1.05, 11.8, 46, 1.9);
+  label(s, "Benchmarks", M, 3.15, 4);
+  table(s, [["", ""], ["Outdoor map apps (Gaia, onX, AllTrails)", "~$36–100/yr"], ["iNaturalist", "Free, nonprofit"], ["Caving software today (Compass, Ariane)", "$0–50"], ["caves.app trip logs", "Free"]], M, 3.4, 4.6, [3.0, 1.6], 11, { rowH: 0.4 });
+  body(s, "People pay for the app they open on every trip: offline maps, recorded tracks, layers they can't get elsewhere.", M, 5.5, 4.6, 0.8, 10.5, C.ink3);
+  label(s, "The math", 5.75, 3.15, 3);
+  bigNum(s, "2,000", 5.75, 3.4, 3.2, 64, C.ink);
+  body(s, "subscribers at $40/yr = $80k/yr. About a quarter of the NSS's ~8,000 members. Gaia and onX convert single-digit shares of far larger markets.", 5.75, 4.55, 3.0, 1.6, 11.5);
+  label(s, "What would earn it", 9.3, 3.15, 3.4);
+  ["Your scans, turned into real maps", "Offline maps and trip records underground", "Layers no one else has: surface LiDAR, karst, land access", "Club plans, paid by the grotto"].forEach((t, i) => {
+    rule(s, 9.3, 3.45 + i * 0.72, 3.33, i === 3 ? C.tapeInk : undefined);
+    s.addText(t, { x: 9.3, y: 3.55 + i * 0.72, w: 3.33, h: 0.55, fontFace: F.d, fontSize: 17, color: C.ink, margin: 0, valign: "top" });
+  });
+  footer(s, "Subscription is a modest line and our distribution; per-job maps and data for engineers carry the company. App benchmarks approximate; caving prices verified.");
+  s.addNotes("Yes, some cavers will pay, like they pay for Gaia or onX, but the pool is small and caving software has always been cheap. Treat the subscription as distribution plus a modest revenue line; the mapping service and data sales carry the company. We test willingness to pay with the waitlist price test and the club conversations.");
+}
 /* 10 market */
 {
   const s = slide(true);
