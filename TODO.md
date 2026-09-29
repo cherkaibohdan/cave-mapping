@@ -38,6 +38,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Send verified technical results to Codex for `docs/04-plan-for-schatten.md` after the concierge run (blocked on Ian's inputs)
 
 ## Codex
+- [ ] Build the next editable map iteration around visible, reviewable symbol layers and measure feature detection separately from footprint overlap; existing rock/rubble candidates remain unvalidated.
 - [ ] Recover centerline endpoint/branch coverage without unsupported extension, reduce skeleton junction clutter, and pass the frozen four-case symmetric accuracy benchmark; all four cases currently fail. Navigation remains unvalidated.
 - [ ] Verify offline review and final SVG in a human native-editor workflow; local-file browser automation was blocked, while review logic and SVG structure tests passed.
 - [x] 2026-09-28 Retested main import fixes and added strict parsing, anchored native round trips and adversarial regression coverage; see docs/21

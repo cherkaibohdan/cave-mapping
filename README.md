@@ -23,6 +23,7 @@ Raw scans and live pilot records remain in Box; the old Box `Shared/` mirror is 
 - `data/processed`                Outputs (gitignored)
 
 ## Status log
+- 2026-09-28: Prepared a private PDF comparison report with Ian's next-step checklist; Bohdan will email it himself. No email sent. Clarified that footprint overlap evaluates filled outlines and does not validate the sparse candidate symbol layers.
 - 2026-09-28: Converted eight private scans into five editable 2D review sheets and scored six reference views from the exact exported SVGs. Corrected crops, fixed-scale/no-mirror fits, mask sensitivity and missing coverage are visible in the private gallery; no navigation or independent accuracy validation. See docs/22-five-cave-comparison.md.
 - 2026-09-28: Integrated the mesh draft/review workflow and added stricter survey import/export, conservative section areas, topology-preserving network handling, bounded inputs and explicit validation. Native serialization checks pass; broader synthetic accuracy targets fail and navigation remains unvalidated. See docs/21-accuracy-and-safe-use.md. Claude's public-scan/map comparisons are robustness or drafting-agreement evidence pending independent reference provenance.
 - 2026-09-23: All five pitch sections now fill at least one screen within normal continuous scrolling, following Bohdan's clarification. The solution images are arranged together on desktop and stack on phones; no slide controls, hidden sections, or added claims.
