@@ -38,6 +38,8 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Send verified technical results to Codex for `docs/04-plan-for-schatten.md` after the concierge run (blocked on Ian's inputs)
 
 ## Codex
+- [ ] Prevent morphological closing from creating shortcuts within one connected hairpin shell; distinguish supported volume from free-air clearance and integrate constrained smoothing into branch/loop networks (docs/24).
+- [ ] Extend native Therion drafts with measured station ties, profiles/sections, complete literal text support and readable final label layout; current eight drawings compile but remain unregistered drafts (docs/24).
 - [ ] Improve automatic feature reconstruction with independently labelled feature truth and recover endpoint/branch coverage; manual symbols are implemented but automatic finished maps remain the goal.
 - [ ] Recover centerline endpoint/branch coverage without unsupported extension, reduce skeleton junction clutter, and pass the frozen four-case symmetric accuracy benchmark; all four cases currently fail. Navigation remains unvalidated.
 - [ ] Verify offline review and final SVG in a human native-editor workflow; local-file browser automation was blocked, while review logic and SVG structure tests passed.
@@ -48,6 +50,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] With Ian, observe a complete mapping job and test the proposed time-saving/payment gates in notes/2026-09-22-business-review.md; targets are unvalidated and no outreach has been sent
 
 ## Done
+- [x] 2026-09-28 Added bound native Therion plan export and verified all eight private drawings with the actual compiler; constrained trunk geometry and preserved separate observed shells. 586 tests pass, one known hairpin defect remains expected-failing; all four frozen accuracy gates still fail (docs/24).
 - [x] 2026-09-28 Added bound manual symbols/labels, undo/redo, reviewed SVG export and conservative rough-floor candidate recovery; 513 checks pass. Corrected the third-map placement report without claiming improved accuracy (docs/22–23).
 - [x] 2026-09-28 Built five private editable 2D maps, overlays and offline scored gallery from all eight scans; exact SVG metrics independently reproduced and 416 regressions pass. Scope, mask sensitivity and unverified scan joins remain explicit (docs/22).
 - [x] 2026-09-28 Integrated prior mesh drafts/reviewer, bounded input loading, withheld unsupported areas/legs, preserved native coordinate origins, added independent-control tolerances and artifact checks; all eight private mesh robustness cases completed. Independent survey accuracy is not established.

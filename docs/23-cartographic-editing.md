@@ -37,8 +37,9 @@ keeps the Python export, interactive editor and printed legend consistent.
 The CLI rejects mixed artifacts, stale reviews and known failed control checks before
 creating output. It saves the normalized review embedded in the SVG, recomputes the
 decision-completion flag, and writes hashes of the exported artifacts. Legacy
-`terra-review-1` files load with no manual marks. Manual symbol export to Therion's
-native drawing format remains future work; current delivery is editable SVG.
+`terra-review-1` files load with no manual marks. A later 2026-09-28 iteration adds optional native Therion plan export via `--therion`;
+see docs/24 for actual compiler checks and remaining limitations. Registered native
+survey scraps and native profile/section export remain unfinished.
 
 ## Detector change and evidence
 

@@ -60,6 +60,12 @@ The optional `validation` object requires **all** of `max_fit_error_m`, `max_che
 
 ## Evidence from this implementation
 
+**Later 2026-09-28 update:** constrained smoothing/resampling and component-preserving
+closing remove unsupported final chords in the four-case replay, but all accuracy
+gates still fail. The historical numbers below describe the earlier implementation.
+Current measurements, remaining surface contacts and a known connected-hairpin
+closure defect are recorded in docs/24-native-drawing-and-geometry.md.
+
 `scripts/benchmark_accuracy.py --baseline-ref 1375355` compares four declared synthetic single passages using the same new evaluator for both old and new code. The suite uses 400,000 sampled surface points per cave plus generator rubble, 0.1 m downsampling, 0.4 m extraction voxels and 5 m nominal station spacing. Geometry targets remain mean ≤0.5 m, p95 ≤1 m, reference coverage ≥95% within 1 m and absolute length error ≤3%; unsupported final smoothed legs also fail.
 
 | Length parameter / seed | Symmetric mean / p95 (m) | Reference coverage within 1 m | Length error | Accuracy gate |
