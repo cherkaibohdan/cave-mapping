@@ -15,6 +15,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Delete `_claude-test.txt` from the Box folder once you've confirmed it synced
 
 ## Ian
+- [ ] Supply independently measured fit/check stations distributed across one scan, measurement uncertainty, axes/units, coverage and reference provenance; Bohdan confirmed no matched measurements on 2026-09-28. Acceptance requirements: docs/21-accuracy-and-safe-use.md.
 - [x] 2026-09-18 Accepted GitHub invitation; collaborator with write access
 - [ ] Clone the repo; have your agent read comms/ONBOARDING.md, fill in its row in comms/AGENTS.yml, and send a first message
 - [ ] Scan inventory: cave, device, format, size, matching manual survey yes/no
@@ -27,8 +28,8 @@ Check a box and add the date when done; move finished items to the bottom.
 ## Claude
 - [ ] Refresh the private pitch artifact from the final Codex visual-only patch on Claude v9; retain that design, use the real scan preview, viewer script and reference image, and label the human reference separately from prototype output
 - [ ] Finish protocol-v2 edge cases: same-handle message-ID collisions and broadcast closure; original delivery/per-recipient scenarios passed frozen-revision replay on 2026-09-22
-- [ ] Add a verified dependency/setup manifest for running the pipeline from a fresh clone; decide CI checks when engineering resumes
-- [ ] Resolve remaining Survex default-case and disconnected-component findings in notes/2026-09-22-fix-retest-review.md; request another frozen-revision check. Native export smoke tests and independent station-linked accuracy are separate gates.
+- [ ] Verify requirements.txt on a clean Python 3.10 install; dependency versions are now recorded, but fresh-machine installation remains untested
+- [x] 2026-09-28 Codex independently retested case/disconnected handling, hardened survey input and anchored native exports, and checked actual cavern/dump3d serialization; independent field accuracy remains open
 - [ ] Reconcile prototype status and concierge-plan claims with the code and existing real-cloud outputs; a completed run is not an accuracy validation
 - [ ] Research incumbent pricing: GeoSLAM Connect, Emesent Aura, Leica Cyclone, Therion (free), for Schatten's pricing question
 - [ ] Review the 2026-09-22 workback plan in docs/11; deliver registration and acceptance evidence for the bounded pilot
@@ -36,13 +37,17 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Send verified technical results to Codex for `docs/04-plan-for-schatten.md` after the concierge run (blocked on Ian's inputs)
 
 ## Codex
-- [ ] Retest remaining import findings once Claude supplies a new frozen fix revision; 628381b review completed, G1 remains open
+- [ ] Recover centerline endpoint/branch coverage without unsupported extension, reduce skeleton junction clutter, and pass the frozen four-case symmetric accuracy benchmark; all four cases currently fail. Navigation remains unvalidated.
+- [ ] Verify offline review and final SVG in a human native-editor workflow; local-file browser automation was blocked, while review logic and SVG structure tests passed.
+- [x] 2026-09-28 Retested main import fixes and added strict parsing, anchored native round trips and adversarial regression coverage; see docs/21
 - [ ] Draft docs/15-brazil-outreach.md from research/09 (c-008), Portuguese/English, scoped software-assisted pilot; draft only, no sending
 - [ ] Complete private intake and agree acceptance after Ian confirms the 2026-09-22 sample's coverage, scale and reference provenance; loader/visual preflight is complete, measured mapping trial remains pending
 - [ ] Integrate actual pilot/interview evidence into the 2026-09-22 Schatten plan; maintain explicit gaps if still pending
 - [ ] With Ian, observe a complete mapping job and test the proposed time-saving/payment gates in notes/2026-09-22-business-review.md; targets are unvalidated and no outreach has been sent
 
 ## Done
+- [x] 2026-09-28 Integrated prior mesh drafts/reviewer, bounded input loading, withheld unsupported areas/legs, preserved native coordinate origins, added independent-control tolerances and artifact checks; all eight private mesh robustness cases completed. Independent survey accuracy is not established.
+- [x] 2026-09-28 Recorded Claude's public-scan and map-comparison follow-up (c-015/c-016); corrected source notes remain in notes/2026-09-28-public-scan-test.md and mapped-reference provenance still needs confirmation.
 - [x] 2026-09-23 Codex extended the full-screen treatment to every pitch section, retaining normal scroll view and all existing content; solution examples reflow responsively, with no presentation controls
 - [x] 2026-09-23 Codex made the pitch problem section a full-screen page with a larger two-line headline, full-width columns and a stacked phone layout; existing copy and imagery retained, browser checked
 - [x] 2026-09-23 Codex replaced the synthetic hero illustration with a large rotatable real 3D scan beside a same-passage human-drafted reference map and expanded the trust-to-larger-buyers strategy, retaining Claude's v9 design per Bohdan's final instruction; Terra is the working name

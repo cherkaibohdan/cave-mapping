@@ -74,3 +74,8 @@ Bohdan confirmed Claude's design, then asked for a turnable 3D scan, large 3D/2D
 CONFIRMED 2026-09-23 Bohdan (explicit instructions in Codex chat).
 
 Claude reports in c-013 that Ian approved displaying anonymized cave examples and the hand map on the investor site. This is recorded as Claude's report of permission; raw scans and identifying source metadata remain private.
+
+## 2026-09-28 | directed by: Bohdan | Accuracy work for drafting and navigation
+Bohdan requested continued cave-mapping software implementation and accuracy sufficient for safe use. In the same chat he selected both surveyor-reviewed drafting and navigation/route planning, and confirmed that no matched independent survey measurements are available yet. Engineering is authorized; the earlier pause does not apply.
+CONFIRMED 2026-09-28 Bohdan (explicit instructions and answers in Codex chat).
+Codex integrated the earlier mesh branch, repaired import/export and measurement integrity failures, and retained explicit navigation-unvalidated status. Tolerances must be selected before checking independent controls; software tests or fitted-map resemblance do not establish field safety. Current failures, operating commands and the required evidence are recorded in docs/21-accuracy-and-safe-use.md.
