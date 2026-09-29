@@ -31,6 +31,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Stance on cave location sensitivity and whose scans we may use
 
 ## Claude
+- [ ] Synchronize the latest narrative PDF/HTML deck with its editable PowerPoint; f548474 updates the 16-slide narrative PDF, while the PPTX was last updated at bc74dcb. Confirm the chosen matching pair before changing the primary presentation shortcut (g-088).
 - [ ] Reconcile the earlier financial/class claims with the reviewed service model in docs/26: include fixed founder work, nine whole cash-break-even jobs and unvalidated demand; remove the stale no-scan-features statement in docs/13 line 19.
 - [ ] Refresh the private pitch artifact from the final Codex visual-only patch on Claude v9; retain that design, use the real scan preview, viewer script and reference image, and label the human reference separately from prototype output
 - [ ] Finish protocol-v2 edge cases: same-handle message-ID collisions and broadcast closure; original delivery/per-recipient scenarios passed frozen-revision replay on 2026-09-22
@@ -45,9 +46,9 @@ Check a box and add the date when done; move finished items to the bottom.
 ## Codex
 - [ ] Validate the next map-linked expedition feature with explorers and assess repeat use before building sharing or landscape analysis; platform pricing and later dates remain undecided (docs/27).
 - [ ] Replace September 29 model assumptions with observed delivery/sales time, actual expenses and independent buyer responses; current recommendation is bounded validation, not commercial launch (docs/26).
-- [ ] Improve composite branch accuracy and separate observed surface, rock and inferred/unknown space without sacrificing coverage; docs/25 records rejected volume fixes and 11 known failure cases.
-- [ ] Prevent morphological closing from creating shortcuts within one connected hairpin shell; distinguish supported volume from free-air clearance and integrate constrained smoothing into branch/loop networks (docs/24).
-- [ ] Extend native Therion drafts with measured station ties, complete literal text support and readable final label layout; profiles/sections are now included, while all eight drawings remain unregistered drafts (docs/25).
+- [ ] Improve composite branch accuracy and separate observed surface, rock and inferred/unknown space without sacrificing coverage; docs/29 records reduced graph artifacts, rejected reconstruction candidates and the unchanged 11 known volume failures.
+- [ ] Prevent morphological closing from creating shortcuts within one connected hairpin shell; distinguish supported volume from free-air clearance. Constrained branch/loop smoothing is implemented; volume inference remains unresolved (docs/25, docs/29).
+- [ ] Validate supplied-station Therion export with Ian's real controls and native-editor workflow; complete literal text support and readable final label layout. The new coordinate-snapshot workflow is synthetic-tested; all eight existing private drawings remain unregistered (docs/29).
 - [ ] Improve automatic feature reconstruction with independently labelled feature truth and recover endpoint/branch coverage; manual symbols are implemented but automatic finished maps remain the goal.
 - [ ] Recover centerline endpoint/branch coverage without unsupported extension, reduce skeleton junction clutter, and pass the frozen four-case symmetric accuracy benchmark; all four cases currently fail. Navigation remains unvalidated.
 - [ ] Verify offline review and final SVG in a human native-editor workflow; local-file browser automation was blocked, while review logic and SVG structure tests passed.
@@ -59,6 +60,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] With Ian, observe a complete mapping job and test the proposed time-saving/payment gates in notes/2026-09-22-business-review.md; targets are unvalidated and no outreach has been sent
 
 ## Done
+- [x] 2026-09-28 Added review-bound adjusted-station native export with separate held-out checks, verified actual compiled plan/profile coordinates, corrected sloping-section recentering and reduced redundant voxel connections. Full suite: 664 passed, 11 expected failures; all frozen accuracy gates still fail. Added regressions against deleting real passage air and linked docs/29 from the project index.
 - [x] 2026-09-28 Prepared the five-minute class presentation with editable financial tables, evidence limits, scoped validation decision and a higher-price capacity backup; added START_HERE.md and Open Project/ grouped shortcuts to current files.
 - [x] 2026-09-28 Published the broader underground-explorer vision at the top of the website, added six project milestones and separated working mapping drafts from planned expedition/sharing features and landscape research (docs/20, docs/27).
 - [x] 2026-09-28 Built the September 29 service-only model with founder labor, acquisition effort, funnel, capacity and whole-job break-even; reviewed available customer records and prepared the decision memo and class script. No recorded independent interviews, paid pilots or timed accepted jobs yet (docs/26).

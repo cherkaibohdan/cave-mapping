@@ -6,8 +6,9 @@ In Finder, open **[Open Project](<Open Project/>)**. Its five numbered folders c
 
 ## 01 Presentation
 
-- **[September 29 presentation](outputs/01a0ea6b-b26a-7ec1-94e0-706edc8f0a50/Terra-September-29-Presentation.pptx)** — the current PowerPoint, with the phased platform vision, brief mapping demo, and business decision.
+- **[Reviewed five-minute presentation](outputs/01a0ea6b-b26a-7ec1-94e0-706edc8f0a50/Terra-September-29-Presentation.pptx)** — six main slides and one backup, with the phased platform vision, brief mapping demo, and business decision.
 - [Matching slide-by-slide speaker notes](outputs/01a0ea6b-b26a-7ec1-94e0-706edc8f0a50/september29-deck/speaker-notes.md).
+- [Other presentation revisions from Claude](outputs/deck-2026-09-29/) — a separate narrative/design branch. Its PDF and PowerPoint revisions are being reconciled; the speaker notes above belong to the reviewed five-minute deck.
 
 ## 02 Financials
 
@@ -29,6 +30,7 @@ The website is live. Signup and analytics remain inactive pending account setup.
 - **[Open the latest five-map gallery](data/processed/checkpoint-2026-09-28/index.html)** — the 2026-09-28 checkpoint, rerun from eight scans.
 - [Map overview image](data/processed/checkpoint-2026-09-28/overview.png).
 - [Checkpoint report and limitations](docs/25-native-sections-and-network.md).
+- [Subsequent engineering checkpoint](docs/29-registered-maps-and-topology.md) — station-linked export and geometry corrections; the gallery above has not been rerun or given new accuracy scores.
 
 These are private local review artifacts, not public website assets. They remain drafts; independent field accuracy and finished-map acceptance are unvalidated. In Finder, open **04 Maps → Latest map gallery (local private) → index.html**. The gallery-folder shortcut preserves the relative links to its images and map files. These ignored local outputs are not included in a fresh Git clone.
 
@@ -36,6 +38,6 @@ These are private local review artifacts, not public website assets. They remain
 
 - **[Shared task list](TODO.md)** — responsibilities and outstanding work.
 - [Approved explorer-platform vision](docs/27-explorer-platform-vision.md) — implemented, planned, and research phases.
-- [Current mapping checkpoint](docs/25-native-sections-and-network.md) — capabilities, validation results, and remaining defects.
+- [Current engineering checkpoint](docs/29-registered-maps-and-topology.md) — native station ties, geometry corrections, validation results, and remaining defects.
 
 Older drafts and artifacts have not been moved or deleted. These shortcuts select the current versions. No raw scans are linked from this index. Keep **Open Project** inside this project folder so its relative shortcuts continue to work.
