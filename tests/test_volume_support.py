@@ -6,6 +6,7 @@ space between separate passages. They do not establish measured field accuracy.
 import numpy as np
 import pytest
 from scipy import ndimage
+from scipy.spatial.transform import Rotation
 
 from cavemap.centerline import _fill_interior, _segment_in_volume
 
@@ -235,3 +236,39 @@ def test_enclosed_boulder_in_a_chamber_is_not_an_air_region():
 
     assert reconstructed[8, 20, 20]
     assert not reconstructed[14:27, 14:27, 14:27].any()
+
+
+@pytest.mark.parametrize('angles', [
+    pytest.param((0, 0, 0), id='axis-aligned'),
+    pytest.param((17, 31, 11), id='inclined'),
+    pytest.param((45, 60, 25), id='oblique'),
+    pytest.param((90, 0, 0), id='quarter-turn'),
+])
+def test_nested_room_preserves_actual_air_and_its_connecting_neck(angles):
+    # An outer chamber surrounds a rock block. The block contains another
+    # room, connected to the outer chamber by a narrow, completely observed
+    # neck. A ray can touch the rock's wall tangentially without crossing it:
+    # treating every occupied run as a crossing deleted the neck entrance in
+    # an experimental two-axis parity filter, despite complete sampling.
+    coordinates = np.moveaxis(np.indices((65, 65, 65)), 0, -1) - 32
+    rotation = Rotation.from_euler('xyz', angles, degrees=True).as_matrix()
+    local = coordinates @ rotation
+    x, y, z = (local[..., axis] for axis in range(3))
+    chamber = (abs(x) < 22) & (abs(y) < 22) & (abs(z) < 22)
+    rock = (abs(x) < 14) & (abs(y) < 14) & (abs(z) < 14)
+    inner_room = (abs(x) < 7) & (abs(y) < 7) & (abs(z) < 7)
+    neck = (-20 < x) & (x < 0) & (abs(y) < 3) & (abs(z) < 3)
+    passage = (chamber & ~rock) | inner_room | neck
+    true_air = ndimage.binary_erosion(passage)
+    observed_wall = passage & ~true_air
+    assert ndimage.label(true_air)[1] == 1
+
+    reconstructed = _fill_interior(observed_wall)
+
+    # Restrict connectivity to independently known air: an incorrect shortcut
+    # through filled rock or observed wall voxels must not rescue this check.
+    recovered_air = reconstructed & true_air
+    assert ndimage.label(recovered_air)[1] == 1, 'Reconstruction severed a real passage connection'
+    assert reconstructed[true_air].all(), 'Reconstruction removed known passage air'
+    # This test intentionally makes no assertion that baseline-filled rock is
+    # valid. The separate pillar/boulder fixtures retain those known failures.

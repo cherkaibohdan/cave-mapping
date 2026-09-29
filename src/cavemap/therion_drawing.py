@@ -1,8 +1,10 @@
-"""Editable, unattached Therion drawings from an exactly bound Terra review.
+"""Editable Therion drawings from an exactly bound Terra review.
 
-The drawing uses the original model XY coordinates, nominal metres and
-``projection none``. It is not a registered survey, and contains no invented
-stations. The sidecar returned with the text is part of the export contract.
+The default drawing uses original model XY coordinates, nominal metres and
+``projection none``, without station references. Explicit controls, an adjusted
+station snapshot and identity bindings can instead attach the already registered
+plan and a projected profile to supplied survey stations. Neither mode invents
+stations, survey legs or field-accuracy evidence. The report is required provenance.
 
 Syntax and symbol semantics are based on Therion's official documentation/source:
 https://github.com/therion/therion/blob/v6.3.4/thbook/ch02.tex
@@ -22,12 +24,14 @@ import numpy as np
 from shapely.geometry import Polygon
 
 from .map_editing import NUMBER, SVG, annotation_sheet_bounds, export_reviewed_svg, plan_context
+from .native_station_ties import REFERENCE_SURVEY, bind_stations, survey_snapshot
 
 SOURCE_URLS = [
     'https://github.com/therion/therion/blob/v6.3.4/thbook/ch02.tex',
     'https://therion.speleo.sk/wiki/drawingchecklist',
     'https://github.com/therion/therion/blob/v6.3.4/mpost/thPoint.mp',
     'https://github.com/therion/therion/blob/v6.3.4/mpost/therion.mp',
+    'https://github.com/therion/therion/blob/v6.3.4/thdb2d.cxx',
 ]
 TOKENS = re.compile(r'[MLZ]|' + NUMBER)
 # Output glyph size is calibrated to Therion's standard UIS symbols at 1:100.
@@ -386,13 +390,61 @@ def _append_auxiliary_views(lines, views, scrap_name, context, review):
         top = bottom-2
     return references, scraps
 
-def export_therion_drawing(svg_text, feature_data, manifest_summary, review_document, *, scrap_name='terra_plan', sections_text=None):
+def _station_points(ties, *, frame=None):
+    lines, coordinates = [], []
+    for station in ties['stations']:
+        if station['role'] != 'fit':
+            continue
+        xyz = np.asarray(station['draft_xyz'])
+        if frame is None:
+            uv = xyz[:2]
+        else:
+            relative = xyz - np.asarray(frame['origin'])
+            uv = np.array([relative @ np.asarray(frame[axis]) for axis in ('horizontal_axis', 'vertical_axis')])
+        coordinates.append(uv)
+        lines.append(f'point {_fmt(uv[0])} {_fmt(uv[1])} station -name {station["station_name"]}@{REFERENCE_SURVEY}'
+                     + _attrs('survey-reference-station', 'unreviewed', 'adjusted-survey-target', source_id=station['control_id']))
+    coordinates = np.asarray(coordinates)
+    if np.max(np.linalg.norm(coordinates-coordinates[0], axis=1)) <= 1e-6:
+        raise ValueError('Native view station anchors must have distinct projected positions')
+    return lines
+
+
+def _display_stations(ties):
+    names = [f'{s["station_name"]}@{REFERENCE_SURVEY}' for s in ties['stations'] if s['role'] == 'check']
+    return ' -stations [' + ' '.join(names) + ']' if names else ''
+
+
+def _registered_profile(view, ties, identity):
+    # Therion's elevation X is cos(a)*E - sin(a)*N and Y is Z.
+    # Terra's horizontal axis is sin(h)*E + cos(h)*N, so a=h-90.
+    # Primary implementation: thdb2d.cxx, v6.3.4, TT_2DPROJ_ELEV.
+    direction = (view['frame']['heading_degrees']-90) % 360
+    projection = f'[elevation {_fmt(direction)}]'
+    lines = ['encoding utf-8', '# Projected mesh silhouette, not an extended survey traverse.',
+             '# Station anchors are adjusted targets; held-out checks do not transform this scrap.',
+             f'scrap {identity} -projection {projection} -scale 1 -walls off' + _display_stations(ties)]
+    for i, (points, closed) in enumerate(view['paths']):
+        _line(lines, 'border', f'{identity}-path-{i}', points, closed=closed,
+              options=' -outline none -clip off', attrs=_attrs('mesh-profile', 'unreviewed', 'mesh-derived'))
+    lines.extend(_station_points(ties, frame=view['frame']))
+    bounds = view['model_bounds'] or [0.,0.,0.,0.]
+    _review_marker(lines, [bounds[0],bounds[3]+1], identity+'-draft', 'DRAFT - NOT VALIDATED FOR NAVIGATION', scale=.7)
+    lines.extend(['endscrap', f'map {identity}_map -projection {projection}', f'  {identity}', 'endmap', ''])
+    return '\n'.join(lines), projection, direction
+
+
+def export_therion_drawing(svg_text, feature_data, manifest_summary, review_document, *, scrap_name='terra_plan', sections_text=None,
+                           controls=None, stations=None, station_bindings=None):
     """Return ``{'th2': str, 'report': dict, 'thconfig': str}`` after validation.
 
     Every original plan path remains an editable native line. Source wall holes
     are explicit inward outlines; no buffering, simplification or registration
     occurs. Generic borders retain candidate geometry without inventing geology.
     Manual water/sump areas remain *schematic* user marks, not surveyed extents.
+    Explicit original controls, adjusted station catalog and identity bindings
+    optionally produce a survey-linked plan and registered projected profile.
+    Anchors preserve the already registered geometry; no second fit is applied.
     A hash-bound sections_text adds editable raw-UV profile and section scraps
     to the sheet. Their placements are presentation only, never station ties.
     Without that provenance, these views remain in the companion SVG.
@@ -419,6 +471,11 @@ def export_therion_drawing(svg_text, feature_data, manifest_summary, review_docu
     reviewed = export_reviewed_svg(svg_text, feature_data, manifest_summary, review_document)
     root = ET.fromstring(reviewed)
     review = json.loads(root.find(SVG + 'metadata').text)
+    supplied = [value is not None for value in (controls, stations, station_bindings)]
+    if any(supplied) and not all(supplied):
+        raise ValueError('Station-linked export requires original controls, adjusted stations and explicit station bindings together')
+    ties = bind_stations(manifest_summary, controls, stations, station_bindings) if all(supplied) else None
+    projection = 'plan' if ties else 'none'
     context = plan_context(svg_text)
     if not context.get('enabled'):
         raise ValueError('Native export needs a supported plan coordinate frame')
@@ -453,18 +510,21 @@ def export_therion_drawing(svg_text, feature_data, manifest_summary, review_docu
     source_nodes = {n.get('id'): n for n in original.iter() if n.get('id')}
     lines = [
         'encoding utf-8',
-        '# TERRA CARTOGRAPHIC DRAFT — local nominal metres, no measured survey station ties.',
+        ('# TERRA CARTOGRAPHIC DRAFT — supplied survey frame, explicitly bound station references.' if ties else
+         '# TERRA CARTOGRAPHIC DRAFT — local nominal metres, no measured survey station ties.'),
         '# NOT VALIDATED FOR NAVIGATION. Review status is cartographic acceptance only.',
         '# Accompanying therion-report.json and review.json are required provenance records.',
-        '# Projection none keeps this unattached drawing in its own XY frame; no north claim.',
+        ('# Target station anchors preserve existing registration; held-out checks do not warp the drawing.' if ties else
+         '# Projection none keeps this unattached drawing in its own XY frame; no north claim.'),
         '# Keep base-scale 1 100 and symbol-set UIS to preserve calibrated flow/gradient size.',
         '# Unreviewed marks retain terrastatus attributes; they require explicit surveyor review.',
         f'# source_sha256 {review["source_sha256"]}',
         f'# draft_sha256 {review["draft_sha256"]}',
-        f'scrap {scrap_name} -projection none -scale 1 -walls off -attr terrastatus "draft"',
+        f'scrap {scrap_name} -projection {projection} -scale 1 -walls off -attr terrastatus "draft"' + (_display_stations(ties) if ties else ''),
     ]
     warnings = [
-        'Unattached local drawing: physical scale, geographic north and survey station ties remain unverified unless independently established.',
+        ('Survey-linked coordinate snapshot: accuracy, scale and north depend on supplied frame evidence; geographic north is not inferred.' if ties else
+         'Unattached local drawing: physical scale, geographic north and survey station ties remain unverified unless independently established.'),
         'All inferred walls remain presumed; feature acceptance does not validate passage outlines or navigation.',
         'Unreviewed candidates and manual marks have visible UNREVIEWED labels and terrastatus attributes. Inferred walls and plan context always require separate review.',
         'Flow and gradient point sizes require UIS symbols and base-scale 1 100; changing the symbol set or base scale changes schematic glyph size.',
@@ -525,9 +585,12 @@ def export_therion_drawing(svg_text, feature_data, manifest_summary, review_docu
         raise ValueError('Native drawing exceeds total vertex budget')
     x0, y0, x1, y1 = context['bounds']
     _review_marker(lines, [x0, y1+1], scrap_name+'-draft-title', 'DRAFT - NOT VALIDATED FOR NAVIGATION', scale=1.)
+    frame_label = 'Supplied survey-frame metres; named station references.' if ties else 'Local nominal metres; no measured station ties.'
     _review_marker(lines, [x0, y1+.5], scrap_name+'-draft-key',
-                   f'Local nominal metres; no measured station ties. {counts["unreviewed_candidates"] + counts["unreviewed_manual"]} unreviewed marks; presumed walls and context also need review.', scale=.6)
-    lines.extend(['endscrap', *auxiliary_scraps, f'map {scrap_name}_map -projection none', f'  {scrap_name}', 'endmap', ''])
+                   f'{frame_label} {counts["unreviewed_candidates"] + counts["unreviewed_manual"]} unreviewed marks; presumed walls and context also need review.', scale=.6)
+    if ties:
+        lines.extend(_station_points(ties))
+    lines.extend(['endscrap', *auxiliary_scraps, f'map {scrap_name}_map -projection {projection}', f'  {scrap_name}', 'endmap', ''])
     excluded = [name for name in ('profile', 'sections', 'annotations', 'symbol-key')
                 if name in layers and len(layers[name]) and not (sections_text is not None and name in ('profile','sections'))]
     if excluded:
@@ -545,8 +608,8 @@ def export_therion_drawing(svg_text, feature_data, manifest_summary, review_docu
     report = {
         'source_frame': source_frame,
         'sections_sha256': sections_sha, 'auxiliary_views': auxiliary_report,
-        'schema': 'terra-therion-drawing-1', 'status': 'editable_unattached_draft',
-        'projection': 'none', 'intended_view': 'plan with auxiliary views' if auxiliary_report else 'plan', 'scrap_name': scrap_name,
+        'schema': 'terra-therion-drawing-1', 'status': 'editable_survey_linked_draft' if ties else 'editable_unattached_draft',
+        'projection': projection, 'intended_view': 'plan with auxiliary views' if auxiliary_report else 'plan', 'scrap_name': scrap_name,
         'coordinate_frame': ('plan uses original draft model XY; auxiliary scraps use separately reported local UV frames; SVG page transform not applied'
                              if auxiliary_report else 'original draft model XY; SVG page transform not applied'),
         'nominal_metres_per_drawing_unit': 1., 'stations_created': 0,
@@ -559,11 +622,32 @@ def export_therion_drawing(svg_text, feature_data, manifest_summary, review_docu
         'independent_survey_accuracy': 'unvalidated', 'navigation': 'not_validated',
         'warnings': list(dict.fromkeys(warnings)), 'format_sources': SOURCE_URLS,
     }
+    extra_files, profile_export = {}, []
+    if ties:
+        report['station_ties'] = ties['report']
+        report['survey_stations_referenced'] = len(ties['stations'])
+        report['stations_created'] = 0  # No new measured station identities are invented.
+        extra_files['registered-survey.th'] = survey_snapshot(ties)
+        for view in auxiliary_report:
+            view['survey_origin_xyz'] = (np.asarray(view['frame']['origin']) - ties['local_translation']).tolist()
+            view['survey_coordinate_frame'] = ties['report']['target_frame']
+        profile_views = [view for view in auxiliary_views if view['kind'] == 'profile']
+        if profile_views:
+            native_profile, profile_projection, direction = _registered_profile(profile_views[0], ties, scrap_name+'-registered-profile')
+            extra_files['registered-profile.th2'] = native_profile
+            report['registered_profile'] = {'native_file': 'registered-profile.th2', 'projection': profile_projection,
+                                            'draft_horizontal_axis_heading_degrees': profile_views[0]['frame']['heading_degrees'],
+                                            'therion_view_direction_degrees': direction,
+                                            'semantics': 'Registered projected silhouette; not an extended elevation or survey traverse.'}
+            profile_export = [f'export map -projection {profile_projection} -format svg -output registered-profile.svg -layout terra_preview']
     thconfig = '\n'.join([
-        '# Local draft preview. No station registration or independent accuracy validation.',
-        'source reviewed.th2', 'layout terra_preview',
+        '# Cartographic draft preview; field accuracy and navigation remain unvalidated.',
+        '# Reproducible compilation: therion --reproducible-output thconfig',
+        *(['source registered-survey.th'] if ties else []), 'source reviewed.th2',
+        *(['source registered-profile.th2'] if 'registered-profile.th2' in extra_files else []), 'layout terra_preview',
         '  scale 1 100', '  base-scale 1 100', '  symbol-set UIS',
+        *(['  symbol-hide special north-arrow'] if ties else []),
         '  map-header 0 0 off', 'endlayout',
-        'export map -projection none -format svg -output reviewed-native.svg -layout terra_preview', '',
+        f'export map -projection {projection} -format svg -output reviewed-native.svg -layout terra_preview', *profile_export, '',
     ])
-    return {'th2': '\n'.join(lines), 'report': report, 'thconfig': thconfig}
+    return {'th2': '\n'.join(lines), 'report': report, 'thconfig': thconfig, 'extra_files': extra_files}

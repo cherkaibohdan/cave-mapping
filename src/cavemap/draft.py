@@ -21,6 +21,7 @@ from .outline import plan_outlines
 from .draft_review import write_review_html
 from .cartography import append_symbol_legend
 from .mesh_registration import fit_controls
+from .native_station_ties import coordinate_frame_digest
 from .validation import pipeline_fingerprint
 
 
@@ -225,6 +226,11 @@ def build_mesh_draft(scan, output, config=DraftConfig(), *, controls=None):
                              'physical_scale_verified': config.scale_confirmed,
                              'customer_finishing_time': 'unmeasured'},
                 'outputs': {name: _sha(out / name) for name in ('draft.svg', 'features.json', 'sections.json')}}
+    if registration is not None:
+        # Review documents already bind config. Include the exact registration
+        # and post-registration localization there before any review is created.
+        manifest['config']['coordinate_frame_sha256'] = coordinate_frame_digest(
+            manifest['transform'], manifest['registration'])
     write_review_html(out / 'review.html', (out / 'draft.svg').read_text(), feature_data, manifest)
     manifest['outputs']['review.html'] = _sha(out / 'review.html')
     manifest['timings']['total_seconds'] = time.perf_counter() - started
