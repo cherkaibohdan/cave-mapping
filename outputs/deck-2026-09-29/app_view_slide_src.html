@@ -1,0 +1,160 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@page{size:960pt 540pt;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#0E1113;color:#EDEFEB;font-family:Arial,"Liberation Sans",Helvetica,sans-serif;position:relative;overflow:hidden}
+.m{font-family:"Liberation Mono","Courier New",monospace}
+h1{position:absolute;left:77px;top:44px;font-size:38px;font-weight:700;letter-spacing:-.3px}
+h1 span{color:#E8477F}
+.sub{position:absolute;left:77px;top:98px;font-size:14px;color:#AEB6BB}
+.ft{position:absolute;left:77px;top:678px;font-size:10.7px;color:#7B848B;white-space:pre}
+.ft2{position:absolute;right:77px;top:678px;font-size:10.7px;color:#7B848B}
+
+/* app frame */
+.app{position:absolute;left:77px;top:132px;width:1126px;height:526px;background:#141A1E;border:1px solid #2A3339;border-radius:10px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+.top{height:44px;border-bottom:1px solid #252C32;display:flex;align-items:center;padding:0 16px;gap:18px;background:#11171B}
+.logo{font-weight:700;letter-spacing:4px;font-size:12px;color:#EDEFEB}
+.crumb{font-size:11.5px;color:#7B848B;display:flex;gap:8px;align-items:center}
+.crumb b{color:#AEB6BB;font-weight:400}
+.crumb .hid{border:1px solid #3A434A;border-radius:3px;padding:1px 6px;font-size:9.5px;color:#7B848B;letter-spacing:1px}
+.tabs{margin-left:auto;display:flex;gap:2px;height:44px}
+.tab{padding:0 14px;font-size:12px;color:#7B848B;display:flex;align-items:center;position:relative}
+.tab.on{color:#EDEFEB}
+.tab.on:after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:2px;background:#E8477F}
+.chips{display:flex;gap:8px;margin-left:18px}
+.chip{font-size:9.5px;letter-spacing:1.5px;padding:4px 8px;border-radius:3px;border:1px solid #3A434A;color:#AEB6BB}
+.chip.ok{border-color:#2F7D4F;color:#63C98A}
+
+.grid{display:grid;grid-template-columns:288px 1fr 246px;height:481px}
+.col{padding:16px 16px 0;border-right:1px solid #252C32;overflow:hidden}
+.col:last-child{border-right:0;border-left:1px solid #252C32}
+.name{font-size:20px;font-weight:700;line-height:1.15}
+.reg{font-size:11px;color:#7B848B;margin-top:4px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.bd{font-size:9.5px;letter-spacing:1.2px;padding:4px 7px;border-radius:3px;border:1px solid #3A434A;color:#AEB6BB;text-transform:uppercase}
+.bd.pk{border-color:#E8477F;color:#E8477F}
+.bd.wn{border-color:#8A5F00;color:#D9A300}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px 8px;margin-top:12px;padding-top:12px;border-top:1px solid #252C32}
+.st .v{font-size:20px;font-weight:700;letter-spacing:-.3px}
+.st .v small{font-size:11px;font-weight:400;color:#7B848B;margin-left:2px}
+.st .k{font-size:9.5px;letter-spacing:1.5px;color:#7B848B;text-transform:uppercase;margin-top:2px}
+.sec{margin-top:11px;padding-top:10px;border-top:1px solid #252C32}
+.sec h4{font-size:9.5px;letter-spacing:2px;color:#7B848B;text-transform:uppercase;font-weight:400;margin-bottom:8px}
+.sec h4 span{color:#E8477F}
+.row{display:flex;gap:9px;font-size:11.5px;line-height:1.35;color:#C9CFD2;margin-bottom:7px}
+.dot{width:7px;height:7px;border-radius:50%;background:#3A434A;margin-top:5px;flex:none}
+.dot.r{background:#E8477F}.dot.y{background:#D9A300}.dot.g{background:#2F7D4F}
+.row small{display:block;color:#7B848B;font-size:10.5px}
+
+/* map canvas */
+.map{position:relative;background:#0B0F11;overflow:hidden}
+.map img{position:absolute;left:-80px;top:118px;width:690px;filter:invert(1) hue-rotate(180deg) brightness(1.05) contrast(1.1);mix-blend-mode:screen;clip-path:inset(0 0 14% 0)}
+.mapgrid{position:absolute;inset:0;background-image:linear-gradient(#182026 1px,transparent 1px),linear-gradient(90deg,#182026 1px,transparent 1px);background-size:48px 48px;opacity:.6}
+.views{position:absolute;left:14px;top:12px;display:flex;background:#141A1E;border:1px solid #2A3339;border-radius:4px;overflow:hidden}
+.views div{padding:5px 11px;font-size:10.5px;color:#7B848B}
+.views div.on{background:#E8477F;color:#fff}
+.layers{position:absolute;right:14px;top:12px;background:#141A1EEE;border:1px solid #2A3339;border-radius:4px;padding:8px 10px;font-size:10.5px;color:#AEB6BB;width:150px}
+.layers h5{font-size:9px;letter-spacing:2px;color:#7B848B;font-weight:400;margin-bottom:6px}
+.layers div{display:flex;align-items:center;gap:7px;margin:4px 0}
+.sw{width:8px;height:8px;border-radius:2px}
+.status{position:absolute;left:14px;bottom:12px;width:300px;background:#141A1EEE;border:1px solid #2A3339;border-radius:4px;padding:8px 10px}
+.status .t{display:flex;justify-content:space-between;font-size:10.5px;color:#AEB6BB;margin-bottom:6px}
+.status .t b{color:#EDEFEB}
+.bar{height:5px;background:#252C32;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:91%;background:#E8477F}
+.status small{display:block;font-size:9.5px;color:#7B848B;margin-top:5px}
+.scale{position:absolute;right:14px;bottom:16px;font-size:9.5px;color:#7B848B;text-align:right}
+.scale i{display:block;width:80px;height:0;border-top:2px solid #AEB6BB;margin:0 0 3px auto}
+.pin{position:absolute;left:310px;top:279px}
+.pin .p{width:12px;height:12px;border-radius:50%;background:#E8477F;border:2px solid #fff;box-shadow:0 0 0 6px rgba(232,71,127,.25)}
+.pin .c{position:absolute;left:18px;top:-30px;width:200px;background:#EDEFEB;color:#15191C;border-radius:4px;padding:7px 9px;font-size:10.5px;line-height:1.3}
+.pin .c b{display:block;font-size:11px}
+.pin .c em{color:#B0214F;font-style:normal;font-size:9.5px;letter-spacing:1px}
+.stn{position:absolute;font-size:9px;color:#E8477F;font-family:"Liberation Mono","Courier New",monospace}
+
+/* right column */
+.trip{display:flex;gap:9px;margin-bottom:9px}
+.av{width:22px;height:22px;border-radius:50%;flex:none;font-size:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+.trip .x{font-size:11px;line-height:1.35;color:#C9CFD2}
+.trip .x small{display:block;color:#7B848B;font-size:10px}
+.file{display:flex;justify-content:space-between;font-size:11px;color:#C9CFD2;padding:5px 0;border-bottom:1px solid #1E262B}
+.file span{color:#7B848B;font-size:10px}
+.avs{display:flex;margin-top:4px}
+.avs .av{margin-right:-6px;border:2px solid #141A1E}
+.avs .n{font-size:10.5px;color:#7B848B;margin-left:14px;align-self:center}
+.btn{margin-top:14px;background:#E8477F;color:#fff;font-size:11.5px;font-weight:700;text-align:center;padding:9px;border-radius:4px}
+.btn2{margin-top:6px;border:1px solid #3A434A;color:#AEB6BB;font-size:11.5px;text-align:center;padding:8px;border-radius:4px}
+</style></head><body>
+<h1>Open a cave. <span>Everything known about it, in one place.</span></h1>
+<div class="sub">Map, access, hazards, trips, files and the people who know it. Private by default; shared on the owner's terms.</div>
+
+<div class="app">
+  <div class="top">
+    <div class="logo">TERRA</div>
+    <div class="crumb"><b>My caves</b> › <b>Hill Country</b> <span class="hid">REGION ONLY</span> › Ridge Spring Cave</div>
+    <div class="tabs"><div class="tab">Discover</div><div class="tab">Explore</div><div class="tab on">Map</div><div class="tab">Share</div></div>
+    <div class="chips"><div class="chip ok">OFFLINE READY</div><div class="chip">3 SCANS</div></div>
+  </div>
+  <div class="grid">
+    <div class="col">
+      <div class="name">Ridge Spring Cave</div>
+      <div class="reg">Edwards limestone · Hill Country, TX · exact location hidden</div>
+      <div class="badges"><span class="bd pk">Permit required</span><span class="bd wn">Seasonal closure</span><span class="bd">Verified members</span></div>
+      <div class="stats">
+        <div class="st"><div class="v">612<small>m</small></div><div class="k">Length</div></div>
+        <div class="st"><div class="v">38<small>m</small></div><div class="k">Depth</div></div>
+        <div class="st"><div class="v">61</div><div class="k">Stations</div></div>
+        <div class="st"><div class="v">7</div><div class="k">Passages</div></div>
+        <div class="st"><div class="v">2</div><div class="k">Open leads</div></div>
+        <div class="st"><div class="v">Aug<small>'26</small></div><div class="k">Last scan</div></div>
+      </div>
+      <div class="sec"><h4>Access <span>·</span> Conservation</h4>
+        <div class="row"><i class="dot r"></i><div>Landowner permission, arranged through the grotto<small>Gate locked · key holder listed for members</small></div></div>
+        <div class="row"><i class="dot y"></i><div>Closed Nov 1 – Mar 31<small>Bat hibernaculum · WNS decontamination required</small></div></div>
+      </div>
+      <div class="sec"><h4>Hazards</h4>
+        <div class="row"><i class="dot y"></i><div>Lower level floods within hours of heavy rain</div></div>
+        <div class="row"><i class="dot g"></i><div>Tight crawl at station 24, 0.4 m</div></div>
+      </div>
+    </div>
+
+    <div class="map">
+      <div class="mapgrid"></div>
+      <img src="../../site/lava-tube-plan.png" alt="">
+      <div class="views"><div class="on">Plan</div><div>Profile</div><div>Sections</div><div>3D scan</div></div>
+      <div class="layers"><h5>LAYERS</h5>
+        <div><i class="sw" style="background:#3FB8C9"></i>Point cloud</div>
+        <div><i class="sw" style="background:#EDEFEB"></i>Walls · AI draft</div>
+        <div><i class="sw" style="background:#E8477F"></i>Centerline · stations</div>
+        <div><i class="sw" style="background:#D9A300"></i>Leads · hazards</div>
+        <div style="color:#5A636A"><i class="sw" style="background:#3A434A"></i>1978 survey (overlay)</div>
+      </div>
+      <div class="pin"><div class="p"></div><div class="c"><em>OPEN LEAD · STATION 36</em><b>Side passage, strong airflow</b>Flagged by scan geometry · 2 members want to check it</div></div>
+      <div class="status"><div class="t"><span>AI draft review</span><b>56 of 61 stations confirmed</b></div><div class="bar"><i></i></div><small>Walls drafted from the Aug 2026 scan · 5 stations awaiting a surveyor</small></div>
+      <div class="scale"><i></i>50 m</div>
+    </div>
+
+    <div class="col">
+      <div class="sec" style="margin-top:0;padding-top:0;border:0"><h4>Recent trips</h4>
+        <div class="trip"><div class="av" style="background:#B0214F">IE</div><div class="x">Scanned lower level, 3 new stations<small>Aug 14, 2026 · 4 h · scan attached</small></div></div>
+        <div class="trip"><div class="av" style="background:#2F5D7D">MR</div><div class="x">Corrected wall at station 12; photo of gate<small>Jul 2, 2026 · 2 h</small></div></div>
+        <div class="trip"><div class="av" style="background:#4B6B3A">TK</div><div class="x">Water level high, turned back at station 40<small>May 23, 2026 · 1.5 h</small></div></div>
+      </div>
+      <div class="sec"><h4>Files</h4>
+        <div class="file">ridge-spring.th <span>Therion</span></div>
+        <div class="file">ridge-spring.svx <span>Survex</span></div>
+        <div class="file">plan-2026-08.svg <span>Editable map</span></div>
+        <div class="file">scan-2026-08-14.laz <span>1.2 GB</span></div>
+      </div>
+      <div class="sec"><h4>Contributors</h4>
+        <div class="avs"><div class="av" style="background:#B0214F">IE</div><div class="av" style="background:#2F5D7D">MR</div><div class="av" style="background:#4B6B3A">TK</div><div class="av" style="background:#6B4B7D">AS</div><div class="n">+9 members · 2 mentors</div></div>
+      </div>
+      <div class="btn">Log a trip</div>
+      <div class="btn2">Export map · Therion, Survex, SVG</div>
+    </div>
+  </div>
+</div>
+
+<div class="ft m">Terra  ·  06</div>
+<div class="ft2">Illustrative mock-up. Fictional cave and data; map drawn from a real scan, identity withheld.</div>
+</body></html>
