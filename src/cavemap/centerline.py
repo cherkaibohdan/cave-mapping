@@ -109,15 +109,68 @@ def _segment_in_volume(a, b, volume, origin, voxel):
             times.append((boundaries - start[axis]) / delta[axis])
     cuts = np.unique(np.concatenate(times))
     cuts = cuts[(cuts >= 0) & (cuts <= 1)]
+    # A diagonal through a voxel corner crosses several grid planes at the
+    # same time. Arithmetic on world coordinates can separate those times by
+    # a few ULPs and invent an infinitesimal visit to an adjacent empty cell.
+    # Merge only numerically indistinguishable crossing times; real narrow
+    # crossings (including sub-step ones) remain sampled.
+    tolerance = (16 * np.finfo(float).eps * max(1., float(np.abs(start).max()),
+                                                float(np.abs(end).max()))
+                 / max(1., float(np.abs(delta).max())))
+    cuts = cuts[np.r_[True, np.diff(cuts) > tolerance]]
+    cuts[-1] = 1.
     samples = np.r_[0., (cuts[1:] + cuts[:-1]) / 2, 1.]
     indices = np.floor(start + samples[:, None] * delta).astype(np.int64)
     return bool(volume[tuple(indices.T)].all())
 
 
+def _close_wall_components(wall: np.ndarray, iterations: int) -> np.ndarray:
+    """Close observed components independently, refusing new component joins.
+
+    Global closing can bridge two unrelated nearby passages. The component
+    labels use 26-neighbour surface connectivity so diagonal sampled walls do
+    not fragment needlessly. This does not prove topology *within* an observed
+    component: closures and the resulting volume remain inferred geometry.
+    Work is bounded before component bounding-box allocations.
+    """
+    structure = ndimage.generate_binary_structure(3, 3)
+    labels, count = ndimage.label(wall, structure)
+    if count <= 1:
+        return ndimage.binary_closing(wall, iterations=iterations)
+    if count > 10_000:
+        raise ValueError('wall closing exceeds component budget; crop or downsample the cloud')
+    boxes = ndimage.find_objects(labels)
+    sizes = np.bincount(labels.ravel(), minlength=count + 1)
+    work = 0
+    closed = wall.copy()
+    for label in np.argsort(sizes[1:])[::-1] + 1:
+        if sizes[label] < 4:
+            continue  # isolated samples cannot enclose a three-dimensional hole
+        box = boxes[label - 1]
+        box = tuple(slice(max(0, axis.start - iterations - 1),
+                          min(limit, axis.stop + iterations + 1))
+                    for axis, limit in zip(box, wall.shape))
+        work += math.prod(axis.stop - axis.start for axis in box)
+        if work > 4 * wall.size:
+            raise ValueError('wall closing exceeds work budget; crop or downsample the cloud')
+        local = labels[box] == label
+        closed[box] |= ndimage.binary_closing(local, iterations=iterations)
+    # Interleaving bounding boxes can still touch after independent closing.
+    # Reject every added closing cell in a component that now combines distinct
+    # observed components; keep every observed sample.
+    combined, _ = ndimage.label(closed, structure)
+    pairs = np.unique(np.column_stack([combined[wall], labels[wall]]), axis=0)
+    joined, occurrences = np.unique(pairs[:, 0], return_counts=True)
+    reject = joined[occurrences > 1]
+    if len(reject):
+        closed[np.isin(combined, reject) & ~wall] = False
+    return closed
+
+
 def _fill_interior(wall: np.ndarray, close_iter: int = 1) -> np.ndarray:
     """Solid passage volume = everything not reachable from outside through non-wall voxels."""
     if close_iter > 0:
-        wall = ndimage.binary_closing(wall, iterations=close_iter)
+        wall = _close_wall_components(wall, close_iter)
     air = ~wall
     labels, n = ndimage.label(air)
     # any air label touching the grid boundary is exterior
@@ -342,6 +395,115 @@ def _gaussian_smooth_path(xyz: np.ndarray, sigma_m: np.ndarray | float, step: fl
     return out
 
 
+def _arc_targets(reference: np.ndarray, candidate: np.ndarray) -> np.ndarray:
+    """Pair curve points by fractional arc length for bounded vertex correction."""
+    def arc(path):
+        return np.r_[0., np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
+    source, target = arc(reference), arc(candidate)
+    if source[-1] <= 1e-9 or target[-1] <= 1e-9:
+        return reference.copy()
+    # A collapsed intermediate candidate vertex is harmless to interpolation.
+    keep = np.r_[True, np.diff(target) > 1e-9]
+    return np.column_stack([np.interp(source / source[-1], target[keep] / target[-1],
+                                     candidate[keep, axis]) for axis in range(3)])
+
+
+def _constrain_moves(reference, candidate, volume, origin, voxel, diagnostics):
+    """Smooth vertices only when both adjacent legs remain in supported volume.
+
+    Checking the vertex displacement alone is insufficient: two individually
+    supported points can still be joined across an unobserved inside corner.
+    Sequential replacement preserves the previous supported polyline. A bounded
+    line search reduces a refused move; it never projects across missing cells.
+    """
+    out = np.asarray(reference, dtype=float).copy()
+    targets = _arc_targets(out, candidate)
+    targets[0], targets[-1] = out[0], out[-1]
+    for i in range(1, len(out) - 1):
+        delta = targets[i] - out[i]
+        if np.linalg.norm(delta) <= 1e-9:
+            continue
+        accepted = False
+        for fraction in (1., .5, .25, .125, .0625):
+            proposed = out[i] + fraction * delta
+            if (_segment_in_volume(out[i], proposed, volume, origin, voxel)
+                    and _segment_in_volume(out[i - 1], proposed, volume, origin, voxel)
+                    and _segment_in_volume(proposed, out[i + 1], volume, origin, voxel)):
+                out[i] = proposed
+                accepted = True
+                if fraction < 1.:
+                    diagnostics['smoothing_moves_limited_by_volume'] += 1
+                break
+        if not accepted:
+            diagnostics['smoothing_moves_limited_by_volume'] += 1
+    return out
+
+
+def _supported_resample(path, spacing, volume, origin, voxel):
+    """Place nominal stations, retaining extra bend vertices when needed.
+
+    Each nominal arc-length interval is simplified independently. A shortcut is
+    accepted only when its maximum deviation is at most one voxel and every
+    crossed cell is supported. This retains narrow turns that fixed-spacing
+    station chords would cut through, instead of falling back to the complete
+    jagged skeleton. The nominal spacing is an upper bound, not a completeness
+    or navigation certificate.
+    """
+    path = _points(path, 'path')
+    spacing = _positive_number(spacing, 'spacing')
+    seg = np.linalg.norm(np.diff(path, axis=0), axis=1)
+    keep = np.r_[True, seg > 1e-9]
+    path = path[keep]
+    if len(path) < 2:
+        return path.copy()
+    arc = np.r_[0., np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
+    if arc[-1] / spacing > 100_000:
+        raise ValueError('resampled path exceeds 100000 stations; increase station spacing')
+    stations = np.r_[np.arange(0., arc[-1], spacing), arc[-1]]
+    tolerance = min(voxel, spacing / 4.)
+    result = [path[0]]
+    work = 0
+    for left, right in zip(stations[:-1], stations[1:]):
+        start = np.array([np.interp(left, arc, path[:, axis]) for axis in range(3)])
+        end = np.array([np.interp(right, arc, path[:, axis]) for axis in range(3)])
+        section = np.vstack([start, path[(arc > left) & (arc < right)], end])
+        stack = [(0, len(section) - 1)]
+        accepted = []
+        while stack:
+            a, b = stack.pop()
+            delta = section[b] - section[a]
+            length2 = float(delta @ delta)
+            if b == a + 1:
+                if not _segment_in_volume(section[a], section[b], volume, origin, voxel):
+                    raise RuntimeError('skeleton route crosses unsupported volume; review voxel topology')
+                accepted.append(b)
+                continue
+            interior = section[a + 1:b]
+            work += len(interior)
+            if work > 2_000_000:
+                # A pathological sawtooth can force quadratic RDP splits. Its
+                # original bend vertices are already the bounded safe fallback.
+                if not all(_segment_in_volume(x, y, volume, origin, voxel)
+                           for x, y in zip(section[a:b], section[a + 1:b + 1])):
+                    raise RuntimeError('skeleton route crosses unsupported volume; review voxel topology')
+                accepted.extend(range(a + 1, b + 1))
+                continue
+            parameters = (np.clip((interior - section[a]) @ delta / length2, 0., 1.)
+                          if length2 > 1e-18 else np.zeros(len(interior)))
+            distances = np.linalg.norm(interior - section[a] - parameters[:, None] * delta, axis=1)
+            split = a + 1 + int(np.argmax(distances))
+            if (float(distances.max()) <= tolerance
+                    and _segment_in_volume(section[a], section[b], volume, origin, voxel)):
+                accepted.append(b)
+            else:
+                stack.append((split, b))
+                stack.append((a, split))
+        result.extend(section[i] for i in accepted)
+    result = np.asarray(result)
+    keep = np.r_[True, np.linalg.norm(np.diff(result, axis=0), axis=1) > 1e-9]
+    return result[keep]
+
+
 def extract_centerline(
     pts: np.ndarray,
     voxel: float = 0.5,
@@ -362,8 +524,10 @@ def extract_centerline(
     min_branch_m: prune skeleton spurs shorter than this (default 4*voxel... scaled by passage size).
     n_paths: how many main paths to return (1 = trunk only).
     Dense volume and skeleton graph allocations have explicit cell/node budgets.
-    Extension and recentering cannot cross unsupported volume voxels. Smoothing
-    still requires surveyor review and does not establish navigable topology.
+    Extension and smoothing cannot cross unsupported volume voxels. Additional
+    stations preserve supported narrow bends when nominal station spacing would
+    cut a corner. Reconstructed volume still requires surveyor review and does
+    not establish navigable topology.
     """
     pts = _points(pts)
     voxel = _positive_number(voxel, 'voxel')
@@ -394,6 +558,9 @@ def extract_centerline(
                    'skeleton_nodes': g.number_of_nodes(),
                    'grid_cells': int(grid.size), 'requested_paths': n_paths,
                    'smoothed_segments_outside_volume': 0,
+                   'smoothing_moves_limited_by_volume': 0,
+                   'maximum_station_leg_m': 0.,
+                   'observed_surface_contact_segments': 0,
                    'navigation_validated': False}
     work = g.copy()
     for _ in range(n_paths):
@@ -407,18 +574,36 @@ def extract_centerline(
         xyz = np.array([sub.nodes[n]["xyz"] for n in nodes])
         xyz = _extend_ends(xyz, pts, step=voxel, volume=solid, origin=origin, voxel=voxel,
                            diagnostics=diagnostics)
+        if not all(_segment_in_volume(a, b, solid, origin, voxel) for a, b in zip(xyz[:-1], xyz[1:])):
+            raise RuntimeError('skeleton route crosses unsupported volume; review voxel topology')
         # coarse smooth to kill voxel zigzag, recenter on the passage (measuring width), then final smooth
-        xyz = _smooth_resample(xyz, max(voxel, station_spacing / 2), 0.05)
-        xyz, widths = recenter(xyz, pts, slab=max(0.5, voxel), radius=recenter_radius, return_widths=True,
-                               volume=solid, origin=origin, voxel=voxel)
+        candidate = _smooth_resample(xyz, max(voxel, station_spacing / 2), 0.05)
+        xyz = _constrain_moves(xyz, candidate, solid, origin, voxel, diagnostics)
+        # Recenter at the coarse station scale. Retaining voxel-dense samples
+        # here makes tangent estimates react to minute adjacent displacements,
+        # and can turn a smooth section correction into a backwards zigzag.
+        xyz = _supported_resample(xyz, max(voxel, station_spacing / 2), solid, origin, voxel)
+        candidate, widths = recenter(xyz, pts, slab=max(0.5, voxel), radius=recenter_radius, return_widths=True,
+                                     volume=solid, origin=origin, voxel=voxel)
+        xyz = _constrain_moves(xyz, candidate, solid, origin, voxel, diagnostics)
         if smooth is None:
             # Principled rule: average the line over one local passage width (sigma = width/2).
-            xyz = _gaussian_smooth_path(xyz, sigma_m=widths / 2.0, step=1.0)
-            paths.append(_smooth_resample(xyz, station_spacing, 0.0))
+            candidate = _gaussian_smooth_path(xyz, sigma_m=widths / 2.0, step=1.0)
         else:
-            paths.append(_smooth_resample(xyz, station_spacing, smooth))
+            candidate = _smooth_resample(xyz, station_spacing, smooth)
+        xyz = _constrain_moves(xyz, candidate, solid, origin, voxel, diagnostics)
+        paths.append(_supported_resample(xyz, station_spacing, solid, origin, voxel))
         diagnostics['smoothed_segments_outside_volume'] += sum(
             not _segment_in_volume(a, b, solid, origin, voxel)
+            for a, b in zip(paths[-1], paths[-1][1:]))
+        diagnostics['maximum_station_leg_m'] = max(diagnostics['maximum_station_leg_m'],
+            float(np.linalg.norm(np.diff(paths[-1], axis=0), axis=1).max()))
+        # Solid includes observed surface voxels, so support alone cannot prove
+        # that a line stays in free air. Record this separate, stricter check;
+        # point-cloud voxels can contain walls, floor rubble, or scan artifacts.
+        air_support = solid & ~grid
+        diagnostics['observed_surface_contact_segments'] += sum(
+            not _segment_in_volume(a, b, air_support, origin, voxel)
             for a, b in zip(paths[-1], paths[-1][1:]))
         work.remove_nodes_from(nodes)
     if not paths:
@@ -426,11 +611,16 @@ def extract_centerline(
     diagnostics['returned_paths'] = len(paths)
     diagnostics['unrepresented_skeleton_nodes'] = work.number_of_nodes()
     diagnostics['unrepresented_skeleton_edges'] = work.number_of_edges()
-    warnings = ['Centerline coverage and passage connectivity require independent survey review; navigation is unvalidated.']
+    warnings = ['Centerline coverage and passage connectivity require independent survey review; navigation is unvalidated.',
+                'Wall gap closing preserves separate observed components but can still create shortcuts within a connected shell; inferred volume requires review.']
     if diagnostics['endpoint_extensions_limited_by_volume']:
         warnings.append('Endpoint extension stopped at reconstructed-volume boundaries; passage ends may be omitted.')
     if diagnostics['unrepresented_skeleton_edges']:
         warnings.append('Some skeleton branches or components are absent from the returned paths.')
     if diagnostics['smoothed_segments_outside_volume']:
         warnings.append('Smoothing crosses unsupported volume cells; these path segments require correction.')
+    if diagnostics['smoothing_moves_limited_by_volume']:
+        warnings.append('Smoothing retained supported bends where a proposed shortcut lacked volume evidence; station spacing may be shorter than requested.')
+    if diagnostics['observed_surface_contact_segments']:
+        warnings.append('Some centerline legs touch observed surface voxels; volume support does not establish free-air clearance.')
     return Centerline(paths=paths, graph=g, voxel=voxel, diagnostics=diagnostics, warnings=warnings)

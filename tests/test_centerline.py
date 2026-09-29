@@ -91,6 +91,66 @@ def test_volume_guard_detects_short_diagonal_crossing_of_unknown_cell():
         np.array([2.5, 2.49, 1.5]), volume, np.zeros(3), 1.)
 
 
+def test_corner_crossing_does_not_invent_a_floating_point_voxel_visit():
+    volume = np.ones((20, 20, 20), bool)
+    volume[15, 7, 14] = False
+    origin = np.array([-1.85107621682714, -5.15215201424619, -2.99334028797605])
+    start = origin + np.array([15.5, 6.5, 14.5]) * .4
+    end = origin + np.array([14.5, 7.5, 13.5]) * .4
+    assert centerline._segment_in_volume(start, end, volume, origin, .4)
+    # A physically distinct crossing of the same missing cell remains refused.
+    assert not centerline._segment_in_volume(start + [0, .0001, 0], end,
+                                             volume, origin, .4)
+
+
+def test_supported_resampling_retains_narrow_bend_with_long_station_spacing():
+    volume = np.zeros((15, 15, 5), bool)
+    volume[1:12, 1:4, 1:4] = True
+    volume[9:12, 1:12, 1:4] = True
+    path = np.array([[1.5, 2.5, 2.5], [10.5, 2.5, 2.5], [10.5, 10.5, 2.5]])
+    result = centerline._supported_resample(path, 20., volume, np.zeros(3), 1.)
+    np.testing.assert_array_equal(result[[0, -1]], path[[0, -1]])
+    assert len(result) >= 3
+    assert all(centerline._segment_in_volume(a, b, volume, np.zeros(3), 1.)
+               for a, b in zip(result[:-1], result[1:]))
+
+
+def test_supported_resampling_rejects_an_unsupported_original_leg():
+    volume = np.ones((8, 8, 8), bool)
+    volume[3, :, :] = False
+    with pytest.raises(RuntimeError, match='unsupported volume'):
+        centerline._supported_resample([[1.5, 2.5, 2.5], [6.5, 2.5, 2.5]],
+                                      2., volume, np.zeros(3), 1.)
+
+
+def test_constrained_smoothing_keeps_hairpin_legs_out_of_unobserved_gap():
+    volume = np.zeros((16, 16, 5), bool)
+    volume[1:14, 1:4, 1:4] = True
+    volume[10:14, 1:14, 1:4] = True
+    volume[1:14, 10:14, 1:4] = True
+    path = np.array([[2.5, 2.5, 2.5], [6.5, 2.5, 2.5], [11.5, 2.5, 2.5],
+                     [11.5, 6.5, 2.5], [11.5, 11.5, 2.5], [6.5, 11.5, 2.5],
+                     [2.5, 11.5, 2.5]])
+    diagnostics = {'smoothing_moves_limited_by_volume': 0}
+    result = centerline._constrain_moves(path, path[[0, -1]], volume, np.zeros(3), 1., diagnostics)
+    np.testing.assert_array_equal(result[[0, -1]], path[[0, -1]])
+    assert diagnostics['smoothing_moves_limited_by_volume'] > 0
+    # Independent dense checks supplement the exact crossed-cell predicate.
+    for a, b in zip(result[:-1], result[1:]):
+        samples = a + np.linspace(0., 1., 2001)[:, None] * (b - a)
+        assert volume[tuple(np.floor(samples).astype(int).T)].all()
+
+
+def test_fragmented_wall_refused_before_component_box_allocation(monkeypatch):
+    wall = np.zeros((61, 61, 61), bool)
+    wall[::2, ::2, ::2] = True
+    def no_boxes(*args):
+        pytest.fail('fragmented wall exceeded component budget before boxes')
+    monkeypatch.setattr(centerline.ndimage, 'find_objects', no_boxes)
+    with pytest.raises(ValueError, match='component budget'):
+        centerline._fill_interior(wall)
+
+
 def test_skeleton_budget_rejected_before_graph_allocation(monkeypatch):
     monkeypatch.setattr(centerline, '_fill_interior', lambda grid: np.ones((3, 3, 3), bool))
     monkeypatch.setattr(centerline, 'skeletonize', lambda grid: grid)
@@ -125,7 +185,7 @@ def test_incomplete_centerline_exposes_omitted_component_and_unvalidated_navigat
     monkeypatch.setattr(centerline, '_voxelize', lambda *args, **kwargs: (volume, np.zeros(3)))
     monkeypatch.setattr(centerline, '_fill_interior', lambda grid: grid)
     result = centerline.extract_centerline([[1.5, 1.5, 1.5], [5.5, 1.5, 1.5]],
-        min_branch_m=0, station_spacing=1., n_paths=1)
+        voxel=1., min_branch_m=0, station_spacing=1., n_paths=1)
     assert result.diagnostics['skeleton_components'] == 2
     assert result.diagnostics['unrepresented_skeleton_edges'] == 1
     assert not result.diagnostics['navigation_validated']
