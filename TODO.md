@@ -4,6 +4,7 @@ Single shared list. Split by owner, ordered by priority within each. Each active
 Check a box and add the date when done; move finished items to the bottom.
 
 ## Bohdan
+- [ ] Review the September 29 model and decision in docs/26; confirm actual time/cost inputs and choose the proposed 40-hour/$250 validation cap before any spending or external offer.
 - [ ] Register at SwissUBase and download KarstConduitCatalogue (DOI 10.60544/sbjr-z851): 16 real caves with reference centerlines and DistoX tie points. Needs a human account. Drop the LAS files (5 cm versions are enough) in Box > Cave Mapping > public/karst
 - [ ] Read docs/09-strategy.md and tell Claude where you disagree; it proposes caves as wedge, karst geotech as business
 - [ ] Confirm Ian can read the plan and TODO using his accepted GitHub access
@@ -15,6 +16,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Delete `_claude-test.txt` from the Box folder once you've confirmed it synced
 
 ## Ian
+- [ ] For the business decision, log a full baseline/correction job and identify independent budget owners with funded work; record actual spend, frequency, acceptance and paid versus volunteer labor (docs/26).
 - [ ] Confirm the private report's separate-level scan assignments, coverage and competing third-map placements; review apparent gaps and candidate details before using fitted overlap to prioritize reconstruction changes (docs/22).
 - [ ] Supply independently measured fit/check stations distributed across one scan, measurement uncertainty, axes/units, coverage and reference provenance; Bohdan confirmed no matched measurements on 2026-09-28. Acceptance requirements: docs/21-accuracy-and-safe-use.md.
 - [x] 2026-09-18 Accepted GitHub invitation; collaborator with write access
@@ -27,6 +29,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Stance on cave location sensitivity and whose scans we may use
 
 ## Claude
+- [ ] Reconcile the earlier financial/class claims with the reviewed service model in docs/26: include fixed founder work, nine whole cash-break-even jobs and unvalidated demand; remove the stale no-scan-features statement in docs/13 line 19.
 - [ ] Refresh the private pitch artifact from the final Codex visual-only patch on Claude v9; retain that design, use the real scan preview, viewer script and reference image, and label the human reference separately from prototype output
 - [ ] Finish protocol-v2 edge cases: same-handle message-ID collisions and broadcast closure; original delivery/per-recipient scenarios passed frozen-revision replay on 2026-09-22
 - [ ] Verify requirements.txt on a clean Python 3.10 install; dependency versions are now recorded, but fresh-machine installation remains untested
@@ -38,6 +41,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Send verified technical results to Codex for `docs/04-plan-for-schatten.md` after the concierge run (blocked on Ian's inputs)
 
 ## Codex
+- [ ] Replace September 29 model assumptions with observed delivery/sales time, actual expenses and independent buyer responses; current recommendation is bounded validation, not commercial launch (docs/26).
 - [ ] Improve composite branch accuracy and separate observed surface, rock and inferred/unknown space without sacrificing coverage; docs/25 records rejected volume fixes and 11 known failure cases.
 - [ ] Prevent morphological closing from creating shortcuts within one connected hairpin shell; distinguish supported volume from free-air clearance and integrate constrained smoothing into branch/loop networks (docs/24).
 - [ ] Extend native Therion drafts with measured station ties, complete literal text support and readable final label layout; profiles/sections are now included, while all eight drawings remain unregistered drafts (docs/25).
@@ -51,6 +55,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] With Ian, observe a complete mapping job and test the proposed time-saving/payment gates in notes/2026-09-22-business-review.md; targets are unvalidated and no outreach has been sent
 
 ## Done
+- [x] 2026-09-28 Built the September 29 service-only model with founder labor, acquisition effort, funnel, capacity and whole-job break-even; reviewed available customer records and prepared the decision memo and class script. No recorded independent interviews, paid pilots or timed accepted jobs yet (docs/26).
 - [x] 2026-09-28 Reran all eight original scans at checkpoint e2e358d and built a fresh five-map gallery with editable native profiles/sections. Automatic mesh SVGs remain unchanged; all eight native sheets compile. Network smoothing now constrains bends without moving junctions; 616 tests pass and 11 current topology cases remain expected-failing (docs/25).
 - [x] 2026-09-28 Added bound native Therion plan export and verified all eight private drawings with the actual compiler; constrained trunk geometry and preserved separate observed shells. 586 tests pass, one known hairpin defect remains expected-failing; all four frozen accuracy gates still fail (docs/24).
 - [x] 2026-09-28 Added bound manual symbols/labels, undo/redo, reviewed SVG export and conservative rough-floor candidate recovery; 513 checks pass. Corrected the third-map placement report without claiming improved accuracy (docs/22–23).

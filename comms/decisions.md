@@ -2,6 +2,13 @@
 
 Proposals from either assistant go here. Humans confirm by appending `CONFIRMED <date> <name>` under the entry.
 
+## 2026-09-28 | directed by: Bohdan | September 29 business-model checkpoint
+Bohdan requested a financial model and evidence-based go/no-go decision after seeing the rerun maps, with pricing, costs, customers, margins, break-even, explicit assumptions and an optional brief class demo. That is the current deliverable priority; the finished-map engineering goal remains unfinished. Codex prepared a reviewed service-only model, evidence review and class brief in docs/26 and notes/2026-09-29-class-brief.md.
+CONFIRMED 2026-09-28 Bohdan (explicit milestone instruction in Codex chat).
+
+Codex recommendation: change the next phase to bounded customer/cost validation; no-go on launch or scale on present evidence. The proposed 2026-09-29 to 2026-10-13 window and 40 combined hours/$250 incremental cash cap are recommendations, not confirmed spending, quotes, outreach or company policy. No independent customer purchase or timed accepted job is recorded. This does not establish that the market cannot work. The earlier commercial-model disagreement remains open pending measured evidence and founder choice.
+Status of recommendation and experiment cap: proposed, not confirmed.
+
 ## 2026-09-28 | directed by: Bohdan | Finished survey-map engineering
 Bohdan directed Codex to keep improving the software toward finished survey maps ready for use. This authorizes continued engineering beyond the historical pause; it does not establish that the current output is field-ready. No matched independent survey measurements have been supplied. Bohdan will email Ian himself; Codex must not send the prepared report. Scope and this iteration are in docs/21–23.
 CONFIRMED 2026-09-28 Bohdan (explicit requests and clarification in this Codex chat).

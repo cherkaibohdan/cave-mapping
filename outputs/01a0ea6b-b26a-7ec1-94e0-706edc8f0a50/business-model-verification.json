@@ -1,0 +1,198 @@
+{
+  "tests": [
+    {
+      "name": "base",
+      "changes": {},
+      "actual": {
+        "C6": 8,
+        "C7": 7200,
+        "C8": -33.600000000000364,
+        "C9": -31233.6,
+        "C48": -116.70000000000005,
+        "C50": 1734.8511383537655,
+        "C51": 2.4659999999999993,
+        "C58": "n.a.",
+        "C62": "Impossible"
+      }
+    },
+    {
+      "name": "higher_price",
+      "changes": {
+        "7": 2500
+      },
+      "actual": {
+        "C7": 20000,
+        "C48": 1436.9,
+        "C58": 22,
+        "C59": 22,
+        "C60": 110,
+        "C61": 876,
+        "C62": "Within capacity",
+        "C63": "More leads needed"
+      }
+    },
+    {
+      "name": "1750_price",
+      "changes": {
+        "7": 1750
+      },
+      "actual": {
+        "C7": 14000,
+        "C48": 708.6500000000001,
+        "C49": 0.4049428571428572,
+        "C58": 43,
+        "C59": 43,
+        "C60": 215,
+        "C61": 1254,
+        "C62": "Exceeds capacity",
+        "C63": "More leads needed"
+      }
+    },
+    {
+      "name": "long_delivery",
+      "changes": {
+        "11": 60
+      },
+      "actual": {
+        "C25": 7,
+        "C26": 7,
+        "C27": 7,
+        "C38": 948
+      }
+    },
+    {
+      "name": "no_demand",
+      "changes": {
+        "8": 0
+      },
+      "actual": {
+        "C6": 0,
+        "C7": 0,
+        "C8": -6300,
+        "C9": -30300,
+        "C64": "n.a."
+      }
+    },
+    {
+      "name": "zero_price",
+      "changes": {
+        "7": 0
+      },
+      "actual": {
+        "C49": "n.a.",
+        "C57": "n.a.",
+        "C58": "n.a.",
+        "C62": "Impossible"
+      }
+    },
+    {
+      "name": "zero_labor_rate",
+      "changes": {
+        "13": 0
+      },
+      "actual": {
+        "C51": "n.a.",
+        "C9": -33.600000000000364,
+        "C58": 9
+      }
+    },
+    {
+      "name": "zero_win_rate",
+      "changes": {
+        "7": 2500,
+        "9": 0
+      },
+      "actual": {
+        "C6": 0,
+        "C37": 48,
+        "C9": -32700,
+        "C48": "n.a.",
+        "C60": "n.a.",
+        "C63": "n.a."
+      }
+    },
+    {
+      "name": "repeat_jobs",
+      "changes": {
+        "10": 3
+      },
+      "actual": {
+        "C24": 42,
+        "C25": 11,
+        "C6": 24,
+        "C47": -700,
+        "C38": 816
+      }
+    },
+    {
+      "name": "missing_price",
+      "changes": {
+        "7": null
+      },
+      "actual": {
+        "C44": "n.a.",
+        "C48": "n.a.",
+        "C7": "n.a."
+      }
+    },
+    {
+      "name": "paid_only_is_not_go",
+      "changes": {
+        "36": 2
+      },
+      "actual": {
+        "C12": "VALIDATE"
+      }
+    },
+    {
+      "name": "measured_evidence_gate",
+      "changes": {
+        "36": 2,
+        "37": 12,
+        "38": 2,
+        "39": 0.4,
+        "40": 1
+      },
+      "actual": {
+        "C12": "REVIEW GO"
+      }
+    },
+    {
+      "name": "no_target_price_possible",
+      "changes": {
+        "18": 1
+      },
+      "actual": {
+        "C50": "n.a."
+      }
+    },
+    {
+      "name": "negative_delivery_invalid",
+      "changes": {
+        "11": -1
+      },
+      "actual": {
+        "C24": "n.a.",
+        "C6": "n.a.",
+        "C12": "INVALID INPUT"
+      }
+    },
+    {
+      "name": "conversion_above_100_invalid",
+      "changes": {
+        "9": 1.1
+      },
+      "actual": {
+        "C18": "n.a.",
+        "C6": "n.a.",
+        "C12": "INVALID INPUT"
+      }
+    }
+  ],
+  "inspections": [
+    "{\"kind\":\"table\",\"sheet\":\"Model\",\"address\":\"B5:E12\",\"rows\":8,\"cols\":4,\"values\":[[\"First-year results\",null,null,null],[\"Completed jobs\",8,null,null],[\"Revenue\",7200,null,\"Planned jobs × price; all sales are assumptions.\"],[\"Cash operating result, founders unpaid\",-33.600000000000364,null,\"Revenue less direct costs, card fees and cash overhead.\"],[\"Economic result, all founder labor valued\",-31233.6,null,\"Also charges fixed development/admin, delivery and sales time.\"],[\"Economic contribution margin per job\",-0.1296666666666667,null,\"Before fixed development/admin and cash overhead.\"],[\"Price required for target contribution\",1734.8511383537655,null,\"A cost-derived quote threshold, not demonstrated willingness to pay.\"],[\"Commercial decision gate\",\"VALIDATE\",null,\"Requires paid and accepted pilots, measured margin, and repeat work.\"]]}",
+    "{\"kind\":\"table\",\"sheet\":\"Model\",\"address\":\"B43:E64\",\"rows\":22,\"cols\":4,\"values\":[[\"Job economics at assumed conversion\",null,null,null],[\"Price\",900,null,null],[\"Card processing fees\",-26.700000000000003,null,null],[\"Direct job cash cost\",-90,null,null],[\"Allocated delivery + sales labor\",-900,null,\"Includes the acquisition floor. Zero conversion has no per-customer economics.\"],[\"Economic contribution\",-116.70000000000005,null,\"Annual results also charge excess outreach when capacity limits sales.\"],[\"Economic contribution margin\",-0.1296666666666667,null,null],[\"Price required for target contribution\",1734.8511383537655,null,\"Direct cash + fixed card fees + labor, divided by 1 − fee − target.\"],[\"Delivery-hour allowance at target margin\",2.4659999999999993,null,\"After acquisition time. A negative allowance means no feasible delivery hours.\"],[\"Contribution target\",\"Below target\",null,null],[null,null,null,null],[\"Annual break-even and feasibility\",null,null,null],[\"Cash contribution per job, founders unpaid\",783.3,null,null],[\"Cash overhead + fixed founder labor\",30300,null,null],[\"Whole jobs for cash break-even\",9,null,\"Rounded up to complete customer workloads at the assumed frequency.\"],[\"Whole jobs for economic break-even\",\"n.a.\",null,\"No finite break-even at nonpositive contribution; includes fixed labor.\"],[\"Whole customers for economic break-even\",\"n.a.\",null,null],[\"Qualified leads needed at assumed win rate\",\"n.a.\",null,null],[\"Founder hours at economic break-even\",\"n.a.\",null,\"Uses whole customer workloads and whole required leads.\"],[\"Economic break-even capacity\",\"Impossible\",null,\"Impossible = nonpositive contribution; price, scope or cost must change.\"],[\"Economic break-even demand\",\"Impossible\",null,null],[\"Full-cost price at planned job volume\",4920.803295571576,null,\"Breaks even economically at planned volume; no target profit included.\"]]}",
+    "{\"kind\":\"table\",\"sheet\":\"Inputs\",\"address\":\"B35:D41\",\"rows\":7,\"cols\":3,\"values\":[[\"Recorded outside buyer interviews\",0,\"Evidence gap\"],[\"Recorded paid pilot organizations\",0,\"Evidence gap\"],[\"Measured end-to-end job hours\",\"Unknown\",\"Not measured\"],[\"Recorded accepted paid pilot organizations\",0,\"Evidence gap\"],[\"Lowest measured accepted-pilot margin\",\"Unknown\",\"Not measured\"],[\"Recorded paid repeat / funded follow-on\",0,\"Evidence gap\"],[\"Independent measurement validation\",\"Not supplied\",\"Evidence gap\"]]}"
+  ],
+  "errors": "{\"kind\":\"notice\",\"message\":\"Cell search matched 0 entries.\"}"
+}

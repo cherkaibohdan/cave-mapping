@@ -1,0 +1,21 @@
+{
+  "independent_saved_value_reconciliation": {
+    "C6": 8,
+    "C7": 7200,
+    "C8": -33.600000000000364,
+    "C9": -31233.6,
+    "C10": -0.1296666666666667,
+    "C11": 1734.8511383537655,
+    "C25": 26,
+    "C37": 144,
+    "C38": 624,
+    "C48": -116.70000000000005,
+    "C57": 9
+  },
+  "cached_formula_count": 49,
+  "missing_caches": [],
+  "formula_errors": [],
+  "validation_rules": 22,
+  "sha256": "15a0ad96c1c1c7a4a30e084046ec5c09a3d40e2ecd0bc3c1042a411f4e784fd1",
+  "native_excel_run": "Not performed; Artifact Tool recalculation and exported caches verified."
+}
