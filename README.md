@@ -23,6 +23,7 @@ Raw scans and live pilot records remain in Box; the old Box `Shared/` mirror is 
 - `data/processed`                Outputs (gitignored)
 
 ## Status log
+- 2026-09-28: Reached checkpoint e2e358d and reran all eight original scans for the five-map private gallery. Native Therion sheets now include editable profiles and cross-sections; automatic mesh SVGs are unchanged. Constrained network smoothing preserves branches/loops, but accuracy gates still fail and volume-inference proposals were rejected. Verification: 616 tests pass, 11 known failure cases; docs/25.
 - 2026-09-28: Added editable Therion plan export and compiled all eight private scan drawings with real Therion. Constrained centerline smoothing/resampling and prevented closing between separate observed wall components; all four accuracy cases still fail and a connected-hairpin shortcut remains known. Final verification: 586 tests pass, one expected failure. See docs/24-native-drawing-and-geometry.md.
 - 2026-09-28: Added six manual symbol/label types, move/rotate/edit controls, undo/redo and source-bound reviewed SVG export; improved rough-floor candidate support without changing measurement rasters. 513 automated checks pass. Corrected the third map’s placement interpretation; both hypotheses remain unverified. See docs/23-cartographic-editing.md.
 - 2026-09-28: Prepared a private PDF comparison report with Ian's next-step checklist; Bohdan will email it himself. No email sent. Clarified that footprint overlap evaluates filled outlines and does not validate the sparse candidate symbol layers.
