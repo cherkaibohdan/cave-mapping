@@ -2,6 +2,12 @@
 
 usage: .venv/bin/python scripts/eval_vs_map.py [--config data/private/maps/maps.json]
                                                 [--scans data/private/ian/scans] [--out data/processed/map_eval]
+                                                [--only key1,key2] [--outline-ref GIT_REF]
+
+Before/after check for outline changes (about 20 s per scan):
+    .venv/bin/python scripts/eval_vs_map.py --outline-ref HEAD      # committed outline.py
+    .venv/bin/python scripts/eval_vs_map.py                          # working-tree outline.py
+Each run writes results_<ref>.json and prints one line per scan and per cave.
 
 For each map in the (private) config:
   1. Map passage mask: crop the plan view, blank excluded boxes, threshold ink, close small gaps, fill enclosed
@@ -17,7 +23,7 @@ With several scans per cave each is fitted on its own, so recall is partial.
 Limits: the map may have been drafted from the same scan (config 'provenance'); then agreement shows the draft
 reproduces a drafter's interpretation, not independent survey accuracy. Outputs name caves: keep them private.
 """
-import argparse, json, sys, time
+import argparse, importlib.util, json, subprocess, sys, tempfile, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,7 +35,29 @@ from scipy.signal import fftconvolve
 import matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt
 from cavemap.io import load_points, voxel_downsample
-from cavemap.outline import plan_outlines
+from cavemap import outline as worktree_outline
+
+
+def outline_module(ref):
+    """outline.py from a git ref (it imports only numpy/scipy/skimage), or the working tree when ref is None."""
+    if ref is None:
+        return worktree_outline
+    src = subprocess.run(["git", "-C", str(ROOT), "show", f"{ref}:src/cavemap/outline.py"], check=True,
+                         capture_output=True, text=True).stdout
+    f = Path(tempfile.mkdtemp()) / "outline_ref.py"; f.write_text(src)
+    spec = importlib.util.spec_from_file_location("outline_ref", f)
+    m = importlib.util.module_from_spec(spec); sys.modules["outline_ref"] = m; spec.loader.exec_module(m)
+    return m
+
+
+def revision_label(ref):
+    head = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", ref or "HEAD"], capture_output=True,
+                          text=True).stdout.strip()
+    if ref is None:
+        dirty = subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain", "src/cavemap/outline.py"],
+                               capture_output=True, text=True).stdout.strip()
+        return head + ("+dirty" if dirty else "")
+    return head
 
 
 def disk(r):
@@ -101,26 +129,41 @@ def score(M, D, k):
     return dict(iou=inter / union, precision=inter / max(Dp.sum(), 1), recall=inter / max(Mp.sum(), 1)), Mp, Dp
 
 
-def fit(M, polys, px_per_m, scales=(1.0,), mirrors=(False, True), step=2.0):
-    best = None
+def _coarse(M, target=220):
+    f = max(1, int(np.ceil(max(M.shape) / target)))
+    h, w = (M.shape[0] // f) * f, (M.shape[1] // f) * f
+    return M[:h, :w].reshape(h // f, f, w // f, f).mean(axis=(1, 3)) > 0.5, f
+
+
+def fit(M, polys, px_per_m, scales=(1.0,), mirrors=(False, True), step=3.0, keep=3):
+    """Coarse-to-fine pose search. Every (scale, mirror, angle) is tried on a ~220 px copy of the map; the best
+    `keep` distinct candidates are refined at full resolution within +-3 deg. Selection uses IoU because raw
+    overlap favours larger scales."""
+    Ms, f = _coarse(M)
+    cand = []
     for s in scales:
         for mirror in mirrors:
             for ang in np.arange(0, 360, step):
-                D = rasterize(polys, px_per_m * s, ang, mirror)
-                if D.shape[0] >= 3 * M.shape[0] + 3 or D.shape[1] >= 3 * M.shape[1] + 3:
+                D = rasterize(polys, px_per_m * s / f, ang, mirror, pad=2)
+                if D.shape[0] >= 3 * Ms.shape[0] + 3 or D.shape[1] >= 3 * Ms.shape[1] + 3:
                     continue
-                ov, k, _ = best_shift(M, D)
-                iou = ov / (M.sum() + D.sum() - ov)  # raw overlap would favour larger scales
-                if best is None or iou > best[0]:
-                    best = (iou, s, mirror, ang)
-    _, s, mirror, ang = best
+                ov, _, _ = best_shift(Ms, D)
+                cand.append((ov / (Ms.sum() + D.sum() - ov), s, mirror, float(ang)))
+    cand.sort(key=lambda c: -c[0])
+    seeds = []
+    for c in cand:
+        if all(c[1] != d[1] or c[2] != d[2] or min(abs(c[3] - d[3]), 360 - abs(c[3] - d[3])) > 2 * step for d in seeds):
+            seeds.append(c)
+        if len(seeds) == keep:
+            break
     top = None
-    for a in np.arange(ang - 1.5, ang + 1.51, 0.5):
-        D = rasterize(polys, px_per_m * s, a, mirror)
-        ov, k, _ = best_shift(M, D)
-        met, Mp, Dp = score(M, D, k)
-        if top is None or met["iou"] > top[0]["iou"]:
-            top = (met, dict(scale_ratio=s, mirror=mirror, angle_deg=float(a)), Mp, Dp)
+    for _, s, mirror, ang in seeds:
+        for a in np.arange(ang - 3.0, ang + 3.01, 0.5):
+            D = rasterize(polys, px_per_m * s, a, mirror)
+            ov, k, _ = best_shift(M, D)
+            met, Mp, Dp = score(M, D, k)
+            if top is None or met["iou"] > top[0]["iou"]:
+                top = (met, dict(scale_ratio=s, mirror=mirror, angle_deg=float(a % 360)), Mp, Dp)
     return top
 
 
@@ -130,6 +173,7 @@ def main():
     ap.add_argument("--scans", default=str(ROOT / "data/private/ian/scans"))
     ap.add_argument("--out", default=str(ROOT / "data/processed/map_eval"))
     ap.add_argument("--only", default=None, help="comma-separated config keys")
+    ap.add_argument("--outline-ref", default=None, help="git ref for outline.py; default: working tree")
     ap.add_argument("--layer", default="auto", choices=["auto", "walls", "extent"],
                     help="auto: walls, or the max extent when no walls are drawn (vertical pits)")
     a = ap.parse_args()
@@ -137,10 +181,14 @@ def main():
     keys = [k for k in cfg if not k.startswith("_")]
     if a.only:
         keys = [k for k in keys if k in a.only.split(",")]
-    results = {}
+    plan_outlines = outline_module(a.outline_ref).plan_outlines
+    rev = revision_label(a.outline_ref)
+    print(json.dumps({"outline_revision": rev}), flush=True)
+    results = {"_outline_revision": rev}
     for key in keys:
         c = cfg[key]
         M = map_mask(Path(a.config).parent / c["image"], c["crop"], c["exclude"])
+        union = np.zeros_like(M); outside_px = 0; placed, unplaced = [], []
         for scan in c["scans"]:
             t = time.time()
             cache = out / (Path(scan).stem + "_ds05.npy")
@@ -152,18 +200,37 @@ def main():
             layer = a.layer if a.layer != "auto" else ("walls" if po.walls else "extent")
             polys = po.walls if layer == "walls" else po.extent
             met, pose, Mp, Dp = fit(M, polys, c["px_per_m"])
-            free, fpose, _, _ = fit(M, polys, c["px_per_m"], scales=np.round(np.arange(0.7, 1.41, 0.1), 2),
-                                   mirrors=(pose["mirror"],), step=4.0)
+            # a scan covering only part of the map pulls a free-scale IoU search toward larger scales, so the
+            # scale check is only meaningful when this scan covers most of the map
+            if met["recall"] >= 0.6:
+                free, fpose, _, _ = fit(M, polys, c["px_per_m"], scales=np.round(np.arange(0.7, 1.41, 0.05), 2),
+                                       mirrors=(pose["mirror"],), step=4.0)
+                fs, fi = fpose["scale_ratio"], round(float(free["iou"]), 3)
+            else:
+                fs = fi = None
             r = dict(cave=key, scan=scan, provenance=c["provenance"], layer=layer,
                      **{k: round(float(v), 3) for k, v in met.items()}, **pose,
-                     free_scale_ratio=fpose["scale_ratio"], free_scale_iou=round(float(free["iou"]), 3),
-                     seconds=round(time.time() - t, 1))
+                     free_scale_ratio=fs, free_scale_iou=fi, seconds=round(time.time() - t, 1))
+            # phone scans are never mirror images; a mirrored best fit means the scan could not be placed
+            # (e.g. it covers a level drawn elsewhere on the sheet), so it stays out of the cave score
+            ph, pw = (Mp.shape[0] - M.shape[0]) // 2, (Mp.shape[1] - M.shape[1]) // 2
+            if pose["mirror"]:
+                unplaced.append(scan)
+            else:
+                ins = Dp[ph:ph + M.shape[0], pw:pw + M.shape[1]]
+                outside_px += int(Dp.sum() - ins.sum()); union |= ins; placed.append(scan)
             results[f"{key}/{scan}"] = r; print(json.dumps(r), flush=True)
             rgb = np.full(Mp.shape + (3,), 255, np.uint8)
             rgb[Mp & ~Dp] = (170, 170, 170); rgb[Dp & ~Mp] = (220, 40, 90); rgb[Mp & Dp] = (40, 40, 40)
             ys, xs = np.nonzero(Mp | Dp)
             Image.fromarray(rgb[ys.min():ys.max() + 1, xs.min():xs.max() + 1]).save(out / f"{key}__{Path(scan).stem}_{layer}.png")
-    (out / f"results_{a.layer}.json").write_text(json.dumps(results, indent=2))
+        inter = int((union & M).sum()); u = int(union.sum()) + outside_px
+        cr = dict(cave=key, provenance=c["provenance"], scans_placed=len(placed), scans_unplaced=unplaced,
+                  iou=round(inter / (M.sum() + u - inter), 3), precision=round(inter / max(u, 1), 3),
+                  recall=round(inter / M.sum(), 3))
+        results[f"{key}/CAVE"] = cr; print(json.dumps(cr), flush=True)
+    tag = (a.outline_ref or "worktree").replace("/", "_")
+    (out / f"results_{tag}.json").write_text(json.dumps(results, indent=2))
 
 
 if __name__ == "__main__":
