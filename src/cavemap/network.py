@@ -156,6 +156,7 @@ def extract_network(pts: np.ndarray, voxel: float = 0.5, station_spacing: float 
         warnings.append(f"Spur pruning removed {dropped_m:.3f} m of skeleton; omitted branches require review.")
     branches = []
     diagnostics = {'smoothing_moves_limited_by_volume': 0,
+                   'voxel_adjacency': dict(g.graph.get('voxel_adjacency', {})),
                    'observed_surface_contact_segments': 0,
                    'smoothed_segments_outside_volume': 0,
                    'maximum_station_leg_m': 0., 'navigation_validated': False}

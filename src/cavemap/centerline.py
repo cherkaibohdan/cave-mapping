@@ -195,19 +195,102 @@ def _fill_interior(wall: np.ndarray, close_iter: int = 1) -> np.ndarray:
 
 
 def _skeleton_graph(skel: np.ndarray, origin: np.ndarray, voxel: float) -> nx.Graph:
+    """Represent voxel routes without redundant cycles inside one voxel cell.
+
+    Full 26-neighbor adjacency creates a triangle at a right-angle bend and
+    extra cycles around ordinary junctions. An edge can be removed only when
+    its endpoints remain connected inside a single 2x2x2 cell. All occupied
+    unit cubes in that cell meet at a common corner, so this alternate local
+    route cannot surround a resolved voxel hole. No node moves or new edges
+    are allowed. True loops extending outside the local cell remain represented.
+
+    The reduction is conservative, not a full voxel homology reconstruction:
+    dense or surface-like skeletons can retain extra cycles. It says nothing
+    about whether the reconstructed volume has the cave's actual topology.
+    """
     coords = np.argwhere(skel)
-    index = {tuple(c): i for i, c in enumerate(coords)}
+    cells = [tuple(map(int, c)) for c in coords]
+    index = {c: i for i, c in enumerate(cells)}
     g = nx.Graph()
     for i, c in enumerate(coords):
         g.add_node(i, xyz=origin + (c + 0.5) * voxel)
-    offsets = [np.array(o) for o in np.ndindex(3, 3, 3) if o != (1, 1, 1)]
-    for c in coords:
-        i = index[tuple(c)]
+    # Only the lexicographically positive half of the 26 offsets is needed.
+    offsets = [tuple(v - 1 for v in o) for o in np.ndindex(3, 3, 3)
+               if o > (1, 1, 1)]
+    for i, c in enumerate(cells):
         for o in offsets:
-            j = index.get(tuple(c + o - 1))
-            if j is not None and j > i:
-                g.add_edge(i, j, weight=float(np.linalg.norm(o - 1)) * voxel)
+            j = index.get(tuple(c[k] + o[k] for k in range(3)))
+            if j is not None:
+                g.add_edge(i, j, weight=math.sqrt(sum(v * v for v in o)) * voxel)
+    _reduce_local_adjacency(g, cells, index)
     return g
+
+
+def _reduce_local_adjacency(g: nx.Graph, cells: list[tuple[int, int, int]],
+                            index: dict[tuple[int, int, int], int]) -> None:
+    """Delete locally redundant edges in deterministic longest-first order.
+
+    Work is bounded by 13 edges per voxel, at most four candidate cells per
+    edge, eight local nodes and 64 adjacency checks per cell. There is no
+    whole-graph path search, dense pair matrix, or unbounded witness storage.
+    """
+    from itertools import product
+
+    before_edges = g.number_of_edges()
+    removed = 0
+    removed_length = 0.0
+    examined_cells = 0
+    triangle_witnesses = 0
+    edges = sorted(g.edges, key=lambda edge: (-g.edges[edge]['weight'], edge))
+    for a, b in edges:
+        # A leaf edge has no alternate route anywhere.
+        if g.degree(a) <= 1 or g.degree(b) <= 1:
+            continue
+        # Any three mutually 26-adjacent voxels fit inside one 2x2x2 cell.
+        # Most redundant edges have this witness, avoiding cube searches.
+        if g[a].keys() & g[b].keys():
+            removed_length += g.edges[a, b]['weight']
+            g.remove_edge(a, b)
+            removed += 1
+            triangle_witnesses += 1
+            continue
+        p, q = cells[a], cells[b]
+        choices = [(min(p[k], q[k]),) if p[k] != q[k] else (p[k] - 1, p[k])
+                   for k in range(3)]
+        redundant = False
+        for base in product(*choices):
+            examined_cells += 1
+            allowed = {index[c] for c in product(*[(x, x + 1) for x in base]) if c in index}
+            if len(allowed) < 3:
+                continue
+            visited = {a}
+            queue = [a]
+            # Enumerating at most eight local candidates avoids dependence on
+            # the full graph degree or a graph-library traversal allocation.
+            for node in queue:
+                for neighbor in allowed:
+                    if (neighbor in visited or (node == a and neighbor == b)
+                            or (node == b and neighbor == a)):
+                        continue
+                    if g.has_edge(node, neighbor):
+                        visited.add(neighbor)
+                        queue.append(neighbor)
+                if b in visited:
+                    redundant = True
+                    break
+            if redundant:
+                break
+        if redundant:
+            removed_length += g.edges[a, b]['weight']
+            g.remove_edge(a, b)
+            removed += 1
+    g.graph['voxel_adjacency'] = {
+        'method': 'local_cell_redundancy', 'nodes_moved': 0, 'edges_added': 0,
+        'edges_before': before_edges, 'edges_after': g.number_of_edges(),
+        'redundant_edges_removed': removed, 'redundant_edge_length_m': float(removed_length),
+        'local_cells_examined': examined_cells, 'triangle_witnesses': triangle_witnesses,
+        'scope': 'graph representation only; reconstructed cave topology remains unvalidated',
+    }
 
 
 def _prune_spurs(g: nx.Graph, min_len: float) -> nx.Graph:
@@ -355,6 +438,11 @@ def recenter(path: np.ndarray, pts: np.ndarray, slab: float = 0.5, radius: float
             # centroid of the wall ring approximates the section center; use the midpoint of
             # the extents instead, which is less biased when one wall is denser than the other
             mid = (lateral.max(axis=0) + lateral.min(axis=0)) / 2
+            # A componentwise XYZ box centre need not lie in the section plane,
+            # even though every input point does. On a sloping passage that
+            # would move the station along its tangent instead of recentering
+            # it sideways. Project the proposed correction back into the plane.
+            mid -= np.dot(mid, t[i]) * t[i]
             proposed = c + damping * mid
             if volume is None or _segment_in_volume(c, proposed, volume, origin, voxel):
                 new[i] = proposed
@@ -554,6 +642,7 @@ def extract_centerline(
 
     paths = []
     diagnostics = {'endpoint_extensions_limited_by_volume': 0,
+                   'voxel_adjacency': dict(g.graph.get('voxel_adjacency', {})),
                    'skeleton_components': nx.number_connected_components(g),
                    'skeleton_nodes': g.number_of_nodes(),
                    'grid_cells': int(grid.size), 'requested_paths': n_paths,
