@@ -63,143 +63,173 @@ tr.total td{font-weight:600;background:var(--paper2)}
 .mono{font:400 13px/1.55 var(--m);color:var(--ink3)}
 .hint{position:fixed;right:18px;bottom:14px;font:400 12px var(--m);color:#6b747a;opacity:.8}
 .num{position:fixed;left:18px;bottom:14px;font:400 12px var(--m);color:#6b747a}
+.hook{font:600 210px/.9 var(--d);letter-spacing:-.015em;color:var(--light)} .hook em{font-style:normal;color:var(--tape)}
+.punch{font:600 64px/1 var(--d);color:var(--light);letter-spacing:-.005em} .punch em{font-style:normal;color:var(--tape)}
+.paper .punch{color:var(--ink)} .paper .punch em{color:var(--tapeInk)}
+.lines{display:grid;gap:18px;margin:0;padding:0;list-style:none} .lines li{font:600 44px/1.05 var(--d);color:var(--light2)} .lines li b{color:var(--light);font-weight:600} .lines li em{font-style:normal;color:var(--tape)}
+.src{font:400 12px/1.4 var(--m);color:var(--light3)} .paper .src{color:var(--ink3)}
 </style>
 </head>
 <body>
 <div id="stage">
-
 <section class="slide" id="s1">
   <!--CONTOURS-->
   <div class="z">
-    <p class="label t">CES checkpoint · Business model and go/no-go</p>
+    <p class="label t">Terra · CES checkpoint · September 29, 2026</p>
     <h1>The map of what's<br><em>underground.</em></h1>
-    <p class="lede" style="margin-top:40px">Terra is a platform for underground explorers, built on software that turns 3D scans into real survey maps. Can it make money?</p>
+    <p class="lede" style="margin-top:40px">Software that turns a phone scan of a cave into a real map. And the platform we build on top of it.</p>
   </div>
-  <p class="foot">Bohdan Cherkai &amp; Ian Ehrlich · September 29, 2026</p>
+  <p class="foot">Bohdan Cherkai &amp; Ian Ehrlich</p>
 </section>
 
-<section class="slide paper center" id="s2">
+<section class="slide center" id="s2">
+  <!--CONTOURS-->
+  <div class="z">
+    <p class="label">Start here</p>
+    <p class="hook" style="margin-top:20px">Missouri has <em>8,000</em> known caves.</p>
+    <p class="punch" style="margin-top:28px;color:var(--light2)">4,670 have a map. The rest are a GPS pin on someone's phone, a sketch in a drawer, or a rumor.</p>
+    <p class="src" style="margin-top:36px">Missouri Speleological Survey cave count. Tennessee: 10,000+ known caves. No national count exists.</p>
+  </div>
+  <p class="foot">Terra · 02</p>
+</section>
+
+<section class="slide paper center" id="s3">
   <div class="sheet"></div>
   <div class="z" style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ruleP);padding-bottom:16px">
-    <h3 style="font-size:30px">Sheet 01 · One passage, two renderings</h3>
+    <h3 style="font-size:30px">Sheet 01 · One passage. Minutes to scan. Days to draw.</h3>
     <p class="label">Real phone scan &nbsp;&nbsp; Hand-drafted plan &nbsp;&nbsp; Identity withheld</p>
   </div>
   <div class="row c2" style="margin-top:30px;gap:36px">
     <figure style="margin:0"><div style="border:1px solid var(--ruleP);background:#F6F5F0"><img src="IMG_SCAN" alt="Real textured 3D scan of a cave passage" style="display:block;width:100%;height:auto"></div>
-      <h3 style="font-size:26px;margin-top:16px">3D scan</h3><p class="mono">Real geometry and recorded colour, captured on a phone in minutes.</p></figure>
+      <h3 style="font-size:26px;margin-top:16px">The scan</h3><p class="mono">Ian's team captured this passage on a phone. Real geometry, real colour, minutes.</p></figure>
     <figure style="margin:0"><div style="border:1px solid var(--ruleP);background:#fff"><img src="IMG_MAP" alt="Hand-drafted survey map of the same passage" style="display:block;width:100%;height:auto"></div>
-      <h3 style="font-size:26px;margin-top:16px">2D survey map</h3><p class="mono">Interpreted and drawn by a person, from this scan. Days of skilled work.</p></figure>
+      <h3 style="font-size:26px;margin-top:16px">The map</h3><p class="mono">Then a cartographer drew this by hand from it. Published cavers say drafting takes as long as the survey itself.</p></figure>
   </div>
   <div class="row c2" style="margin-top:26px;border-top:1px solid var(--ruleP);padding-top:20px;gap:60px">
-    <p class="body" style="font-size:19px"><b style="color:var(--ink)">The gap between these two is days of skilled drafting.</b> Terra's first technology drafts the second from the first: editable walls, profiles and cross-sections a surveyor checks and finishes.</p>
-    <p class="mono">Same passage. The map was drafted by the survey team from this scan, so it shows the finished deliverable, not an independent accuracy test. Cave identity and location withheld.</p>
+    <p class="punch" style="font-size:44px">Everyone can scan a cave now. <em>Almost no one can draw it.</em></p>
+    <p class="mono">Same passage. The map was drafted from this scan, so it shows the deliverable, not an independent accuracy test. Cave identity withheld.</p>
   </div>
-</section>
-
-<section class="slide" id="s3">
-  <!--CONTOURS-->
-  <div class="z">
-    <p class="label">The vision</p>
-    <h2>Going underground is a gated world.<br>We want to open it, safely.</h2>
-    <p class="body" style="margin-top:22px;max-width:60em">Caving, mine exploration and underground urbex run on private knowledge: club membership, word of mouth, maps in a drawer. Newcomers can't get in, and what's known gets lost. Terra builds outward from the map, one layer at a time.</p>
-    <ol class="line" style="margin-top:64px">
-      <li class="now"><div class="st">Station 01 <span class="chip now">Prototype</span></div><h3>Map</h3><p>Turn a scan into an editable survey map: outlines, profiles, cross-sections, suggested symbols for review.</p></li>
-      <li><div class="st">Station 02 <span class="chip">Planned</span></div><h3>Record</h3><p>Checkpoints, field notes and route history attached to your own maps.</p></li>
-      <li><div class="st">Station 03 <span class="chip">Planned</span></div><h3>Share</h3><p>Cave and underground-urbex knowledge with contributor-controlled access and location precision.</p></li>
-      <li><div class="st">Station 04 <span class="chip res">Research</span></div><h3>Discover</h3><p>Surface LiDAR, possible sinkholes and geology as evidence for where to look next.</p></li>
-      <li><div class="st">Station 05 <span class="chip res">Research</span></div><h3>Plan</h3><p>Mapped features and geology inform exploration hypotheses, for expert review, with permission.</p></li>
-    </ol>
-  </div>
-  <p class="foot">Terra · CES go/no-go · 03 · Only Station 01 exists today. Stations 02–05 are a proposed direction with no release dates.</p>
 </section>
 
 <section class="slide paper" id="s4">
-  <p class="label t">Why it can work: earned access</p>
-  <h2>Gatekeeping protects fragile places.<br>Keep the protection. Drop the gate.</h2>
-  <p class="body" style="margin-top:22px;max-width:60em">Cavers keep locations quiet for good reasons: vandalism, landowner closures, rescues, bat disease. Any shared layer we build has to do that job better than a locked drawer does. These are design principles, not shipped features.</p>
-  <div class="row c4" style="margin-top:60px">
-    <div class="pt"><p class="label">01</p><h3>Private by default</h3><p>Your maps, notes and routes are yours. Nothing is shared unless you choose to share it.</p></div>
-    <div class="pt"><p class="label">02</p><h3>Precision you control</h3><p>Owners and contributors decide who sees a record, and how precisely its location appears, if at all.</p></div>
-    <div class="pt"><p class="label">03</p><h3>Trust that builds</h3><p>Access should grow with verified trips and vouching by mentors or clubs, the way clubs already vet newcomers.</p></div>
-    <div class="pt hot"><p class="label">04</p><h3>Permission travels with the record</h3><p>Land status, closures and conservation notes stay attached. Legal access only; no safe-route or dig guarantees.</p></div>
-  </div>
-  <p class="foot">Terra · CES go/no-go · 04 · Existing tools: caves.app logs trips; GrottoCenter is a cave database with disclosure controls. Neither drafts maps from scans.</p>
-</section>
-
-<section class="slide paper" id="s5">
   <div class="row" style="grid-template-columns:1fr 1.25fr;gap:60px;align-items:start">
     <div>
-      <p class="label t">The core works</p>
-      <h2 style="font-size:66px">A scan takes minutes.<br>The map still takes days.</h2>
-      <div style="display:grid;gap:22px;margin-top:44px">
-        <div class="pt"><p class="big ink" style="font-size:56px">8 scans</p><p>of five real caves, processed into editable drafts with profiles and cross-sections.</p></div>
-        <div class="pt"><p class="big ink" style="font-size:56px">52–76</p><p>out of 100: how much our plan walls overlap the hand-drawn maps after fitting position and rotation.</p></div>
-        <div class="pt"><p class="big ink" style="font-size:56px">Review</p><p>Every suggested symbol is a candidate a surveyor keeps or deletes. Feature recognition is unvalidated.</p></div>
+      <p class="label t">So we taught software to draw it</p>
+      <h2 style="font-size:66px">Scan in.<br>Draft map out.<br>Seconds.</h2>
+      <div style="display:grid;gap:14px;margin-top:28px">
+        <div class="pt"><p class="big ink" style="font-size:46px">8 scans</p><p>Five real caves, all drafted: walls, profiles, cross-sections, editable in the tools surveyors already use.</p></div>
+        <div class="pt"><p class="big ink" style="font-size:46px">52–76%</p><p>How much our walls overlap the hand-drawn maps, after lining them up. Unedited.</p></div>
+        <div class="pt hot"><p class="big ink" style="font-size:46px">Human finish</p><p>The software drafts. A person checks and finishes. That's the product, and that's how surveyors trust it.</p></div>
       </div>
     </div>
     <figure class="plate" style="margin:0"><img src="IMG_DRAFT" alt="Top: hand-drawn map. Bottom: automatic draft of the same passage.">
-      <p class="cap"><b>Top:</b> the survey team's hand-drawn map. <b>Bottom:</b> our automatic draft of the same passage, same scale and orientation, unedited.</p>
+      <p class="cap"><b>Top:</b> the cartographer's map, days of work. <b>Bottom:</b> our draft of the same passage, same scale, untouched.</p>
       <p class="label" style="margin-top:8px">Plate 01 · Plan view</p></figure>
   </div>
-  <p class="foot">Terra · CES go/no-go · 05 · Overlap with a drawing is fitted agreement, not survey accuracy</p>
+  <p class="foot">Terra · 04 · Overlap with a drawing is fitted agreement, not survey accuracy. Symbols are suggestions for review.</p>
 </section>
 
-<section class="slide center" id="s6">
+<section class="slide center" id="s5">
+  <!--CONTOURS-->
+  <div class="z">
+    <p class="label">The bigger problem</p>
+    <p class="punch" style="font-size:96px;line-height:.95;margin-top:20px">The map is the easy part.<br><em>Getting in is the hard part.</em></p>
+    <ul class="lines" style="margin-top:56px">
+      <li><b>Caving</b> runs on who you know.</li>
+      <li><b>Mine exploration</b> runs on rumor.</li>
+      <li><b>Underground urbex</b> runs on group chats.</li>
+      <li>Knowledge lives in drawers. <em>It dies with the people who hold it.</em></li>
+    </ul>
+  </div>
+  <p class="foot">Terra · 05</p>
+</section>
+
+<section class="slide" id="s6">
+  <!--CONTOURS-->
+  <div class="z">
+    <p class="label t">The vision</p>
+    <h2>Every trip underground<br>should leave a map.</h2>
+    <p class="body" style="margin-top:22px;max-width:56em;font-size:20px">Terra starts with the hardest technical step, the map, and builds the rest of underground exploration around it. Five stations. One exists today.</p>
+    <ol class="line" style="margin-top:60px">
+      <li class="now"><div class="st">Station 01 <span class="chip now">Working</span></div><h3>Map</h3><p>Your scan becomes a real, editable survey map.</p></li>
+      <li><div class="st">Station 02 <span class="chip">Next</span></div><h3>Record</h3><p>Every trip logged on your own map: checkpoints, notes, routes.</p></li>
+      <li><div class="st">Station 03 <span class="chip">Planned</span></div><h3>Share</h3><p>Knowledge that outlives the drawer, with access you earn.</p></li>
+      <li><div class="st">Station 04 <span class="chip res">Research</span></div><h3>Discover</h3><p>Public surface LiDAR flags sinkholes worth a look.</p></li>
+      <li><div class="st">Station 05 <span class="chip res">Research</span></div><h3>Plan</h3><p>Geology and mapped passages point to where the cave keeps going.</p></li>
+    </ol>
+  </div>
+  <p class="foot">Terra · 06 · Stations 02–05 are direction, not dates.</p>
+</section>
+
+<section class="slide paper" id="s7">
+  <p class="label t">The objection every caver will raise</p>
+  <h2>"You're going to publish cave locations?"<br>No. We're going to make trust the key.</h2>
+  <p class="body" style="margin-top:22px;max-width:60em;font-size:20px">Cavers hide locations for good reasons: vandals, landowners, rescues, bat disease. Clubs vet newcomers for years. Terra does the same job, built into the product.</p>
+  <div class="row c4" style="margin-top:56px">
+    <div class="pt"><p class="label">01</p><h3>Private by default</h3><p>Your maps and routes are yours. Nothing leaves unless you send it.</p></div>
+    <div class="pt"><p class="label">02</p><h3>You set the precision</h3><p>Share a cave with a club, a region with a friend, nothing with the internet.</p></div>
+    <div class="pt"><p class="label">03</p><h3>Access you earn</h3><p>Verified trips and a vouch from a mentor or club unlock more. Like grottos do today.</p></div>
+    <div class="pt hot"><p class="label">04</p><h3>Permission rides along</h3><p>Land status, closures, bat protocols stay on the record. Legal access only. No "dig here."</p></div>
+  </div>
+  <p class="foot">Terra · 07 · Design principles, not shipped features. caves.app logs trips; GrottoCenter is a cave database with disclosure controls. Neither drafts maps from scans.</p>
+</section>
+
+<section class="slide center" id="s8">
   <p class="label">Business model</p>
   <h2>Maps pay first.<br>The platform grows on top.</h2>
   <div class="row c4" style="margin-top:56px;gap:26px">
-    <div class="card now"><p class="label t">Now</p><h3>Per-job maps</h3><p>Organizations with scans pay us to draft maps. The only part with numbers behind it.</p></div>
-    <div class="card"><p class="label">Free</p><h3>Explorers</h3><p>Map a few of your own scans. Private log of trips.</p></div>
-    <div class="card"><p class="label">Subscription</p><h3>Explorer Pro</h3><p>Unlimited maps, offline use, sinkhole leads. Hypothesis.</p></div>
-    <div class="card"><p class="label">Groups + data</p><h3>Clubs, engineers</h3><p>Club tools; sinkhole data for karst engineers. Hypothesis.</p></div>
+    <div class="card now"><p class="label t">Now</p><h3>Per-job maps</h3><p>Agencies, show caves and consultants with scans pay us to draft the map. The only line with numbers behind it.</p></div>
+    <div class="card"><p class="label">Free</p><h3>Explorers</h3><p>Map a few of your own scans. Keep your trip log. Get hooked.</p></div>
+    <div class="card"><p class="label">Subscription</p><h3>Explorer Pro</h3><p>Unlimited maps, offline underground, sinkhole layers. Hypothesis.</p></div>
+    <div class="card"><p class="label">Groups + data</p><h3>Clubs, engineers</h3><p>Club plans paid by the grotto. Karst data sold to engineers. Hypothesis.</p></div>
   </div>
-  <p class="body" style="margin-top:40px;color:var(--light3)">The next three slides model the "Now" column. Platform prices and demand are untested, so we don't project them yet.</p>
-  <p class="foot">Terra · CES go/no-go · 06</p>
+  <p class="body" style="margin-top:40px;color:var(--light3)">Next three slides: the "Now" column, with real numbers. We don't forecast the rest until explorers tell us what they'd pay.</p>
+  <p class="foot">Terra · 08</p>
 </section>
 
-<section class="slide paper center" id="s7">
-  <p class="label t">Unit economics · per-job mapping service</p>
-  <h2>At $900, every job loses money today.</h2>
+<section class="slide paper center" id="s9">
+  <p class="label t">Unit economics · per-job mapping</p>
+  <h2>At $900 we lose $117 a job.<br>So we won't charge $900.</h2>
   <div class="row" style="grid-template-columns:1fr 1fr;gap:80px;margin-top:50px;align-items:center">
     <table><thead><tr><th>One job, estimate</th><th>$</th></tr></thead><tbody>
-      <tr><td>Price (pilot hypothesis)</td><td>900</td></tr><tr><td>Payment fee, 3%</td><td class="neg">−27</td></tr>
-      <tr><td>Founder time, 18 h × $50</td><td class="neg">−900</td></tr><tr><td>Compute and tools</td><td class="neg">−90</td></tr>
+      <tr><td>Price (first guess)</td><td>900</td></tr><tr><td>Payment fee, 3%</td><td class="neg">−27</td></tr>
+      <tr><td>Our time, 18 h × $50</td><td class="neg">−900</td></tr><tr><td>Compute and tools</td><td class="neg">−90</td></tr>
       <tr class="total"><td>Profit per job</td><td class="neg">−117</td></tr></tbody></table>
-    <div><p class="big">−$117</p><p class="body" style="margin-top:18px">per job, a 13% loss, once our time is valued at $50 an hour. 18 hours = 12 review + 6 selling. Review hours are an estimate; we have not timed them yet.</p></div>
+    <div><p class="big">−$117</p><p class="body" style="margin-top:18px">The software runs in seconds. The cost is human review and selling: 12 hours of review, 6 of sales, both estimates we haven't timed yet. Value that time at $50 an hour and $900 is a loss.</p></div>
   </div>
-  <p class="foot">Terra · CES go/no-go · 07 · All figures are assumptions unless stated</p>
+  <p class="foot">Terra · 09 · All figures are assumptions unless stated</p>
 </section>
 
-<section class="slide paper center" id="s8">
+<section class="slide paper center" id="s10">
   <p class="label t">Pricing</p>
-  <h2>Charge more, or cut review time.</h2>
+  <h2>The price is $1,740.<br>Or three hours.</h2>
   <div class="row" style="grid-template-columns:1.15fr 1fr;gap:80px;margin-top:50px;align-items:center">
     <div><table><thead><tr><th>Margin per job</th><th>12 h today</th><th>8 h</th><th>5 h goal</th></tr></thead><tbody>
       <tr><td>$900</td><td class="neg">−13%</td><td class="wn">9%</td><td class="wn">26%</td></tr>
       <tr><td>$1,500</td><td class="wn">31%</td><td class="okc">44%</td><td class="okc">54%</td></tr>
       <tr><td>$2,000</td><td class="okc">48%</td><td class="okc">58%</td><td class="okc">65%</td></tr></tbody></table>
-      <p class="mono" style="margin-top:16px">Columns = review hours per job; 6 selling hours and fees included in every cell. Green meets the 40% target.</p></div>
-    <div><p class="big ink" style="font-size:130px">$1,740</p><p class="body" style="margin-top:18px">per job for our 40% margin target at today's hours. At $900 we would need about 2–3 review hours per job.</p></div>
+      <p class="mono" style="margin-top:16px">Columns = review hours per job. 6 selling hours and fees included everywhere. Green clears our 40% target.</p></div>
+    <div><p class="big ink" style="font-size:130px">$1,740</p><p class="body" style="margin-top:18px">per job clears 40% at today's hours. Cut review to about three hours and $900 works too. Every hour the software saves is worth ~$50 a job, forever.</p></div>
   </div>
-  <p class="foot">Terra · CES go/no-go · 08</p>
+  <p class="foot">Terra · 10</p>
 </section>
 
-<section class="slide paper center" id="s9">
-  <p class="label t">Break-even and 3-year plan</p>
-  <h2>Cheap to run. Hard to pay ourselves.</h2>
+<section class="slide paper center" id="s11">
+  <p class="label t">Break-even</p>
+  <h2>9 jobs keeps the lights on.<br>85 pays us.</h2>
   <div class="row c3" style="margin-top:44px">
-    <div class="pt" style="border-top-color:var(--ink)"><p class="big" style="font-size:84px">9 jobs</p><p>a year cover $6,300 of cash costs while founders are unpaid.</p></div>
-    <div class="pt" style="border-top-color:var(--ink)"><p class="big" style="font-size:84px">85 jobs</p><p>a year to also pay two founders $30k each.</p></div>
-    <div class="pt" style="border-top-color:var(--ink)"><p class="big" style="font-size:84px">~10 h</p><p>a week each to deliver 85 jobs at 5 review hours per job.</p></div>
+    <div class="pt" style="border-top-color:var(--ink)"><p class="big" style="font-size:84px">9 jobs</p><p>a year cover $6,300 of cash costs while we're unpaid.</p></div>
+    <div class="pt" style="border-top-color:var(--ink)"><p class="big" style="font-size:84px">85 jobs</p><p>a year also pays two founders $30k each.</p></div>
+    <div class="pt" style="border-top-color:var(--ink)"><p class="big" style="font-size:84px">~10 h</p><p>a week each to deliver 85 jobs at 5 review hours. Doable alongside school.</p></div>
   </div>
   <table style="margin-top:44px"><thead><tr><th>Base case (assumed volumes)</th><th>Year 1</th><th>Year 2</th><th>Year 3</th></tr></thead><tbody>
     <tr><td>Revenue</td><td>$18k</td><td>$66k</td><td>$135k</td></tr>
     <tr><td>Cash profit (Year 3 pays $60k salaries)</td><td>$9k</td><td>$51k</td><td>$51k</td></tr>
-    <tr><td>Profit with founder time valued</td><td class="neg">−$1k</td><td>$28k</td><td>$80k</td></tr></tbody></table>
-  <p class="foot">Terra · CES go/no-go · 09 · Base: 8 / 20 / 30 jobs, 2 / 6 / 12 projects, 0 / 2 / 5 licenses, 40 / 150 / 350 caver subs</p>
+    <tr><td>Profit with our time valued</td><td class="neg">−$1k</td><td>$28k</td><td>$80k</td></tr></tbody></table>
+  <p class="foot">Terra · 11 · Base: 8 / 20 / 30 jobs, 2 / 6 / 12 projects, 0 / 2 / 5 licenses, 40 / 150 / 350 caver subs</p>
 </section>
 
-<section class="slide paper center" id="s9b">
+<section class="slide paper center" id="s12">
   <p class="label t">The platform question</p>
   <h2>Will cavers pay a subscription?<br>Some will. Not enough, alone.</h2>
   <div class="row" style="grid-template-columns:1.1fr .9fr 1.1fr;gap:56px;margin-top:44px;align-items:start">
@@ -211,7 +241,7 @@ tr.total td{font-weight:600;background:var(--paper2)}
         <tr><td>caves.app trip logs</td><td>Free</td></tr></tbody></table>
       <p class="mono" style="margin-top:12px">People pay for the app they open on every trip: offline maps, recorded tracks, layers they can't get elsewhere.</p></div>
     <div><p class="label" style="margin-bottom:10px">The math</p><p class="big ink" style="font-size:96px">2,000</p>
-      <p class="body" style="font-size:16px;margin-top:8px">subscribers at $40/yr = $80k/yr. That is about a quarter of the NSS's ~8,000 members. Gaia and onX convert single-digit shares of far larger markets.</p></div>
+      <p class="body" style="font-size:16px;margin-top:8px">subscribers at $40/yr = $80k/yr. That's a quarter of the NSS's ~8,000 members. Gaia and onX convert single-digit shares of far larger markets.</p></div>
     <div><p class="label" style="margin-bottom:10px">What would earn it</p>
       <div style="display:grid;gap:14px">
         <div class="pt"><h3 style="font-size:24px">Your scans, turned into real maps</h3></div>
@@ -220,56 +250,56 @@ tr.total td{font-weight:600;background:var(--paper2)}
         <div class="pt hot"><h3 style="font-size:24px">Club plans, paid by the grotto</h3></div>
       </div></div>
   </div>
-  <p class="foot">Terra · CES go/no-go · 10 · Subscription is a modest line and our distribution; per-job maps and data for engineers carry the company. App-store benchmarks approximate; caving prices verified.</p>
-</section>
-
-<section class="slide center" id="s10">
-  <p class="label">Market</p>
-  <h2>Cave mapping alone is small.<br>Explorers are the bigger bet.</h2>
-  <div class="row c2" style="margin-top:50px;gap:80px;align-items:start">
-    <div><p class="big light">$1.1M</p><p class="body" style="margin-top:18px">a year for US cave mapping even if every agency, show cave, club and surveying caver bought. About $6–8M worldwide.</p></div>
-    <div style="display:grid;gap:30px">
-      <div class="pt hot"><h3>Explorers: size unknown</h3><p>~8,000 NSS members plus unaffiliated cavers, mine explorers and urbex. Measuring this is test #1.</p></div>
-      <div class="pt"><h3>Budgets next door</h3><p>Brazil mining licensing, karst engineering, old mines: larger, not yet measured.</p></div>
-    </div>
-  </div>
-  <p class="foot">Terra · CES go/no-go · 11 · Buyer counts from NSS, NPS, USFS, NCA and research sources; prices assumed</p>
-</section>
-
-<section class="slide paper center" id="s11">
-  <p class="label t">Customer evidence</p>
-  <h2>What we know, and what we don't.</h2>
-  <table class="left" style="margin-top:40px;font-size:18px"><thead><tr><th style="width:26%">Question</th><th style="width:13%">Status</th><th>Evidence as of Sept 28</th></tr></thead><tbody>
-    <tr><td>Is the problem real?</td><td class="wn"><b>Partial</b></td><td>Ian's team hand-drafts maps from scans; published cavers say drafting takes as long as surveying.</td></tr>
-    <tr><td>Does the product work?</td><td class="wn"><b>Partial</b></td><td>Walls overlap hand maps 52–76/100. Suggested symbols no better than chance.</td></tr>
-    <tr><td>Is it accurate?</td><td class="neg"><b>Not yet</b></td><td>No independent check measurements yet.</td></tr>
-    <tr><td>Will someone pay?</td><td class="neg"><b>Not yet</b></td><td>0 outside buyer interviews, 0 offers, $0 revenue.</td></tr>
-    <tr><td>Do the economics work?</td><td class="wn"><b>Only if</b></td><td>Priced near $1,500–2,000, or review cut to 2–3 hours.</td></tr>
-    <tr><td>Is the market big enough?</td><td class="neg"><b>Risk</b></td><td>Caves alone ~$1.1M/yr in the US; larger markets unmeasured.</td></tr></tbody></table>
-  <p class="foot">Terra · CES go/no-go · 12</p>
-</section>
-
-<section class="slide tape" id="s12">
-  <p class="label" style="color:#FBF3F6">Our go / no-go</p>
-  <h2 style="font-size:150px;line-height:.9;color:#FBF3F6;margin-top:24px">Change direction.<br>Keep going.</h2>
-  <div class="row c3" style="margin-top:60px;gap:50px">
-    <div class="pt" style="border-top-color:#FBF3F6"><h3 style="color:#FBF3F6">From</h3><p style="color:#FBF3F6">A cave-mapping tool with a small market.</p></div>
-    <div class="pt" style="border-top-color:#FBF3F6"><h3 style="color:#FBF3F6">To</h3><p style="color:#FBF3F6">A platform for underground explorers. Per-job maps, priced near $1,500–2,000, fund the start.</p></div>
-    <div class="pt" style="border-top-color:#FBF3F6"><h3 style="color:#FBF3F6">Stop rules</h3><p style="color:#FBF3F6">No shared pain in 30 explorer interviews, or no paid yes on 3 map offers by Nov 15: we rethink.</p></div>
-  </div>
+  <p class="foot">Terra · 12 · Subscription is distribution and a modest line; maps and data carry the company. App benchmarks approximate; caving prices verified.</p>
 </section>
 
 <section class="slide center" id="s13">
-  <p class="label">Next four weeks</p>
-  <h2>Replace assumptions with evidence.</h2>
+  <p class="label">Market</p>
+  <h2>Cave mapping is a $1M market.<br>Underground exploration is the bet.</h2>
+  <div class="row c2" style="margin-top:50px;gap:80px;align-items:start">
+    <div><p class="big light">$1.1M</p><p class="body" style="margin-top:18px">a year if every US agency, show cave, club and surveying caver bought. Worldwide, maybe $6–8M. Too small to be the whole company.</p></div>
+    <div style="display:grid;gap:30px">
+      <div class="pt hot"><h3>Explorers: uncounted</h3><p>~8,000 NSS members, plus every unaffiliated caver, mine explorer and urbex crew. Nobody has sized this. We will, first.</p></div>
+      <div class="pt"><h3>Budgets next door</h3><p>Brazil requires every cave near a mine to be mapped. Karst engineers pay to find voids under roads. Bigger money, unmeasured.</p></div>
+    </div>
+  </div>
+  <p class="foot">Terra · 13 · Buyer counts from NSS, NPS, USFS, NCA and research sources; prices assumed</p>
+</section>
+
+<section class="slide paper center" id="s14">
+  <p class="label t">Straight answer</p>
+  <h2>What we've proven. What we haven't.</h2>
+  <table class="left" style="margin-top:40px;font-size:18px"><thead><tr><th style="width:26%">Question</th><th style="width:13%">Status</th><th>Evidence as of Sept 28</th></tr></thead><tbody>
+    <tr><td>Is the problem real?</td><td class="wn"><b>Partial</b></td><td>Ian's team hand-drafts maps from scans; published cavers say drafting takes as long as surveying. No outside interviews yet.</td></tr>
+    <tr><td>Does the product work?</td><td class="wn"><b>Partial</b></td><td>Walls overlap hand maps 52–76%. Suggested symbols no better than chance.</td></tr>
+    <tr><td>Is it accurate?</td><td class="neg"><b>Not yet</b></td><td>No independent check measurements yet.</td></tr>
+    <tr><td>Will someone pay?</td><td class="neg"><b>Not yet</b></td><td>0 outside buyer interviews, 0 offers, $0 revenue.</td></tr>
+    <tr><td>Do the economics work?</td><td class="wn"><b>Only if</b></td><td>Priced near $1,500–2,000, or review cut to about 3 hours.</td></tr>
+    <tr><td>Is the market big enough?</td><td class="neg"><b>Risk</b></td><td>Caves alone ~$1.1M/yr in the US; the explorer market is unmeasured.</td></tr></tbody></table>
+  <p class="foot">Terra · 14</p>
+</section>
+
+<section class="slide tape" id="s15">
+  <p class="label" style="color:#FBF3F6">The call</p>
+  <h2 style="font-size:150px;line-height:.9;color:#FBF3F6;margin-top:24px">Change direction.<br>Keep going.</h2>
+  <div class="row c3" style="margin-top:60px;gap:50px">
+    <div class="pt" style="border-top-color:#FBF3F6"><h3 style="color:#FBF3F6">From</h3><p style="color:#FBF3F6">A cave-mapping tool for a $1M market.</p></div>
+    <div class="pt" style="border-top-color:#FBF3F6"><h3 style="color:#FBF3F6">To</h3><p style="color:#FBF3F6">The platform underground explorers have never had. Paid map jobs at $1,500–2,000 fund the start.</p></div>
+    <div class="pt" style="border-top-color:#FBF3F6"><h3 style="color:#FBF3F6">Kill switch</h3><p style="color:#FBF3F6">30 explorer interviews show no shared pain, or 3 map offers get no paid yes by Nov 15: we rethink.</p></div>
+  </div>
+</section>
+
+<section class="slide center" id="s16">
+  <p class="label">Four weeks. Six tests.</p>
+  <h2>Every assumption gets a date.</h2>
   <table class="left" style="margin-top:44px"><thead><tr><th style="width:48%">Test</th><th style="width:38%">What it settles</th><th>By</th></tr></thead><tbody>
-    <tr><td>30 explorer interviews: caves, mines, urbex</td><td>Real pain, audience size</td><td>Oct 15</td></tr>
-    <tr><td>Earned access shown to 3 caving clubs</td><td>Will the community support it?</td><td>Oct 15</td></tr>
-    <tr><td>3 outside explorers map and log their own trip</td><td>The product works for others</td><td>Oct 15</td></tr>
-    <tr><td>3 written map offers at $1,500–2,000</td><td>Near-term revenue</td><td>Nov 15</td></tr>
-    <tr><td>Waitlist and price test on our site</td><td>Willingness to pay</td><td>Oct 22</td></tr>
-    <tr><td>Sinkhole leads for one Texas county</td><td>Does Discover find real features?</td><td>Oct 22</td></tr></tbody></table>
-  <p class="foot">Terra · CES go/no-go · 14 · Dates are our proposed targets</p>
+    <tr><td>30 explorer interviews: caves, mines, urbex</td><td>Is the pain shared? How big is the crowd?</td><td>Oct 15</td></tr>
+    <tr><td>Earned access pitched to 3 caving clubs</td><td>Will the community back it or fight it?</td><td>Oct 15</td></tr>
+    <tr><td>3 outside explorers map and log their own trip</td><td>Does it work for someone who isn't us?</td><td>Oct 15</td></tr>
+    <tr><td>3 written map offers at $1,500–2,000</td><td>Will anyone pay?</td><td>Nov 15</td></tr>
+    <tr><td>Waitlist with a price on our site</td><td>Will explorers pay?</td><td>Oct 22</td></tr>
+    <tr><td>Sinkhole leads for one Texas county</td><td>Does Discover find real caves?</td><td>Oct 22</td></tr></tbody></table>
+  <p class="foot">Terra · 16 · Dates are our targets</p>
 </section>
 
 </div>
