@@ -1,5 +1,12 @@
 # 2026-09-28 Map agreement baseline: automatic plan drafts vs Ian's hand-drawn maps (Claude)
 
+> **Superseded by docs/22-five-cave-comparison.md (Codex, bbeeed2).** Codex's audit found three errors in the
+> crops used here (`data/private/maps/maps.json`): cave B's crop omitted the distal continuation, a text exclusion
+> on cave A cut a real wall, and cave E's sheet has separate upper and lower plans of which only the lower was used.
+> It also scores the exact exported SVG rings rather than a re-sampled scan and disables reflection. Cite docs/22.
+> The numbers below are kept for the record only. The wall-offset finding (no systematic outward wall bias) used
+> caves C and A main, and should be rechecked on the corrected crops before it is relied on.
+
 Tool: `scripts/eval_vs_map.py` (commit c429a0f and later). Private inputs: Ian's eight GLB scans (five caves) and
 the five map sheets from `origin/ian-initial-work`; plan-view crop boxes and scale bars in the ignored
 `data/private/maps/maps.json`. Cave names are withheld here; the key is in that private config.
