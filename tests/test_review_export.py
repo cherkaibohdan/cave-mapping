@@ -54,11 +54,58 @@ def review_document(data):
     return review
 
 
-def run_cli(draft, review, output, tmp_path):
+def run_cli(draft, review, output, tmp_path, *options):
     review_path = tmp_path / 'input-review.json'
     review_path.write_text(json.dumps(review, allow_nan=False))
-    return subprocess.run([sys.executable, str(SCRIPT), str(draft), str(review_path), str(output)],
+    return subprocess.run([sys.executable, str(SCRIPT), str(draft), str(review_path), str(output), *options],
                           capture_output=True, text=True, timeout=30)
+
+
+def test_native_export_is_bound_and_all_native_files_are_hashed(generated_draft, tmp_path):
+    draft, data = generated_draft
+    output = tmp_path / 'native'
+    run = run_cli(draft, review_document(data), output, tmp_path, '--therion')
+    assert run.returncode == 0, run.stderr
+    manifest = json.loads((output / 'manifest.json').read_text())
+    native = json.loads((output / 'therion-report.json').read_text())
+    assert manifest['native_cartography'] == native
+    assert native['source_sha256'] == data['source_sha256']
+    assert native['counts']['rejected_manual'] == 1
+    assert native['stations_created'] == 0
+    assert manifest['navigation'] == 'not_validated'
+    names = ['reviewed.svg', 'review.json', 'reviewed.th2', 'therion-report.json', 'thconfig']
+    assert manifest['outputs'] == {name: digest(output/name) for name in names}
+    assert 'source reviewed.th2' in (output / 'thconfig').read_text()
+    assert 'FORGED approval' not in (output / 'reviewed.th2').read_text()
+
+
+def test_unsupported_native_label_blocks_the_entire_export(generated_draft, tmp_path):
+    draft, data = generated_draft
+    review = review_document(data)
+    review['annotations'][0].update(kind='label', text='<br>literal text')
+    output = tmp_path / 'native-unsupported'
+    run = run_cli(draft, review, output, tmp_path, '--therion')
+    assert run.returncode == 2
+    assert 'unsupported literal text' in run.stderr
+    assert not output.exists()
+
+
+def test_real_therion_compiles_cli_output_when_configured(generated_draft, tmp_path):
+    import os
+    executable = os.environ.get('THERION_EXECUTABLE')
+    if not executable:
+        pytest.skip('Set THERION_EXECUTABLE and provide MetaPost/pdfTeX on PATH for native rendering')
+    draft, data = generated_draft
+    output = tmp_path / 'native-compiled'
+    run = run_cli(draft, review_document(data), output, tmp_path, '--therion')
+    assert run.returncode == 0, run.stderr
+    compiled = subprocess.run([executable, 'thconfig'], cwd=output, capture_output=True, text=True, timeout=45)
+    assert compiled.returncode == 0, compiled.stdout + compiled.stderr
+    svg = output / 'reviewed-native.svg'
+    assert svg.stat().st_size > 1000
+    assert ET.parse(svg).getroot().tag == '{http://www.w3.org/2000/svg}svg'
+    # Native serialization/rendering success must never promote field status.
+    assert json.loads((output / 'manifest.json').read_text())['navigation'] == 'not_validated'
 
 
 def test_cli_writes_canonical_review_and_retains_rejected_provenance(generated_draft, tmp_path):
