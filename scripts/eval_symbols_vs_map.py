@@ -30,12 +30,15 @@ from cavemap.symbols import detect_symbols
 from cavemap.io import voxel_downsample
 
 
-def mesh_run(scan_path, cfg=None):
+def mesh_run(scan_path, cfg=None, prominence=None):
     """Replicates draft.build_mesh_draft up to candidate detection (default DraftConfig, no controls)."""
     from cavemap.draft import DraftConfig
     from cavemap.mesh_geometry import load_mesh, mesh_from_arrays, classify_surfaces, sample_mesh_surface
     from cavemap.mesh_symbols import detect_mesh_candidates
     cfg = cfg or DraftConfig()
+    if prominence is not None:
+        from dataclasses import replace
+        cfg = replace(cfg, candidate_prominence=prominence)
     mesh = load_mesh(scan_path, y_up=cfg.y_up)
     v = mesh.vertices * cfg.unit_scale
     mesh = mesh_from_arrays(v - v.min(0), mesh.faces)
@@ -65,6 +68,14 @@ def to_map_px(P, polys, ppm, angle, mirror, k, dshape, pad=4):
     return np.column_stack([H - 1 - q[:, 1] + k[0] - dshape[0], q[:, 0] + k[1] - dshape[1]])
 
 
+def _pointmask(pts, shape):
+    m = np.zeros(shape, bool)
+    if len(pts):
+        ij = np.clip(np.round(np.asarray(pts)).astype(int), 0, np.array(shape) - 1)
+        m[ij[:, 0], ij[:, 1]] = True
+    return m
+
+
 def map_rocks(img_path, crop, exclude, M, ppm, ink=128, margin_m=0.15):
     g = np.asarray(Image.open(img_path).convert("L")).astype(np.uint8).copy()
     for x0, y0, x1, y1 in exclude:
@@ -90,6 +101,8 @@ def main():
     ap.add_argument("--out", default=str(ROOT / "data/processed/map_eval_fast"))
     ap.add_argument("--only", default=None)
     ap.add_argument("--grid", type=float, default=1.0)
+    ap.add_argument("--prominence", type=float, default=None, help="mesh detector relief threshold (m); default DraftConfig")
+    ap.add_argument("--zone", type=float, default=0.5, help="rock zone radius in metres")
     ap.add_argument("--detector", default="points", choices=["points", "mesh"])
     ap.add_argument("--scans", default=str(ROOT / "data/private/ian/scans"))
     a = ap.parse_args()
@@ -108,7 +121,7 @@ def main():
             map_cells[cell(rocks)] = True
         for scan in c["scans"]:
             if a.detector == "mesh":
-                po, cents = mesh_run(Path(a.scans) / scan)
+                po, cents = mesh_run(Path(a.scans) / scan, prominence=a.prominence)
             else:
                 p = np.load(out / (Path(scan).stem + "_ds05.npy"))
                 po = plan_outlines(p, cell=0.1)
@@ -121,7 +134,7 @@ def main():
             if a.detector == "points":
                 sym = detect_symbols(p, po)
                 cents = [np.mean(R, axis=0) for R in sym.breakdown + sym.rubble]
-            draft_cells = np.zeros(gshape, bool)
+            draft_cells = np.zeros(gshape, bool); inside = np.zeros(0, bool); rc = np.zeros((0, 2))
             if cents:
                 rc = to_map_px(np.array(cents), polys, ppm, pose["angle_deg"], False, k, D.shape)
                 inside = (rc[:, 0] >= 0) & (rc[:, 1] >= 0) & (rc[:, 0] < M.shape[0]) & (rc[:, 1] < M.shape[1])
@@ -140,12 +153,30 @@ def main():
             comp = cov >= 0.3 * g * g
             tp = int((comp & map_cells & draft_cells).sum()); fp = int((comp & ~map_cells & draft_cells).sum())
             fn = int((comp & map_cells & ~draft_cells).sum())
-            r = dict(cave=key, scan=scan, provenance=c["provenance"], detector=a.detector, grid_m=a.grid, compared_cells=int(comp.sum()),
+            # zone level: rock zone = within zone_m of a drawn rock, inside `both` (drawn passage and placed draft)
+            zr = a.zone * ppm
+            zone = lambda pts: (ndi.distance_transform_edt(~_pointmask(pts, M.shape)) <= zr) & both
+            mz = zone(rocks)
+            cp = rc[inside] if cents and inside.any() else np.zeros((0, 2))
+            cp = cp[both[np.clip(cp[:, 0].astype(int), 0, M.shape[0] - 1), np.clip(cp[:, 1].astype(int), 0, M.shape[1] - 1)]]
+            # hit rate: share of candidates inside a drawn-rock zone, against that zone's share of the compared
+            # passage (what uniformly random candidates would score in expectation; unaffected by clustering)
+            ij = lambda q: (np.clip(q[:, 0].astype(int), 0, M.shape[0] - 1), np.clip(q[:, 1].astype(int), 0, M.shape[1] - 1))
+            hit = float(mz[ij(cp)].mean()) if len(cp) else 0.0
+            zone_share = float(mz.sum() / max(both.sum(), 1))
+            # binomial tail for P(hits >= observed | p = zone_share); candidates treated as independent, so
+            # clustered candidates make this optimistic
+            from scipy.stats import binom
+            n_c, h_c = len(cp), int(round(hit * len(cp)))
+            p_val = float(binom.sf(h_c - 1, n_c, zone_share)) if n_c else None
+            r = dict(cave=key, scan=scan, provenance=c["provenance"], detector=a.detector, prominence=a.prominence, grid_m=a.grid, compared_cells=int(comp.sum()),
                      map_rock_cells=int((comp & map_cells).sum()), draft_cells=int((comp & draft_cells).sum()),
                      precision=round(tp / max(tp + fp, 1), 3), recall=round(tp / max(tp + fn, 1), 3),
-                     base_rate=round(float((comp & map_cells).sum() / max(comp.sum(), 1)), 3))
+                     base_rate=round(float((comp & map_cells).sum() / max(comp.sum(), 1)), 3),
+                     zone_m=a.zone, candidates=n_c, zone_hit_rate=round(hit, 3), zone_share=round(zone_share, 3),
+                     zone_lift=round(hit / max(zone_share, 1e-9), 2), p_value=round(p_val, 4) if p_val is not None else None)
             res[f"{key}/{scan}"] = r; print(json.dumps(r), flush=True)
-    (out / f"symbols_vs_map_{a.detector}_{a.grid}.json").write_text(json.dumps(res, indent=2))
+    (out / f"symbols_vs_map_{a.detector}_{a.prominence}_{a.grid}.json").write_text(json.dumps(res, indent=2))
 
 
 if __name__ == "__main__":

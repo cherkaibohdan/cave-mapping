@@ -26,3 +26,23 @@ map and the placed draft cover. Lift = precision / base rate; 1.0 is no better t
 - Drafters often draw rocks as texture over a breakdown zone, so exact placement agreement has a ceiling.
   A zone-level comparison (rock-drawn regions vs candidate regions) is the fairer next metric.
 - Pitch/claims implication: plan walls are the demonstrated capability; automatic symbols are not yet.
+
+## Update: clustering-safe zone test and the mesh detector's threshold (same day)
+Zone hit rate = share of candidates within 0.5 m of a drawn rock, against that zone's share of the compared passage
+(what random candidates score in expectation). An earlier zone-IoU with a uniform-random null penalised clustered
+candidates and was dropped.
+
+| Detector | Relief threshold | Candidates (all scans) | Hit rate | Expected | Lift |
+|----------|------------------|------------------------|----------|----------|------|
+| points (symbols.py) | 0.12 m | ~1,090 | per scan lift 0.82-1.12 | | about chance |
+| mesh | 0.12 m (default) | 44 | 0.84 | 0.60 | 1.39 |
+| mesh | 0.08 m | 63 | 0.81 | 0.61 | 1.32 |
+| mesh | 0.05 m | 88 | 0.82 | 0.61 | 1.33 |
+
+Lowering the mesh threshold to 0.05 m doubles candidates at unchanged lift. Cell recall stays at or below 0.24.
+
+## Root cause of missing candidates in cave B
+Surface classification by per-face normal labels the rubble floor as wall: B main has 4.6 m2 floor support out of
+about 18 m2 of drawn passage (floor 5.1 m2 in 610 regions vs wall 21.6 m2 across 148,871 faces). Candidates are
+searched only on supported floor, so the rockiest floors get none. A bottom-surface-per-column floor definition
+(or normal smoothing before classification) should fix recall; this harness measures it.
