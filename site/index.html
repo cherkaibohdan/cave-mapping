@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Terra — Tools for underground explorers</title>
-<meta name="description" content="Mapping is the core of our planned platform for underground explorers. See the LiDAR-to-map prototype, project milestones, and plans for expedition notes, shared knowledge and exploration research.">
+<title>Terra — The map of what's underground</title>
+<meta name="description" content="Terra is a platform for cavers, mine explorers and underground urban explorers, built on software that turns LiDAR scans into editable survey maps. See the prototype, our direction and our milestones.">
 <meta name="robots" content="index, follow">
 <meta name="google-site-verification" content="h9GzyVjZ9o1NO7c8TFJq_Em6uoKIZ3zyyTSMXGkY1V0">
 <link rel="canonical" href="https://cave-mapping.cherkaibohdan.chatgpt.site/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Terra — Tools for underground explorers">
-<meta property="og:description" content="A vision for cave and underground urbex maps, expedition records and shared knowledge. Starting with editable maps from LiDAR scans.">
+<meta property="og:title" content="Terra — The map of what's underground">
+<meta property="og:description" content="Tools for underground explorers, starting with editable maps from LiDAR scans. A prototype, a direction and honest milestones.">
 <meta property="og:url" content="https://cave-mapping.cherkaibohdan.chatgpt.site/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F2F3F1'/%3E%3Cpath d='M5 24C10 5 16 28 21 12L27 6' fill='none' stroke='%23C4285F' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="integrations.css">
@@ -21,544 +21,452 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 :root{
-  --ground:#F2F3F1; --panel:#FFFFFF; --panel-2:#E9ECEA; --ink:#15191C; --ink-2:#51595F; --ink-3:#7D868C;
-  --rule:#D3D8D6; --tape:#C4285F; --tape-soft:#F7DCE6; --scan:#1C8A97; --scan-soft:#D6EEF0;
-  --ok:#2F7D4F; --ok-soft:#DCEFE3; --warn:#9A6A00; --warn-soft:#F5EACB;
+  --ground:#0E1113; --ground-2:#141A1E; --ground-3:#1B2227;
+  --paper:#F4F2EC; --paper-2:#EAE7DE; --paper-3:#DEDACE;
+  --ink:#15191C; --ink-2:#4B535A; --ink-3:#767E85;
+  --light:#EDEFEB; --light-2:#AEB6BB; --light-3:#7B848B;
+  --rule:#252C32; --rule-paper:#D3CFC3;
+  --tape:#E8477F; --tape-ink:#B0214F; --tape-soft:rgba(232,71,127,.14);
   --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
   --body:"IBM Plex Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    color-scheme:dark;
-    --ground:#0D1012; --panel:#151A1D; --panel-2:#1C2226; --ink:#E6EAE8; --ink-2:#A3ACB1; --ink-3:#77818A;
-    --rule:#283035; --tape:#F2709F; --tape-soft:#3A1B27; --scan:#4FC4D0; --scan-soft:#123238;
-    --ok:#6CCB92; --ok-soft:#153323; --warn:#E3B447; --warn-soft:#3A2F10;
-  }
-}
-:root[data-theme="dark"]{
+  --gutter:clamp(20px,4vw,64px);
+  --panel:var(--paper); --tape-color:var(--tape);
   color-scheme:dark;
-  --ground:#0D1012; --panel:#151A1D; --panel-2:#1C2226; --ink:#E6EAE8; --ink-2:#A3ACB1; --ink-3:#77818A;
-  --rule:#283035; --tape:#F2709F; --tape-soft:#3A1B27; --scan:#4FC4D0; --scan-soft:#123238;
-  --ok:#6CCB92; --ok-soft:#153323; --warn:#E3B447; --warn-soft:#3A2F10;
 }
 *{box-sizing:border-box}
-body{background:var(--ground);color:var(--ink);font:16px/1.6 var(--body);margin:0;padding-inline:20px;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1080px;margin:0 auto}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--ground);color:var(--light);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+img{max-width:100%;display:block}
 a{color:inherit}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit}
 :focus-visible{outline:2px solid var(--tape);outline-offset:3px}
-h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:.005em;line-height:1.05;text-wrap:balance;margin:0}
-h2{font-size:clamp(34px,4.6vw,48px)}
-h3{font-size:24px;font-weight:600}
-p{margin:0;max-width:66ch}
-.mono{font-family:var(--mono)}
-.label{font:500 12px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--ink-3)}
-.muted{color:var(--ink-2)}
+.wrap{width:min(1360px,100% - 2*var(--gutter));margin-inline:auto}
+.label{font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--light-3)}
+.label.tape{color:var(--tape)}
+.paper .label{color:var(--ink-3)}
+.paper .label.tape{color:var(--tape-ink)}
 
 /* header */
-header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:22px;border-bottom:1px solid var(--rule)}
-.mark{display:flex;align-items:center;gap:10px;font:700 22px/1 var(--display);letter-spacing:.04em;text-transform:uppercase}
-.mark svg{flex:none}
-nav{display:flex;gap:18px;flex-wrap:wrap}
-nav a{font:500 13px/1 var(--mono);text-decoration:none;color:var(--ink-2);letter-spacing:.04em}
-nav a:hover{color:var(--tape)}
-.stamp{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tape);border:1px solid var(--tape);padding:6px 8px;border-radius:2px}
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(14,17,19,.72);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px}
+.mark{display:flex;align-items:center;gap:10px;font:600 19px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--light)}
+.top nav{display:flex;gap:28px}
+.top nav a{font:500 13px/1 var(--mono);letter-spacing:.06em;text-decoration:none;color:var(--light-2);padding:8px 0;position:relative}
+.top nav a::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;background:var(--tape);transition:right .25s ease}
+.top nav a:hover{color:var(--light)}
+.top nav a:hover::after{right:0}
+.stamp{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--tape);border:1px solid rgba(232,71,127,.5);padding:8px 10px;border-radius:2px;white-space:nowrap}
+@media (max-width:900px){.top nav a:nth-child(n+4){display:none}}
+@media (max-width:640px){.top nav{display:none}}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center;padding-block:56px 40px}
-.hero h1{font-size:clamp(46px,7vw,84px);font-weight:700;letter-spacing:-.005em}
+.hero{position:relative;padding-block:clamp(72px,10vw,150px) clamp(48px,6vw,96px);overflow:hidden}
+.contours{position:absolute;inset:-10% -5% auto -5%;width:110%;height:120%;color:var(--light);opacity:.1;pointer-events:none}
+.hero .wrap{position:relative}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,5vw,96px);align-items:end}
+.hero h1{font:600 clamp(58px,10.5vw,168px)/.92 var(--display);letter-spacing:-.01em;color:var(--light);margin-top:22px}
 .hero h1 em{font-style:normal;color:var(--tape)}
-.hero .lede{font-size:19px;margin-top:22px;color:var(--ink-2)}
-.hero .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px}
-.fact b{display:block;font:600 28px/1 var(--display);color:var(--ink)}
-.fact span{font:400 13px/1.3 var(--body);color:var(--ink-2)}
-.sheet{background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:14px}
-.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-.toggle{display:inline-flex;border:1px solid var(--rule);border-radius:3px;overflow:hidden}
-.toggle button{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:transparent;color:var(--ink-2);border:0;padding:9px 12px;cursor:pointer}
-.toggle button[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
-canvas#cave{display:block;width:100%;height:auto;aspect-ratio:16/10;background:var(--panel)}
-.caption{font:400 12px/1.4 var(--mono);color:var(--ink-3);margin-top:8px}
-.legend{display:flex;gap:16px;flex-wrap:wrap;font:400 12px/1 var(--mono);color:var(--ink-2)}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.lede{font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:var(--light-2);max-width:34em}
+.hero-side{display:grid;gap:26px;padding-bottom:12px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 14px/1 var(--body);text-decoration:none;padding:15px 20px;border-radius:2px;border:1px solid var(--rule);color:var(--light);transition:border-color .2s,background .2s,color .2s}
+.btn:hover{border-color:var(--light-3)}
+.btn.primary{background:var(--tape);border-color:var(--tape);color:#fff}
+.btn.primary:hover{background:#f05a8f;border-color:#f05a8f}
+.btn svg{width:14px;height:14px}
+.status-line{display:flex;gap:14px;align-items:baseline;font:400 13px/1.5 var(--mono);color:var(--light-3)}
+.status-line b{color:var(--light-2);font-weight:500}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-side{padding-bottom:0}}
+
+/* survey sheet */
+.sheet{position:relative;background:var(--paper);color:var(--ink);border-radius:3px;padding:clamp(18px,2.4vw,34px);margin-top:clamp(40px,5vw,72px);box-shadow:0 40px 120px -40px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.06) inset}
+.sheet::before{content:"";position:absolute;inset:10px;border:1px solid var(--rule-paper);border-radius:2px;pointer-events:none}
+.sheet-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;padding:6px 8px 20px;border-bottom:1px solid var(--rule-paper);position:relative}
+.sheet-head .title{font:600 22px/1 var(--display);letter-spacing:.02em}
+.sheet-head .meta{display:flex;gap:22px;flex-wrap:wrap;font:400 12px/1.4 var(--mono);color:var(--ink-3);text-transform:uppercase;letter-spacing:.1em}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,28px);padding:clamp(18px,2vw,28px) 8px 8px;position:relative}
+@media (max-width:760px){.pair{grid-template-columns:1fr}}
+.sheet figure{margin:0;display:grid;gap:12px;min-width:0;align-content:start}
+.fig{position:relative;background:#F6F5F0;border:1px solid var(--rule-paper);border-radius:2px;overflow:hidden}
+.scan-frame{position:relative;aspect-ratio:15/8;background:#F6F5F0}
+.scan-frame img,.scan-frame canvas{position:absolute;inset:0;width:100%;height:100%}
+.scan-frame canvas{opacity:0;touch-action:none;cursor:grab}
+.scan-frame.scan-ready canvas{opacity:1}
+.scan-frame.scan-ready .scan-fallback{visibility:hidden}
+.scan-frame.dragging canvas{cursor:grabbing}
+.scan-frame canvas:focus-visible{outline-offset:-3px}
+.scan-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;font:400 12px/1.4 var(--mono);color:var(--ink-3)}
+.scan-buttons{display:flex;gap:6px}
+.scan-buttons button{font:500 12px/1 var(--mono);background:transparent;color:var(--ink-2);border:1px solid var(--rule-paper);border-radius:2px;min-width:32px;height:30px;padding:0 10px;cursor:pointer}
+.scan-buttons button:hover:not(:disabled){border-color:var(--ink-2);color:var(--ink)}
+.scan-buttons button:disabled{opacity:.4;cursor:default}
+.real-image{padding:0;border:0;background:none;cursor:zoom-in;display:block;width:100%}
+.real-image img{width:100%;height:auto;aspect-ratio:15/8;object-fit:cover}
+.sheet figcaption{display:grid;gap:2px}
+.sheet figcaption b{font:600 20px/1.1 var(--display);letter-spacing:.02em}
+.sheet figcaption span{font:400 13px/1.5 var(--mono);color:var(--ink-3)}
+.sheet-foot{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;padding:22px 8px 6px;border-top:1px solid var(--rule-paper);align-items:start}
+.sheet-foot p{font-size:15px;line-height:1.55;color:var(--ink-2)}
+.sheet-foot p b{color:var(--ink)}
+.sheet-foot .fine{font:400 12px/1.6 var(--mono);color:var(--ink-3)}
+@media (max-width:760px){.sheet-foot{grid-template-columns:1fr}}
+.stations{position:absolute;left:8px;right:8px;top:-1px;height:1px;pointer-events:none}
 
 /* sections */
-section{padding-block:48px;border-top:1px solid var(--rule)}
-.sec-head{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;margin-bottom:32px}
-.sec-head .label{padding-top:12px}
-.sec-head p{margin-top:14px;color:var(--ink-2);font-size:17px}
-.body{margin-left:224px}
-@media (max-width:860px){
-  .hero{grid-template-columns:1fr;padding-block:36px 28px;gap:28px}
-  .sec-head{grid-template-columns:1fr;gap:6px}
-  .sec-head .label{padding-top:0}
-  .body{margin-left:0}
-  nav{display:none}
+section{padding-block:clamp(72px,9vw,140px);border-top:1px solid var(--rule)}
+section.tight{padding-block:clamp(56px,7vw,104px)}
+.sec-head{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(20px,4vw,64px);margin-bottom:clamp(36px,4.5vw,64px)}
+.sec-head .label{padding-top:14px}
+.sec-head h2{font:600 clamp(40px,5.2vw,76px)/.98 var(--display);letter-spacing:-.005em;color:var(--light)}
+.sec-head p{margin-top:18px;font-size:clamp(17px,1.35vw,19px);color:var(--light-2);max-width:36em}
+@media (max-width:900px){.sec-head{grid-template-columns:1fr;gap:12px}.sec-head .label{padding-top:0}}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px)}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,44px)}
+.cols4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.5vw,36px)}
+@media (max-width:900px){.cols3,.cols4{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.cols3,.cols2,.cols4{grid-template-columns:1fr}}
+.point{border-top:1px solid var(--rule);padding-top:22px;display:grid;gap:10px;align-content:start}
+.point.hot{border-top-color:var(--tape)}
+.point h3{font:600 26px/1.1 var(--display);letter-spacing:.01em;color:var(--light)}
+.point p{font-size:16px;color:var(--light-2)}
+.point .label{margin-bottom:4px}
+
+/* big statement */
+.statement{font:600 clamp(34px,4vw,58px)/1.05 var(--display);color:var(--light);max-width:22ch;letter-spacing:-.005em}
+.statement em{font-style:normal;color:var(--tape)}
+
+/* mapping evidence */
+.evidence{display:grid;gap:clamp(20px,2.5vw,36px)}
+.plate{background:var(--paper);color:var(--ink);border-radius:3px;padding:clamp(14px,1.8vw,26px);display:grid;gap:14px;box-shadow:0 30px 90px -40px rgba(0,0,0,.8)}
+.plate .fig{background:#fff}
+.plate img{width:100%;height:auto}
+.plate figcaption{display:flex;justify-content:space-between;gap:24px;align-items:baseline;flex-wrap:wrap;font-size:14px;line-height:1.55;color:var(--ink-2)}
+.plate figcaption .label{white-space:nowrap}
+.plate figcaption b{color:var(--ink)}
+.plates2{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,2.5vw,36px);align-items:start}
+@media (max-width:760px){.plates2{grid-template-columns:1fr}}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(28px,3vw,44px);border-top:1px solid var(--rule);padding-top:26px}
+.facts div{display:grid;gap:6px}
+.facts b{font:600 42px/1 var(--display);color:var(--light);font-variant-numeric:tabular-nums}
+.facts span{font-size:14px;color:var(--light-2)}
+@media (max-width:600px){.facts{grid-template-columns:1fr}}
+.fine{font:400 12px/1.6 var(--mono);color:var(--light-3)}
+
+/* direction: stations on a survey line */
+.line{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,2vw,28px);padding-top:38px}
+.line::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:repeating-linear-gradient(90deg,var(--rule) 0 10px,transparent 10px 16px)}
+.line li{list-style:none;position:relative;display:grid;gap:12px;align-content:start}
+.line li::before{content:"";position:absolute;top:-33px;left:0;width:10px;height:10px;border-radius:50%;background:var(--ground);border:2px solid var(--light-3)}
+.line li.now::before{background:var(--tape);border-color:var(--tape);box-shadow:0 0 0 6px var(--tape-soft)}
+.line .st{font:500 12px/1 var(--mono);letter-spacing:.14em;color:var(--light-3);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 7px;border-radius:2px;border:1px solid var(--light-3);color:var(--light-2)}
+.chip.now{border-color:var(--tape);color:var(--tape)}
+.chip.research{border-style:dashed}
+.line h3{font:600 34px/1 var(--display);color:var(--light);letter-spacing:.01em}
+.line p{font-size:15px;color:var(--light-2)}
+@media (max-width:1000px){.line{grid-template-columns:repeat(3,minmax(0,1fr))}.line::before{display:none}.line li::before{display:none}.line{padding-top:0}.line li{border-top:1px solid var(--rule);padding-top:18px}.line li.now{border-top-color:var(--tape)}}
+@media (max-width:600px){.line{grid-template-columns:1fr}}
+.direction-note{margin-top:clamp(28px,3vw,44px);display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(20px,4vw,64px)}
+@media (max-width:900px){.direction-note{grid-template-columns:1fr}}
+
+/* access principles: paper */
+section.paper-band{background:var(--paper);color:var(--ink);border-top:0}
+.paper-band .sec-head h2{color:var(--ink)}
+.paper-band .sec-head p{color:var(--ink-2)}
+.paper-band .point{border-top-color:var(--rule-paper)}
+.paper-band .point.hot{border-top-color:var(--tape-ink)}
+.paper-band .point h3{color:var(--ink)}
+.paper-band .point p{color:var(--ink-2)}
+.paper-band .fine{color:var(--ink-3)}
+.paper-band .label{color:var(--ink-3)}
+.paper-band .label.tape{color:var(--tape-ink)}
+
+/* milestones */
+.timeline{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.timeline li{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(20px,4vw,64px);padding:24px 0;border-bottom:1px solid var(--rule)}
+.timeline .when{display:grid;gap:8px;align-content:start;font:500 13px/1.4 var(--mono);color:var(--light-2);letter-spacing:.04em}
+.timeline .when time{color:var(--light)}
+.timeline h3{font:600 26px/1.1 var(--display);color:var(--light);letter-spacing:.01em}
+.timeline p{margin-top:8px;font-size:15px;color:var(--light-2);max-width:60ch}
+.timeline .chip{width:max-content}
+@media (max-width:700px){.timeline li{grid-template-columns:1fr;gap:10px}}
+
+/* business */
+.dark-card{background:var(--ground-2);border:1px solid var(--rule);border-radius:3px;padding:clamp(22px,2.6vw,36px);display:grid;gap:10px;align-content:start}
+.dark-card h3{font:600 30px/1 var(--display);color:var(--light);letter-spacing:.01em}
+.dark-card p{font-size:15px;color:var(--light-2)}
+.dark-card.now{border-color:rgba(232,71,127,.55)}
+
+/* closing */
+.closing{padding-block:clamp(80px,10vw,150px);text-align:left}
+.closing h2{font:600 clamp(56px,8vw,128px)/.92 var(--display);letter-spacing:-.01em;color:var(--light);max-width:12ch}
+.closing h2 em{font-style:normal;color:var(--tape)}
+.closing p{margin-top:24px;font-size:clamp(17px,1.4vw,20px);color:var(--light-2);max-width:38em}
+
+footer{border-top:1px solid var(--rule);padding-block:36px 48px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:baseline;font:400 13px/1.6 var(--mono);color:var(--light-3)}
+footer a{color:var(--light-2)}
+
+/* dialog */
+dialog#evidence-zoom{border:0;border-radius:3px;background:var(--paper);color:var(--ink);padding:16px;max-width:min(1200px,calc(100vw - 32px));max-height:calc(100vh - 32px)}
+dialog#evidence-zoom::backdrop{background:rgba(10,12,14,.85);backdrop-filter:blur(6px)}
+dialog#evidence-zoom img{max-height:calc(100vh - 160px);width:auto;max-width:100%;margin-inline:auto}
+dialog#evidence-zoom p{margin-top:12px;font:400 13px/1.55 var(--mono);color:var(--ink-2);max-width:90ch}
+#close-evidence{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:1px solid var(--rule-paper);background:var(--paper);color:var(--ink);cursor:pointer;font-size:20px;line-height:1}
+
+/* reveal, only with JS and motion allowed */
+@media (prefers-reduced-motion:no-preference){
+  html.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+  html.js .reveal.in{opacity:1;transform:none}
 }
 
-.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
-@media (max-width:760px){.cols3,.cols2{grid-template-columns:1fr}}
-.point h3{margin-bottom:8px}
-.point p{color:var(--ink-2);font-size:15px}
-
-blockquote{margin:0;padding:18px 0 0;border-top:2px solid var(--ink)}
-blockquote p{font:500 20px/1.4 var(--body);color:var(--ink);max-width:none}
-blockquote cite{display:block;font:400 12px/1.4 var(--mono);color:var(--ink-3);font-style:normal;margin-top:10px}
-
-.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--rule);border-radius:4px;background:var(--panel)}
-.steps li{padding:20px 18px;border-left:1px solid var(--rule)}
-.steps li:first-child{border-left:0}
-.steps .st{font:500 12px/1 var(--mono);color:var(--tape);letter-spacing:.06em}
-.steps h3{font-size:22px;margin:10px 0 6px}
-.steps p{font-size:14px;color:var(--ink-2)}
-@media (max-width:860px){.steps{grid-template-columns:1fr 1fr}.steps li:nth-child(3){border-left:0}.steps li:nth-child(n+3){border-top:1px solid var(--rule)}}
-@media (max-width:480px){.steps{grid-template-columns:1fr}.steps li{border-left:0}.steps li+li{border-top:1px solid var(--rule)}}
-
-.outputs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.chip{font:500 12px/1 var(--mono);padding:8px 10px;border:1px solid var(--rule);border-radius:3px;background:var(--panel);color:var(--ink-2)}
-.chip.hot{border-color:var(--tape);color:var(--tape)}
-.note{margin-top:18px;font-size:15px;color:var(--ink-2)}
-
-figure{margin:0}
-.fig{background:#F6F7F5;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
-.fig img{display:block;width:100%;height:auto}
-figcaption{font:400 12px/1.5 var(--mono);color:var(--ink-3);margin-top:10px;max-width:none}
-.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:26px;border-top:1px solid var(--rule)}
-.metrics div{padding:16px 16px 0 0}
-.metrics b{display:block;font:600 34px/1 var(--display);font-variant-numeric:tabular-nums}
-.metrics span{font-size:13px;color:var(--ink-2)}
-@media (max-width:560px){.metrics{grid-template-columns:1fr}}
-
-.status{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:0;border-top:1px solid var(--rule)}
-.status li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--rule);font-size:15px}
-.pill{justify-self:start;align-self:start;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 7px;border-radius:2px}
-.pill.done{background:var(--ok-soft);color:var(--ok)}
-.pill.next{background:var(--warn-soft);color:var(--warn)}
-.pill.open{background:var(--panel-2);color:var(--ink-2)}
-
-.tbl{overflow-x:auto;border:1px solid var(--rule);border-radius:4px;background:var(--panel)}
-table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
-th,td{text-align:left;vertical-align:top;padding:13px 14px;border-bottom:1px solid var(--rule)}
-th{font:500 11px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);background:var(--panel-2)}
-tr:last-child td{border-bottom:0}
-td b{font-weight:600}
-.ev{display:inline-flex;gap:3px}
-.ev i{width:8px;height:14px;background:var(--rule);border-radius:1px}
-.ev i.on{background:var(--tape)}
-
-.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--rule);border-radius:4px;background:var(--panel)}
-.price > div{padding:22px 20px;border-left:1px solid var(--rule)}
-.price > div:first-child{border-left:0}
-.price .when{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tape)}
-.price h3{margin:10px 0 6px}
-.price p{font-size:14px;color:var(--ink-2)}
-@media (max-width:760px){.price{grid-template-columns:1fr}.price > div{border-left:0}.price > div+div{border-top:1px solid var(--rule)}}
-
-.scale{margin-top:10px}
-.bar{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule)}
-.bar .name{flex:0 0 230px;font-size:15px}
-.bar .track{flex:1;height:10px;background:var(--panel-2);border-radius:1px;position:relative}
-.bar .fill{position:absolute;inset:0 auto 0 0;background:var(--scan)}
-.bar .fill.t{background:var(--tape)}
-.bar .val{flex:0 0 220px;font:400 13px/1.3 var(--mono);color:var(--ink-2);text-align:right}
-@media (max-width:640px){.bar{flex-wrap:wrap}.bar .name{flex-basis:100%}.bar .val{flex-basis:auto;text-align:left}}
-
-.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.person h3{margin-bottom:4px}
-.person .role{font:500 12px/1.3 var(--mono);color:var(--tape);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
-.person p{font-size:15px;color:var(--ink-2)}
-@media (max-width:760px){.team{grid-template-columns:1fr}}
-
-.plan{list-style:none;counter-reset:m;padding:0;margin:0;border-top:1px solid var(--rule)}
-.plan li{counter-increment:m;display:grid;grid-template-columns:48px minmax(0,1fr) 170px;gap:16px;padding:16px 0;border-bottom:1px solid var(--rule);align-items:baseline}
-.plan li::before{content:counter(m,decimal-leading-zero);font:500 13px/1 var(--mono);color:var(--tape)}
-.plan b{font-weight:600}
-.plan .proof{font:400 12px/1.4 var(--mono);color:var(--ink-3)}
-@media (max-width:640px){.plan li{grid-template-columns:36px minmax(0,1fr)}.plan .proof{grid-column:2}}
-
-.ask{background:var(--ink);color:var(--ground);border-radius:4px;padding:36px 32px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px}
-.ask h2{color:var(--ground)}
-.ask p{color:color-mix(in srgb,var(--ground) 78%,var(--ink))}
-.ask ul{margin:0;padding-left:18px;display:grid;gap:10px;font-size:15px;color:color-mix(in srgb,var(--ground) 85%,var(--ink))}
-.ask .label{color:var(--tape)}
-@media (max-width:760px){.ask{grid-template-columns:1fr;padding:28px 22px}}
-
-
-.buyers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.buyers h3{margin-bottom:8px;font-size:22px}
-.buyers p{font-size:15px;color:var(--ink-2)}
-@media (max-width:760px){.buyers{grid-template-columns:1fr}}
-.qa{border-top:1px solid var(--rule)}
-.qa details{border-bottom:1px solid var(--rule)}
-.qa summary{cursor:pointer;list-style:none;padding:16px 0;font:600 20px/1.2 var(--display);display:flex;justify-content:space-between;gap:16px}
-.qa summary::-webkit-details-marker{display:none}
-.qa summary::after{content:"+";font:500 18px/1 var(--mono);color:var(--tape)}
-.qa details[open] summary::after{content:"−"}
-.qa details p{padding-bottom:18px;color:var(--ink-2);font-size:15px}
-
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:28px;align-items:center}
-.duo .fig img{max-height:420px;width:auto;margin:0 auto}
-.duo-text h3{margin-bottom:10px}
-.duo-text p{font-size:15px;color:var(--ink-2)}
-.key{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px;font-size:14px;color:var(--ink-2)}
-.key i{display:inline-block;width:22px;height:10px;margin-right:10px;vertical-align:0;border-radius:1px}
-.key i.dash{height:0;border-top:2px dashed #7A8288;vertical-align:3px}
-@media (max-width:760px){.duo{grid-template-columns:1fr}}
-
-.proofs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--rule)}
-.proofs div{padding:18px 20px 0 0}
-.proofs b{display:block;font:600 44px/1 var(--display);color:var(--tape);font-variant-numeric:tabular-nums}
-.proofs span{display:block;margin-top:8px;font-size:14px;color:var(--ink-2);max-width:32ch}
-@media (max-width:760px){.proofs{grid-template-columns:1fr}}
-.risks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--rule)}
-.risks div{padding:18px 24px 18px 0;border-bottom:1px solid var(--rule)}
-.risks h3{font-size:21px;margin-bottom:6px}
-.risks p{font-size:14px;color:var(--ink-2)}
-.risks b{color:var(--ink);font-weight:600}
-@media (max-width:760px){.risks{grid-template-columns:1fr}}
-.ask p{margin:0}
-
-.plain3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
-.plain2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
-.plain3 h3,.plain2 h3{margin-bottom:8px}
-.plain3 p,.plain2 p{font-size:17px;color:var(--ink-2)}
-@media (max-width:760px){.plain3,.plain2{grid-template-columns:1fr}}
-/* A full-screen problem slide within the scrolling pitch. */
-#pain{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(64px,10svh,120px)}
-#pain .sec-head{display:block;margin-bottom:clamp(40px,7svh,80px)}
-#pain .sec-head .label{padding-top:0;margin-bottom:24px}
-#pain h2{font-size:clamp(44px,7vw,96px);line-height:1.03;letter-spacing:-.01em}
-#pain .body{margin-left:0}
-#pain .plain3{gap:40px}
-#pain .plain3>div{border-top:1px solid var(--rule);padding-top:20px}
-#pain h3{font-size:clamp(26px,2.4vw,32px);margin-bottom:14px}
-#pain .plain3 p{font-size:18px;line-height:1.6}
-@media(max-width:760px){
-  #pain{padding-block:56px}
-  #pain .plain3{gap:28px}
-  #pain .plain3>div{padding-top:18px}
-  #pain h3{margin-bottom:10px}
-  #pain .plain3 p{font-size:17px}
-}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
-.pair .fig img{max-height:420px;width:auto;margin:0 auto}
-@media (max-width:760px){.pair{grid-template-columns:1fr}}
-.facts-list{margin:28px 0 0;padding-left:20px;display:grid;gap:8px;font-size:17px}
-footer{padding-block:36px 48px;font:400 12px/1.6 var(--mono);color:var(--ink-3);border-top:1px solid var(--rule);margin-top:64px}
-footer p{max-width:none}
-@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
-
-/* Real matched evidence replaces the synthetic scan/draft illustration. */
-.real-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.real-pair figure{margin:0;min-width:0}.real-image{display:block;width:100%;padding:0;border:1px solid var(--rule);border-radius:3px;background:#fff;cursor:zoom-in;overflow:hidden}.real-image img{display:block;width:100%;height:auto;aspect-ratio:15/8;object-fit:contain}.real-pair figcaption{font-size:13px;line-height:1.4;margin-top:10px}.real-pair figcaption b{display:block;font:600 23px/1.1 var(--display);color:var(--ink)}.real-pair figcaption span{display:block;margin-top:5px;color:var(--ink-2)}.drafting-gap{font-size:14px;line-height:1.5;margin-top:18px;padding-top:14px;border-top:1px solid var(--rule);color:var(--ink-2)}.drafting-gap b{color:var(--tape)}
-#evidence-zoom{border:1px solid var(--rule);border-radius:5px;padding:46px 22px 22px;background:var(--panel);color:var(--ink);width:1100px;max-width:94vw;max-height:94vh}#evidence-zoom::backdrop{background:#000b}#evidence-zoom img{display:block;width:100%;max-height:68vh;object-fit:contain;background:#fff}#evidence-zoom p{max-width:none;margin-top:14px;font-size:13px;color:var(--ink-2)}#close-evidence{position:absolute;right:10px;top:6px;min-width:36px;min-height:34px;border:0;background:transparent;color:var(--ink);font-size:27px;cursor:pointer}
-@media(max-width:420px){.real-pair{gap:9px}.real-pair figcaption b{font-size:20px}.real-pair figcaption span{font-size:12px}}
-
-/* Large, interactive scan and map, within the existing pitch design. */
-.hero>div:first-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 48px;align-items:center}.hero>div:first-child>.label{grid-column:1/-1}.hero .lede{margin-top:14px}.scan-map-example{grid-column:1/-1;padding:24px}.real-pair{gap:24px}.real-image img{height:360px;aspect-ratio:auto}.scan-frame{position:relative;height:360px;overflow:hidden;border:1px solid var(--rule);border-radius:3px;background:#f6f5f1}.scan-frame canvas,.scan-fallback{display:block;width:100%;height:100%;object-fit:contain}.scan-frame canvas{position:absolute;inset:0;touch-action:none;cursor:grab;visibility:hidden}.scan-frame.scan-ready canvas{visibility:visible}.scan-frame.scan-ready .scan-fallback{visibility:hidden}.scan-frame.dragging canvas{cursor:grabbing}.scan-toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}.scan-toolbar>span{font:11px/1.5 var(--mono);color:var(--ink-2)}.scan-buttons{display:flex;gap:5px}.scan-buttons button{border:1px solid var(--rule);background:var(--panel-2);color:var(--ink);border-radius:3px;min-width:32px;min-height:30px;cursor:pointer;font:12px var(--mono);padding:5px 8px}.scan-buttons button:disabled{opacity:.4;cursor:default}.real-pair figcaption{margin-top:12px}.market-strategy .label{display:block;color:var(--tape);margin-bottom:12px}.strategy-path{max-width:none;margin-top:28px;padding-top:20px;border-top:1px solid var(--rule);font:14px/1.6 var(--mono);color:var(--ink)}.strategy-path span{margin:0 10px;color:var(--tape)}
-@media(max-width:860px){.hero>div:first-child{grid-template-columns:1fr;gap:0}.hero .lede{max-width:55ch}.scan-map-example{padding:18px}.real-image img,.scan-frame{height:300px}}
-@media(max-width:600px){.real-pair{grid-template-columns:1fr;gap:24px}.real-image img,.scan-frame{height:300px}.scan-map-example{padding:14px}.strategy-path{font-size:12px}}
-
-/* Full-screen sections in one continuous, normally scrolling page. */
-.wrap>section{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(48px,7svh,90px)}
-.wrap>section .sec-head{display:block;margin-bottom:clamp(28px,5svh,56px)}
-.wrap>section .sec-head>.label{padding-top:0;margin-bottom:22px}
-.wrap>section .sec-head h2{font-size:clamp(38px,4.8vw,68px)}
-.wrap>section .body{margin-left:0}
-.wrap>section .plain2 h3,.wrap>section .plain3 h3{font-size:clamp(26px,2.4vw,32px)}
-#pain h2{font-size:clamp(44px,7vw,96px)}
-#challenges .plain2{gap:36px 64px}
-#challenges .plain2>div{border-top:1px solid var(--rule);padding-top:20px}
-#solution{padding-block:40px}
-#solution .sec-head{margin-bottom:24px}
-#solution .sec-head p{font-size:16px;max-width:76ch}
-#solution .body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px 24px;align-items:start}
-#solution figure,#solution .pair{min-width:0}
-#solution .pair{margin-top:0;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
-#solution .fig img{height:clamp(180px,30svh,300px);width:100%;max-width:100%;object-fit:contain}
-#solution figcaption{font-size:11px;line-height:1.45}
-#solution .facts-list{grid-column:1/-1;margin:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 32px;font-size:15px}
-#solution .note{grid-column:1/-1;margin:0;font-size:12px}
-#next .ask{margin-top:28px!important;padding:28px;gap:28px}
-#next .ask h2{font-size:clamp(32px,3.8vw,48px)}
-@media(max-width:760px){
-  .wrap>section{padding-block:48px}
-  #solution .body{grid-template-columns:1fr;gap:24px}
-  #solution .fig img{height:auto;max-height:350px}
-  #solution .pair .fig img{height:260px}
-  #solution .facts-list{grid-template-columns:1fr;gap:8px}
-  #challenges .plain2{gap:28px}
-}
-@media(max-width:480px){#solution .pair{grid-template-columns:1fr}}
-.money-grid>div{min-width:0;overflow-x:auto}
-.money{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
-.money caption{text-align:left;font:500 12px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--ink-3);padding-bottom:10px}
-.money th,.money td{padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);text-align:right}
-.money th:first-child,.money td:first-child{text-align:left}
-.money thead th{font:500 12px/1.2 var(--mono);color:var(--ink-3);letter-spacing:.06em}
-.money tr.total td{font-weight:600;border-top:2px solid var(--ink)}
-.money .neg{color:var(--tape)}
-.money-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:40px}
-@media (max-width:760px){.money-grid{grid-template-columns:1fr}}
-.model-note{margin-top:28px}
-.project-update{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-block:16px;color:var(--ink-2);font-size:16px}
-.project-update strong{color:var(--ink);font-weight:600}.project-update a{color:var(--tape);font-weight:600;text-underline-offset:4px}
-#milestones .sec-head{display:block;margin-bottom:32px}#milestones .sec-head .label{font-size:14px;margin-bottom:18px;color:var(--ink-2)}
-#milestones .body{margin-left:0}.milestone-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-.milestone-list li{display:grid;grid-template-columns:180px minmax(0,1fr);gap:28px;padding:22px 0;border-bottom:1px solid var(--rule)}
-.milestone-meta{display:flex;flex-direction:column;align-items:flex-start;gap:10px;font:400 14px/1.5 var(--mono);color:var(--ink-2)}
-.milestone-state{display:inline-block;border-radius:3px;padding:4px 8px;background:var(--panel-2);color:var(--ink-2);font:500 14px/1.4 var(--body)}
-.milestone-state.ready{background:var(--ok-soft);color:var(--ok)}.milestone-state.review{background:var(--scan-soft);color:var(--scan)}
-.milestone-list h3{font-size:clamp(24px,2.4vw,30px);margin-bottom:8px}.milestone-list p{max-width:72ch;font-size:16px;color:var(--ink-2)}
-.milestone-note{margin-top:22px;font-size:16px;color:var(--ink-2)}
-.vision-phases{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
-.vision-phases li{border-top:2px solid var(--rule);padding-top:20px;min-width:0}.vision-phases h3{font-size:28px;margin:14px 0 10px}.vision-phases p{font-size:17px;color:var(--ink-2)}
-.vision-phase{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font:500 14px/1.5 var(--mono);color:var(--tape)}
-.hero-links{grid-column:1/-1;display:flex;gap:24px;flex-wrap:wrap;margin-top:22px;font-size:16px}.hero-links a{color:var(--tape);font-weight:600;text-underline-offset:4px}
-.phase-gate{margin-top:14px;font-size:15px!important}.phase-gate strong{color:var(--ink);font-weight:600}
-@media(max-width:760px){.vision-phases{grid-template-columns:1fr}}
-@media(max-width:640px){.milestone-list li{grid-template-columns:1fr;gap:12px}.milestone-meta{flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px 16px}}
+/* integrations overrides for this palette */
+#updates{color:var(--light)}
+.signup-row input{border-color:var(--rule);background:var(--ground-2);color:var(--light)}
+.analytics-choice{background:var(--ground-2);color:var(--light);border-color:var(--rule)}
+#analytics-decline{background:var(--ground-2);color:var(--light);border-color:var(--rule)}
+.signup-row button,.analytics-actions button{color:#fff}
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js')</script>
 
-<div class="wrap">
 <header class="top">
-  <div class="mark">
-    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 18 C7 9, 11 20, 15 11 S 22 7, 23 5" fill="none" stroke="var(--tape)" stroke-width="2.4" stroke-linecap="round"/><circle cx="3" cy="18" r="2.4" fill="var(--tape)"/><circle cx="15" cy="11" r="2.4" fill="var(--tape)"/><circle cx="23" cy="5" r="2.4" fill="var(--tape)"/></svg>
-    Terra
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Terra, home">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 18 C7 9, 11 20, 15 11 S 22 7, 23 5" fill="none" stroke="var(--tape)" stroke-width="2.4" stroke-linecap="round"/><circle cx="3" cy="18" r="2.4" fill="var(--tape)"/><circle cx="15" cy="11" r="2.4" fill="var(--tape)"/><circle cx="23" cy="5" r="2.4" fill="var(--tape)"/></svg>
+      Terra
+    </a>
+    <nav aria-label="Sections">
+      <a href="#direction">Direction</a><a href="#mapping">Mapping</a><a href="#access">Access</a><a href="#milestones">Milestones</a><a href="#business">Business</a>
+    </nav>
+    <span class="stamp">Prototype · Sept 2026</span>
   </div>
-  <nav aria-label="Sections">
-    <a href="#milestones">Milestones</a><a href="#vision">Vision</a><a href="#solution">Mapping</a><a href="#market">Who it's for</a><a href="#model">Business</a><a href="#next">Next</a>
-  </nav>
-  <span class="stamp">Mapping prototype · Sept 2026</span>
 </header>
 
-<div class="project-update">
-  <p><strong>Current stage: editable map drafts.</strong> Accuracy, finishing time and paid demand remain unvalidated.</p>
-  <a href="#milestones">View milestones</a>
+<div class="hero" id="top">
+  <svg class="contours" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><path d="M1267 420C1265 424 1264 428 1262 432C1260 435 1257 439 1254 442C1251 446 1247 449 1244 452C1241 455 1238 459 1234 462C1230 465 1225 469 1219 471C1214 473 1206 474 1200 474C1193 475 1187 474 1180 474C1173 474 1167 475 1160 475C1153 475 1145 476 1139 474C1133 472 1127 468 1123 464C1120 461 1119 455 1117 451C1115 448 1113 444 1110 441C1107 438 1102 435 1099 432C1096 428 1093 424 1092 420C1090 416 1091 412 1092 407C1093 403 1094 399 1097 395C1099 391 1103 387 1107 384C1112 381 1119 379 1125 377C1131 375 1137 374 1143 372C1149 371 1155 369 1161 368C1167 367 1174 365 1180 365C1186 365 1193 367 1199 369C1204 371 1209 374 1214 375C1220 377 1226 378 1232 379C1239 380 1248 381 1254 383C1260 386 1265 390 1268 394C1270 398 1270 403 1270 407C1269 412 1268 416 1267 420Z" stroke-opacity="0.55"/><path d="M1323 420C1319 427 1313 432 1310 439C1307 445 1306 451 1303 457C1299 463 1296 469 1290 475C1284 480 1276 485 1268 489C1261 494 1252 498 1243 502C1234 506 1224 510 1214 512C1203 514 1191 514 1180 514C1169 513 1158 511 1147 509C1136 508 1125 507 1115 504C1105 502 1093 499 1085 494C1078 489 1073 482 1069 475C1066 469 1067 461 1065 455C1062 449 1058 444 1053 438C1047 432 1037 427 1033 420C1029 413 1026 405 1027 398C1029 391 1036 384 1042 378C1048 372 1056 367 1063 362C1071 357 1079 352 1088 348C1097 344 1107 341 1117 339C1128 337 1139 337 1149 336C1160 335 1170 333 1180 333C1190 332 1202 332 1212 333C1222 334 1232 338 1241 341C1250 345 1257 349 1266 353C1275 356 1286 358 1296 362C1306 366 1319 370 1326 376C1332 382 1336 391 1335 398C1335 405 1327 413 1323 420Z" stroke-opacity="0.3"/><path d="M1387 420C1386 430 1385 439 1382 449C1379 458 1376 468 1369 477C1362 485 1351 493 1340 499C1329 506 1315 511 1303 516C1290 521 1278 526 1265 530C1252 534 1237 537 1223 538C1209 539 1194 538 1180 538C1166 538 1152 539 1136 540C1120 540 1102 544 1085 543C1069 541 1050 538 1038 531C1026 525 1019 513 1014 503C1009 493 1010 481 1007 472C1004 463 999 455 995 446C991 438 983 429 982 420C981 411 983 401 987 393C991 384 998 376 1004 367C1010 359 1015 350 1023 342C1031 334 1039 325 1050 318C1061 312 1075 307 1089 302C1103 298 1118 294 1133 292C1148 289 1164 285 1180 285C1196 286 1213 288 1226 293C1240 298 1251 308 1261 315C1272 322 1279 329 1290 334C1302 339 1317 340 1330 345C1344 350 1362 355 1372 362C1382 370 1387 381 1390 390C1392 400 1388 410 1387 420Z" stroke-opacity="0.3"/><path d="M1431 420C1432 432 1429 443 1427 455C1425 467 1423 480 1417 491C1412 503 1403 515 1391 525C1380 535 1362 542 1346 550C1330 557 1312 563 1295 569C1278 575 1260 584 1241 587C1222 591 1199 593 1180 590C1161 587 1142 577 1125 570C1109 563 1098 553 1082 547C1066 542 1048 541 1030 537C1011 534 987 532 970 525C953 518 939 506 930 495C920 484 918 470 915 458C912 445 910 432 911 420C912 408 914 395 920 383C926 371 938 361 949 351C960 341 973 332 985 323C997 314 1007 304 1022 296C1036 288 1052 281 1069 277C1087 272 1107 273 1125 271C1144 269 1161 268 1180 265C1199 263 1220 255 1241 253C1262 252 1288 250 1307 255C1326 260 1343 273 1354 284C1366 295 1369 310 1376 322C1384 334 1390 344 1398 354C1406 365 1416 375 1422 386C1427 396 1430 408 1431 420Z" stroke-opacity="0.55"/><path d="M1493 420C1500 435 1515 452 1515 468C1515 483 1508 501 1495 515C1482 528 1457 539 1437 548C1417 557 1395 565 1373 571C1352 578 1332 585 1311 589C1289 594 1267 596 1245 598C1223 601 1203 603 1180 605C1157 608 1133 614 1109 615C1084 616 1055 617 1033 611C1010 605 991 592 974 581C958 569 948 555 934 542C919 530 902 520 888 508C874 495 856 482 851 467C846 452 850 435 858 420C865 405 885 392 896 380C907 367 915 356 923 343C930 330 932 314 941 301C950 287 962 273 978 262C993 250 1014 240 1035 232C1056 224 1080 216 1104 212C1128 208 1156 206 1180 209C1204 212 1229 222 1250 229C1271 236 1288 247 1308 254C1328 261 1350 264 1370 271C1391 278 1415 285 1430 295C1445 306 1454 322 1460 336C1467 350 1464 365 1470 379C1475 393 1485 405 1493 420Z" stroke-opacity="0.3"/><path d="M1570 420C1578 438 1578 458 1573 476C1568 494 1554 512 1540 528C1525 544 1508 560 1487 573C1466 585 1440 596 1414 603C1389 611 1359 613 1333 618C1306 622 1283 626 1257 632C1232 637 1207 648 1180 651C1153 654 1122 656 1095 652C1069 647 1045 635 1021 626C998 617 978 606 953 597C928 589 896 584 872 573C847 563 818 549 805 533C792 516 792 494 794 475C797 456 812 437 820 420C828 403 835 388 842 372C849 356 854 340 864 325C874 310 887 296 901 281C914 266 929 252 947 238C965 223 983 206 1007 196C1031 186 1062 178 1091 176C1119 173 1151 180 1180 183C1209 186 1234 192 1262 195C1290 199 1320 198 1347 204C1373 210 1402 219 1421 232C1439 245 1448 265 1458 282C1468 298 1469 315 1480 330C1492 345 1510 356 1525 371C1540 386 1562 402 1570 420Z" stroke-opacity="0.3"/><path d="M1577 420C1566 439 1552 454 1548 472C1544 491 1555 511 1553 532C1551 553 1550 579 1536 597C1521 616 1492 631 1465 643C1438 655 1403 661 1372 669C1341 677 1311 686 1279 690C1247 695 1213 700 1180 699C1147 698 1114 690 1084 683C1053 676 1026 665 998 656C970 646 942 637 918 625C894 613 873 597 856 581C839 565 832 546 817 529C803 512 788 497 770 478C752 460 722 441 712 420C701 399 694 373 705 352C715 332 747 313 773 298C799 282 834 273 860 261C885 248 903 234 926 221C949 208 970 192 997 183C1024 173 1056 168 1086 164C1117 160 1148 160 1180 159C1212 158 1244 155 1276 157C1309 158 1343 162 1373 170C1403 177 1431 190 1457 203C1484 215 1509 229 1532 245C1556 260 1583 276 1597 295C1610 314 1617 337 1613 358C1610 379 1587 401 1577 420Z" stroke-opacity="0.55"/><path d="M1669 420C1664 443 1650 463 1645 486C1639 509 1644 533 1637 557C1629 581 1622 610 1600 629C1578 648 1539 664 1504 673C1468 683 1423 683 1386 687C1349 691 1315 694 1281 696C1247 699 1214 704 1180 705C1146 706 1112 704 1077 702C1042 700 1006 698 969 693C932 689 888 686 853 675C819 665 784 647 763 627C742 607 737 579 729 555C722 532 723 509 716 486C710 463 693 443 689 420C684 397 679 371 689 350C700 329 729 309 754 292C778 275 811 264 834 248C857 232 872 214 893 195C914 177 933 152 961 136C989 120 1027 107 1063 100C1100 93 1141 92 1180 93C1219 94 1259 97 1295 106C1331 114 1366 127 1394 142C1422 158 1442 180 1464 197C1487 215 1505 231 1529 246C1554 262 1589 273 1612 290C1636 307 1662 328 1672 350C1681 372 1673 397 1669 420Z" stroke-opacity="0.3"/><path d="M1776 420C1774 447 1755 474 1739 500C1723 525 1705 549 1682 571C1659 593 1632 613 1602 630C1572 647 1534 658 1501 671C1468 685 1437 697 1404 710C1370 723 1338 741 1301 750C1264 760 1220 766 1180 765C1140 764 1100 752 1061 745C1022 738 987 730 945 724C904 718 854 718 813 707C773 696 728 679 704 657C681 634 676 600 673 572C670 545 685 516 686 490C687 465 683 444 681 420C679 396 669 372 672 348C674 323 683 298 696 274C708 250 725 227 746 204C766 181 788 155 819 137C849 119 889 103 929 94C968 85 1015 86 1057 84C1099 82 1139 82 1180 81C1221 81 1265 74 1305 79C1345 83 1389 93 1420 108C1452 124 1473 152 1496 173C1519 193 1533 214 1560 231C1587 248 1627 258 1659 276C1692 294 1734 314 1754 338C1773 362 1778 393 1776 420Z" stroke-opacity="0.3"/><path d="M495 640C494 644 492 647 490 650C488 653 486 656 483 659C480 662 477 664 474 667C471 670 469 673 465 676C462 678 459 682 454 684C450 686 443 688 438 688C432 689 426 687 420 687C414 687 409 686 403 686C398 685 391 686 386 684C380 683 374 681 371 678C367 676 366 671 364 668C362 665 361 661 360 658C358 655 354 653 352 650C350 647 347 643 345 640C344 637 344 633 344 629C345 626 346 622 348 618C350 615 353 611 357 608C361 606 366 604 372 602C377 601 384 601 389 600C395 599 399 598 404 597C409 596 415 594 420 593C425 593 432 593 437 594C442 595 446 598 451 600C455 602 459 604 464 605C469 607 476 608 481 610C486 612 492 614 495 618C498 621 498 625 498 629C498 633 497 636 495 640Z" stroke-opacity="0.55"/><path d="M546 640C542 646 537 651 535 656C533 662 535 668 534 674C532 680 530 687 525 692C520 697 511 701 503 705C495 708 485 710 477 713C468 716 460 720 450 723C441 725 430 727 420 728C410 728 399 726 389 724C379 722 370 719 361 716C353 713 344 709 338 704C331 700 326 694 322 689C318 683 317 677 313 672C310 667 305 662 300 657C294 652 285 646 281 640C277 634 275 626 277 620C279 613 288 607 295 602C302 597 311 594 318 589C325 585 330 580 337 575C345 571 353 567 362 564C371 562 381 562 391 561C401 561 411 562 420 562C429 563 439 562 448 563C457 564 467 565 476 567C486 569 494 572 503 575C512 578 521 582 529 586C537 590 547 595 552 600C557 606 559 614 558 620C557 627 550 634 546 640Z" stroke-opacity="0.3"/><path d="M606 640C601 648 589 656 584 663C579 671 577 678 575 687C573 695 575 706 571 715C567 724 559 734 548 741C538 747 522 751 508 754C494 757 478 758 464 759C449 761 434 762 420 761C406 760 391 757 378 754C365 750 354 745 342 741C330 737 317 734 306 729C294 725 281 720 272 713C264 707 258 698 253 690C248 682 248 674 243 665C238 657 230 649 226 640C221 631 212 620 214 611C215 601 222 591 232 584C243 576 261 572 274 567C287 563 300 560 312 555C323 551 332 545 343 540C354 536 366 531 379 528C392 525 406 524 420 524C434 523 449 522 463 522C477 523 493 524 507 528C520 531 532 538 543 544C553 550 561 558 570 566C578 573 588 579 596 587C603 595 612 604 613 612C615 621 610 632 606 640Z" stroke-opacity="0.3"/><path d="M668 640C677 651 687 666 686 678C685 690 673 703 662 713C650 723 632 730 617 738C602 746 588 753 573 760C558 767 543 774 526 778C510 782 491 784 473 785C455 787 438 786 420 787C402 787 384 789 366 787C348 786 330 783 314 778C297 773 284 765 269 758C254 752 239 745 224 738C208 730 188 723 176 713C164 703 154 690 154 678C153 666 165 651 173 640C182 629 196 619 203 609C210 599 211 589 216 579C220 568 222 555 230 545C238 535 251 526 265 519C278 511 295 505 312 500C328 494 345 488 363 484C381 480 401 478 420 478C439 478 458 482 476 486C494 490 512 494 528 500C545 505 564 509 577 517C591 524 603 535 611 545C618 555 618 569 622 579C626 590 628 599 636 609C644 619 660 629 668 640Z" stroke-opacity="0.55"/><path d="M719 640C714 654 700 666 693 679C685 692 682 704 676 717C671 731 670 746 660 760C651 773 637 786 621 797C604 808 583 816 561 823C540 830 516 837 493 839C469 841 443 840 420 836C397 832 376 821 356 814C336 807 321 799 301 794C281 789 258 788 237 783C216 778 190 772 174 762C159 752 150 737 142 723C135 710 135 695 130 681C125 667 115 655 109 640C104 625 95 609 98 594C101 579 113 564 127 552C141 540 165 531 184 522C202 514 222 506 240 499C259 492 277 486 297 480C316 475 336 472 357 468C378 464 398 459 420 455C442 451 468 444 492 443C516 442 545 444 566 451C587 458 603 473 617 486C632 498 639 513 651 525C664 537 680 546 692 558C704 570 720 583 725 597C729 610 725 626 719 640Z" stroke-opacity="0.3"/><path d="M815 640C821 658 821 679 810 695C798 712 769 726 747 738C725 750 698 758 678 768C658 779 645 791 627 802C610 814 593 827 571 836C550 846 525 853 500 859C475 864 448 869 420 872C392 874 362 877 334 874C307 871 278 864 255 854C231 844 214 829 194 817C175 804 156 793 138 780C120 768 96 756 85 741C73 726 67 707 68 690C69 673 84 656 90 640C96 624 102 611 103 595C103 578 92 560 94 542C95 524 98 502 111 486C125 471 151 458 175 449C200 439 230 434 257 429C284 424 311 419 339 417C366 416 394 417 420 419C446 422 471 429 496 433C520 438 544 441 569 446C595 451 624 454 646 463C669 472 690 485 705 498C720 512 726 529 738 545C749 560 762 574 775 589C788 605 809 622 815 640Z" stroke-opacity="0.3"/></svg>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="label tape">For cavers, mine explorers and underground urbex</p>
+        <h1>The map of what's <em>underground.</em></h1>
+      </div>
+      <div class="hero-side">
+        <p class="lede">Terra is a platform for underground explorers, built on software that turns a 3D scan into an editable survey map. Maps first. Then the record of every trip, shared knowledge with access you earn, and leads worth exploring.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="#mapping">See the prototype <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="btn" href="#direction">Our direction</a>
+        </div>
+        <p class="status-line"><b>Status</b> Mapping prototype working on real scans. Accuracy, finishing time and paid demand not yet validated.</p>
+      </div>
+    </div>
+
+    <div class="sheet" aria-label="Survey sheet: one passage, two renderings">
+      <div class="sheet-head">
+        <div class="title">Sheet 01 · One passage, two renderings</div>
+        <div class="meta"><span>Real phone scan</span><span>Hand-drafted plan</span><span>Identity withheld</span></div>
+      </div>
+      <div class="pair">
+        <figure>
+          <div id="scan-frame" class="scan-frame fig">
+            <img class="scan-fallback" src="scan-3d.png" width="1440" height="768" alt="Real textured 3D passage scan; interactive view is loading.">
+            <canvas id="scan-viewer" data-src="scan-preview.bin" tabindex="0" role="img" aria-label="Interactive real 3D cave scan. Drag to rotate; scroll or pinch to zoom. Keyboard: arrow keys rotate, plus and minus zoom, zero resets."></canvas>
+          </div>
+          <div class="scan-toolbar"><span id="scan-status" aria-live="polite">Loading real 3D scan…</span><div class="scan-buttons" aria-label="3D scan controls"><button type="button" data-scan-action="in" aria-label="Zoom in" disabled>+</button><button type="button" data-scan-action="out" aria-label="Zoom out" disabled>−</button><button type="button" data-scan-action="reset" aria-label="Reset scan view" disabled>Reset</button></div></div>
+          <figcaption><b>3D scan</b><span>Real geometry and recorded colour. Turn it.</span></figcaption>
+        </figure>
+        <figure>
+          <div class="fig">
+            <button type="button" class="real-image" data-image="survey-reference.png" data-caption="Human-drafted reference map of the same passage, cropped to omit identifying information. The team drafted this map from the scan. It illustrates the finished deliverable, not our current automated output or an independent accuracy test." aria-label="Enlarge the human-drafted 2D map"><img src="survey-reference.png" width="1440" height="768" alt="Human-drafted 2D map of the same passage, with interpreted wall lines, rock symbols and passage details."></button>
+          </div>
+          <div class="scan-toolbar"><span>Click to enlarge</span></div>
+          <figcaption><b>2D survey map</b><span>Interpreted and drawn by a person, from this scan.</span></figcaption>
+        </figure>
+      </div>
+      <div class="sheet-foot">
+        <p><b>The gap between these two is days of skilled drafting.</b> Terra's first technology drafts the second from the first: editable walls, profiles and cross-sections a surveyor checks and finishes.</p>
+        <p class="fine">Same passage. The map was drafted by the survey team from this scan, so it shows the finished deliverable, not an independent accuracy test. Cave identity and location withheld.</p>
+      </div>
+    </div>
+  </div>
 </div>
 
-<div class="hero">
-  <div>
-    <div class="label">Our vision · Caves and underground urbex</div>
-    <h1 style="margin-top:14px">Tools for<br><em>underground explorers.</em></h1>
-    <p class="lede">A shared place for maps, expedition notes, route history and underground knowledge. Over time, surface LiDAR and geology could help explorers find leads worth investigating. We're starting with the core technology: turning scans into editable maps.</p>
-    <div class="hero-links"><a href="#vision">Explore the vision</a><a href="#milestones">See our milestones</a></div>
+<section id="problem" class="tight">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="label">The problem</p>
+      <div><h2>Scanning got easy.<br>Mapping didn't.</h2></div>
     </div>
-  <div class="sheet scan-map-example">
-    <div class="sheet-head"><div class="label">The first technology · Scan-to-map drafting</div></div>
-    <div class="real-pair">
-      <figure><div id="scan-frame" class="scan-frame"><img class="scan-fallback" src="scan-3d.png" width="1440" height="768" alt="Real textured 3D passage scan; interactive view is loading."><canvas id="scan-viewer" data-src="scan-preview.bin" tabindex="0" role="img" aria-label="Interactive real 3D cave scan. Drag to rotate; scroll or pinch to zoom. Keyboard: arrow keys rotate, plus and minus zoom, zero resets."></canvas></div><div class="scan-toolbar"><span id="scan-status" aria-live="polite">Loading real 3D scan…</span><div class="scan-buttons" aria-label="3D scan controls"><button type="button" data-scan-action="in" aria-label="Zoom in" disabled>+</button><button type="button" data-scan-action="out" aria-label="Zoom out" disabled>−</button><button type="button" data-scan-action="reset" aria-label="Reset scan view" disabled>Reset</button></div></div><figcaption><b>3D scan</b><span>Real scan geometry and recorded colors.</span></figcaption></figure>
-      <figure><button type="button" class="real-image" data-image="survey-reference.png" data-caption="Human-drafted reference map of the same passage, cropped to omit identifying information. The team drafted this map from the scan. It illustrates the finished deliverable, not our current automated output or an independent accuracy test." aria-label="Enlarge the human-drafted 2D map"><img src="survey-reference.png" width="1440" height="768" alt="Human-drafted 2D map of the same passage, with interpreted wall lines, rock symbols and passage details."></button><figcaption><b>2D survey map</b><span>Interpreted and drawn by a person.</span></figcaption></figure>
+    <div class="cols3 reveal">
+      <div class="point"><h3>Scans are fast</h3><p>Cavers and explorers now capture whole passages in 3D with phones and handheld scanners, in minutes.</p></div>
+      <div class="point"><h3>Maps still need a cartographer</h3><p>Someone interprets walls, rocks and slopes, then draws, checks and finishes the sheet. Few people can, and it takes days.</p></div>
+      <div class="point hot"><h3>A scan isn't a map</h3><p>Some survey tools import scans for tracing. Turning that geometry into a reviewed survey map is still skilled, manual work.</p></div>
     </div>
-    <p class="drafting-gap"><b>Mapping is the foundation.</b> A useful map can connect expedition records, shared observations and future exploration plans. Our first prototype produces editable drafts for surveyor review.</p>
-    <p class="caption">Same passage: interactive scan preview + human-drafted reference. Click the 2D map to enlarge. Cave identity withheld.</p>
   </div>
-</div>
+</section>
 
-<section id="vision" aria-labelledby="vision-title">
-  <div class="sec-head">
-    <div class="label">Our direction</div>
-    <div><h2 id="vision-title">A home for underground exploration.<br>Built around the map.</h2><p>Mapping is the core technology. Each next phase should solve a real problem explorers encounter before, during or after a trip.</p></div>
+<section id="mapping">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="label tape">The core technology</p>
+      <div><h2>A draft map,<br>generated from the scan.</h2><p>Our prototype reads a scan and drafts editable passage outlines, profiles and cross-sections, and suggests features for review. A surveyor edits and finishes it in the tools they already use.</p></div>
+    </div>
+    <div class="evidence reveal">
+      <figure class="plate">
+        <div class="fig"><img src="draft-vs-hand.png" alt="Top: a surveyor's hand-drawn map of a cave passage. Bottom: our automatic draft of the same passage from a phone scan, at the same scale and orientation." width="1506" height="952"></div>
+        <figcaption><span><b>Top:</b> the survey team's hand-drawn map. <b>Bottom:</b> an earlier automatic draft of the same passage, same scale and orientation, unedited.</span><span class="label">Plate 01 · Plan view</span></figcaption>
+      </figure>
+      <div class="plates2">
+        <figure class="plate">
+          <div class="fig"><img src="draft-room.png" alt="Earlier cave-room draft with outlines and unverified suggested feature marks" width="903" height="823"></div>
+          <figcaption><span>A room, drafted automatically: walls plus suggested rock, sediment, slope and ceiling-change marks. Suggestions are for review; feature recognition is unvalidated.</span><span class="label">Plate 02</span></figcaption>
+        </figure>
+        <figure class="plate">
+          <div class="fig"><img src="draft-passage.png" alt="Earlier passage draft with outlines and unverified suggested rubble marks" width="831" height="1549"></div>
+          <figcaption><span>A second cave: walls with suggested rubble. Generation takes seconds; finishing time is not yet measured.</span><span class="label">Plate 03</span></figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="facts reveal">
+      <div><b>8</b><span>real phone scans of five caves processed into review packages</span></div>
+      <div><b>SVG · Therion</b><span>editable exports with profiles, cross-sections and manual symbols</span></div>
+      <div><b>Review</b><span>every automatic suggestion is a candidate a surveyor keeps or deletes</span></div>
+    </div>
+    <p class="fine reveal" style="margin-top:22px">Outline agreement with a drawing is not independent accuracy. Cave identities are withheld; cavers keep locations private.</p>
   </div>
-  <div class="body">
-    <ol class="vision-phases">
-      <li>
-        <div class="vision-phase">Phase 01 <span class="milestone-state review">Prototype</span></div>
-        <h3>Turn scans into usable maps</h3>
-        <p>Editable passage outlines, profiles, cross-sections and symbols that a surveyor can check and finish.</p>
-        <p class="phase-gate"><strong>Next proof:</strong> accepted maps, independent accuracy checks and measured finishing time.</p>
-      </li>
-      <li>
-        <div class="vision-phase">Phase 02 <span class="milestone-state">Planned</span></div>
-        <h3>Keep the expedition record</h3>
-        <p>Add checkpoints, field notes and route history to the map. Keep track of explored passages, observations and questions for the next trip.</p>
-        <p class="phase-gate"><strong>Next proof:</strong> explorers use the records across real trips and find them useful.</p>
-      </li>
-      <li>
-        <div class="vision-phase">Phase 03 <span class="milestone-state">Planned</span></div>
-        <h3>Build shared underground knowledge</h3>
-        <p>Bring cave and underground urbex records together so knowledge is easier to contribute and find. Contributors choose what to share and who can see precise locations.</p>
-        <p class="phase-gate"><strong>Next proof:</strong> communities contribute useful records with agreed access and location privacy.</p>
-      </li>
-      <li>
-        <div class="vision-phase">Phase 04 <span class="milestone-state">Research</span></div>
-        <h3>Find questions worth exploring</h3>
-        <p>Explore surface LiDAR, possible sinkholes, geology and mapped features as evidence for where to investigate next. Compare exploration and potential dig hypotheses for expert review.</p>
-        <p class="phase-gate"><strong>Next proof:</strong> field checks show which suggestions are useful. Candidates are not confirmed entrances or excavation plans.</p>
-      </li>
+</section>
+
+<section id="direction">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="label">Our direction</p>
+      <div><h2>Going underground is a gated world.<br>We want to open it, safely.</h2><p>Caving, mine exploration and underground urbex run on private knowledge: club membership, word of mouth, maps in a drawer. Newcomers can't get in, and what's known gets lost. Terra builds outward from the map, one layer at a time.</p></div>
+    </div>
+    <ol class="line reveal">
+      <li class="now"><div class="st">Station 01 <span class="chip now">Prototype</span></div><h3>Map</h3><p>Turn a scan into an editable survey map: outlines, profiles, cross-sections, suggested symbols for review.</p></li>
+      <li><div class="st">Station 02 <span class="chip">Planned</span></div><h3>Record</h3><p>Checkpoints, field notes and route history attached to your own maps. The record of every trip, private to you.</p></li>
+      <li><div class="st">Station 03 <span class="chip">Planned</span></div><h3>Share</h3><p>Cave and underground-urbex knowledge with contributor-controlled access and location precision.</p></li>
+      <li><div class="st">Station 04 <span class="chip research">Research</span></div><h3>Discover</h3><p>Surface LiDAR, possible sinkholes and geology as evidence for where to look next. Leads, not confirmed entrances.</p></li>
+      <li><div class="st">Station 05 <span class="chip research">Research</span></div><h3>Plan</h3><p>Mapped features and geology inform exploration and potential dig hypotheses, for expert review, with permission.</p></li>
     </ol>
-    <p class="milestone-note">Only the mapping prototype exists so far. The later phases are a proposed direction, with no release dates committed.</p>
+    <div class="direction-note reveal">
+      <p class="label">Where we are</p>
+      <p class="fine" style="font-size:14px;color:var(--light-2)">Only Station 01 exists today. Stations 02 to 05 are a proposed direction with no release dates. Each must prove itself with real explorers before the next is built.</p>
+    </div>
   </div>
 </section>
 
-<section id="milestones" aria-labelledby="milestones-title">
-  <div class="sec-head">
-    <div class="label">Project progress · Updated <time datetime="2026-09-28">2026-09-28</time></div>
-    <div><h2 id="milestones-title">Our milestones.</h2><p>What we've built, what is ready for review, and what we still need to prove.</p></div>
+<section id="access" class="paper-band paper">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="label tape">How access should work</p>
+      <div><h2>Gatekeeping protects fragile places.<br>Keep the protection. Drop the gate.</h2><p>Cavers keep locations quiet for good reasons: vandalism, landowner closures, rescues, bat disease. Any shared layer we build has to do that job better than a locked drawer does. These are the principles we're designing to. None are shipped features yet.</p></div>
+    </div>
+    <div class="cols4 reveal">
+      <div class="point"><p class="label">01</p><h3>Private by default</h3><p>Your maps, notes and routes are yours. Nothing is shared unless you choose to share it.</p></div>
+      <div class="point"><p class="label">02</p><h3>Precision you control</h3><p>Owners and contributors decide who sees a record, and how precisely its location appears, if at all.</p></div>
+      <div class="point"><p class="label">03</p><h3>Trust that builds</h3><p>Access should grow with verified trips and vouching by mentors or clubs, the way clubs already vet newcomers.</p></div>
+      <div class="point hot"><p class="label">04</p><h3>Permission travels with the record</h3><p>Land status, closures and conservation notes stay attached. Legal access only; no safe-route or dig guarantees.</p></div>
+    </div>
   </div>
-  <div class="body">
-    <ol class="milestone-list">
-      <li>
-        <div class="milestone-meta"><time datetime="2026-09-22">2026-09-22</time><span class="milestone-state ready">Plan prepared</span></div>
-        <div><h3>Problem and workflow research</h3><p>Reviewed mapping workflows and existing tools, inspected scan and map samples, and prepared a plan to test accuracy, usefulness and demand.</p></div>
-      </li>
-      <li>
-        <div class="milestone-meta"><time datetime="2026-09-28">2026-09-28</time><span class="milestone-state ready">Drafts generated</span></div>
-        <div><h3>Five-map prototype checkpoint</h3><p>Reran eight scans into five review packages. Editable SVG and Therion drafts now include profiles and cross-sections, with manual symbol editing available. Independent field accuracy remains unvalidated.</p></div>
-      </li>
-      <li>
-        <div class="milestone-meta"><time datetime="2026-09-29">2026-09-29</time><span class="milestone-state review">Ready for review</span></div>
-        <div><h3>Financial model and go/no-go decision</h3><p>Prepared a model of pricing, costs, customers, margins and break-even with explicit assumptions. Customer and delivery-cost evidence still need to establish whether the business can make money.</p></div>
-      </li>
-      <li>
-        <div class="milestone-meta"><span>Next</span><span class="milestone-state">Planned</span></div>
-        <div><h3>Independent accuracy checks</h3><p>Compare map geometry with independently measured survey controls. Check dimensions, passage connections and missing coverage before making accuracy claims.</p></div>
-      </li>
-      <li>
-        <div class="milestone-meta"><span>Next</span><span class="milestone-state">Planned</span></div>
-        <div><h3>Timed mapping trials</h3><p>Measure the full effort to finish an accepted map, including setup, edits, corrections and review, against a surveyor's existing workflow.</p></div>
-      </li>
-      <li>
-        <div class="milestone-meta"><span>Next</span><span class="milestone-state">Planned</span></div>
-        <div><h3>Customer discovery and paid pilots</h3><p>Identify funded mapping needs, agree a bounded deliverable, and test whether independent buyers pay and accept the result. Record delivery costs and demand for repeat work.</p></div>
-      </li>
+</section>
+
+<section id="milestones">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="label">Milestones · Updated <time datetime="2026-09-28">28 Sept 2026</time></p>
+      <div><h2>What's built. What's next.</h2><p>Dated where it happened, marked where it hasn't.</p></div>
+    </div>
+    <ol class="timeline reveal">
+      <li><div class="when"><time datetime="2026-09-22">22 Sept 2026</time><span class="chip">Plan prepared</span></div><div><h3>Problem and workflow research</h3><p>Reviewed mapping workflows and existing tools, inspected scan and map samples, and prepared a plan to test accuracy, usefulness and demand.</p></div></li>
+      <li><div class="when"><time datetime="2026-09-28">28 Sept 2026</time><span class="chip now">Drafts generated</span></div><div><h3>Five-map prototype checkpoint</h3><p>Reran eight scans into five review packages. Editable SVG and Therion drafts now include profiles and cross-sections, with manual symbol editing. Independent field accuracy remains unvalidated.</p></div></li>
+      <li><div class="when"><time datetime="2026-09-29">29 Sept 2026</time><span class="chip">Ready for review</span></div><div><h3>Financial model and go/no-go</h3><p>A model of pricing, costs, customers, margins and break-even with explicit assumptions. Customer and delivery-cost evidence still has to establish whether the business can make money.</p></div></li>
+      <li><div class="when"><span>Next</span><span class="chip">Planned</span></div><div><h3>Independent accuracy checks</h3><p>Compare map geometry with independently measured survey controls. Check dimensions, connections and missing coverage before making any accuracy claim.</p></div></li>
+      <li><div class="when"><span>Next</span><span class="chip">Planned</span></div><div><h3>Timed mapping trials</h3><p>Measure the full effort to finish an accepted map, including setup, edits, corrections and review, against a surveyor's existing workflow.</p></div></li>
+      <li><div class="when"><span>Next</span><span class="chip">Planned</span></div><div><h3>Explorer discovery and paid pilots</h3><p>Talk with explorers and clubs about what they need. Identify funded mapping needs, agree a bounded deliverable, and test whether independent buyers pay and accept the result.</p></div></li>
     </ol>
-    <p class="milestone-note">All current maps require surveyor review. Independent buyer interviews, paid pilots and timed accepted jobs are not yet recorded.</p>
+    <p class="fine reveal" style="margin-top:22px">All current maps require surveyor review. Independent buyer interviews, paid pilots and timed accepted jobs are not yet recorded.</p>
   </div>
 </section>
 
-<section id="pain">
-  <div class="sec-head">
-    <div class="label">I · The problem</div>
-    <div><h2>Scanning got easy.<br>Mapping didn't.</h2></div>
-  </div>
-  <div class="body">
-    <div class="plain3">
-      <div><h3>Scans are fast</h3><p>Cavers now capture caves in 3D with phones and handheld scanners.</p></div>
-      <div><h3>Maps still need interpretation</h3><p>A cartographer interprets walls, rocks and slopes, then checks and finishes the drawing.</p></div>
-      <div><h3>A scan isn't a map</h3><p>Some survey tools can import scans. Turning that geometry into a reviewed survey map still takes skilled work.</p></div>
+<section id="audience" class="tight">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="label">Who it's for</p>
+      <div><h2>One map.<br>Many ways underground.</h2></div>
     </div>
+    <div class="cols3 reveal">
+      <div class="point"><p class="label">Caves</p><h3>Cavers and surveyors</h3><p>Turn scans into editable drafts, document passages and carry knowledge from one expedition to the next.</p></div>
+      <div class="point"><p class="label">Mines and underground urbex</p><h3>Explorers</h3><p>Maps, observations and trip history for underground spaces, with sharing the contributor controls.</p></div>
+      <div class="point"><p class="label">Mapping projects</p><h3>Teams with funded work</h3><p>Scoped map delivery for consultants, cave operators and organizations with a concrete mapping need.</p></div>
+    </div>
+    <p class="fine reveal" style="margin-top:28px">Proposed audiences. A broader audience does not yet establish adoption, paid demand or partnerships.</p>
   </div>
 </section>
 
-<section id="solution">
-  <div class="sec-head">
-    <div class="label">II · Our solution</div>
-    <div>
-      <h2>A draft map, generated from the scan.</h2>
-      <p>Our prototype turns scans into editable passage outlines and suggests features for review. Surveyors can add and edit symbols; reliable automatic finishing is still work in progress.</p>
+<section id="business">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="label">Business model</p>
+      <div><h2>Maps pay first.<br>The platform grows on top.</h2><p>The only part with a financial model behind it is scoped map delivery. Platform pricing waits for evidence that explorers come back and would pay.</p></div>
     </div>
-  </div>
-  <div class="body">
-    <figure>
-      <div class="fig" style="background:#fff"><img src="draft-vs-hand.png" alt="Top: a surveyor's hand-drawn map of a cave passage. Bottom: our automatic draft of the same passage from a phone scan, at the same scale and orientation." width="1506" height="952"></div>
-      <figcaption><b>Top:</b> the survey team's hand-drawn map. <b>Bottom:</b> an earlier automatic draft, shown at the same scale and orientation. Outline agreement and suggested symbols do not establish independent accuracy.</figcaption>
-    </figure>
-    <div class="pair">
-      <figure><div class="fig" style="background:#fff"><img src="draft-room.png" alt="Earlier cave-room draft with outlines and unverified suggested feature marks" width="903" height="823"></div>
-        <figcaption>Earlier room draft with suggested rock, sediment, slope and ceiling-change marks. Feature recognition remains unvalidated.</figcaption></figure>
-      <figure><div class="fig" style="background:#fff"><img src="draft-passage.png" alt="Earlier passage draft with outlines and unverified suggested rubble marks" width="831" height="1549"></div>
-        <figcaption>Earlier passage draft with suggested rubble marks. Fast generation does not measure the time needed to finish a map.</figcaption></figure>
-    </div>
-    <ul class="facts-list">
-      <li>Five review packages generated from eight real scans.</li>
-      <li>Editable SVG and Therion drafts, with profiles and cross-sections.</li>
-      <li>Manual symbol editing; automatic suggestions require review.</li>
-    </ul>
-    <p class="note">Cave identities withheld; cavers keep locations private.</p>
-  </div>
-</section>
-
-<section id="market">
-  <div class="sec-head">
-    <div class="label">III · Who it's for</div>
-    <div><h2>One map.<br>More ways to explore.</h2><p>We want to understand the needs of people who survey, visit and document underground spaces.</p></div>
-  </div>
-  <div class="body">
-    <div class="plain3 market-strategy">
-      <div><span class="label">Caves</span><h3>Cavers and surveyors</h3><p>Turn scans into editable drafts, document passages and carry knowledge from one expedition to the next.</p></div>
-      <div><span class="label">Underground urbex</span><h3>Urban explorers</h3><p>Organize maps, observations and trip history for underground spaces, with contributor-controlled sharing.</p></div>
-      <div><span class="label">Mapping projects</span><h3>Teams with funded work</h3><p>Test scoped map delivery with consultants, cave operators and other organizations that have a concrete mapping need.</p></div>
-    </div>
-    <p class="strategy-path">Useful maps <span aria-hidden="true">→</span> Better expedition records <span aria-hidden="true">→</span> Shared knowledge</p>
-    <p class="caption">These are proposed audiences and uses. A broader audience does not yet establish adoption, paid demand or partnerships.</p>
-  </div>
-</section>
-
-<section id="model">
-  <div class="sec-head">
-    <div class="label">IV · Business model</div>
-    <div><h2>Test the value.<br>Then choose the business model.</h2><p>The current financial model tests scoped map delivery. The wider explorer platform needs its own evidence of repeat use and willingness to pay.</p></div>
-  </div>
-  <div class="body">
-    <div class="plain3">
-      <div><span class="label">Potential buyers</span><h3>Organizations with scans.</h3><p>Agencies, show caves and consultants with a funded mapping need are buyer hypotheses to test.</p></div>
-      <div><span class="label">Proposed offer</span><h3>A drafted map, per job.</h3><p>A supplied scan becomes an editable draft. Each proposed pilot would have an agreed scope, price and surveyor acceptance checks.</p></div>
-      <div><span class="label">Cavers</span><h3>Surveyor input comes first.</h3><p>Real scans and firsthand surveying experience guide the prototype. More independent feedback is the next step.</p></div>
-    </div>
-    <div class="plain2 model-note">
-      <div><h3>Mapping first</h3><p>Measure the full effort needed to deliver an accepted map, including review and corrections.</p></div>
-      <div><h3>Test ongoing value</h3><p>Learn whether notes, route history and shared records bring explorers back between mapping jobs. Platform pricing is undecided.</p></div>
-    </div>
-    <p class="caption">Proposed business model. Pricing, paid demand and repeat work remain unvalidated; no paid pilots are recorded.</p>
-  </div>
-</section>
-
-<section id="challenges">
-  <div class="sec-head">
-    <div class="label">V · Challenges</div>
-    <div><h2>What we still have to prove.</h2></div>
-  </div>
-  <div class="body">
-    <div class="plain2">
-      <div><h3>Accuracy</h3><p>We haven't yet compared our drafts with an independent survey.</p></div>
-      <div><h3>Time saved</h3><p>We haven't yet timed a surveyor finishing our draft versus drawing from scratch.</p></div>
-      <div><h3>Who pays</h3><p>We still need independent buyers to confirm a funded need and pay for an accepted result.</p></div>
-      <div><h3>Existing tools</h3><p>Some cave software now imports scans for manual tracing. We have to be clearly faster.</p></div>
+    <div class="cols3 reveal">
+      <div class="dark-card now"><p class="label tape">Now · being tested</p><h3>Per-job map drafting</h3><p>An organization with a scan gets an editable draft with agreed scope, price and surveyor acceptance checks. No paid pilots recorded yet.</p></div>
+      <div class="dark-card"><p class="label">Later · hypothesis</p><h3>Tools for explorers</h3><p>Personal maps and trip records, with more for frequent users. Whether and what explorers would pay is an open question we'll ask them.</p></div>
+      <div class="dark-card"><p class="label">Later · hypothesis</p><h3>Clubs and organizations</h3><p>Shared maps and member tools for clubs; landscape leads for engineers and agencies. Untested.</p></div>
     </div>
   </div>
 </section>
 
-<section id="next">
-  <div class="sec-head">
-    <div class="label">VI · Next steps</div>
-    <div><h2>What we're doing next.</h2></div>
-  </div>
-  <div class="body">
-    <ol class="plan">
-      <li><span><b>Finish the draft workflow.</b> Improve passage coverage, automatic feature suggestions, station ties and final label layout. Profiles, cross-sections and manual symbols are already available.</span><span class="proof">In progress</span></li>
-      <li><span><b>Measured tests.</b> Compare with an independent survey; time a surveyor with and without our draft.</span><span class="proof">Next</span></li>
-      <li><span><b>First customers.</b> Independent discovery conversations and scoped paid pilots with teams that have funded mapping needs.</span><span class="proof">Planned</span></li>
-    </ol>
-    <div class="ask" style="margin-top:40px">
-      <div><div class="label">Where this goes</div><h2 style="margin-top:12px">From a scan to a shared understanding.</h2></div>
-      <div><p>A useful map is the starting point. Our vision is a connected set of tools for documenting, understanding and planning underground exploration.</p></div>
+<section id="prove" class="tight">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="label">Still to prove</p>
+      <div><h2>What we haven't shown yet.</h2></div>
     </div>
+    <div class="cols4 reveal">
+      <div class="point"><h3>Accuracy</h3><p>No comparison with an independent survey yet.</p></div>
+      <div class="point"><h3>Time saved</h3><p>No timing of a surveyor finishing our draft against drawing from scratch.</p></div>
+      <div class="point"><h3>Who pays</h3><p>No independent buyer has confirmed a funded need and paid for an accepted result.</p></div>
+      <div class="point"><h3>Existing tools</h3><p>Some cave software imports scans for manual tracing. We have to be clearly better.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap reveal">
+    <p class="label tape">Where this goes</p>
+    <h2 style="margin-top:18px">Every trip underground <em>leaves a map.</em></h2>
+    <p>Terra starts with the hardest technical step, the map, and builds the rest of underground exploration around it: the record, the knowledge, and the next place worth a look.</p>
   </div>
 </section>
 
 <section id="updates" hidden aria-labelledby="updates-title">
-  <div class="sec-head"><div class="label">Follow the work</div><div><h2 id="updates-title">Be part of what comes next.</h2><p>Get occasional updates on the prototype and opportunities to help test it.</p></div></div>
-  <form id="signup-form" method="post" target="_blank" rel="noopener noreferrer">
-    <label for="signup-email">Email address</label>
-    <div class="signup-row"><input id="signup-email" type="email" name="EMAIL" autocomplete="email" required maxlength="254" placeholder="you@example.com"><button type="submit">Get updates</button></div>
-    <div class="signup-trap" aria-hidden="true"><input id="signup-honeypot" type="text" tabindex="-1" autocomplete="off"></div>
-    <p class="note">By subscribing, you agree to receive Cave Mapping emails through Mailchimp. Unsubscribe at any time. <a href="privacy.html">Privacy details</a>.</p>
-    <p class="caption">Continue to Mailchimp in a new tab to complete your signup.</p>
-  </form>
+  <div class="wrap">
+    <div class="sec-head"><p class="label">Follow the work</p><div><h2 id="updates-title">Be part of what comes next.</h2><p>Occasional updates on the prototype and chances to help test it.</p></div></div>
+    <form id="signup-form" method="post" target="_blank" rel="noopener noreferrer">
+      <label for="signup-email">Email address</label>
+      <div class="signup-row"><input id="signup-email" type="email" name="EMAIL" autocomplete="email" required maxlength="254" placeholder="you@example.com"><button type="submit">Get updates</button></div>
+      <div class="signup-trap" aria-hidden="true"><input id="signup-honeypot" type="text" tabindex="-1" autocomplete="off"></div>
+      <p class="fine" style="margin-top:12px">By subscribing, you agree to receive Terra emails through Mailchimp. Unsubscribe at any time. <a href="privacy.html">Privacy details</a>. Continue to Mailchimp in a new tab to complete your signup.</p>
+    </form>
+  </div>
 </section>
 
 <footer>
-  <p>Terra. Mapping prototype, September 2026. Cave identities and locations remain private.</p>
-  <p><a href="privacy.html">Privacy</a> <button type="button" id="analytics-settings" class="text-button" hidden>Analytics preferences</button></p>
+  <div class="wrap">
+    <p>Terra · Mapping prototype, September 2026 · Cave identities and locations remain private.</p>
+    <p><a href="privacy.html">Privacy</a> <button type="button" id="analytics-settings" class="text-button" hidden>Analytics preferences</button></p>
+  </div>
 </footer>
-</div>
 
 <aside id="analytics-choice" class="analytics-choice" aria-labelledby="analytics-choice-title" hidden>
-  <h2 id="analytics-choice-title">Help us understand what’s useful</h2>
+  <h2 id="analytics-choice-title">Help us understand what's useful</h2>
   <p>Allow Google Analytics to measure visits? Optional analytics stays off unless you allow it. <a href="privacy.html">Privacy details</a>.</p>
   <div class="analytics-actions"><button type="button" id="analytics-decline">Keep analytics off</button><button type="button" id="analytics-accept">Allow analytics</button></div>
 </aside>
@@ -576,6 +484,10 @@ footer p{max-width:none}
   }));
   document.getElementById('close-evidence').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('close',()=>opener?.focus());
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  }else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));}
 })();
 </script>
 
