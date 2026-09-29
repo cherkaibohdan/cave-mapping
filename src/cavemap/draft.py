@@ -19,6 +19,7 @@ from .mesh_sections import slice_mesh, profile_mesh
 from .mesh_symbols import detect_mesh_candidates
 from .outline import plan_outlines
 from .draft_review import write_review_html
+from .cartography import append_symbol_legend
 from .mesh_registration import fit_controls
 from .validation import pipeline_fingerprint
 
@@ -220,7 +221,7 @@ def build_mesh_draft(scan, output, config=DraftConfig(), *, controls=None):
                 'warnings': list(dict.fromkeys(warnings)),
                 'evidence': {'independent_survey_accuracy': 'unvalidated',
                              'navigation': 'not_validated',
-                             'review_scope': 'candidate decisions only; outlines, profiles and sections require separate review',
+                             'review_scope': 'feature decisions and manual annotations; outlines, profiles, sections and navigation require separate review',
                              'physical_scale_verified': config.scale_confirmed,
                              'customer_finishing_time': 'unmeasured'},
                 'outputs': {name: _sha(out / name) for name in ('draft.svg', 'features.json', 'sections.json')}}
@@ -257,7 +258,7 @@ def write_draft_svg(path, outlines, candidates, sections, profile, warnings, pix
     width = max(800., plan_w + 80, pro_w + 80, sum(widths) + 40)
     profile_y = plan_h + 160
     sections_y = profile_y + pro_h + 110
-    height = sections_y + max(heights, default=0) + 180
+    height = sections_y + max(heights, default=0) + 300
     root = ET.Element(f'{{{SVG}}}svg', {'width': str(round(width)), 'height': str(round(height)),
                                        'viewBox': f'0 0 {width:.4f} {height:.4f}'})
     ET.SubElement(root, f'{{{SVG}}}title').text = 'Terra — editable candidate map from scan'
@@ -359,6 +360,10 @@ def write_draft_svg(path, outlines, candidates, sections, profile, warnings, pix
         label_pos = np.array([40 + (a[0]-mn[0])*s, 80 + (mx[1]-a[1])*s])
         text(plan_notes, *label_pos, f'S{i+1}', 10)
         x += widths[i]
+    # A separate key makes the supported editing vocabulary visible without
+    # placing schematic features into the cave or changing inferred geometry.
+    legend = layer('symbol-key')
+    append_symbol_legend(legend, 40, sections_y + max(heights, default=0) + 64)
     text(annotations, 40, height - 66, 'Candidates are editable suggestions. Raised surfaces are not confirmed rocks; smoothness is not sediment.', 11)
     source_note = 'User-supplied control registration; fit is not independent accuracy.' if registered else 'No measured survey stations supplied.'
     text(annotations, 40, height - 46, source_note + ' See manifest.json for transform and provenance.', 11)
