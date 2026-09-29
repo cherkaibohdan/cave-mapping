@@ -22,7 +22,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
-from cavemap.map_agreement import aggregate, extract_draft_polygons, fit, map_mask
+from cavemap.map_agreement import aggregate, extract_draft_polygons, fit, fit_complementary, map_mask
 from cavemap.validation import inspect_draft
 from render_cave_report import render_gallery, render_comparison, contact_sheet
 
@@ -115,7 +115,7 @@ def write_plan(cave, views, drafts, target):
         'height': str(header + panel_height * len(views) + 110),
         'viewBox': f'0 0 {width} {header + panel_height * len(views) + 110}'})
     svg_node(root, 'title', cave['name'] + ' — current 2D draft')
-    svg_node(root, 'desc', 'Private draft. Independent fitted scan placement is illustrative, not survey registration. '
+    svg_node(root, 'desc', 'Private draft. Fitted scan placement is illustrative, not survey registration. '
         'Nominal model units treated as metres. Physical scale, north, connectivity and navigation unvalidated.')
     svg_node(root, 'rect', width='100%', height='100%', fill='white')
     svg_node(root, 'text', cave['name'] + ' | 2D draft', x=35, y=42, font_size=28, font_family='sans-serif', fill='#153b35')
@@ -183,7 +183,7 @@ def write_plan(cave, views, drafts, target):
                  x=400, y=y+20, font_size=13, font_family='sans-serif', fill='#4e5552')
     footer = header + panel_height * len(views) + 20
     scan_count = len({placed['case'] for view in views for placed in view['placements']})
-    note = ('Multiple scans were fitted independently to the reference; overlap and connectivity are unverified. '
+    note = ('Multiple scans were fitted to the reference; overlap and connectivity are unverified. '
             if scan_count > 1 else '') + 'Original per-scan sheets include profiles and cross-sections. See the comparison report for scoring scope.'
     for line, text in enumerate(textwrap.wrap(note, 135)):
         svg_node(root, 'text', text, x=35, y=footer+line*21, font_size=14, font_family='sans-serif', fill='#64542c')
@@ -193,6 +193,11 @@ def write_plan(cave, views, drafts, target):
 def build(config_path, drafts, out):
     config = json.loads(config_path.read_text())
     caves = config['caves']
+    for cave in caves:
+        for view in cave['views']:
+            method = view.get('placement_method', 'independent')
+            if method not in ('independent', 'complementary-hypothesis'):
+                raise ValueError(f'Unknown placement_method: {method}')
     cases = {scan['case'] for cave in caves for view in cave['views'] for scan in view['scans']}
     verified = verify_drafts(drafts, cases)
     out.mkdir(parents=True, exist_ok=False)
@@ -221,7 +226,12 @@ def build(config_path, drafts, out):
             placements, details = [], []
             for scan in view['scans']:
                 rings = extract_draft_polygons(drafts / scan['case'] / 'draft.svg', view.get('layer', 'walls'))
-                metrics, pose, mask, offset = fit(reference, rings, ppm)
+                if view.get('placement_method') == 'complementary-hypothesis' and placements:
+                    metrics, pose, mask, offset = fit_complementary(reference, rings, ppm, placements)
+                    # Per-scan metrics must describe that scan, not the union.
+                    metrics = aggregate(reference, [(mask, offset)])[0]
+                else:
+                    metrics, pose, mask, offset = fit(reference, rings, ppm)
                 placements.append((mask, offset))
                 details.append({'case': scan['case'], 'label': scan['label'], 'pose': pose,
                     'offset_row_col': list(offset), 'metrics': metric_units(metrics, ppm)})
@@ -239,7 +249,11 @@ def build(config_path, drafts, out):
             entry = {'id': view['id'], 'label': view['label'], 'metrics': metric_units(metrics, ppm),
                      'images': images, 'placements': details, 'px_per_m': ppm,
                      'mask_extraction': diagnostics, 'mask_sensitivity_iou': sensitivity,
-                     'reference_image_sha256': digest(image_path), 'notes': view.get('notes', [])}
+                     'reference_image_sha256': digest(image_path), 'notes': list(view.get('notes', [])),
+                     'placement_method': view.get('placement_method', 'independent')}
+            if entry['placement_method'] == 'complementary-hypothesis':
+                entry['notes'].append('Alternative hypothesis: later scans fit previously unexplained reference area. '
+                    'This can wrongly separate genuine overlap; physical registration and connectivity remain unverified.')
             lo, hi = min(sensitivity.values()), max(sensitivity.values())
             entry['notes'].append(f'Mask-extraction sensitivity: {lo*100:.1f}–{hi*100:.1f}/100 with the fitted pose held fixed. '
                                   'This is sensitivity to gap closing, not a confidence interval.')

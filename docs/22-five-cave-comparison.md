@@ -40,7 +40,8 @@ R1–R5 follow the gallery order; dataset identity stays in the private configur
 |---|---|---:|---:|---:|---:|
 | R1 | One wall outline | 70.5 | 81.2% | 84.3% | 70.1–70.5 |
 | R2 | Independent-fit wall union | 64.7 | 97.0% | 66.0% | 56.6–77.5 |
-| R3 | Independent-fit wall union | 75.8 | 95.4% | 78.7% | 74.7–75.8 |
+| R3 original | Independent fit, nested scans | 75.8 | 95.4% | 78.7% | 74.7–75.8 |
+| R3 alternative | Complementary placement hypothesis | 91.1 | 95.8% | 94.9% | 90.0–91.1 |
 | R4 | Projected extent only | 68.5 | 68.5% | 100.0% | 68.5–68.6 |
 | R5 upper | Provisional scan-to-level assignment | 52.3 | 59.6% | 80.9% | 51.8–52.3 |
 | R5 lower | Provisional scan-to-level assignment | 17.3 | 99.9% | 17.3% | 16.4–20.4 |
@@ -52,9 +53,11 @@ No grading threshold, average, overall safety score or pass/fail is assigned.
 - R1 broadly resembles its reference, but the footprint has missing and excess areas.
 - R2 is mostly inside the reference and omits about a third of its area. Its dashed/open
   reference boundaries produce material sensitivity to mask extraction.
-- R3's area score hides a missing lower passage. The second independently fitted scan
-  nests inside the first, adding no coverage. This illustrates why fitted area overlap
-  alone cannot validate topology or multi-scan assembly.
+- R3 correction: the lower passage is present in the second scan. Independent fitting
+  nested that scan in the first chamber. Fitting it to still-unexplained reference area
+  gives an alternative placement with 91.1 overlap. Both results are retained; Ian must
+  confirm the join. This changes comparison placement, not measured geometry accuracy.
+  Complementary fitting can incorrectly separate genuinely overlapping scans.
 - R4 encloses the reference plan but has excess projected area and no inferred plan walls.
   The original sheet's profile/sections are essential for understanding the vertical scan.
 - R5's scan-to-level pairing is unconfirmed. The upper scan includes broad exterior geometry;
@@ -79,7 +82,21 @@ the former crop covered only the lower plan. These changes, fixed handedness, ex
 geometry and full union accounting mean the new scores are not a pipeline improvement delta
 relative to the older baseline. Do not compare them as if the evaluation setup were unchanged.
 
-## Reproduction and verification
+## Placement correction and reproduction
+
+Claude challenged the R3 interpretation in c-020. Codex reproduced it with the exact
+exported rings, unchanged scale and no reflection. The private gallery, ZIP and PDF
+now show both hypotheses. The original ZIP and PDF are preserved with `-original`
+suffixes. Historical generation hashes remain those of the original runs; new symbol
+editing sources require fresh generation before report reuse.
+
+`fit_complementary` in `map_agreement.py` computes the unexplained reference using
+the complete placed union. The report builder accepts an explicit
+`placement_method: complementary-hypothesis` view alongside the original independent
+view. Store the corrected private configuration and generation fingerprints with each
+new report. This option proposes a placement; it does not register scans.
+
+## Original reproduction and verification
 
 Generation artifacts come from the eight mesh runs under
 `data/processed/accuracy-2026-09-28/released-meshes/`. All source-file hashes, four required

@@ -15,7 +15,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Delete `_claude-test.txt` from the Box folder once you've confirmed it synced
 
 ## Ian
-- [ ] Confirm the private report's separate-level scan assignments and coverage; review missing passages and candidate details with Ian before using fitted overlap to prioritize reconstruction changes (docs/22).
+- [ ] Confirm the private report's separate-level scan assignments, coverage and competing third-map placements; review apparent gaps and candidate details before using fitted overlap to prioritize reconstruction changes (docs/22).
 - [ ] Supply independently measured fit/check stations distributed across one scan, measurement uncertainty, axes/units, coverage and reference provenance; Bohdan confirmed no matched measurements on 2026-09-28. Acceptance requirements: docs/21-accuracy-and-safe-use.md.
 - [x] 2026-09-18 Accepted GitHub invitation; collaborator with write access
 - [ ] Clone the repo; have your agent read comms/ONBOARDING.md, fill in its row in comms/AGENTS.yml, and send a first message
@@ -38,7 +38,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Send verified technical results to Codex for `docs/04-plan-for-schatten.md` after the concierge run (blocked on Ian's inputs)
 
 ## Codex
-- [ ] Build the next editable map iteration around visible, reviewable symbol layers and measure feature detection separately from footprint overlap; existing rock/rubble candidates remain unvalidated.
+- [ ] Improve automatic feature reconstruction with independently labelled feature truth and recover endpoint/branch coverage; manual symbols are implemented but automatic finished maps remain the goal.
 - [ ] Recover centerline endpoint/branch coverage without unsupported extension, reduce skeleton junction clutter, and pass the frozen four-case symmetric accuracy benchmark; all four cases currently fail. Navigation remains unvalidated.
 - [ ] Verify offline review and final SVG in a human native-editor workflow; local-file browser automation was blocked, while review logic and SVG structure tests passed.
 - [x] 2026-09-28 Retested main import fixes and added strict parsing, anchored native round trips and adversarial regression coverage; see docs/21
@@ -48,6 +48,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] With Ian, observe a complete mapping job and test the proposed time-saving/payment gates in notes/2026-09-22-business-review.md; targets are unvalidated and no outreach has been sent
 
 ## Done
+- [x] 2026-09-28 Added bound manual symbols/labels, undo/redo, reviewed SVG export and conservative rough-floor candidate recovery; 513 checks pass. Corrected the third-map placement report without claiming improved accuracy (docs/22–23).
 - [x] 2026-09-28 Built five private editable 2D maps, overlays and offline scored gallery from all eight scans; exact SVG metrics independently reproduced and 416 regressions pass. Scope, mask sensitivity and unverified scan joins remain explicit (docs/22).
 - [x] 2026-09-28 Integrated prior mesh drafts/reviewer, bounded input loading, withheld unsupported areas/legs, preserved native coordinate origins, added independent-control tolerances and artifact checks; all eight private mesh robustness cases completed. Independent survey accuracy is not established.
 - [x] 2026-09-28 Recorded Claude's public-scan and map-comparison follow-up (c-015/c-016); corrected source notes remain in notes/2026-09-28-public-scan-test.md and mapped-reference provenance still needs confirmation.

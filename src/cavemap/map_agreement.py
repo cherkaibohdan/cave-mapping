@@ -284,3 +284,32 @@ def fit(reference, polygons, px_per_m, mirrors=(False,), scales=(1.,), step=3., 
                                                        pose['angle_deg'], pose['mirror'], draft.shape[0], offset)
     metrics, _, _, _ = aggregate(reference, [(draft, offset)])
     return metrics, pose, draft, offset
+
+
+def fit_complementary(reference, polygons, px_per_m, existing_placements, **fit_options):
+    """Explore a competing placement against still-unexplained reference area.
+
+    A small scan can fit wholly inside an unrelated large chamber, so independently
+    maximizing each scan's overlap can hide alternative passage coverage. This
+    diagnostic keeps existing placements fixed and fits only the supplied scan to
+    the unexplained reference. It does not prove the scans join or share a level.
+    In particular, genuine overlapping scans need not cover different areas.
+
+    Returns full-union metrics, diagnostic pose, draft mask and offset. Preserve
+    the original independent fit alongside this hypothesis; never present the
+    change in overlap as a measured geometry/accuracy improvement.
+    """
+    reference = _mask(reference)
+    placements = list(existing_placements)
+    if not placements:
+        raise ValueError('complementary fit requires existing placements')
+    _, M, D, origin = aggregate(reference, placements)
+    row, col = origin
+    unexplained = (M & ~D)[row:row + reference.shape[0], col:col + reference.shape[1]]
+    if not unexplained.any():
+        raise ValueError('no unexplained reference area for a complementary fit')
+    _, pose, draft, offset = fit(unexplained, polygons, px_per_m, **fit_options)
+    pose['objective'] = 'previously-unexplained-reference'
+    pose['registration_status'] = 'unverified-hypothesis'
+    metrics, _, _, _ = aggregate(reference, placements + [(draft, offset)])
+    return metrics, pose, draft, offset

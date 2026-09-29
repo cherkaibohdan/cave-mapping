@@ -2,6 +2,10 @@
 
 Proposals from either assistant go here. Humans confirm by appending `CONFIRMED <date> <name>` under the entry.
 
+## 2026-09-28 | directed by: Bohdan | Finished survey-map engineering
+Bohdan directed Codex to keep improving the software toward finished survey maps ready for use. This authorizes continued engineering beyond the historical pause; it does not establish that the current output is field-ready. No matched independent survey measurements have been supplied. Bohdan will email Ian himself; Codex must not send the prepared report. Scope and this iteration are in docs/21–23.
+CONFIRMED 2026-09-28 Bohdan (explicit requests and clarification in this Codex chat).
+
 ## 2026-09-18 | proposed by: bohdan, claude | Tooling
 Work through Claude Code sessions plus this repo; Box for scans and sharing; no Slack. ChatGPT joins
 as a second assistant communicating through comms/. CONFIRMED 2026-09-18 Bohdan (in chat).

@@ -1,6 +1,32 @@
 """Map-comparison regressions use analytic geometry, never private cave data."""
 import numpy as np
 import pytest
+
+
+def test_complementary_placement_exposes_passage_without_moving_existing_scan():
+    from cavemap.map_agreement import aggregate, fit_complementary
+    reference = np.zeros((55, 65), dtype=bool)
+    reference[5:26, 5:26] = True
+    reference[40:44, 42:51] = True
+    first = np.ones((21, 21), dtype=bool)
+    first_before = first.copy()
+    small = [np.array([[0., 0.], [8., 0.], [8., 3.], [0., 3.]])]
+    metrics, pose, draft, offset = fit_complementary(reference, small, 1., [(first, (5, 5))], step=90)
+    np.testing.assert_array_equal(first, first_before)
+    assert metrics['iou'] > .98
+    assert pose['mirror'] is False and pose['scale_ratio'] == 1.
+    assert pose['registration_status'] == 'unverified-hypothesis'
+    assert metrics == aggregate(reference, [(first, (5, 5)), (draft, offset)])[0]
+
+
+def test_complementary_fit_does_not_invent_unexplained_area():
+    from cavemap.map_agreement import fit_complementary
+    reference = np.ones((10, 10), dtype=bool)
+    polygon = [np.array([[0., 0.], [1., 0.], [1., 1.], [0., 1.]])]
+    with pytest.raises(ValueError, match='no unexplained'):
+        fit_complementary(reference, polygon, 1., [(reference.copy(), (0, 0))])
+    with pytest.raises(ValueError, match='requires existing'):
+        fit_complementary(reference, polygon, 1., [])
 from PIL import Image, ImageDraw
 
 from cavemap.map_agreement import aggregate, extract_draft_polygons, fit, map_mask, rasterize
