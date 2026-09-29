@@ -3,7 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cave Mapping</title>
+<title>Terra — Tools for underground explorers</title>
+<meta name="description" content="Mapping is the core of our planned platform for underground explorers. See the LiDAR-to-map prototype, project milestones, and plans for expedition notes, shared knowledge and exploration research.">
+<meta name="robots" content="index, follow">
+<meta name="google-site-verification" content="h9GzyVjZ9o1NO7c8TFJq_Em6uoKIZ3zyyTSMXGkY1V0">
+<link rel="canonical" href="https://cave-mapping.cherkaibohdan.chatgpt.site/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Terra — Tools for underground explorers">
+<meta property="og:description" content="A vision for cave and underground urbex maps, expedition records and shared knowledge. Starting with editable maps from LiDAR scans.">
+<meta property="og:url" content="https://cave-mapping.cherkaibohdan.chatgpt.site/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F2F3F1'/%3E%3Cpath d='M5 24C10 5 16 28 21 12L27 6' fill='none' stroke='%23C4285F' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="integrations.css">
+<script src="site-config.js" defer></script>
+<script src="integrations.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -279,6 +291,34 @@ footer p{max-width:none}
   #challenges .plain2{gap:28px}
 }
 @media(max-width:480px){#solution .pair{grid-template-columns:1fr}}
+.money-grid>div{min-width:0;overflow-x:auto}
+.money{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.money caption{text-align:left;font:500 12px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--ink-3);padding-bottom:10px}
+.money th,.money td{padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);text-align:right}
+.money th:first-child,.money td:first-child{text-align:left}
+.money thead th{font:500 12px/1.2 var(--mono);color:var(--ink-3);letter-spacing:.06em}
+.money tr.total td{font-weight:600;border-top:2px solid var(--ink)}
+.money .neg{color:var(--tape)}
+.money-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:40px}
+@media (max-width:760px){.money-grid{grid-template-columns:1fr}}
+.model-note{margin-top:28px}
+.project-update{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-block:16px;color:var(--ink-2);font-size:16px}
+.project-update strong{color:var(--ink);font-weight:600}.project-update a{color:var(--tape);font-weight:600;text-underline-offset:4px}
+#milestones .sec-head{display:block;margin-bottom:32px}#milestones .sec-head .label{font-size:14px;margin-bottom:18px;color:var(--ink-2)}
+#milestones .body{margin-left:0}.milestone-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.milestone-list li{display:grid;grid-template-columns:180px minmax(0,1fr);gap:28px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.milestone-meta{display:flex;flex-direction:column;align-items:flex-start;gap:10px;font:400 14px/1.5 var(--mono);color:var(--ink-2)}
+.milestone-state{display:inline-block;border-radius:3px;padding:4px 8px;background:var(--panel-2);color:var(--ink-2);font:500 14px/1.4 var(--body)}
+.milestone-state.ready{background:var(--ok-soft);color:var(--ok)}.milestone-state.review{background:var(--scan-soft);color:var(--scan)}
+.milestone-list h3{font-size:clamp(24px,2.4vw,30px);margin-bottom:8px}.milestone-list p{max-width:72ch;font-size:16px;color:var(--ink-2)}
+.milestone-note{margin-top:22px;font-size:16px;color:var(--ink-2)}
+.vision-phases{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
+.vision-phases li{border-top:2px solid var(--rule);padding-top:20px;min-width:0}.vision-phases h3{font-size:28px;margin:14px 0 10px}.vision-phases p{font-size:17px;color:var(--ink-2)}
+.vision-phase{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font:500 14px/1.5 var(--mono);color:var(--tape)}
+.hero-links{grid-column:1/-1;display:flex;gap:24px;flex-wrap:wrap;margin-top:22px;font-size:16px}.hero-links a{color:var(--tape);font-weight:600;text-underline-offset:4px}
+.phase-gate{margin-top:14px;font-size:15px!important}.phase-gate strong{color:var(--ink);font-weight:600}
+@media(max-width:760px){.vision-phases{grid-template-columns:1fr}}
+@media(max-width:640px){.milestone-list li{grid-template-columns:1fr;gap:12px}.milestone-meta{flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px 16px}}
 </style>
 </head>
 <body>
@@ -287,30 +327,108 @@ footer p{max-width:none}
 <header class="top">
   <div class="mark">
     <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 18 C7 9, 11 20, 15 11 S 22 7, 23 5" fill="none" stroke="var(--tape)" stroke-width="2.4" stroke-linecap="round"/><circle cx="3" cy="18" r="2.4" fill="var(--tape)"/><circle cx="15" cy="11" r="2.4" fill="var(--tape)"/><circle cx="23" cy="5" r="2.4" fill="var(--tape)"/></svg>
-    Cave Mapping
+    Terra
   </div>
   <nav aria-label="Sections">
-    <a href="#pain">Problem</a><a href="#solution">Solution</a><a href="#market">Market</a><a href="#challenges">Challenges</a><a href="#next">Next</a>
+    <a href="#milestones">Milestones</a><a href="#vision">Vision</a><a href="#solution">Mapping</a><a href="#market">Who it's for</a><a href="#model">Business</a><a href="#next">Next</a>
   </nav>
-  <span class="stamp">Investor preview · Sept 2026</span>
+  <span class="stamp">Mapping prototype · Sept 2026</span>
 </header>
+
+<div class="project-update">
+  <p><strong>Current stage: editable map drafts.</strong> Accuracy, finishing time and paid demand remain unvalidated.</p>
+  <a href="#milestones">View milestones</a>
+</div>
 
 <div class="hero">
   <div>
-    <div class="label">Scan-to-survey software for caves and underground voids</div>
-    <h1 style="margin-top:14px">Scans in.<br><em>Survey maps</em> out.</h1>
-    <p class="lede">Cavers can scan a cave with a phone. We're building the software that turns that scan into a draft map a surveyor can finish.</p>
+    <div class="label">Our vision · Caves and underground urbex</div>
+    <h1 style="margin-top:14px">Tools for<br><em>underground explorers.</em></h1>
+    <p class="lede">A shared place for maps, expedition notes, route history and underground knowledge. Over time, surface LiDAR and geology could help explorers find leads worth investigating. We're starting with the core technology: turning scans into editable maps.</p>
+    <div class="hero-links"><a href="#vision">Explore the vision</a><a href="#milestones">See our milestones</a></div>
     </div>
   <div class="sheet scan-map-example">
-    <div class="sheet-head"><div class="label">Same passage. Two very different jobs.</div></div>
+    <div class="sheet-head"><div class="label">The first technology · Scan-to-map drafting</div></div>
     <div class="real-pair">
       <figure><div id="scan-frame" class="scan-frame"><img class="scan-fallback" src="scan-3d.png" width="1440" height="768" alt="Real textured 3D passage scan; interactive view is loading."><canvas id="scan-viewer" data-src="scan-preview.bin" tabindex="0" role="img" aria-label="Interactive real 3D cave scan. Drag to rotate; scroll or pinch to zoom. Keyboard: arrow keys rotate, plus and minus zoom, zero resets."></canvas></div><div class="scan-toolbar"><span id="scan-status" aria-live="polite">Loading real 3D scan…</span><div class="scan-buttons" aria-label="3D scan controls"><button type="button" data-scan-action="in" aria-label="Zoom in" disabled>+</button><button type="button" data-scan-action="out" aria-label="Zoom out" disabled>−</button><button type="button" data-scan-action="reset" aria-label="Reset scan view" disabled>Reset</button></div></div><figcaption><b>3D scan</b><span>Real scan geometry and recorded colors.</span></figcaption></figure>
       <figure><button type="button" class="real-image" data-image="survey-reference.png" data-caption="Human-drafted reference map of the same passage, cropped to omit identifying information. The team drafted this map from the scan. It illustrates the finished deliverable, not our current automated output or an independent accuracy test." aria-label="Enlarge the human-drafted 2D map"><img src="survey-reference.png" width="1440" height="768" alt="Human-drafted 2D map of the same passage, with interpreted wall lines, rock symbols and passage details."></button><figcaption><b>2D survey map</b><span>Interpreted and drawn by a person.</span></figcaption></figure>
     </div>
-    <p class="drafting-gap"><b>The gap: manual drafting.</b> We're building the editable draft between scan and finished map.</p>
+    <p class="drafting-gap"><b>Mapping is the foundation.</b> A useful map can connect expedition records, shared observations and future exploration plans. Our first prototype produces editable drafts for surveyor review.</p>
     <p class="caption">Same passage: interactive scan preview + human-drafted reference. Click the 2D map to enlarge. Cave identity withheld.</p>
   </div>
 </div>
+
+<section id="vision" aria-labelledby="vision-title">
+  <div class="sec-head">
+    <div class="label">Our direction</div>
+    <div><h2 id="vision-title">A home for underground exploration.<br>Built around the map.</h2><p>Mapping is the core technology. Each next phase should solve a real problem explorers encounter before, during or after a trip.</p></div>
+  </div>
+  <div class="body">
+    <ol class="vision-phases">
+      <li>
+        <div class="vision-phase">Phase 01 <span class="milestone-state review">Prototype</span></div>
+        <h3>Turn scans into usable maps</h3>
+        <p>Editable passage outlines, profiles, cross-sections and symbols that a surveyor can check and finish.</p>
+        <p class="phase-gate"><strong>Next proof:</strong> accepted maps, independent accuracy checks and measured finishing time.</p>
+      </li>
+      <li>
+        <div class="vision-phase">Phase 02 <span class="milestone-state">Planned</span></div>
+        <h3>Keep the expedition record</h3>
+        <p>Add checkpoints, field notes and route history to the map. Keep track of explored passages, observations and questions for the next trip.</p>
+        <p class="phase-gate"><strong>Next proof:</strong> explorers use the records across real trips and find them useful.</p>
+      </li>
+      <li>
+        <div class="vision-phase">Phase 03 <span class="milestone-state">Planned</span></div>
+        <h3>Build shared underground knowledge</h3>
+        <p>Bring cave and underground urbex records together so knowledge is easier to contribute and find. Contributors choose what to share and who can see precise locations.</p>
+        <p class="phase-gate"><strong>Next proof:</strong> communities contribute useful records with agreed access and location privacy.</p>
+      </li>
+      <li>
+        <div class="vision-phase">Phase 04 <span class="milestone-state">Research</span></div>
+        <h3>Find questions worth exploring</h3>
+        <p>Explore surface LiDAR, possible sinkholes, geology and mapped features as evidence for where to investigate next. Compare exploration and potential dig hypotheses for expert review.</p>
+        <p class="phase-gate"><strong>Next proof:</strong> field checks show which suggestions are useful. Candidates are not confirmed entrances or excavation plans.</p>
+      </li>
+    </ol>
+    <p class="milestone-note">Only the mapping prototype exists so far. The later phases are a proposed direction, with no release dates committed.</p>
+  </div>
+</section>
+
+<section id="milestones" aria-labelledby="milestones-title">
+  <div class="sec-head">
+    <div class="label">Project progress · Updated <time datetime="2026-09-28">2026-09-28</time></div>
+    <div><h2 id="milestones-title">Our milestones.</h2><p>What we've built, what is ready for review, and what we still need to prove.</p></div>
+  </div>
+  <div class="body">
+    <ol class="milestone-list">
+      <li>
+        <div class="milestone-meta"><time datetime="2026-09-22">2026-09-22</time><span class="milestone-state ready">Plan prepared</span></div>
+        <div><h3>Problem and workflow research</h3><p>Reviewed mapping workflows and existing tools, inspected scan and map samples, and prepared a plan to test accuracy, usefulness and demand.</p></div>
+      </li>
+      <li>
+        <div class="milestone-meta"><time datetime="2026-09-28">2026-09-28</time><span class="milestone-state ready">Drafts generated</span></div>
+        <div><h3>Five-map prototype checkpoint</h3><p>Reran eight scans into five review packages. Editable SVG and Therion drafts now include profiles and cross-sections, with manual symbol editing available. Independent field accuracy remains unvalidated.</p></div>
+      </li>
+      <li>
+        <div class="milestone-meta"><time datetime="2026-09-29">2026-09-29</time><span class="milestone-state review">Ready for review</span></div>
+        <div><h3>Financial model and go/no-go decision</h3><p>Prepared a model of pricing, costs, customers, margins and break-even with explicit assumptions. Customer and delivery-cost evidence still need to establish whether the business can make money.</p></div>
+      </li>
+      <li>
+        <div class="milestone-meta"><span>Next</span><span class="milestone-state">Planned</span></div>
+        <div><h3>Independent accuracy checks</h3><p>Compare map geometry with independently measured survey controls. Check dimensions, passage connections and missing coverage before making accuracy claims.</p></div>
+      </li>
+      <li>
+        <div class="milestone-meta"><span>Next</span><span class="milestone-state">Planned</span></div>
+        <div><h3>Timed mapping trials</h3><p>Measure the full effort to finish an accepted map, including setup, edits, corrections and review, against a surveyor's existing workflow.</p></div>
+      </li>
+      <li>
+        <div class="milestone-meta"><span>Next</span><span class="milestone-state">Planned</span></div>
+        <div><h3>Customer discovery and paid pilots</h3><p>Identify funded mapping needs, agree a bounded deliverable, and test whether independent buyers pay and accept the result. Record delivery costs and demand for repeat work.</p></div>
+      </li>
+    </ol>
+    <p class="milestone-note">All current maps require surveyor review. Independent buyer interviews, paid pilots and timed accepted jobs are not yet recorded.</p>
+  </div>
+</section>
 
 <section id="pain">
   <div class="sec-head">
@@ -320,8 +438,8 @@ footer p{max-width:none}
   <div class="body">
     <div class="plain3">
       <div><h3>Scans are fast</h3><p>Cavers now capture caves in 3D with phones and handheld scanners.</p></div>
-      <div><h3>Maps are still drawn by hand</h3><p>A skilled cartographer traces every wall, rock and slope. It takes days, and few people can do it.</p></div>
-      <div><h3>A scan isn't a map</h3><p>Survey software can't use a raw scan, so the 3D data mostly sits unused.</p></div>
+      <div><h3>Maps still need interpretation</h3><p>A cartographer interprets walls, rocks and slopes, then checks and finishes the drawing.</p></div>
+      <div><h3>A scan isn't a map</h3><p>Some survey tools can import scans. Turning that geometry into a reviewed survey map still takes skilled work.</p></div>
     </div>
   </div>
 </section>
@@ -331,24 +449,24 @@ footer p{max-width:none}
     <div class="label">II · Our solution</div>
     <div>
       <h2>A draft map, generated from the scan.</h2>
-      <p>Our prototype reads a phone scan and draws the walls and the standard cave-map symbols automatically. The surveyor reviews and finishes it.</p>
+      <p>Our prototype turns scans into editable passage outlines and suggests features for review. Surveyors can add and edit symbols; reliable automatic finishing is still work in progress.</p>
     </div>
   </div>
   <div class="body">
     <figure>
       <div class="fig" style="background:#fff"><img src="draft-vs-hand.png" alt="Top: a surveyor's hand-drawn map of a cave passage. Bottom: our automatic draft of the same passage from a phone scan, at the same scale and orientation." width="1506" height="952"></div>
-      <figcaption><b>Top:</b> the survey team's hand-drawn map. <b>Bottom:</b> our automatic draft from their phone scan, same scale and orientation, unedited. Same passage shape; our symbols are still sparser than a cartographer's.</figcaption>
+      <figcaption><b>Top:</b> the survey team's hand-drawn map. <b>Bottom:</b> an earlier automatic draft, shown at the same scale and orientation. Outline agreement and suggested symbols do not establish independent accuracy.</figcaption>
     </figure>
     <div class="pair">
-      <figure><div class="fig" style="background:#fff"><img src="draft-room.png" alt="Automatic draft of a cave room: walls, rocks, sediment stipple, slope arrows and ceiling-change marks" width="903" height="823"></div>
-        <figcaption>A cave room, drafted automatically: walls, rocks, sediment, slopes and ceiling changes.</figcaption></figure>
-      <figure><div class="fig" style="background:#fff"><img src="draft-passage.png" alt="Automatic draft of a cave with a room and passage: walls and scattered rubble" width="831" height="1549"></div>
-        <figcaption>A second cave: walls and rubble. Each draft took seconds on a laptop.</figcaption></figure>
+      <figure><div class="fig" style="background:#fff"><img src="draft-room.png" alt="Earlier cave-room draft with outlines and unverified suggested feature marks" width="903" height="823"></div>
+        <figcaption>Earlier room draft with suggested rock, sediment, slope and ceiling-change marks. Feature recognition remains unvalidated.</figcaption></figure>
+      <figure><div class="fig" style="background:#fff"><img src="draft-passage.png" alt="Earlier passage draft with outlines and unverified suggested rubble marks" width="831" height="1549"></div>
+        <figcaption>Earlier passage draft with suggested rubble marks. Fast generation does not measure the time needed to finish a map.</figcaption></figure>
     </div>
     <ul class="facts-list">
-      <li>Works on real phone scans from five caves.</li>
-      <li>Exports open in Survex, standard cave-survey software.</li>
-      <li>Every symbol is a suggestion the surveyor can keep or delete.</li>
+      <li>Five review packages generated from eight real scans.</li>
+      <li>Editable SVG and Therion drafts, with profiles and cross-sections.</li>
+      <li>Manual symbol editing; automatic suggestions require review.</li>
     </ul>
     <p class="note">Cave identities withheld; cavers keep locations private.</p>
   </div>
@@ -356,30 +474,49 @@ footer p{max-width:none}
 
 <section id="market">
   <div class="sec-head">
-    <div class="label">III · The market</div>
-    <div><h2>Earn trust. Prove value. Grow.</h2><p>Start with the people who know caves. Build evidence that larger buyers can trust.</p></div>
+    <div class="label">III · Who it's for</div>
+    <div><h2>One map.<br>More ways to explore.</h2><p>We want to understand the needs of people who survey, visit and document underground spaces.</p></div>
   </div>
   <div class="body">
     <div class="plain3 market-strategy">
-      <div><span class="label">01 · Build trust</span><h3>Start with cavers.</h3><p>Build alongside surveyors. Keep drafts editable, cave data private, and every suggested feature open to review.</p></div>
-      <div><span class="label">02 · Prove the value</span><h3>Turn trust into evidence.</h3><p>Run scoped paid pilots with specialist mapping teams. Measure time saved, corrections, and whether they return for another project.</p></div>
-      <div><span class="label">03 · Reach bigger buyers</span><h3>Bring proof to big players.</h3><p>Use accepted maps and repeat projects to approach engineering firms, mine operators, and public agencies with larger mapping needs.</p></div>
+      <div><span class="label">Caves</span><h3>Cavers and surveyors</h3><p>Turn scans into editable drafts, document passages and carry knowledge from one expedition to the next.</p></div>
+      <div><span class="label">Underground urbex</span><h3>Urban explorers</h3><p>Organize maps, observations and trip history for underground spaces, with contributor-controlled sharing.</p></div>
+      <div><span class="label">Mapping projects</span><h3>Teams with funded work</h3><p>Test scoped map delivery with consultants, cave operators and other organizations that have a concrete mapping need.</p></div>
     </div>
-    <p class="strategy-path">Trusted by surveyors <span aria-hidden="true">→</span> Proven on real jobs <span aria-hidden="true">→</span> Larger contracts</p>
-    <p class="caption">Our planned path; paid demand and larger-buyer partnerships still need validation.</p>
+    <p class="strategy-path">Useful maps <span aria-hidden="true">→</span> Better expedition records <span aria-hidden="true">→</span> Shared knowledge</p>
+    <p class="caption">These are proposed audiences and uses. A broader audience does not yet establish adoption, paid demand or partnerships.</p>
+  </div>
+</section>
+
+<section id="model">
+  <div class="sec-head">
+    <div class="label">IV · Business model</div>
+    <div><h2>Test the value.<br>Then choose the business model.</h2><p>The current financial model tests scoped map delivery. The wider explorer platform needs its own evidence of repeat use and willingness to pay.</p></div>
+  </div>
+  <div class="body">
+    <div class="plain3">
+      <div><span class="label">Potential buyers</span><h3>Organizations with scans.</h3><p>Agencies, show caves and consultants with a funded mapping need are buyer hypotheses to test.</p></div>
+      <div><span class="label">Proposed offer</span><h3>A drafted map, per job.</h3><p>A supplied scan becomes an editable draft. Each proposed pilot would have an agreed scope, price and surveyor acceptance checks.</p></div>
+      <div><span class="label">Cavers</span><h3>Surveyor input comes first.</h3><p>Real scans and firsthand surveying experience guide the prototype. More independent feedback is the next step.</p></div>
+    </div>
+    <div class="plain2 model-note">
+      <div><h3>Mapping first</h3><p>Measure the full effort needed to deliver an accepted map, including review and corrections.</p></div>
+      <div><h3>Test ongoing value</h3><p>Learn whether notes, route history and shared records bring explorers back between mapping jobs. Platform pricing is undecided.</p></div>
+    </div>
+    <p class="caption">Proposed business model. Pricing, paid demand and repeat work remain unvalidated; no paid pilots are recorded.</p>
   </div>
 </section>
 
 <section id="challenges">
   <div class="sec-head">
-    <div class="label">IV · Challenges</div>
+    <div class="label">V · Challenges</div>
     <div><h2>What we still have to prove.</h2></div>
   </div>
   <div class="body">
     <div class="plain2">
       <div><h3>Accuracy</h3><p>We haven't yet compared our drafts with an independent survey.</p></div>
       <div><h3>Time saved</h3><p>We haven't yet timed a surveyor finishing our draft versus drawing from scratch.</p></div>
-      <div><h3>Who pays</h3><p>Cavers are volunteers. Paying customers are organizations we haven't signed.</p></div>
+      <div><h3>Who pays</h3><p>We still need independent buyers to confirm a funded need and pay for an accepted result.</p></div>
       <div><h3>Existing tools</h3><p>Some cave software now imports scans for manual tracing. We have to be clearly faster.</p></div>
     </div>
   </div>
@@ -387,26 +524,44 @@ footer p{max-width:none}
 
 <section id="next">
   <div class="sec-head">
-    <div class="label">V · Next steps</div>
+    <div class="label">VI · Next steps</div>
     <div><h2>What we're doing next.</h2></div>
   </div>
   <div class="body">
     <ol class="plan">
-      <li><span><b>Richer drafts.</b> More complete symbols, cross-sections, and side views for vertical pits.</span><span class="proof">In progress</span></li>
+      <li><span><b>Finish the draft workflow.</b> Improve passage coverage, automatic feature suggestions, station ties and final label layout. Profiles, cross-sections and manual symbols are already available.</span><span class="proof">In progress</span></li>
       <li><span><b>Measured tests.</b> Compare with an independent survey; time a surveyor with and without our draft.</span><span class="proof">Next</span></li>
-      <li><span><b>First customers.</b> Conversations with mapping teams in Brazil and the US; small paid pilots.</span><span class="proof">Next</span></li>
+      <li><span><b>First customers.</b> Independent discovery conversations and scoped paid pilots with teams that have funded mapping needs.</span><span class="proof">Planned</span></li>
     </ol>
     <div class="ask" style="margin-top:40px">
-      <div><div class="label">Where this goes</div><h2 style="margin-top:12px">Every scanned cave, mapped the same day.</h2></div>
-      <div><p>That's the goal. Today we have a working prototype on real scans, and a clear list of what to prove next.</p></div>
+      <div><div class="label">Where this goes</div><h2 style="margin-top:12px">From a scan to a shared understanding.</h2></div>
+      <div><p>A useful map is the starting point. Our vision is a connected set of tools for documenting, understanding and planning underground exploration.</p></div>
     </div>
   </div>
 </section>
 
+<section id="updates" hidden aria-labelledby="updates-title">
+  <div class="sec-head"><div class="label">Follow the work</div><div><h2 id="updates-title">Be part of what comes next.</h2><p>Get occasional updates on the prototype and opportunities to help test it.</p></div></div>
+  <form id="signup-form" method="post" target="_blank" rel="noopener noreferrer">
+    <label for="signup-email">Email address</label>
+    <div class="signup-row"><input id="signup-email" type="email" name="EMAIL" autocomplete="email" required maxlength="254" placeholder="you@example.com"><button type="submit">Get updates</button></div>
+    <div class="signup-trap" aria-hidden="true"><input id="signup-honeypot" type="text" tabindex="-1" autocomplete="off"></div>
+    <p class="note">By subscribing, you agree to receive Cave Mapping emails through Mailchimp. Unsubscribe at any time. <a href="privacy.html">Privacy details</a>.</p>
+    <p class="caption">Continue to Mailchimp in a new tab to complete your signup.</p>
+  </form>
+</section>
+
 <footer>
-  <p>Cave Mapping, working name. Prototype, September 2026. Confidential; please don't share without asking.</p>
+  <p>Terra. Mapping prototype, September 2026. Cave identities and locations remain private.</p>
+  <p><a href="privacy.html">Privacy</a> <button type="button" id="analytics-settings" class="text-button" hidden>Analytics preferences</button></p>
 </footer>
 </div>
+
+<aside id="analytics-choice" class="analytics-choice" aria-labelledby="analytics-choice-title" hidden>
+  <h2 id="analytics-choice-title">Help us understand what’s useful</h2>
+  <p>Allow Google Analytics to measure visits? Optional analytics stays off unless you allow it. <a href="privacy.html">Privacy details</a>.</p>
+  <div class="analytics-actions"><button type="button" id="analytics-decline">Keep analytics off</button><button type="button" id="analytics-accept">Allow analytics</button></div>
+</aside>
 
 <dialog id="evidence-zoom" aria-label="Real scan and map evidence"><button type="button" id="close-evidence" aria-label="Close enlarged evidence">×</button><img id="evidence-image" alt=""><p id="evidence-caption"></p></dialog>
 <script>

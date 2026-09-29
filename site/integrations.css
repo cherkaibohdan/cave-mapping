@@ -1,0 +1,16 @@
+[hidden]{display:none!important}
+#updates{min-height:auto;padding-block:60px}
+#signup-form{max-width:660px}
+#signup-form label{display:block;font-weight:600;margin-bottom:8px}
+.signup-row{display:flex;gap:12px}
+.signup-row input{flex:1;min-width:0;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:3px;padding:14px;font:inherit}
+.signup-row button,.analytics-actions button{border:1px solid var(--tape);border-radius:3px;padding:12px 18px;font:600 15px var(--body);cursor:pointer;background:var(--tape);color:var(--ground)}
+.signup-trap{position:absolute;left:-5000px}
+.text-button{font:inherit;color:inherit;padding:0;margin-left:16px;border:0;background:none;text-decoration:underline;cursor:pointer}
+.analytics-choice{position:fixed;z-index:10;bottom:18px;right:18px;width:min(440px,calc(100vw - 36px));padding:22px;background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:4px;box-shadow:0 8px 40px #0002}
+.analytics-choice h2{font-size:25px;margin:0 0 12px}
+.analytics-choice p{font-size:14px;line-height:1.5}
+.analytics-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.analytics-actions button{flex:1;min-width:150px}
+#analytics-decline{background:var(--panel);color:var(--ink);border-color:var(--rule)}
+@media(max-width:480px){.signup-row{flex-direction:column}}

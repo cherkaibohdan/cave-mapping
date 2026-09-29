@@ -16,3 +16,6 @@ __pycache__/
 /data/public
 data/private/
 .claude/worktrees/
+
+# Standalone public-only deployment checkout
+/site/.publish-workspace/

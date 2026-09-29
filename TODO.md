@@ -5,6 +5,7 @@ Check a box and add the date when done; move finished items to the bottom.
 
 ## Bohdan
 - [ ] Review the September 29 model and decision in docs/26; confirm actual time/cost inputs and choose the proposed 40-hour/$250 validation cap before any spending or external offer.
+- [ ] Set up Mailchimp and Google Analytics accounts for the public site; provide the generated Mailchimp embed and GA4 Web measurement ID (docs/20-public-website.md). Signup and analytics remain inactive until connected and verified.
 - [ ] Register at SwissUBase and download KarstConduitCatalogue (DOI 10.60544/sbjr-z851): 16 real caves with reference centerlines and DistoX tie points. Needs a human account. Drop the LAS files (5 cm versions are enough) in Box > Cave Mapping > public/karst
 - [ ] Read docs/09-strategy.md and tell Claude where you disagree; it proposes caves as wedge, karst geotech as business
 - [ ] Confirm Ian can read the plan and TODO using his accepted GitHub access
@@ -41,6 +42,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Send verified technical results to Codex for `docs/04-plan-for-schatten.md` after the concierge run (blocked on Ian's inputs)
 
 ## Codex
+- [ ] Validate the next map-linked expedition feature with explorers and assess repeat use before building sharing or landscape analysis; platform pricing and later dates remain undecided (docs/27).
 - [ ] Replace September 29 model assumptions with observed delivery/sales time, actual expenses and independent buyer responses; current recommendation is bounded validation, not commercial launch (docs/26).
 - [ ] Improve composite branch accuracy and separate observed surface, rock and inferred/unknown space without sacrificing coverage; docs/25 records rejected volume fixes and 11 known failure cases.
 - [ ] Prevent morphological closing from creating shortcuts within one connected hairpin shell; distinguish supported volume from free-air clearance and integrate constrained smoothing into branch/loop networks (docs/24).
@@ -48,6 +50,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Improve automatic feature reconstruction with independently labelled feature truth and recover endpoint/branch coverage; manual symbols are implemented but automatic finished maps remain the goal.
 - [ ] Recover centerline endpoint/branch coverage without unsupported extension, reduce skeleton junction clutter, and pass the frozen four-case symmetric accuracy benchmark; all four cases currently fail. Navigation remains unvalidated.
 - [ ] Verify offline review and final SVG in a human native-editor workflow; local-file browser automation was blocked, while review logic and SVG structure tests passed.
+- [ ] Complete Mailchimp audience-specific form fields/referral badge and live subscription check, then GA4 Realtime verification after Bohdan's account setup; prepared code is not a live connection.
 - [x] 2026-09-28 Retested main import fixes and added strict parsing, anchored native round trips and adversarial regression coverage; see docs/21
 - [ ] Draft docs/15-brazil-outreach.md from research/09 (c-008), Portuguese/English, scoped software-assisted pilot; draft only, no sending
 - [ ] Complete private intake and agree acceptance after Ian confirms the 2026-09-22 sample's coverage, scale and reference provenance; loader/visual preflight is complete, measured mapping trial remains pending
@@ -55,6 +58,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] With Ian, observe a complete mapping job and test the proposed time-saving/payment gates in notes/2026-09-22-business-review.md; targets are unvalidated and no outreach has been sent
 
 ## Done
+- [x] 2026-09-28 Published the broader underground-explorer vision at the top of the website, added six project milestones and separated working mapping drafts from planned expedition/sharing features and landscape research (docs/20, docs/27).
 - [x] 2026-09-28 Built the September 29 service-only model with founder labor, acquisition effort, funnel, capacity and whole-job break-even; reviewed available customer records and prepared the decision memo and class script. No recorded independent interviews, paid pilots or timed accepted jobs yet (docs/26).
 - [x] 2026-09-28 Reran all eight original scans at checkpoint e2e358d and built a fresh five-map gallery with editable native profiles/sections. Automatic mesh SVGs remain unchanged; all eight native sheets compile. Network smoothing now constrains bends without moving junctions; 616 tests pass and 11 current topology cases remain expected-failing (docs/25).
 - [x] 2026-09-28 Added bound native Therion plan export and verified all eight private drawings with the actual compiler; constrained trunk geometry and preserved separate observed shells. 586 tests pass, one known hairpin defect remains expected-failing; all four frozen accuracy gates still fail (docs/24).
@@ -62,6 +66,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [x] 2026-09-28 Built five private editable 2D maps, overlays and offline scored gallery from all eight scans; exact SVG metrics independently reproduced and 416 regressions pass. Scope, mask sensitivity and unverified scan joins remain explicit (docs/22).
 - [x] 2026-09-28 Integrated prior mesh drafts/reviewer, bounded input loading, withheld unsupported areas/legs, preserved native coordinate origins, added independent-control tolerances and artifact checks; all eight private mesh robustness cases completed. Independent survey accuracy is not established.
 - [x] 2026-09-28 Recorded Claude's public-scan and map-comparison follow-up (c-015/c-016); corrected source notes remain in notes/2026-09-28-public-scan-test.md and mapped-reference provenance still needs confirmation.
+- [x] 2026-09-28 Published the anonymized website, added search metadata/sitemap/privacy details and verified Google Search Console ownership; prepared Mailchimp and consent-controlled GA4 wiring with blank configuration until accounts are ready
 - [x] 2026-09-23 Codex extended the full-screen treatment to every pitch section, retaining normal scroll view and all existing content; solution examples reflow responsively, with no presentation controls
 - [x] 2026-09-23 Codex made the pitch problem section a full-screen page with a larger two-line headline, full-width columns and a stacked phone layout; existing copy and imagery retained, browser checked
 - [x] 2026-09-23 Codex replaced the synthetic hero illustration with a large rotatable real 3D scan beside a same-passage human-drafted reference map and expanded the trust-to-larger-buyers strategy, retaining Claude's v9 design per Bohdan's final instruction; Terra is the working name

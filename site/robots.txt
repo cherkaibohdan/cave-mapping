@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cave-mapping.cherkaibohdan.chatgpt.site/sitemap.xml
