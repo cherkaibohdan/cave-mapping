@@ -1,5 +1,14 @@
 # Terra software acceptance — 2026-09-23
 
+## 2026-09-28 update
+
+The original gates remain targets. Current execution evidence and failures are recorded in
+[docs/21](21-accuracy-and-safe-use.md). Broader centerline comparison now uses symmetric,
+arc-length-weighted distance and actual branch segments: all four declared cases fail the complete
+accuracy gate. Native serialization passes independently of field accuracy. Eight private mesh
+robustness cases complete, but no independent matched measurements or navigation approval exist.
+No gate is waived by low fit residuals or by accepting candidate features in the reviewer.
+
 These are engineering targets, not claims already achieved. Bohdan authorized an eight-hour implementation sprint on 2026-09-23. The deliverable is a local tool that produces a reviewable, editable map draft from a scan. A viewer or dense-looking drawing is insufficient.
 
 ## Release gates

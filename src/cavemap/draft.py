@@ -297,6 +297,7 @@ def write_draft_svg(path, outlines, candidates, sections, profile, warnings, pix
     for polygon in outlines.walls:
         line(walls, polygon, True, **{'stroke-width': '2', 'stroke-dasharray': '6 3'})
     for name, polygons, color in (('low-clearance', outlines.low_zones, '#b42758'),
+                                  ('very-low-clearance', getattr(outlines, 'very_low_zones', []), '#9f1111'),
                                   ('unresolved-roof', outlines.open_zones, '#996900')):
         zone = layer(name, tr)
         for polygon in polygons:
@@ -329,7 +330,7 @@ def write_draft_svg(path, outlines, candidates, sections, profile, warnings, pix
     text(plan_notes, 40, 28, 'TERRA / CANDIDATE DRAFT', 18)
     frame_label = 'user control frame; provenance unverified' if registered else 'local scan axes; registration unverified'
     text(plan_notes, 40, 49, f'Nominal metres · {frame_label} · NOT VALIDATED FOR NAVIGATION', 11)
-    text(plan_notes, 40, 65, 'Dashed boundaries: inferred. Pink: estimated low clearance. Amber: roof/clearance unresolved.', 10)
+    text(plan_notes, 40, 65, 'Dashed: inferred boundary. Pink/red: estimated low/very low clearance. Amber: roof unresolved.', 10)
     if 'vertical' in outlines.stats:
         text(plan_notes, 40, 79, 'Plan unsuitable for this vertical scan — extent only; use profile below.', 12)
     heading_frame = 'control' if registered else 'scan'

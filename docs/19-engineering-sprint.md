@@ -1,5 +1,13 @@
 # Implementation sprint — 2026-09-23
 
+## Continued implementation — 2026-09-28
+
+Bohdan explicitly resumed work for both reviewed map drafting and navigation, and confirmed no
+matched independent measurements are available. The previous committed mesh work has now been
+integrated onto main with current import fixes and new measurement safeguards. See
+[docs/21](21-accuracy-and-safe-use.md) for the delivered workflow and measured failures. The eight-hour
+window below describes the historical 2026-09-23 sprint, not a timer or completion claim for this session.
+
 Bohdan directly authorized proactive software implementation for eight hours, superseding the previous engineering pause. Work began at approximately 00:44 EDT (04:44 UTC); the working stop/review point is 08:44 EDT on 2026-09-23. No purchases, public data publication or external customer outreach are part of this authorization.
 
 ## Product and business intent

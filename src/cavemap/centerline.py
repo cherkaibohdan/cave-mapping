@@ -15,7 +15,8 @@ multi-level overlapping passages come out as a branching graph that needs naming
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+import math
 
 import networkx as nx
 import numpy as np
@@ -29,15 +30,88 @@ class Centerline:
     paths: list[np.ndarray]     # list of (K,3) polylines in world meters, longest first
     graph: nx.Graph             # skeleton graph, node attr 'xyz'
     voxel: float
+    diagnostics: dict = field(default_factory=dict)
+    warnings: list[str] = field(default_factory=list)
 
 
-def _voxelize(pts: np.ndarray, voxel: float, pad: int = 3):
-    origin = pts.min(axis=0) - pad * voxel
-    ijk = np.floor((pts - origin) / voxel).astype(np.int64)
-    shape = ijk.max(axis=0) + 1 + pad
+def _positive_number(value, name, *, zero=False):
+    if (isinstance(value, (bool, np.bool_)) or not isinstance(value, (int, float, np.integer, np.floating))
+            or not np.isfinite(value) or (value < 0 if zero else value <= 0)):
+        raise ValueError(f"{name} must be finite and {'nonnegative' if zero else 'positive'}")
+    return float(value)
+
+
+def _positive_integer(value, name, *, zero=False):
+    if (isinstance(value, (bool, np.bool_)) or not isinstance(value, (int, np.integer))
+            or (value < 0 if zero else value <= 0)):
+        raise ValueError(f"{name} must be a {'nonnegative' if zero else 'positive'} integer")
+    return int(value)
+
+
+def _points(value, name='points'):
+    try:
+        array = np.asarray(value)
+        if np.iscomplexobj(array) or not np.issubdtype(array.dtype, np.number):
+            raise ValueError
+        array = np.asarray(array, dtype=float)
+    except (TypeError, ValueError) as error:
+        raise ValueError(f'{name} must be a nonempty finite (N, 3) array') from error
+    if array.ndim != 2 or array.shape[1:] != (3,) or not len(array) or not np.isfinite(array).all():
+        raise ValueError(f'{name} must be a nonempty finite (N, 3) array')
+    if len(array) > 20_000_000:
+        raise ValueError(f'{name} exceeds twenty million points; downsample first')
+    return array
+
+
+def _voxelize(pts: np.ndarray, voxel: float, pad: int = 3, *, max_grid_cells=20_000_000):
+    pts = _points(pts)
+    voxel = _positive_number(voxel, 'voxel')
+    pad = _positive_integer(pad, 'pad', zero=True)
+    max_grid_cells = _positive_integer(max_grid_cells, 'max_grid_cells')
+    # Check dimensions as floats, before integer conversion or any dense allocation.
+    with np.errstate(over='ignore', invalid='ignore', divide='ignore'):
+        origin = pts.min(axis=0) - pad * voxel
+        scaled = (pts - origin) / voxel
+        dimensions = np.floor(scaled.max(axis=0)) + 1 + pad
+    if (not np.isfinite(origin).all() or not np.isfinite(dimensions).all()
+            or np.any(dimensions < 1) or np.any(dimensions > max_grid_cells)):
+        raise ValueError('voxel grid exceeds cell budget or numerical range; increase voxel or crop the cloud')
+    shape = tuple(int(n) for n in dimensions)
+    if math.prod(shape) > max_grid_cells:
+        raise ValueError(f'voxel grid exceeds {max_grid_cells} cells; increase voxel or crop the cloud')
+    ijk = np.floor(scaled).astype(np.int64)
     grid = np.zeros(shape, dtype=bool)
     grid[ijk[:, 0], ijk[:, 1], ijk[:, 2]] = True
     return grid, origin
+
+
+def _segment_in_volume(a, b, volume, origin, voxel):
+    """Conservatively keep corrections inside the reconstructed passage volume.
+
+    This prevents a nearby disconnected scan surface from pulling an endpoint
+    through empty voxels. It does not certify the reconstructed volume itself.
+    """
+    start, end = (np.asarray(a) - origin) / voxel, (np.asarray(b) - origin) / voxel
+    endpoints = np.floor([start, end])
+    if not np.isfinite(endpoints).all() or np.any(endpoints < 0) or np.any(endpoints >= np.asarray(volume.shape)):
+        return False
+    # Sample one midpoint in every crossed voxel interval, rather than fixed
+    # steps that can miss a narrow diagonal crossing of an unsupported cell.
+    delta = end - start
+    times = [np.array([0., 1.])]
+    for axis in range(3):
+        low, high = sorted((start[axis], end[axis]))
+        count = int(np.floor(high) - np.ceil(low) + 1)
+        if count > 100_000:
+            return False  # bounded, conservative refusal of an extreme correction
+        if delta[axis] != 0 and count > 0:
+            boundaries = np.arange(np.ceil(low), np.floor(high) + 1)
+            times.append((boundaries - start[axis]) / delta[axis])
+    cuts = np.unique(np.concatenate(times))
+    cuts = cuts[(cuts >= 0) & (cuts <= 1)]
+    samples = np.r_[0., (cuts[1:] + cuts[:-1]) / 2, 1.]
+    indices = np.floor(start + samples[:, None] * delta).astype(np.int64)
+    return bool(volume[tuple(indices.T)].all())
 
 
 def _fill_interior(wall: np.ndarray, close_iter: int = 1) -> np.ndarray:
@@ -125,25 +199,35 @@ def _longest_path(g: nx.Graph) -> list[int]:
 
 
 def _smooth_resample(xyz: np.ndarray, spacing: float, smooth: float) -> np.ndarray:
-    if len(xyz) < 4:
-        return xyz
-    # remove duplicate consecutive points
+    xyz = _points(xyz, 'path')
+    spacing = _positive_number(spacing, 'spacing')
+    smooth = _positive_number(smooth, 'smooth', zero=True)
+    # Deduplicate even short paths, so coincident vertices cannot enter a spline.
     keep = np.r_[True, np.linalg.norm(np.diff(xyz, axis=0), axis=1) > 1e-9]
     xyz = xyz[keep]
+    if len(xyz) < 2:
+        return xyz.copy()
     seg = np.linalg.norm(np.diff(xyz, axis=0), axis=1)
     total = seg.sum()
+    count = total / spacing
+    if not np.isfinite(count) or count > 100_000:
+        raise ValueError('resampled path exceeds 100000 stations; increase station spacing')
     u = np.concatenate([[0], np.cumsum(seg)]) / total
     k = min(3, len(xyz) - 1)
     tck, _ = splprep(xyz.T, u=u, s=smooth * len(xyz), k=k)
-    n = max(2, int(total / spacing) + 1)
+    n = max(2, int(np.ceil(count)) + 1)
     out = np.array(splev(np.linspace(0, 1, n), tck)).T
+    # Spline smoothing must not alter the observed path endpoints.
+    out[0], out[-1] = xyz[0], xyz[-1]
     return out
 
 
 def _extend_ends(path: np.ndarray, pts: np.ndarray, step: float, slab: float = 0.5,
-                 min_pts: int = 15, max_extend: float = 30.0) -> np.ndarray:
+                 min_pts: int = 15, max_extend: float = 30.0, *,
+                 volume=None, origin=None, voxel=None, diagnostics=None) -> np.ndarray:
     """Skeletonization shrinks a path away from passage ends. Walk each end forward along its
-    tangent, re-centering on the local point slab, until the slab is empty."""
+    tangent, re-centering on the local point slab, until the slab is empty.
+    When supplied, volume evidence bounds every proposed extension segment."""
     from scipy.spatial import cKDTree
 
     tree = cKDTree(pts)
@@ -166,6 +250,10 @@ def _extend_ends(path: np.ndarray, pts: np.ndarray, step: float, slab: float = 0
             # re-center laterally on the slab's centroid, keep moving along direction
             lateral = q[m] - np.outer(q[m] @ direction, direction)
             nxt = nxt + lateral.mean(axis=0) * 0.5
+            if volume is not None and not _segment_in_volume(cur, nxt, volume, origin, voxel):
+                if diagnostics is not None:
+                    diagnostics['endpoint_extensions_limited_by_volume'] += 1
+                break
             added.append(nxt)
             cur = nxt
             dist += step
@@ -182,7 +270,8 @@ def _extend_ends(path: np.ndarray, pts: np.ndarray, step: float, slab: float = 0
 
 
 def recenter(path: np.ndarray, pts: np.ndarray, slab: float = 0.5, radius: float = 20.0,
-             iters: int = 3, damping: float = 0.7, return_widths: bool = False):
+             iters: int = 3, damping: float = 0.7, return_widths: bool = False, *,
+             volume=None, origin=None, voxel=None):
     """Pull each path point toward the centroid of the passage cross-section around it.
     Skeletons zigzag in wide passages; this removes the lateral bias and the excess length."""
     from scipy.spatial import cKDTree
@@ -213,7 +302,9 @@ def recenter(path: np.ndarray, pts: np.ndarray, slab: float = 0.5, radius: float
             # centroid of the wall ring approximates the section center; use the midpoint of
             # the extents instead, which is less biased when one wall is denser than the other
             mid = (lateral.max(axis=0) + lateral.min(axis=0)) / 2
-            new[i] = c + damping * mid
+            proposed = c + damping * mid
+            if volume is None or _segment_in_volume(c, proposed, volume, origin, voxel):
+                new[i] = proposed
             # horizontal extent of the section = passage width estimate
             horiz = lateral - np.outer(lateral[:, 2], [0, 0, 1.0])
             widths[i] = np.linalg.norm(horiz, axis=1).max() * 2
@@ -224,19 +315,28 @@ def recenter(path: np.ndarray, pts: np.ndarray, slab: float = 0.5, radius: float
 def _gaussian_smooth_path(xyz: np.ndarray, sigma_m: np.ndarray | float, step: float = 1.0) -> np.ndarray:
     """Resample a polyline at `step` metres and smooth each coordinate with a Gaussian along arc length.
     sigma_m may vary per input vertex (e.g. half the local passage width); it is interpolated."""
+    xyz = _points(xyz, 'path')
+    step = _positive_number(step, 'step')
     seg = np.linalg.norm(np.diff(xyz, axis=0), axis=1)
     arc = np.concatenate([[0], np.cumsum(seg)])
     if arc[-1] < 2 * step:
         return xyz
-    u = np.arange(0, arc[-1], step)
+    count = arc[-1] / step
+    if not np.isfinite(count) or count > 100_000:
+        raise ValueError('smoothed path exceeds 100000 samples; increase step')
+    # arange excludes the final vertex, previously shortening every nonintegral path.
+    u = np.r_[np.arange(0, arc[-1], step), arc[-1]]
     dense = np.column_stack([np.interp(u, arc, xyz[:, i]) for i in range(3)])
     sig = np.interp(u, arc, np.broadcast_to(sigma_m, len(xyz))) if np.ndim(sigma_m) else np.full(len(u), float(sigma_m))
     sig = np.clip(np.nan_to_num(sig, nan=np.nanmedian(sig) if np.isfinite(sig).any() else step), step / 2, 50)
     out = np.empty_like(dense)
     for i in range(len(u)):
-        w = np.exp(-0.5 * ((u - u[i]) / sig[i]) ** 2)
+        # Eight sigma drops only floating-point-tail weights while bounding
+        # work by local smoothing width instead of the complete cave length.
+        begin, end = np.searchsorted(u, [u[i] - 8 * sig[i], u[i] + 8 * sig[i]])
+        w = np.exp(-0.5 * ((u[begin:end] - u[i]) / sig[i]) ** 2)
         w /= w.sum()
-        out[i] = w @ dense
+        out[i] = w @ dense[begin:end]
     # keep the true endpoints (Gaussian pulls ends inward)
     out[0], out[-1] = dense[0], dense[-1]
     return out
@@ -250,6 +350,9 @@ def extract_centerline(
     n_paths: int = 1,
     smooth: float | None = None,
     recenter_radius: float = 20.0,
+    *,
+    max_grid_cells: int = 20_000_000,
+    max_skeleton_nodes: int = 250_000,
 ) -> Centerline:
     """Extract centerline polyline(s) from a wall point cloud.
 
@@ -258,12 +361,27 @@ def extract_centerline(
     station_spacing: output station interval in meters.
     min_branch_m: prune skeleton spurs shorter than this (default 4*voxel... scaled by passage size).
     n_paths: how many main paths to return (1 = trunk only).
+    Dense volume and skeleton graph allocations have explicit cell/node budgets.
+    Extension and recentering cannot cross unsupported volume voxels. Smoothing
+    still requires surveyor review and does not establish navigable topology.
     """
-    grid, origin = _voxelize(pts, voxel)
+    pts = _points(pts)
+    voxel = _positive_number(voxel, 'voxel')
+    station_spacing = _positive_number(station_spacing, 'station_spacing')
+    recenter_radius = _positive_number(recenter_radius, 'recenter_radius')
+    n_paths = _positive_integer(n_paths, 'n_paths')
+    max_skeleton_nodes = _positive_integer(max_skeleton_nodes, 'max_skeleton_nodes')
+    if min_branch_m is not None:
+        min_branch_m = _positive_number(min_branch_m, 'min_branch_m', zero=True)
+    if smooth is not None:
+        smooth = _positive_number(smooth, 'smooth', zero=True)
+    grid, origin = _voxelize(pts, voxel, max_grid_cells=max_grid_cells)
     solid = _fill_interior(grid)
     if solid.sum() == 0:
         raise RuntimeError("interior fill produced nothing; try a larger voxel or check the cloud is a closed passage")
     skel = skeletonize(solid)
+    if np.count_nonzero(skel) > max_skeleton_nodes:
+        raise ValueError(f'skeleton exceeds {max_skeleton_nodes} nodes; increase voxel or crop the cloud')
     g = _skeleton_graph(skel, origin, voxel)
     if min_branch_m is None:
         # spurs shorter than roughly a passage width are noise
@@ -271,6 +389,12 @@ def extract_centerline(
     g = _prune_spurs(g, min_branch_m)
 
     paths = []
+    diagnostics = {'endpoint_extensions_limited_by_volume': 0,
+                   'skeleton_components': nx.number_connected_components(g),
+                   'skeleton_nodes': g.number_of_nodes(),
+                   'grid_cells': int(grid.size), 'requested_paths': n_paths,
+                   'smoothed_segments_outside_volume': 0,
+                   'navigation_validated': False}
     work = g.copy()
     for _ in range(n_paths):
         if work.number_of_nodes() == 0:
@@ -281,15 +405,32 @@ def extract_centerline(
         if len(nodes) < 2:
             break
         xyz = np.array([sub.nodes[n]["xyz"] for n in nodes])
-        xyz = _extend_ends(xyz, pts, step=voxel)
+        xyz = _extend_ends(xyz, pts, step=voxel, volume=solid, origin=origin, voxel=voxel,
+                           diagnostics=diagnostics)
         # coarse smooth to kill voxel zigzag, recenter on the passage (measuring width), then final smooth
         xyz = _smooth_resample(xyz, max(voxel, station_spacing / 2), 0.05)
-        xyz, widths = recenter(xyz, pts, slab=max(0.5, voxel), radius=recenter_radius, return_widths=True)
+        xyz, widths = recenter(xyz, pts, slab=max(0.5, voxel), radius=recenter_radius, return_widths=True,
+                               volume=solid, origin=origin, voxel=voxel)
         if smooth is None:
             # Principled rule: average the line over one local passage width (sigma = width/2).
             xyz = _gaussian_smooth_path(xyz, sigma_m=widths / 2.0, step=1.0)
             paths.append(_smooth_resample(xyz, station_spacing, 0.0))
         else:
             paths.append(_smooth_resample(xyz, station_spacing, smooth))
+        diagnostics['smoothed_segments_outside_volume'] += sum(
+            not _segment_in_volume(a, b, solid, origin, voxel)
+            for a, b in zip(paths[-1], paths[-1][1:]))
         work.remove_nodes_from(nodes)
-    return Centerline(paths=paths, graph=g, voxel=voxel)
+    if not paths:
+        raise RuntimeError('no usable centerline path; check passage closure and voxel size')
+    diagnostics['returned_paths'] = len(paths)
+    diagnostics['unrepresented_skeleton_nodes'] = work.number_of_nodes()
+    diagnostics['unrepresented_skeleton_edges'] = work.number_of_edges()
+    warnings = ['Centerline coverage and passage connectivity require independent survey review; navigation is unvalidated.']
+    if diagnostics['endpoint_extensions_limited_by_volume']:
+        warnings.append('Endpoint extension stopped at reconstructed-volume boundaries; passage ends may be omitted.')
+    if diagnostics['unrepresented_skeleton_edges']:
+        warnings.append('Some skeleton branches or components are absent from the returned paths.')
+    if diagnostics['smoothed_segments_outside_volume']:
+        warnings.append('Smoothing crosses unsupported volume cells; these path segments require correction.')
+    return Centerline(paths=paths, graph=g, voxel=voxel, diagnostics=diagnostics, warnings=warnings)

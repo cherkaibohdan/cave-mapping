@@ -94,6 +94,10 @@ def umeyama(src: np.ndarray, dst: np.ndarray, with_scale: bool = True,
     centred controls. Degenerate controls raise ValueError instead of returning a fit whose residuals
     look perfect. Fit residuals are not independent accuracy evidence; hold out check stations.
     """
+    if not np.isfinite(min_spread_ratio) or not 0 < min_spread_ratio <= 1:
+        raise ValueError("min_spread_ratio must be finite and in (0, 1]")
+    if not np.isfinite(dup_tol) or dup_tol < 0:
+        raise ValueError("dup_tol must be finite and nonnegative")
     src = np.asarray(src, float); dst = np.asarray(dst, float)
     if src.ndim != 2 or src.shape[1] != 3 or src.shape != dst.shape:
         raise ValueError(f"src and dst must both be (N, 3) arrays, got {src.shape} and {dst.shape}")
@@ -112,10 +116,18 @@ def icp_polyline(src_line: np.ndarray, dst_line: np.ndarray, iters: int = 50, wi
     example already-aligned lines) survive. Raises ValueError for invalid input or if fewer than
     `min_corr` correspondences remain. For a straight line, roll about the line is unconstrained.
     """
+    if not np.isfinite(step) or step <= 0:
+        raise ValueError("ICP step must be finite and positive")
+    if isinstance(iters, bool) or not isinstance(iters, (int, np.integer)) or iters < 1:
+        raise ValueError("ICP iters must be a positive integer")
+    if isinstance(min_corr, bool) or not isinstance(min_corr, (int, np.integer)) or min_corr < 3:
+        raise ValueError("ICP min_corr must be an integer at least 3")
     src_line = np.asarray(src_line, float); dst_line = np.asarray(dst_line, float)
     for name, P in (("source", src_line), ("destination", dst_line)):
         if P.ndim != 2 or P.shape[1] != 3 or len(P) < 2 or not np.all(np.isfinite(P)):
             raise ValueError(f"{name} polyline must be a finite (N>=2, 3) array, got shape {P.shape}")
+        if np.max(np.linalg.norm(P - P[0], axis=1)) <= 1e-9:
+            raise ValueError(f"{name} polyline has no spatial extent")
 
     def densify(p):
         out = [p[0]]

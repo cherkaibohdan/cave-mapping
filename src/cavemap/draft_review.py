@@ -210,7 +210,7 @@ $('previous').addEventListener('click',() => navigate(-1)); $('next').addEventLi
 $('locate').addEventListener('click',() => { if (selected) selectFeature(selected,true); });
 function setZoom(value) { zoom=Math.max(0.5,Math.min(4,value)); svg.style.width=(zoom*100)+'%'; $('zoom-value').textContent=Math.round(zoom*100)+'%'; }
 function setMapView(view) {
-  const ids={plan:['walls','observed-extent','low-clearance','unresolved-roof','section-locations','plan-annotations'],
+  const ids={plan:['walls','observed-extent','low-clearance','very-low-clearance','unresolved-roof','section-locations','plan-annotations'],
     profile:['profile','profile-annotations'],sections:['sections','section-annotations']};
   let box=originalBox.slice();
   if (view !== 'sheet') {

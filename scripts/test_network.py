@@ -27,8 +27,8 @@ for b in net.branches:
     L = np.linalg.norm(np.diff(b.xyz, axis=0), axis=1).sum()
     print(f"  {b.name}: {b.start_key} -> {b.end_key}, {len(b.xyz)} stations, {L:.1f} m")
 # coverage of each true line by the union of branches
-allxyz = np.vstack([b.xyz for b in net.branches])
+branches = [b.xyz for b in net.branches]
 for label, ref in (("main", main.centerline), ("side", side_cl)):
-    m = centerline_error(allxyz, ref)
+    m = centerline_error(branches, ref)
     print(f"  coverage of true {label} within 1 m: {m['ref_coverage_pct_within_1m']:.0f}%")
 print("wrote", out / "network.svx")

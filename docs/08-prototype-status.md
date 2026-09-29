@@ -1,5 +1,21 @@
 # Prototype status
 
+## 2026-09-28: current status supersedes historical readiness claims below
+
+The mesh draft/review implementation is integrated on main. Survey parsing and anchored Cartesian
+export are stricter; unsupported section areas/LRUD remain unavailable; network loops and distinct
+junctions are preserved; uncertain boundaries and clearance zones stay visible. Source, geometry,
+controls and artifact hashes bind each new output run. The current measured status, commands,
+failure cases and matched-survey requirements are in [docs/21](21-accuracy-and-safe-use.md).
+
+The complete automated suite passes, including native Survex serialization. All eight private mesh
+robustness/stability runs completed within the declared runtime/memory limits. **All four broader
+synthetic centerline accuracy cases still fail**; conservative extension loses some end coverage,
+and junction clutter remains. Physical calibration, independently surveyed map accuracy, native
+editor acceptance, usefulness and navigation safety are not established. The user confirmed no
+matched independent measurements are currently available. The results below are historical;
+statements that widths/heights are "fine" or output is ready for surveyors are not current validation.
+
 ## 2026-09-18: first end-to-end run on synthetic data
 
 Built a working baseline pipeline in `src/cavemap/` and a test harness in `scripts/run_synthetic.py`.

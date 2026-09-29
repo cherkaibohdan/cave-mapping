@@ -57,3 +57,23 @@ def test_icp_too_few_correspondences_raises_value_error():
 def test_icp_rejects_non_finite():
     with pytest.raises(ValueError):
         icp_polyline(np.array([[0, 0, 0], [np.nan, 0, 0]]), np.array([[0, 0, 0], [1, 0, 0]], float))
+
+
+@pytest.mark.parametrize("value", [0, -1, np.nan, np.inf, 1.1])
+def test_cannot_disable_collinear_rejection_with_invalid_threshold(value):
+    line = np.array([[0, 0, 0], [1, 0, 0], [2, 0, 0]], float)
+    with pytest.raises(ValueError, match="min_spread_ratio"):
+        umeyama(line, line, min_spread_ratio=value)
+
+
+@pytest.mark.parametrize("kwargs", [{"step": 0}, {"step": np.nan}, {"iters": 0}, {"iters": 1.5}, {"min_corr": 1}])
+def test_invalid_icp_settings_fail(kwargs):
+    line = np.array([[0, 0, 0], [1, 0, 0], [2, 0, 0]], float)
+    with pytest.raises(ValueError):
+        icp_polyline(line, line, **kwargs)
+
+
+def test_collapsed_icp_line_is_not_a_perfect_alignment():
+    line = np.zeros((3, 3))
+    with pytest.raises(ValueError, match="extent"):
+        icp_polyline(line, line)

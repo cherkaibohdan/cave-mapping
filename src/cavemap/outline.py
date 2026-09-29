@@ -35,6 +35,7 @@ class PlanOutlines:
     low_zones: list[np.ndarray]        # polygons where 0.3 m <= headroom < low_ceiling_m (crawls)
     open_zones: list[np.ndarray] = field(default_factory=list)  # one surface only: open to sky or roof unscanned
     stats: dict = field(default_factory=dict)
+    very_low_zones: list[np.ndarray] = field(default_factory=list)  # paired surface evidence under 0.3 m
 
 
 def _grid(xy, cell, origin, shape):
@@ -104,6 +105,50 @@ def _first_gap(flat, z, n, gap_min):
         b = big[first]
         gap[f[b]] = dz[b]
     return gap
+
+
+def _very_low_evidence(pts, flat, candidate_cells):
+    """Find two separated sample bands after removing local planar slope.
+
+    This is evidence of very small vertical separation, not certified clearance.
+    A z range alone can be a single incline, so each eligible cell is detrended
+    against XY before testing for exactly one gap over 5 cm, with at least three
+    samples on either side. Sparse, ill-conditioned or unresolved cells stay
+    unknown. Only eligible points/cells need the additional working arrays.
+    """
+    found = np.zeros(len(candidate_cells), bool)
+    selected = np.flatnonzero(candidate_cells[flat])
+    if len(selected) < 6:
+        return found
+    cells, group, counts = np.unique(flat[selected], return_inverse=True, return_counts=True)
+    k = len(cells)
+    xy = pts[selected, :2]
+    z = pts[selected, 2]
+    mean = lambda values: np.bincount(group, weights=values, minlength=k) / counts
+    xc, yc = xy[:, 0] - mean(xy[:, 0])[group], xy[:, 1] - mean(xy[:, 1])[group]
+    zc = z - mean(z)[group]
+    xx, yy, cross = mean(xc * xc), mean(yc * yc), mean(xc * yc)
+    xz, yz = mean(xc * zc), mean(yc * zc)
+    determinant = xx * yy - cross * cross
+    constrained = (counts >= 6) & (determinant > np.maximum(1e-20, 1e-8 * (xx + yy)**2))
+    sx = np.divide(xz * yy - yz * cross, determinant, out=np.zeros(k), where=constrained)
+    sy = np.divide(yz * xx - xz * cross, determinant, out=np.zeros(k), where=constrained)
+    residual = zc - sx[group] * xc - sy[group] * yc
+    order = np.lexsort((residual, group))
+    labels, residual = group[order], residual[order]
+    gaps = np.diff(residual)
+    cuts = np.flatnonzero((labels[1:] == labels[:-1]) & (gaps > 0.05))
+    if not len(cuts):
+        return found
+    owners = labels[cuts]
+    jumps = np.bincount(owners, minlength=k)
+    starts = np.r_[0, np.cumsum(counts)[:-1]]
+    lower_count = cuts - starts[owners] + 1
+    upper_count = counts[owners] - lower_count
+    good = constrained[owners] & (jumps[owners] == 1) & (lower_count >= 3) & (upper_count >= 3)
+    good &= gaps[cuts] < 0.3
+    found[cells[owners[good]]] = True
+    return found
 
 
 def plan_outlines(pts: np.ndarray, cell: float = 0.1, band: tuple[float, float] = (0.4, 1.6),
@@ -192,7 +237,12 @@ def plan_outlines(pts: np.ndarray, cell: float = 0.1, band: tuple[float, float] 
         walls_mask |= ndimage.binary_dilation(walls_mask) & occ
 
     head = ceil_f - floor_f
-    single = extent_mask & (head < 0.3)          # only one surface seen: sky, or roof out of range
+    # Small z spread can mean either a single sampled surface or two surfaces
+    # with very little separation. Preserve positive evidence of the latter.
+    raw_head = ceil - floor
+    eligible = np.isfinite(raw_head) & (raw_head > 0.05) & (raw_head < 0.3)
+    very_low = extent_mask & _very_low_evidence(pts, flat, eligible.ravel()).reshape(shape)
+    single = extent_mask & (head < 0.3) & ~very_low  # no resolved paired surface evidence
     single = ndimage.binary_opening(single, iterations=2)
     low = extent_mask & (head >= 0.3) & (head < low_ceiling_m)
     low = ndimage.binary_opening(low, iterations=2)
@@ -208,9 +258,14 @@ def plan_outlines(pts: np.ndarray, cell: float = 0.1, band: tuple[float, float] 
     extent = _polys(extent_mask, cell, origin, min_area_m2)
     lowz = _polys(low, cell, origin, min_area_m2)
     openz = _polys(single, cell, origin, min_area_m2)
+    # Do not open/erode this hazard evidence away; only the requested polygon
+    # display threshold applies. Area statistics retain all detected cells.
+    verylowz = _polys(very_low, cell, origin, min_area_m2)
     wall_head = H[walls_mask] if adaptive and walls_mask.any() else np.array([2 * mid])
     stats = {"extent_area_m2": round(ext_a, 1), "wall_area_m2": 0.0 if vertical else round(area(walls_mask), 1),
              "low_ceiling_area_m2": round(area(low), 1), "open_or_unscanned_roof_m2": round(area(single), 1),
+             "very_low_clearance_area_m2": round(area(very_low), 1),
+             "very_low_clearance_evidence": "Two separated slope-detrended sample bands under 0.3 m; not certified minimum clearance.",
              "floor_relief_m": round(float(np.nanpercentile(floor, 98) - np.nanpercentile(floor, 2)), 2),
              "max_headroom_m": round(float(np.nanmax((ceil_f - floor_f)[extent_mask])), 2),
              "median_passage_headroom_m": round(float(np.median(wall_head)), 2),
@@ -221,7 +276,7 @@ def plan_outlines(pts: np.ndarray, cell: float = 0.1, band: tuple[float, float] 
     elif vert_ratio > 1.0 and zr > 3.0:
         stats["steep"] = "steep sections, check against a profile view"
     return PlanOutlines(cell, origin, np.where(extent_mask, floor_f, np.nan), np.where(extent_mask, ceil_f, np.nan),
-                        walls, extent, lowz, openz, stats)
+                        walls, extent, lowz, openz, stats, verylowz)
 
 
 def _esc(t: str) -> str:
@@ -229,7 +284,7 @@ def _esc(t: str) -> str:
 
 
 def outlines_svg(path, po: PlanOutlines, px_per_m: float = 20.0, title: str = "") -> None:
-    """Editable SVG in layers a cartographer expects: extent (dashed), walls (solid), low-ceiling zones,
+    """Editable SVG in layers a cartographer expects: extent and inferred walls (dashed), clearance evidence,
     floor contours at 1 m, scale bar and north arrow. Layer ids match Illustrator/Inkscape layer names."""
     allp = np.vstack(po.extent + po.walls) if (po.extent or po.walls) else np.zeros((1, 2))
     mn, mx = allp.min(0) - 3, allp.max(0) + 3
@@ -244,6 +299,8 @@ def outlines_svg(path, po: PlanOutlines, px_per_m: float = 20.0, title: str = ""
     out += [f'<path d="{d(P)}"/>' for P in po.open_zones] + ['</g>']
     out.append('<g id="low-ceiling" inkscape:groupmode="layer" inkscape:label="low ceiling (under 1 m)" fill="#d6336c" fill-opacity="0.12" stroke="#d6336c" stroke-width="0.8">')
     out += [f'<path d="{d(P)}"/>' for P in po.low_zones] + ['</g>']
+    out.append('<g id="very-low-clearance" inkscape:groupmode="layer" inkscape:label="very low separation evidence (under 0.3 m; verify)" fill="#b2182b" fill-opacity="0.28" stroke="#8b0c1d" stroke-width="1.2">')
+    out += [f'<path d="{d(P)}"/>' for P in po.very_low_zones] + ['</g>']
     # floor contours
     fl = po.floor
     if np.isfinite(fl).any():
@@ -256,7 +313,7 @@ def outlines_svg(path, po: PlanOutlines, px_per_m: float = 20.0, title: str = ""
                 if len(P) > 6:
                     out.append(f'<path d="{d(P)[:-2]}"/>')
         out.append('</g>')
-    out.append('<g id="walls" inkscape:groupmode="layer" inkscape:label="walls (waist height; mid-height in crawls)" fill="none" stroke="black" stroke-width="2">')
+    out.append('<g id="walls" inkscape:groupmode="layer" inkscape:label="inferred boundaries (verify against scan)" fill="none" stroke="black" stroke-width="2" stroke-dasharray="6,3">')
     out += [f'<path d="{d(P)}"/>' for P in po.walls] + ['</g>']
     # scale bar 5 m and north arrow
     sb = 5 * px_per_m
@@ -264,6 +321,6 @@ def outlines_svg(path, po: PlanOutlines, px_per_m: float = 20.0, title: str = ""
                f'<line x1="20" y1="{H+20:.0f}" x2="{20+sb:.0f}" y2="{H+20:.0f}" stroke="black" stroke-width="3"/>'
                f'<text x="{20+sb/2:.0f}" y="{H+35:.0f}" text-anchor="middle">5 m</text>'
                f'<path d="M {W-30:.0f},20 L {W-38:.0f},40 L {W-22:.0f},40 Z" fill="black"/><text x="{W-34:.0f}" y="55">N*</text>'
-               f'<text x="20" y="16">{_esc(title)} draft from scan. N* = scan frame north, not verified. Verify before use.</text></g>')
+               f'<text x="20" y="16">{_esc(title)} draft from scan. Dashed boundaries are inferred. N* = scan frame north, not verified. Verify before use.</text></g>')
     out.append('</svg>')
     open(path, "w").write("\n".join(out))

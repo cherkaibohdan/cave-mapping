@@ -47,7 +47,11 @@ m = centerline_error(main, cave.centerline)
 centers = np.array([s.center for s in secs])
 w = dimension_error(centers, np.array([s.width for s in secs]), cave.centerline, cave.widths)
 h = dimension_error(centers, np.array([s.height for s in secs]), cave.centerline, cave.heights)
-report = {"centerline": m, "width": w, "height": h, "total_seconds": round(time.time() - t0, 1)}
+report = {"centerline": m, "width": w, "height": h, "total_seconds": round(time.time() - t0, 1),
+          "scope": "synthetic single passage only", "navigation": "not_validated",
+          "centerline_diagnostics": getattr(cl, 'diagnostics', {}),
+          "warnings": getattr(cl, 'warnings', []),
+          "sections_with_supported_area": sum(s.area is not None for s in secs)}
 (out / "metrics.json").write_text(json.dumps(report, indent=2))
 print(json.dumps(report, indent=2))
 
