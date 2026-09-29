@@ -12,6 +12,7 @@ https://github.com/therion/therion/blob/v6.3.4/mpost/therion.mp
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import re
@@ -20,7 +21,7 @@ import xml.etree.ElementTree as ET
 import numpy as np
 from shapely.geometry import Polygon
 
-from .map_editing import NUMBER, SVG, export_reviewed_svg, plan_context
+from .map_editing import NUMBER, SVG, annotation_sheet_bounds, export_reviewed_svg, plan_context
 
 SOURCE_URLS = [
     'https://github.com/therion/therion/blob/v6.3.4/thbook/ch02.tex',
@@ -199,15 +200,202 @@ def _native_annotation(lines, item, identity, warnings):
         warnings.append('Native labels preserve literal text, anchor and rotation; Therion controls font metrics and relative label size.')
 
 
-def export_therion_drawing(svg_text, feature_data, manifest_summary, review_document, *, scrap_name='terra_plan'):
+
+def _svg_metric_transform(node, expected_scale):
+    transform = node.get('transform', '')
+    pattern = (r'\s*translate\(\s*(' + NUMBER + r')[,\s]+(' + NUMBER +
+               r')\s*\)\s*scale\(\s*(' + NUMBER + r')[,\s]+(' + NUMBER + r')\s*\)\s*')
+    match = re.fullmatch(pattern, transform)
+    if not match:
+        raise ValueError('Native auxiliary view has an unsupported SVG transform')
+    tx, ty, sx, sy = map(float, match.groups())
+    if not all(map(math.isfinite, (tx,ty,sx,sy))) or not math.isclose(sx, expected_scale) or not math.isclose(sy, -sx):
+        raise ValueError('Native auxiliary views must preserve the source plan metric scale')
+
+
+def _view_record(record, paths, identity, kind):
+    if not isinstance(record, dict):
+        raise ValueError('Native auxiliary view metadata must be an object')
+    polylines, closed = record.get('polylines'), record.get('closed')
+    if not isinstance(polylines, list) or not isinstance(closed, list) or len(polylines) != len(paths) or len(closed) != len(paths):
+        raise ValueError('Native auxiliary view paths do not match the source section document')
+    for raw, is_closed, (drawn, drawn_closed) in zip(polylines, closed, paths):
+        if type(is_closed) is not bool or is_closed != drawn_closed:
+            raise ValueError('Native auxiliary view closure does not match the source section document')
+        try:
+            points = np.asarray(raw, dtype=float)
+        except (TypeError, ValueError, OverflowError) as error:
+            raise ValueError('Native auxiliary view coordinates must be finite UV pairs') from error
+        if points.ndim != 2 or points.shape[1] != 2 or not np.isfinite(points).all():
+            raise ValueError('Native auxiliary view coordinates must be finite UV pairs')
+        if is_closed and len(points) and np.array_equal(points[0], points[-1]):
+            points = points[:-1]
+        if points.shape != drawn.shape or not np.allclose(points, drawn, atol=5.1e-7, rtol=0):
+            raise ValueError('Native auxiliary geometry differs from the bound draft SVG')
+    frame = {}
+    for field in ('origin', 'horizontal_axis', 'vertical_axis') + (('normal',) if kind == 'section' else ()):
+        try:
+            vector = np.asarray(record[field], dtype=float)
+        except (KeyError, TypeError, ValueError, OverflowError) as error:
+            raise ValueError('Native auxiliary view is missing a finite 3-D coordinate frame') from error
+        if vector.shape != (3,) or not np.isfinite(vector).all() or np.max(np.abs(vector)) > 1_000_000:
+            raise ValueError('Native auxiliary view has an invalid 3-D coordinate frame')
+        if field != 'origin' and not np.isclose(np.linalg.norm(vector), 1., atol=1e-7, rtol=0):
+            raise ValueError('Native auxiliary coordinate axes must be unit vectors')
+        frame[field] = vector.tolist()
+    u, v = np.asarray(frame['horizontal_axis']), np.asarray(frame['vertical_axis'])
+    if not np.isclose(np.dot(u,v), 0., atol=1e-7, rtol=0):
+        raise ValueError('Native auxiliary axes must be orthogonal')
+    if kind == 'section' and not np.allclose(np.cross(frame['normal'],u),v,atol=1e-7,rtol=0):
+        raise ValueError('Native section frame handedness does not match its normal')
+    if kind == 'profile':
+        heading = record.get('heading_degrees')
+        if type(heading) not in (int,float) or not math.isfinite(heading):
+            raise ValueError('Native profile heading must be finite')
+        angle = math.radians(heading)
+        if not np.allclose(u,[math.sin(angle),math.cos(angle),0.],atol=1e-7,rtol=0) or not np.allclose(v,[0.,0.,1.],atol=1e-7,rtol=0):
+            raise ValueError('Native profile heading disagrees with its coordinate axes')
+        frame['heading_degrees'] = heading
+    warnings = record.get('warnings', [])
+    if not isinstance(warnings,list) or not all(isinstance(w,str) for w in warnings):
+        raise ValueError('Native auxiliary warnings must be a list of strings')
+    area = record.get('area') if kind == 'section' else None
+    if area is not None and (type(area) not in (int,float) or not math.isfinite(area) or area < 0 or not paths or any(not closed for _,closed in paths)):
+        raise ValueError('Native section area requires finite nonnegative closed geometry')
+    extent = np.vstack([p for p,_ in paths]) if paths else None
+    bounds = [*extent.min(axis=0), *extent.max(axis=0)] if paths else None
+    return {'id': identity, 'kind': kind, 'paths': paths, 'frame': frame,
+            'model_bounds': [float(x) for x in bounds] if bounds is not None else None,
+            'path_count': len(paths), 'open_path_count': sum(not c for _,c in paths),
+            'closed_path_count': sum(c for _,c in paths),
+            'source_warnings': warnings,
+            'area_model_m2': area,
+            'geometry_source': 'bound draft SVG coordinates (six decimal places)',
+            'coordinate_definition': ('xyz = origin + u * horizontal_axis + v * vertical_axis' if kind == 'section' else
+                                      'u = dot(xyz-origin, horizontal_axis); v = dot(xyz-origin, vertical_axis); depth is projected away'),
+            'coordinate_unit': 'nominal metre', 'review_status': 'unreviewed'}
+
+
+def _auxiliary_views(sections_text, manifest, layers, pixels_per_m):
+    if sections_text is None:
+        return [], None
+    if not isinstance(sections_text, str) or len(sections_text) > MAX_SVG_CHARACTERS:
+        raise ValueError('Source section JSON exceeds the bounded character budget')
+    digest = hashlib.sha256(sections_text.encode('utf-8')).hexdigest()
+    if manifest.get('outputs', {}).get('sections.json') != digest:
+        raise ValueError('Native sections do not match the source manifest hash')
+    def constant(_):
+        raise ValueError('Native section JSON contains nonfinite numbers')
+    try:
+        data = json.loads(sections_text, parse_constant=constant)
+        json.dumps(data, allow_nan=False)
+    except (TypeError, ValueError, OverflowError) as error:
+        raise ValueError('Native section metadata must be valid finite JSON') from error
+    if not isinstance(data, dict) or not isinstance(data.get('sections'), list) or len(data['sections']) > 12:
+        raise ValueError('Native section document must contain at most twelve sections')
+    if not isinstance(data.get('profile'),dict):
+        raise ValueError('Native source section document must contain profile metadata')
+    group = layers.get('sections')
+    section_nodes = list(group) if group is not None else []
+    if group is not None and group.get('transform'):
+        raise ValueError('Section container transforms are unsupported for native export')
+    if len(section_nodes) != len(data['sections']):
+        raise ValueError('Native section count differs from the bound draft SVG')
+    views = []
+    profile = layers.get('profile')
+    if profile is not None:
+        _svg_metric_transform(profile, pixels_per_m)
+        views.append(_view_record(data.get('profile'), _paths(profile), 'profile', 'profile'))
+    elif data.get('profile', {}).get('polylines'):
+        raise ValueError('Source profile geometry is missing from the bound draft SVG')
+    markers = _paths(layers['section-locations']) if 'section-locations' in layers else []
+    if len(markers) != len(section_nodes):
+        raise ValueError('Native section cut locations differ from the bound draft SVG')
+    for i, (record, node, (cut,cut_closed)) in enumerate(zip(data['sections'],section_nodes,markers),1):
+        if node.tag != SVG+'g' or node.get('id') != f'section-{i}':
+            raise ValueError('Native section IDs must match their source section order')
+        _svg_metric_transform(node, pixels_per_m)
+        view = _view_record(record, _paths(node), f'section-{i}', 'section')
+        frame = view['frame']
+        low, high = (view['model_bounds'][0], view['model_bounds'][2]) if view['model_bounds'] else (0.,0.)
+        expected = np.asarray(frame['origin'])[:2] + np.array([low,high])[:,None]*np.asarray(frame['horizontal_axis'])[:2]
+        if cut_closed or cut.shape != (2,2) or not np.allclose(cut, expected, atol=1.1e-6, rtol=0):
+            raise ValueError('Native section cut coordinates disagree with the slice frame')
+        view['plan_cut'] = cut.tolist()
+        views.append(view)
+    return views, digest
+
+
+def _auxiliary_scrap(view, identity):
+    """Use border lines: closed silhouettes are not promoted to passage walls."""
+    lines = [f'scrap {identity} -projection none -scale 1 -walls off',
+             '# coordinate frame: ' + json.dumps(view['frame'], ensure_ascii=True, separators=(',',':'))]
+    for i, (points, closed) in enumerate(view['paths']):
+        _line(lines, 'border', f'{identity}-path-{i}', points, closed=closed,
+              options=' -outline none -clip off', attrs=_attrs('mesh-'+view['kind'],'unreviewed','mesh-derived'))
+    bounds = view['model_bounds'] or [0.,0.,0.,0.]
+    x0, y0, x1, y1 = bounds
+    if view['kind'] == 'profile':
+        label = 'PROFILE / PROJECTED SILHOUETTE'
+        note = f'Draft-frame heading {view["frame"]["heading_degrees"]:.1f} deg; projected depth'
+    else:
+        label = f'S{view["id"].split("-")[-1]} / MESH CROSS-SECTION'
+        note = f'{view["open_path_count"]} open curves; gaps preserved; nominal metres'
+    if not view['paths']:
+        note = 'No supported slice geometry'
+    _review_marker(lines, [x0,y1+1], identity+'-title', label, scale=.6)
+    _review_marker(lines, [x0,y1+.5], identity+'-note', note, scale=.5)
+    lines.append('endscrap')
+    return lines
+
+
+def _append_auxiliary_views(lines, views, scrap_name, context, review):
+    """Place separate local-UV scraps below the plan at unchanged metric scale."""
+    if not views:
+        return [], []
+    tx,ty,sx,sy = map(float,re.findall(NUMBER,context['transform']))
+    x0,y0,x1,y1 = context['bounds']
+    sheet = [tx+sx*x0,ty+sy*y1,sx*(x1-x0),-sy*(y1-y0)]
+    sheet = annotation_sheet_bounds(review['annotations'],context,sheet)
+    plan_min_y = (sheet[1]+sheet[3]-ty)/sy
+    top = min(y0,plan_min_y)-2
+    references, scraps = [], []
+    profile = [view for view in views if view['kind']=='profile']
+    sections = [view for view in views if view['kind']=='section']
+    groups = ([profile] if profile else []) + [sections[i:i+3] for i in range(0,len(sections),3)]
+    for row in groups:
+        heights = [(v['model_bounds'][3]-v['model_bounds'][1]) if v['model_bounds'] else 0 for v in row]
+        bottom = top - max(heights,default=0) - 2
+        left = x0
+        for view in row:
+            identity = scrap_name+'-'+view['id']
+            bounds = view['model_bounds'] or [0.,0.,0.,0.]
+            anchor_y = top - (bounds[3]-bounds[1]) - 2
+            lines.append(f'point {_fmt(left)} {_fmt(anchor_y)} section -id {identity}-placement -scrap {identity} -align top-right'
+                         + _attrs('embedded-'+view['kind'],'unreviewed','sheet-layout'))
+            if view['kind']=='section':
+                origin = view['frame']['origin']
+                _review_marker(lines, origin[:2], identity+'-plan-label', 'S'+view['id'].split('-')[-1],scale=.5)
+            view_report = {k:v for k,v in view.items() if k!='paths'}
+            view_report.update(native_scrap=identity, sheet_anchor=[left,anchor_y],
+                               sheet_alignment='top-right; placement is page layout, not a station tie',
+                               native_metres_per_drawing_unit=1.)
+            references.append(view_report)
+            scraps.extend(_auxiliary_scrap(view, identity))
+            left += max(8., bounds[2]-bounds[0]+2)
+        top = bottom-2
+    return references, scraps
+
+def export_therion_drawing(svg_text, feature_data, manifest_summary, review_document, *, scrap_name='terra_plan', sections_text=None):
     """Return ``{'th2': str, 'report': dict, 'thconfig': str}`` after validation.
 
     Every original plan path remains an editable native line. Source wall holes
     are explicit inward outlines; no buffering, simplification or registration
     occurs. Generic borders retain candidate geometry without inventing geology.
     Manual water/sump areas remain *schematic* user marks, not surveyed extents.
-    Profile/section sheet graphics stay in the companion SVG; exclusions and
-    symbol rendering differences are enumerated in the mandatory report.
+    A hash-bound sections_text adds editable raw-UV profile and section scraps
+    to the sheet. Their placements are presentation only, never station ties.
+    Without that provenance, these views remain in the companion SVG.
     """
     if not isinstance(scrap_name, str) or not re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]{0,63}', scrap_name):
         raise ValueError('Therion scrap name must be a safe identifier of at most 64 characters')
@@ -253,6 +441,7 @@ def export_therion_drawing(svg_text, feature_data, manifest_summary, review_docu
             raise ValueError('Unsupported top-level drawing geometry; native export would lose geometry')
         if node.tag == SVG+'rect' and node.attrib != {'width': '100%', 'height': '100%', 'fill': 'white'}:
             raise ValueError('Unsupported top-level rectangle geometry; only the source page background is excluded')
+    auxiliary_views, sections_sha = _auxiliary_views(sections_text, manifest_summary, layers, context['pixels_per_m'])
     decisions = {f['id']: f for f in review['features']}
     candidate_layers = ('breakdown', 'rubble', 'floor-change', 'ceiling-change', 'slope', 'sediment')
     for name, node in layers.items():
@@ -330,17 +519,21 @@ def export_therion_drawing(svg_text, feature_data, manifest_summary, review_docu
             lines.append('# rejected manual annotation omitted: ' + json.dumps(annotation['id'], ensure_ascii=True))
         else:
             _native_annotation(lines, annotation, f'{scrap_name}-manual-{annotation_index}', warnings)
+    auxiliary_report, auxiliary_scraps = _append_auxiliary_views(lines, auxiliary_views, scrap_name, context, review)
+    total_vertices += sum(len(p) for view in auxiliary_views for p,_ in view['paths'])
     if total_vertices > MAX_VERTICES:
         raise ValueError('Native drawing exceeds total vertex budget')
     x0, y0, x1, y1 = context['bounds']
     _review_marker(lines, [x0, y1+1], scrap_name+'-draft-title', 'DRAFT - NOT VALIDATED FOR NAVIGATION', scale=1.)
     _review_marker(lines, [x0, y1+.5], scrap_name+'-draft-key',
                    f'Local nominal metres; no measured station ties. {counts["unreviewed_candidates"] + counts["unreviewed_manual"]} unreviewed marks; presumed walls and context also need review.', scale=.6)
-    lines.extend(['endscrap', f'map {scrap_name}_map -projection none', f'  {scrap_name}', 'endmap', ''])
+    lines.extend(['endscrap', *auxiliary_scraps, f'map {scrap_name}_map -projection none', f'  {scrap_name}', 'endmap', ''])
     excluded = [name for name in ('profile', 'sections', 'annotations', 'symbol-key')
-                if name in layers and len(layers[name])]
+                if name in layers and len(layers[name]) and not (sections_text is not None and name in ('profile','sections'))]
     if excluded:
-        warnings.append('Sheet profile, cross-sections, titles and legend remain in the companion reviewed SVG; this TH2 contains the plan drawing only.')
+        warnings.append('Excluded sheet layers remain in the companion reviewed SVG: ' + ', '.join(excluded) + '.')
+    if auxiliary_report:
+        warnings.append('Profile and cross-section scraps preserve model UV geometry and open gaps at nominal metric scale; sheet placements are not survey station ties. Profiles are projected silhouettes.')
     try:
         source_frame = json.loads(json.dumps({
             'transform': manifest_summary.get('transform'),
@@ -351,9 +544,11 @@ def export_therion_drawing(svg_text, feature_data, manifest_summary, review_docu
         raise ValueError('Source frame provenance must be finite JSON metadata') from error
     report = {
         'source_frame': source_frame,
+        'sections_sha256': sections_sha, 'auxiliary_views': auxiliary_report,
         'schema': 'terra-therion-drawing-1', 'status': 'editable_unattached_draft',
-        'projection': 'none', 'intended_view': 'plan', 'scrap_name': scrap_name,
-        'coordinate_frame': 'original draft model XY; SVG page transform not applied',
+        'projection': 'none', 'intended_view': 'plan with auxiliary views' if auxiliary_report else 'plan', 'scrap_name': scrap_name,
+        'coordinate_frame': ('plan uses original draft model XY; auxiliary scraps use separately reported local UV frames; SVG page transform not applied'
+                             if auxiliary_report else 'original draft model XY; SVG page transform not applied'),
         'nominal_metres_per_drawing_unit': 1., 'stations_created': 0,
         'source_sha256': review['source_sha256'], 'draft_sha256': review['draft_sha256'],
         'features_sha256': review['features_sha256'], 'config_sha256': review['config_sha256'],

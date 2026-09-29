@@ -72,6 +72,10 @@ def test_native_export_is_bound_and_all_native_files_are_hashed(generated_draft,
     assert native['source_sha256'] == data['source_sha256']
     assert native['counts']['rejected_manual'] == 1
     assert native['stations_created'] == 0
+    assert native['sections_sha256'] == digest(draft/'sections.json')
+    assert {view['kind'] for view in native['auxiliary_views']} == {'section', 'profile'}
+    assert 'profile' not in native['excluded_svg_layers']
+    assert 'sections' not in native['excluded_svg_layers']
     assert manifest['navigation'] == 'not_validated'
     names = ['reviewed.svg', 'review.json', 'reviewed.th2', 'therion-report.json', 'thconfig']
     assert manifest['outputs'] == {name: digest(output/name) for name in names}

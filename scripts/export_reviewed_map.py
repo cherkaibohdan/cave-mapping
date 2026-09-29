@@ -53,7 +53,11 @@ def export(draft, review_path, output, *, therion=False):
     native = None
     if therion:
         from cavemap.therion_drawing import export_therion_drawing
-        native = export_therion_drawing((draft / 'draft.svg').read_text(), features, manifest, review)
+        section_path = draft / 'sections.json'
+        if section_path.stat().st_size > 32 * 1024 * 1024:
+            raise ValueError('sections.json exceeds the native section size limit')
+        native = export_therion_drawing((draft / 'draft.svg').read_text(), features, manifest, review,
+                                        sections_text=section_path.read_text())
     output.mkdir(parents=True, exist_ok=False)
     (output / 'reviewed.svg').write_text(svg)
     (output / 'review.json').write_text(json.dumps(review, indent=2, allow_nan=False) + '\n')

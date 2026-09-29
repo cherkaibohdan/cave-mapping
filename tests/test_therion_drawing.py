@@ -392,3 +392,229 @@ def test_unknown_unnamed_group_and_top_level_path_are_not_silently_dropped(drawi
         svg = drawing[0].replace('</svg>', extra+'</svg>')
         with pytest.raises(ValueError, match='Unsupported.*geometry'):
             export_therion_drawing(*rebind(drawing, svg))
+
+
+@pytest.fixture
+def sectional_drawing(drawing):
+    import hashlib
+
+    svg, features, manifest, review = deepcopy(drawing)
+    profile = {'origin':[20.,30.,2.], 'horizontal_axis':[1.,0.,0.], 'vertical_axis':[0.,0.,1.],
+               'heading_degrees':90.,'polylines':[[[0.,-2.],[6.,-2.],[6.,2.],[0.,2.],[0.,-2.]]],
+               'closed':[True], 'warnings':['Projection loses depth.']}
+    first = {'origin':[12.,24.,1.], 'normal':[1.,0.,0.], 'horizontal_axis':[0.,1.,0.], 'vertical_axis':[0.,0.,1.],
+             'polylines':[[[-2.,-1.],[-2.,2.],[2.,2.]]], 'closed':[False], 'area':None, 'warnings':['Open geometry.']}
+    second = {'origin':[24.,25.,2.], 'normal':[1.,0.,0.], 'horizontal_axis':[0.,1.,0.], 'vertical_axis':[0.,0.,1.],
+              'polylines':[[[4.,1.],[6.,1.],[6.,4.],[4.,4.],[4.,1.]]], 'closed':[True], 'area':6., 'warnings':[]}
+    svg = svg.replace('<g id="profile"><path d="M 0,0 L 8,0"/></g>', '''
+      <g id="profile" transform="translate(40,500) scale(28,-28)"><path d="M 0,-2 L 6,-2 L 6,2 L 0,2 L 0,-2 Z"/></g>
+      <g id="sections">
+       <g id="section-1" transform="translate(100,650) scale(28,-28)"><path d="M -2,-1 L -2,2 L 2,2"/></g>
+       <g id="section-2" transform="translate(300,650) scale(28,-28)"><path d="M 4,1 L 6,1 L 6,4 L 4,4 L 4,1 Z"/></g>
+      </g>
+      <g id="section-locations" transform="translate(1040,2280) scale(28,-28)">
+       <path d="M 12,22 L 12,26"/><path d="M 24,29 L 24,31"/>
+      </g>''')
+    review['draft_sha256'] = _digest(svg)
+    text = json.dumps({'sections':[first,second], 'profile':profile},indent=2)+'\n'
+    manifest['outputs'] = {'sections.json':hashlib.sha256(text.encode()).hexdigest()}
+    return (svg,features,manifest,review), text
+
+
+def section_record_change(fixture, change):
+    import hashlib
+
+    drawing, text = deepcopy(fixture)
+    data = json.loads(text)
+    change(data)
+    text = json.dumps(data,indent=2)+'\n'
+    drawing[2]['outputs']['sections.json'] = hashlib.sha256(text.encode()).hexdigest()
+    return drawing, text
+
+
+def test_native_cross_sections_preserve_local_frame_and_open_gap(sectional_drawing):
+    drawing, sections_text = sectional_drawing
+    result = export_therion_drawing(*drawing,sections_text=sections_text)
+    th2, report = result['th2'], result['report']
+    first_spec, first = line_block(th2,'terra_plan-section-1-path-0')
+    second_spec, second = line_block(th2,'terra_plan-section-2-path-0')
+    assert first_spec.startswith('border ') and '-close off' in first_spec and '-outline none' in first_spec
+    assert np.array_equal(first,[[-2,-1],[-2,2],[2,2]])
+    assert '-close on' in second_spec and np.array_equal(second,[[4,1],[6,1],[6,4],[4,4]])
+    assert 'point 12 24 label -id terra_plan-section-1-plan-label' in th2
+    assert 'point 24 25 label -id terra_plan-section-2-plan-label' in th2
+    views = {view['id']:view for view in report['auxiliary_views']}
+    assert views['section-1']['frame']['origin'] == [12,24,1]
+    assert views['section-1']['frame']['horizontal_axis'] == [0,1,0]
+    assert views['section-1']['frame']['vertical_axis'] == [0,0,1]
+    assert views['section-1']['plan_cut'] == [[12,22],[12,26]]
+    assert views['section-1']['model_bounds'] == [-2,-1,2,2]
+    assert views['section-1']['area_model_m2'] is None
+    assert views['section-1']['open_path_count'] == 1
+    assert views['section-2']['area_model_m2'] == 6
+    assert report['stations_created'] == 0
+    assert report['sections_sha256'] == drawing[2]['outputs']['sections.json']
+    assert 'sections' not in report['excluded_svg_layers']
+    assert 'profile' not in report['excluded_svg_layers']
+
+
+def test_profile_stays_a_projection_not_a_measured_section(sectional_drawing):
+    drawing, sections_text = sectional_drawing
+    result = export_therion_drawing(*drawing,sections_text=sections_text)
+    spec, geometry = line_block(result['th2'],'terra_plan-profile-path-0')
+    assert spec.startswith('border ') and '-outline none' in spec
+    assert np.array_equal(geometry,[[0,-2],[6,-2],[6,2],[0,2]])
+    profile = result['report']['auxiliary_views'][0]
+    assert profile['kind'] == 'profile' and profile['frame']['heading_degrees'] == 90
+    assert 'depth is projected away' in profile['coordinate_definition']
+    assert 'PROJECTED SILHOUETTE' in result['th2']
+    assert profile['native_metres_per_drawing_unit'] == 1
+
+
+def test_auxiliary_sheet_placement_is_outside_plan_and_remains_editable(sectional_drawing):
+    drawing, sections_text = sectional_drawing
+    result = export_therion_drawing(*drawing,sections_text=sections_text)
+    views = result['report']['auxiliary_views']
+    ids = re.findall(r' -id (\S+)',result['th2'])
+    assert len(ids) == len(set(ids))
+    for view in views:
+        name = view['native_scrap']
+        assert f'scrap {name} -projection none -scale 1 -walls off' in result['th2']
+        assert f' -scrap {name} -align top-right' in result['th2']
+        assert view['sheet_anchor'][1] < 19
+        assert 'not a station tie' in view['sheet_alignment']
+    assert views[1]['sheet_anchor'][1] < views[0]['sheet_anchor'][1]
+    assert views[2]['sheet_anchor'][0] > views[1]['sheet_anchor'][0]
+
+
+def test_stale_section_document_is_rejected_even_if_valid_json(sectional_drawing):
+    drawing, sections_text = sectional_drawing
+    with pytest.raises(ValueError,match='manifest hash'):
+        export_therion_drawing(*drawing,sections_text=sections_text+' ')
+
+
+@pytest.mark.parametrize('field,value', [('normal',[0,1,0]),('horizontal_axis',[0,2,0]),('vertical_axis',[1,0,0])])
+def test_section_frame_cannot_lie_about_metric_axes(sectional_drawing,field,value):
+    drawing, text = section_record_change(sectional_drawing,lambda data:data['sections'][0].update({field:value}))
+    with pytest.raises(ValueError,match='axes|frame|vectors'):
+        export_therion_drawing(*drawing,sections_text=text)
+
+
+def test_source_slice_origin_must_match_plan_cut_location(sectional_drawing):
+    drawing, text = section_record_change(sectional_drawing,lambda data:data['sections'][0].update(origin=[15,24,1]))
+    with pytest.raises(ValueError,match='cut coordinates'):
+        export_therion_drawing(*drawing,sections_text=text)
+
+
+def test_source_auxiliary_geometry_must_match_bound_svg(sectional_drawing):
+    def shift(data):
+        data['sections'][0]['polylines'][0][0][0] += .01
+    drawing, text = section_record_change(sectional_drawing,shift)
+    with pytest.raises(ValueError,match='geometry differs'):
+        export_therion_drawing(*drawing,sections_text=text)
+
+
+def test_source_auxiliary_closed_status_is_not_inferred_from_appearance(sectional_drawing):
+    drawing, text = section_record_change(sectional_drawing,lambda data:data['sections'][0].update(closed=[True]))
+    with pytest.raises(ValueError,match='closure'):
+        export_therion_drawing(*drawing,sections_text=text)
+
+
+def test_source_auxiliary_metric_scale_cannot_be_changed(sectional_drawing):
+    drawing, text = deepcopy(sectional_drawing)
+    svg = drawing[0].replace('translate(100,650) scale(28,-28)','translate(100,650) scale(56,-56)')
+    drawing = rebind(drawing,svg)
+    with pytest.raises(ValueError,match='metric scale'):
+        export_therion_drawing(*drawing,sections_text=text)
+
+
+def test_without_section_provenance_omission_remains_explicit(sectional_drawing):
+    drawing, _ = sectional_drawing
+    result = export_therion_drawing(*drawing)
+    assert result['report']['auxiliary_views'] == []
+    assert {'profile','sections'} <= set(result['report']['excluded_svg_layers'])
+
+
+def test_nonfinite_extra_section_metadata_is_rejected_before_export(sectional_drawing):
+    drawing,text = section_record_change(sectional_drawing,lambda data:data['sections'][0].update(area=float('inf')))
+    with pytest.raises(ValueError,match='nonfinite|finite JSON'):
+        export_therion_drawing(*drawing,sections_text=text)
+
+
+def test_empty_section_remains_explicit_without_closed_geometry(sectional_drawing):
+    drawing,text = section_record_change(sectional_drawing,lambda data:data['sections'][0].update(polylines=[],closed=[]))
+    svg = drawing[0].replace('<path d="M -2,-1 L -2,2 L 2,2"/>','').replace('M 12,22 L 12,26','M 12,24 L 12,24')
+    result = export_therion_drawing(*rebind(drawing,svg),sections_text=text)
+    view = result['report']['auxiliary_views'][1]
+    assert view['path_count'] == 0 and view['model_bounds'] is None
+    assert 'No supported slice geometry' in result['th2']
+    assert 'terra_plan-section-1-path-' not in result['th2']
+
+
+def test_native_sections_compile_with_true_dimensions_and_open_paths(sectional_drawing,tmp_path):
+    import os
+    import subprocess
+    import xml.etree.ElementTree as ET
+
+    binary = os.environ.get('THERION_EXECUTABLE')
+    if not binary:
+        pytest.skip('THERION_EXECUTABLE not configured')
+    drawing,text = sectional_drawing
+    result = export_therion_drawing(*drawing,sections_text=text)
+    (tmp_path/'reviewed.th2').write_text(result['th2'])
+    (tmp_path/'thconfig').write_text(result['thconfig'] +
+        'export map -projection none -format pdf -output sections.pdf -layout terra_preview\n')
+    run = subprocess.run([binary,'thconfig'],cwd=tmp_path,text=True,capture_output=True,timeout=45)
+    assert run.returncode == 0,run.stdout+run.stderr
+    root = ET.parse(tmp_path/'reviewed-native.svg').getroot()
+    s = '{http://www.w3.org/2000/svg}'
+    for name, expected_width, expected_height, closed in [('section-1',4,3,False),('section-2',2,3,True),('profile',6,4,True)]:
+        groups = [g for g in root.iter(s+'g') if g.get('id','').startswith('terra_plan-'+name+'._:unclipped_content:')]
+        assert len(groups) == 1,name
+        paths = list(groups[0].iter(s+'path'))
+        assert len(paths) == 1
+        d = paths[0].get('d')
+        assert d.endswith('Z') == closed
+        vertices = np.array([float(n) for n in re.findall(r'-?\d+(?:\.\d+)?',d)]).reshape(-1,2)
+        width,height = np.ptp(vertices,axis=0)/ (72/.0254/100)
+        assert width == pytest.approx(expected_width,abs=.001)
+        assert height == pytest.approx(expected_height,abs=.001)
+        assert len(vertices) == (4 if closed else 3)
+    pymupdf = pytest.importorskip('pymupdf')
+    pdf = pymupdf.open(tmp_path/'sections.pdf')
+    text = '\n'.join(page.get_text() for page in pdf)
+    assert 'S1 / MESH CROSS-SECTION' in text and 'S2 / MESH CROSS-SECTION' in text
+    assert 'PROFILE / PROJECTED SILHOUETTE' in text
+    assert '1 open curves; gaps preserved' in text
+
+
+def test_profile_heading_must_match_source_coordinate_axes(sectional_drawing):
+    drawing,text = section_record_change(sectional_drawing,lambda data:data['profile'].update(heading_degrees=0))
+    with pytest.raises(ValueError,match='heading disagrees'):
+        export_therion_drawing(*drawing,sections_text=text)
+
+
+def test_null_profile_metadata_fails_with_controlled_error(sectional_drawing):
+    drawing,text = section_record_change(sectional_drawing,lambda data:data.update(profile=None))
+    with pytest.raises(ValueError,match='profile metadata'):
+        export_therion_drawing(*drawing,sections_text=text)
+
+
+def test_open_slice_cannot_be_exported_with_an_area_claim(sectional_drawing):
+    drawing,text = section_record_change(sectional_drawing,lambda data:data['sections'][0].update(area=5))
+    with pytest.raises(ValueError,match='closed geometry'):
+        export_therion_drawing(*drawing,sections_text=text)
+
+
+def test_section_hole_keeps_both_exact_native_boundaries(sectional_drawing):
+    outer = [[-2,-1],[2,-1],[2,2],[-2,2],[-2,-1]]
+    hole = [[-1,0],[1,0],[1,1],[-1,1],[-1,0]]
+    drawing,text = section_record_change(sectional_drawing,lambda data:data['sections'][0].update(polylines=[outer,hole],closed=[True,True],area=10))
+    svg = drawing[0].replace('M -2,-1 L -2,2 L 2,2', 'M -2,-1 L 2,-1 L 2,2 L -2,2 L -2,-1 Z"/><path d="M -1,0 L 1,0 L 1,1 L -1,1 L -1,0 Z')
+    result = export_therion_drawing(*rebind(drawing,svg),sections_text=text)
+    outer_spec,outer_native = line_block(result['th2'],'terra_plan-section-1-path-0')
+    hole_spec,hole_native = line_block(result['th2'],'terra_plan-section-1-path-1')
+    assert np.array_equal(outer_native,outer[:-1])
+    assert np.array_equal(hole_native,hole[:-1])
+    assert '-outline none' in outer_spec and '-outline none' in hole_spec
+    assert result['report']['auxiliary_views'][1]['closed_path_count'] == 2
