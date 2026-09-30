@@ -18,12 +18,14 @@ Raw scans and live pilot records remain in Box; the old Box `Shared/` mirror is 
 - `docs/02-discovery-interviews.md` Interview script for surveyors / land managers / consultants
 - `docs/03-market-map.md`         Segments, who pays, what they use today, adjacent markets
 - `docs/04-plan-for-schatten.md`  DRAFT of the short plan Schatten requested
+- `apps/lead_review/`             LiDAR Lead Review prototype (find and triage candidate cave-entrance depressions)
 - `notes/`                        Dated interview notes and decisions (one file per conversation)
 - `comms/`                        Tracked collaboration messages, decisions, and reviewed attachments
 - `data/raw`                      Symlink to Box folder "Cave Mapping" (Box Drive). Scans live there.
 - `data/processed`                Outputs (gitignored)
 
 ## Status log
+- 2026-09-30: Built the LiDAR Lead Review prototype on branch `ian-lidar-lead-review` for the BUS 3221 October 1 checkpoint: property boundary -> USGS 3DEP bare-earth elevation -> closed-depression detection -> one-at-a-time review (reject / priority 1-5 / notes / photo) -> ranked accepted leads -> GPX for Gaia GPS. Live 3DEP end-to-end check 18/18, offline demo check 17/17, 24 new automated tests. Candidates are leads for human review, not verified caves; hit rate and time saving are unvalidated. Run `.venv/Scripts/python apps/lead_review/server.py` and open http://127.0.0.1:8765/. See docs/30-lidar-lead-review.md and apps/lead_review/README.md.
 - 2026-09-28: Checkpoint e480549 adds explicit adjusted-station ties for native plans/profiles, corrects longitudinal drift during recentering and reduces redundant voxel graph cycles. Actual native geometry checks and 664 tests pass; 11 known volume failures and every frozen accuracy gate remain failing. Rejected volume candidates lost real passage air. Current-file shortcuts now link the new engineering report separately from the unchanged private map gallery (docs/29).
 - 2026-09-28: Built a seven-slide September 29 deck (six main slides plus one backup) with four-minute speaker notes, approved public map examples and editable financial tables. All slides rendered and reviewed; package checks and independent financial reconciliation passed. Created a current-file index and grouped shortcuts for the presentation, financials, website, private maps and plans.
 - 2026-09-28: Published the explorer-platform vision as the website's headline and first section, with six milestones and explicit prototype/planned/research status. Mapping remains the working core; later features, broader demand and platform pricing are unvalidated (docs/20, docs/27).

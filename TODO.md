@@ -19,6 +19,8 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Delete `_claude-test.txt` from the Box folder once you've confirmed it synced
 
 ## Ian
+- [ ] Send Ryan's ranch boundary (GeoJSON, GPX track, or just point us at the parcel) and his current Gaia GPX export so the lead-review prototype can run on his real property (docs/30).
+- [ ] After Ryan runs one review session: record candidates generated, minutes spent reviewing, how many he accepted, and how many he later confirmed in the field. That is the first real accuracy and time-saving evidence for this product.
 - [ ] Do you know the Wuests (Natural Bridge Caverns), Bill Steele, or anyone at Cumberland Caverns? Would a show cave let us scan a newly found passage as a paid pilot? (notes/2026-09-29-alltrails-and-commercial-caving.md)
 - [ ] For the business decision, log a full baseline/correction job and identify independent budget owners with funded work; record actual spend, frequency, acceptance and paid versus volunteer labor (docs/26).
 - [ ] Confirm the private report's separate-level scan assignments, coverage and competing third-map placements; review apparent gaps and candidate details before using fitted overlap to prioritize reconstruction changes (docs/22).
@@ -33,6 +35,8 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Stance on cave location sensitivity and whose scans we may use
 
 ## Claude
+- [ ] LiDAR Lead Review (branch `ian-lidar-lead-review`, docs/30): not pushed and not merged to main. Decide with Bohdan whether it merges, and whether `tifffile` belongs in the pinned requirements.
+- [ ] Lead review follow-ups once Ryan has used it: tile large properties so a big ranch keeps 1-2 m cells instead of being downsampled by the pixel cap; add bulk reject for obvious pond clusters; let the operator re-rank the accepted list by hand.
 - [ ] Synchronize the latest narrative PDF/HTML deck with its editable PowerPoint; f548474 updates the 16-slide narrative PDF, while the PPTX was last updated at bc74dcb. Confirm the chosen matching pair before changing the primary presentation shortcut (g-088).
 - [ ] Reconcile the earlier financial/class claims with the reviewed service model in docs/26: include fixed founder work, nine whole cash-break-even jobs and unvalidated demand; remove the stale no-scan-features statement in docs/13 line 19.
 - [ ] Refresh the private pitch artifact from the final Codex visual-only patch on Claude v9; retain that design, use the real scan preview, viewer script and reference image, and label the human reference separately from prototype output
