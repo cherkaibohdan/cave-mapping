@@ -106,6 +106,18 @@ CREATE TABLE IF NOT EXISTS surveys (
     result_json   TEXT NOT NULL,
     created_at    TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS scan_jobs (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    site_id       INTEGER NOT NULL REFERENCES sites(id) ON DELETE CASCADE,
+    filename      TEXT NOT NULL,
+    bytes         INTEGER NOT NULL DEFAULT 0,
+    status        TEXT NOT NULL DEFAULT 'queued',
+    message       TEXT NOT NULL DEFAULT '',
+    out_dir       TEXT,
+    summary_json  TEXT NOT NULL DEFAULT '{}',
+    created_at    TEXT NOT NULL,
+    finished_at   TEXT
+);
 CREATE INDEX IF NOT EXISTS trips_site ON trips(site_id);
 CREATE INDEX IF NOT EXISTS media_site ON media(site_id);
 CREATE INDEX IF NOT EXISTS surveys_site ON surveys(site_id);
@@ -540,6 +552,53 @@ class TerraStore:
         with self._connect() as conn:
             conn.execute("DELETE FROM surveys WHERE id=?", (survey_id,))
         Path(item["source_path"]).unlink(missing_ok=True)
+
+    # --- scans ------------------------------------------------------------
+
+    def create_scan_job(self, site_id: int, filename: str, size: int) -> int:
+        with self._connect() as conn:
+            cursor = conn.execute(
+                "INSERT INTO scan_jobs (site_id, filename, bytes, created_at) VALUES (?,?,?,?)",
+                (site_id, filename[:200], size, now_iso()),
+            )
+            return int(cursor.lastrowid)
+
+    def update_scan_job(self, job_id: int, **fields) -> None:
+        if "summary" in fields:
+            fields["summary_json"] = json.dumps(fields.pop("summary"))
+        if not fields:
+            return
+        sets = ",".join(f"{k}=?" for k in fields)
+        with self._connect() as conn:
+            conn.execute(f"UPDATE scan_jobs SET {sets} WHERE id=?", [*fields.values(), job_id])
+
+    def get_scan_job(self, job_id: int) -> Optional[Dict]:
+        with self._connect() as conn:
+            row = conn.execute("SELECT * FROM scan_jobs WHERE id=?", (job_id,)).fetchone()
+        if not row:
+            return None
+        data = dict(row)
+        data["summary"] = json.loads(data.pop("summary_json") or "{}")
+        return data
+
+    def list_scan_jobs(self, site_id: Optional[int] = None, status: str = "") -> List[Dict]:
+        sql = "SELECT id FROM scan_jobs WHERE 1=1"
+        args: List = []
+        if site_id is not None:
+            sql += " AND site_id=?"
+            args.append(site_id)
+        if status:
+            sql += " AND status=?"
+            args.append(status)
+        with self._connect() as conn:
+            rows = conn.execute(sql + " ORDER BY id DESC", args).fetchall()
+        return [self.get_scan_job(int(r["id"])) for r in rows]
+
+    def delete_scan_job(self, job_id: int) -> Optional[Dict]:
+        job = self.get_scan_job(job_id)
+        with self._connect() as conn:
+            conn.execute("DELETE FROM scan_jobs WHERE id=?", (job_id,))
+        return job
 
     # --- logbook ----------------------------------------------------------
 

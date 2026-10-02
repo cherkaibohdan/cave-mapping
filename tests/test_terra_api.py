@@ -127,3 +127,23 @@ def test_kmz_import_into_project(api):
     assert result["imported"]["count"] == 2
     check = call(api, "GET", f"/api/projects/{pid}/known-check")
     assert check["known_caves"] == 1
+
+
+def test_scan_upload_validates_and_records_job(api, tmp_path):
+    import io
+
+    site = call(api, "POST", "/api/sites", {"name": "Scan Cave"})
+    api.run_scans = False
+    with pytest.raises(ValueError):
+        api.save_scan_upload(site["id"], "notes.txt", io.BytesIO(b"x"), 1)
+    job = api.save_scan_upload(site["id"], "passage.glb", io.BytesIO(b"glTF" + b"0" * 60), 64)
+    assert job["status"] == "queued" and job["bytes"] == 64
+    page = call(api, "GET", f"/api/sites/{site['id']}")
+    assert [j["id"] for j in page["scans"]] == [job["id"]]
+    with pytest.raises(KeyError):
+        call(api, "GET", f"/api/scans/{job['id']}/draft.svg")
+    assert api.route("GET", f"api/scans/{job['id']}/../../etc".split("/"), {}, {}) is None
+    with pytest.raises(KeyError):
+        call(api, "GET", f"/api/scans/{job['id']}/sections.json")
+    call(api, "POST", f"/api/scans/{job['id']}/delete", {})
+    assert call(api, "GET", f"/api/sites/{site['id']}")["scans"] == []

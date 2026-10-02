@@ -511,6 +511,15 @@
           Terra closes loops, draws the plan and profile with passage walls from your LRUDs, and overlays the line on the map.</p>`}
       </section>
 
+      <section class="card" id="scan-card">
+        <div class="cardtitle"><h2>Scans → draft map</h2>
+          <label class="filebtn ghost small">Upload phone LiDAR scan<input type="file" id="scan-file" accept=".glb,.gltf,.obj,.stl,.ply" hidden></label></div>
+        <div id="scan-progress" class="hidden"><div class="bar"><i style="width:0%"></i></div><p class="muted small"></p></div>
+        ${site.scans.length ? site.scans.map(scanBlock).join('') : `<p class="muted">Scan a passage with Polycam, Scaniverse or 3d Scanner App, export a mesh
+          (.glb, .obj, .ply) and upload it. Terra drafts an editable plan with outline, centerline, cross-sections and candidate features
+          in about a minute. You finish the symbols and judgment calls.</p>`}
+      </section>
+
       <section class="card">
         <div class="cardtitle"><h2>Photos &amp; maps</h2>
           <label class="filebtn ghost small">Add photos or map PDF<input type="file" id="media-file" accept="image/*,.pdf,.svg" multiple hidden></label></div>
@@ -558,6 +567,25 @@
         navigate();
       } catch (error) { toast(error.message, true); } finally { busy(null); }
     });
+    $('#scan-file', view).addEventListener('change', (event) => {
+      if (event.target.files[0]) uploadScan(site, event.target.files[0]);
+    });
+    $$('[data-del-scan]', view).forEach((button) => button.addEventListener('click', () => confirmBox('Remove this scan draft?',
+      'The draft map and review page are deleted from this device.', 'Remove', async () => {
+        await api(`/api/scans/${button.dataset.delScan}/delete`, { method: 'POST', body: '{}' });
+        navigate();
+      })));
+    if (site.scans.some((job) => job.status === 'queued' || job.status === 'running')) {
+      clearInterval(T.tick);
+      T.tick = setInterval(async () => {
+        if (parseHash().view !== 'cave' || parseHash().id !== site.id) { clearInterval(T.tick); return; }
+        const fresh = await api(`/api/sites/${site.id}`).catch(() => null);
+        if (fresh && !fresh.scans.some((job) => job.status === 'queued' || job.status === 'running')) {
+          clearInterval(T.tick);
+          navigate();
+        }
+      }, 3000);
+    }
     $$('[data-del-media]', view).forEach((button) => button.addEventListener('click', async (event) => {
       event.stopPropagation();
       await api(`/api/media/${button.dataset.delMedia}/delete`, { method: 'POST', body: '{}' });
@@ -573,6 +601,61 @@
       drawCaveMap(site);
     }
     bindSurvey(view, site);
+  }
+
+  function scanFeatures(candidates) {
+    if (!candidates || typeof candidates !== 'object') return '';
+    const kinds = ['breakdown', 'rubble', 'floor-change', 'ceiling-change']
+      .filter((k) => Number.isInteger(candidates[k]) && candidates[k] > 0)
+      .map((k) => `${candidates[k]} ${k.replace('-', ' ')}`);
+    return kinds.length ? ` · candidates: ${kinds.join(', ')}` : '';
+  }
+
+  function scanBlock(job) {
+    const size = job.bytes ? `${(job.bytes / 2 ** 20).toFixed(1)} MB` : '';
+    if (job.status === 'done') {
+      const sum = job.summary || {};
+      return `<div class="scanjob done">
+        <div class="scanhead"><b>${esc(job.filename)}</b><span class="muted small">${size} · drafted in ${sum.seconds ? `${Math.round(sum.seconds)} s` : '–'}
+          ${scanFeatures(sum.candidates)}</span>
+          <span class="grow"></span>
+          <a class="primary small button" target="_blank" href="/api/scans/${job.id}/review.html">Open review &amp; edit</a>
+          <a class="ghost small button" download="terra-draft-${job.id}.svg" href="/api/scans/${job.id}/draft.svg">SVG</a>
+          <button class="ghost small danger" data-del-scan="${job.id}">Remove</button></div>
+        <a class="draftview" target="_blank" href="/api/scans/${job.id}/review.html"><img loading="lazy" src="/api/scans/${job.id}/draft.svg" alt="draft map"></a>
+        <p class="muted small">Automatic draft. Walls are inferred from scan coverage; features are candidates; scale and north are unverified until tied to survey stations.</p>
+      </div>`;
+    }
+    return `<div class="scanjob ${job.status}"><div class="scanhead"><b>${esc(job.filename)}</b>
+      <span class="muted small">${size} · ${job.status === 'failed' ? `failed: ${esc(job.message)}` : esc(job.message || 'Queued…')}</span>
+      <span class="grow"></span>${job.status === 'running' || job.status === 'queued' ? '<div class="spinner sm"></div>' : ''}
+      <button class="ghost small danger" data-del-scan="${job.id}">Remove</button></div></div>`;
+  }
+
+  function uploadScan(site, file) {
+    const box = el('scan-progress');
+    const bar = box.querySelector('i');
+    const label = box.querySelector('p');
+    box.classList.remove('hidden');
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', `/api/sites/${site.id}/scan?filename=${encodeURIComponent(file.name)}`);
+    xhr.upload.onprogress = (event) => {
+      if (!event.lengthComputable) return;
+      const pct = Math.round((event.loaded / event.total) * 100);
+      bar.style.width = `${pct}%`;
+      label.textContent = `Uploading ${file.name} · ${pct}%`;
+    };
+    xhr.onload = () => {
+      if (xhr.status >= 200 && xhr.status < 300) { toast('Scan uploaded. Drafting the map…'); navigate(); }
+      else {
+        let message = `upload failed (${xhr.status})`;
+        try { message = JSON.parse(xhr.responseText).error || message; } catch (err) { /* keep */ }
+        toast(message, true);
+        box.classList.add('hidden');
+      }
+    };
+    xhr.onerror = () => { toast('Upload failed', true); box.classList.add('hidden'); };
+    xhr.send(file);
   }
 
   function drawCaveMap(site) {

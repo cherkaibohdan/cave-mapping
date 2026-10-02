@@ -38,6 +38,8 @@ from cavemap.terra.store import (
 from cavemap.terra.survey import SurveyError, local_to_lonlat, process_survey
 
 MAX_SURVEY_BYTES = 8 * 1024 * 1024
+SCAN_SUFFIXES = (".glb", ".gltf", ".obj", ".stl", ".ply")
+REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
 @dataclass
@@ -65,12 +67,95 @@ def _metres(lon1, lat1, lon2, lat2) -> float:
 
 
 class TerraApi:
-    def __init__(self, lead_api, terra: TerraStore):
+    def __init__(self, lead_api, terra: TerraStore, run_scans: bool = True):
         self.leads = lead_api
         self.store = lead_api.store
         self.terra = terra
         self.aerial_dir = self.store.root / "aerial"
         self.aerial_dir.mkdir(exist_ok=True)
+        self.scan_dir = terra.root / "scans"
+        self.scan_dir.mkdir(exist_ok=True)
+        self.run_scans = run_scans
+        import threading
+
+        self._scan_lock = threading.Lock()
+        # A server restart interrupts any running job; say so rather than spin forever.
+        for job in terra.list_scan_jobs():
+            if job["status"] in ("queued", "running"):
+                terra.update_scan_job(job["id"], status="failed", message="Interrupted by a restart; upload again.")
+
+    # --- scans: phone LiDAR mesh -> editable draft map -----------------------
+
+    def save_scan_upload(self, site_id: int, filename: str, stream, length: int) -> Dict:
+        if self.terra.get_site(site_id) is None:
+            raise KeyError(f"no cave {site_id}")
+        suffix = Path(filename).suffix.lower()
+        if suffix not in SCAN_SUFFIXES:
+            raise ValueError(f"scan must be one of {', '.join(SCAN_SUFFIXES)} (mesh exports from Polycam, Scaniverse, 3d Scanner App)")
+        job_id = self.terra.create_scan_job(site_id, filename, length)
+        job_dir = self.scan_dir / f"job{job_id}"
+        job_dir.mkdir(parents=True, exist_ok=True)
+        target = job_dir / f"scan{suffix}"
+        remaining = length
+        with open(target, "wb") as handle:
+            while remaining > 0:
+                chunk = stream.read(min(1 << 20, remaining))
+                if not chunk:
+                    break
+                handle.write(chunk)
+                remaining -= len(chunk)
+        if remaining:
+            self.terra.update_scan_job(job_id, status="failed", message="upload was cut off")
+            raise ValueError("upload was cut off")
+        self.terra.update_scan_job(job_id, out_dir=str(job_dir))
+        if self.run_scans:
+            import threading
+
+            threading.Thread(target=self._run_scan, args=(job_id, target, job_dir / "out"), daemon=True).start()
+        return self.terra.get_scan_job(job_id)
+
+    def _run_scan(self, job_id: int, scan: Path, out: Path) -> None:
+        import subprocess
+        import sys as _sys
+
+        with self._scan_lock:  # one heavy job at a time on a laptop
+            self.terra.update_scan_job(job_id, status="running", message="Building draft map…")
+            try:
+                proc = subprocess.run(
+                    [_sys.executable, str(REPO_ROOT / "scripts" / "run_mesh_draft.py"), str(scan), str(out)],
+                    capture_output=True, text=True, timeout=1800,
+                )
+            except subprocess.TimeoutExpired:
+                self.terra.update_scan_job(job_id, status="failed", message="Took longer than 30 minutes",
+                                           finished_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+                return
+            stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
+            if proc.returncode != 0 or not (out / "draft.svg").exists():
+                message = (proc.stderr or proc.stdout or "draft failed").strip().splitlines()[-1:] or ["draft failed"]
+                self.terra.update_scan_job(job_id, status="failed", message=message[0][:400], finished_at=stamp)
+                return
+            summary = {}
+            try:
+                summary = json.loads(proc.stdout)
+            except ValueError:
+                pass
+            self.terra.update_scan_job(job_id, status="done", message="Draft ready for review",
+                                       summary=summary, finished_at=stamp)
+            try:
+                scan.unlink()  # the raw mesh is large; the draft and review page are kept
+            except OSError:
+                pass
+
+    def scan_file(self, job_id: int, name: str) -> Response:
+        job = self.terra.get_scan_job(job_id)
+        allowed = {"draft.svg": "image/svg+xml", "review.html": "text/html; charset=utf-8",
+                   "manifest.json": "application/json", "features.json": "application/json"}
+        if not job or name not in allowed:
+            raise KeyError("no such scan output")
+        path = Path(job["out_dir"] or "") / "out" / name
+        if not path.is_file():
+            raise KeyError("scan output not ready")
+        return Response(path.read_bytes(), 200, allowed[name])
 
     # --- context for lead projects ------------------------------------------
 
@@ -231,6 +316,7 @@ class TerraApi:
         candidate = self.store.get_candidate(site["candidate_id"]) if site.get("candidate_id") else None
         return {
             **site,
+            "scans": self.terra.list_scan_jobs(site_id),
             "media": self.terra.list_media(site_id),
             "trips": self.terra.list_trips(site_id=site_id),
             "surveys": surveys,
@@ -279,6 +365,11 @@ class TerraApi:
         return self.site(site_id)
 
     def delete_site(self, site_id: int) -> Dict:
+        import shutil
+
+        for job in self.terra.list_scan_jobs(site_id):
+            if job.get("out_dir"):
+                shutil.rmtree(job["out_dir"], ignore_errors=True)
         site = self.terra.get_site(site_id)
         if site and site.get("candidate_id"):
             self.store.link_site(site["candidate_id"], None)
@@ -558,6 +649,23 @@ class TerraApi:
                 return Response(self.add_survey(site_id, payload))
             if n == 4 and parts[3] == "delete" and method == "POST":
                 return Response(self.delete_site(site_id))
+
+        if head == "scans" and n >= 3:
+            job_id = int(parts[2])
+            if n == 3 and method == "GET":
+                job = self.terra.get_scan_job(job_id)
+                if job is None:
+                    raise KeyError(f"no scan {job_id}")
+                return Response(job)
+            if n == 4 and parts[3] == "delete" and method == "POST":
+                job = self.terra.delete_scan_job(job_id)
+                if job and job.get("out_dir"):
+                    import shutil
+
+                    shutil.rmtree(job["out_dir"], ignore_errors=True)
+                return Response(self.site(job["site_id"]) if job else {"deleted": True})
+            if n == 4 and method == "GET":
+                return self.scan_file(job_id, parts[3])
 
         if head == "media" and n == 4 and parts[3] == "delete" and method == "POST":
             item = self.terra.get_media(int(parts[2]))

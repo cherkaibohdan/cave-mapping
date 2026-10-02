@@ -59,6 +59,7 @@ DEMO_DIR = APP_DIR / "demo"
 DEMO_DEM = DEMO_DIR / "demo_property_dem.npz"
 DEMO_META = DEMO_DIR / "demo_project.json"
 MAX_BODY_BYTES = 24 * 1024 * 1024
+MAX_SCAN_BYTES = 600 * 1024 * 1024
 
 _state_lock = threading.Lock()
 _hillshade_cache: Dict[int, Tuple[float, bytes]] = {}
@@ -507,8 +508,16 @@ class Handler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         route = parsed.path
         try:
-            payload = self._read_json()
             parts = route.strip("/").split("/")
+            if len(parts) == 4 and parts[:2] == ["api", "sites"] and parts[3] == "scan":
+                # Raw binary upload: phone scans are far too large for JSON/base64.
+                length = int(self.headers.get("Content-Length") or 0)
+                if length <= 0 or length > MAX_SCAN_BYTES:
+                    raise ValueError(f"scan upload must be between 1 byte and {MAX_SCAN_BYTES // 2**20} MB")
+                filename = (parse_qs(parsed.query).get("filename") or ["scan.glb"])[0]
+                self._send_json(self.terra.save_scan_upload(int(parts[2]), filename, self.rfile, length), 201)
+                return
+            payload = self._read_json()
             if len(parts) > 3 and parts[1] == "projects" and parts[3] == "detect":
                 with _state_lock:
                     if self._terra("POST", route, parse_qs(parsed.query), payload):
