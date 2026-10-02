@@ -486,3 +486,5 @@ ol.route li.out b { color: var(--amber); }
 .leadform input.grow { flex: 1; min-width: 220px; }
 .survey .leadmarks circle { fill: #f5a524; stroke: #000; stroke-width: 1.5; }
 .survey .leadmarks text { fill: #000; font-weight: 800; font-size: 12px; }
+.findloc { padding: 12px; border-radius: 10px; background: rgba(59, 156, 232, .1); border: 1px solid rgba(59, 156, 232, .4); display: flex; gap: 8px; align-items: center; }
+.form label.check { display: flex; align-items: center; gap: 8px; }

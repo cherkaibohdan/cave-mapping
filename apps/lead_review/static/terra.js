@@ -213,6 +213,7 @@
         </div>
         <div class="heroactions">
           <button class="primary" data-act="trip"><svg><use href="#i-trip"/></svg>Plan a trip</button>
+          <button class="ghost" data-act="find">◎ Mark a find here</button>
           <button class="ghost" data-act="cave"><svg><use href="#i-plus"/></svg>Add a cave</button>
           <a class="ghost button" href="#/discover"><svg><use href="#i-discover"/></svg>Find leads</a>
         </div>
@@ -350,6 +351,7 @@
   function bindCommon(root) {
     $$('[data-act=trip]', root).forEach((b) => b.addEventListener('click', () => tripForm()));
     $$('[data-act=cave]', root).forEach((b) => b.addEventListener('click', () => caveForm()));
+    $$('[data-act=find]', root).forEach((b) => b.addEventListener('click', markFind));
     $$('[data-out]', root).forEach((b) => b.addEventListener('click', () => setTripState(Number(b.dataset.out), 'out')));
     $$('[data-act=sample]', root).forEach((b) => b.addEventListener('click', async () => {
       busy('Adding fictional sample caves…');
@@ -408,6 +410,61 @@
     });
     if (points.length === 1) T.cavesMap.setView(points[0], 13);
     else if (points.length > 1) T.cavesMap.fitBounds(points, { padding: [40, 40], maxZoom: 14 });
+  }
+
+  /* Ridgewalking: found a hole? One tap saves it where you stand, with a photo. */
+  function markFind() {
+    openModal(`<form class="form" id="find-form">
+      <div class="modalhead"><h2>Mark a find</h2><button type="button" class="ghost icon" data-close>✕</button></div>
+      <div class="wide findloc" id="find-loc"><span class="spinner sm"></span> Getting your position… stand at the entrance.</div>
+      <label>Name<input name="name" value="Find ${new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} ${new Date().toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}"></label>
+      <label>What is it<select name="kind"><option value="lead">Lead / hole</option><option value="sink">Sinkhole</option><option value="pit">Pit</option><option value="cave">Cave entrance</option><option value="spring">Spring / resurgence</option></select></label>
+      <label class="wide">Notes<textarea name="description" rows="2" placeholder="Airflow? Size? Diggable?"></textarea></label>
+      <label class="wide check"><input type="checkbox" name="airflow" value="1"> Felt airflow</label>
+      <label class="filebtn ghost wide">📷 Add photo<input type="file" id="find-photo" accept="image/*" capture="environment" hidden></label>
+      <div class="wide muted small" id="find-photo-name"></div>
+      <input type="hidden" name="lat"><input type="hidden" name="lon"><input type="hidden" name="elevation_m">
+      <div class="wide modalfoot"><button type="button" class="ghost" data-close>Cancel</button><button class="primary" type="submit" id="find-save" disabled>Save find</button></div>
+    </form>`, (box) => {
+      let photo = null;
+      const f = $('#find-form', box);
+      $('#find-photo', box).addEventListener('change', (e) => { photo = e.target.files[0] || null; $('#find-photo-name', box).textContent = photo ? photo.name : ''; });
+      const best = { acc: Infinity };
+      const done = (coords) => {
+        if (coords.accuracy >= best.acc) return;
+        best.acc = coords.accuracy;
+        f.lat.value = coords.latitude.toFixed(6);
+        f.lon.value = coords.longitude.toFixed(6);
+        if (coords.altitude) f.elevation_m.value = Math.round(coords.altitude);
+        $('#find-loc', box).innerHTML = `<b>${coords.latitude.toFixed(5)}, ${coords.longitude.toFixed(5)}</b> · ±${Math.round(coords.accuracy)} m ${coords.accuracy > 25 ? '<span class="muted">(waiting for a better fix…)</span>' : '✓'}`;
+        $('#find-save', box).disabled = false;
+      };
+      if (!navigator.geolocation) $('#find-loc', box).textContent = 'Location is not available on this device. Use Add a cave and type coordinates.';
+      else {
+        const watch = navigator.geolocation.watchPosition((pos) => done(pos.coords),
+          (err) => { $('#find-loc', box).textContent = `Location failed: ${err.message}`; },
+          { enableHighAccuracy: true, timeout: 30000, maximumAge: 0 });
+        const stop = () => navigator.geolocation.clearWatch(watch);
+        $$('[data-close]', box).forEach((b) => b.addEventListener('click', stop));
+        f.addEventListener('submit', stop);
+      }
+      f.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const data = formData(f);
+        const airflow = data.airflow; delete data.airflow;
+        data.tags = ['find'].concat(airflow ? ['airflow'] : []);
+        data.access = 'permission';
+        try {
+          const site = await api('/api/sites', { method: 'POST', body: JSON.stringify(data) });
+          if (photo) {
+            await api(`/api/sites/${site.id}/media`, { method: 'POST', body: JSON.stringify({ filename: photo.name, data_base64: await shrinkImage(photo), caption: 'At discovery' }) });
+          }
+          closeModal();
+          toast('Find saved. Nice.');
+          location.hash = `#/caves/${site.id}`;
+        } catch (error) { toast(error.message, true); }
+      });
+    });
   }
 
   function caveForm(site = null, preset = {}) {
@@ -1496,6 +1553,7 @@
     el('cave-kind').addEventListener('change', renderCaves);
     el('cave-access').addEventListener('change', renderCaves);
     el('btn-new-cave').addEventListener('click', () => caveForm());
+    el('btn-mark-find').addEventListener('click', markFind);
     window.addEventListener('hashchange', navigate);
     window.addEventListener('online', netState);
     window.addEventListener('offline', netState);
