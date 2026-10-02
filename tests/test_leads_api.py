@@ -57,9 +57,18 @@ def _synthetic_grid(bbox: BBox, **_kwargs) -> DemGrid:
     return DemGrid(elev=elev.astype(np.float32), bbox=bbox, cell_m=cell_m, source="synthetic test grid")
 
 
+def _patch_fetch(monkeypatch, fetch):
+    """Detection fetches through fetch_dem_tiled; stub both so tests stay offline."""
+    monkeypatch.setattr(server, "fetch_dem", fetch)
+    monkeypatch.setattr(
+        server, "fetch_dem_tiled",
+        lambda bbox, cell_m=3.0, tile_pixels=600, **kw: (fetch(bbox, cell_m=cell_m), []),
+    )
+
+
 @pytest.fixture()
 def api(tmp_path, monkeypatch):
-    monkeypatch.setattr(server, "fetch_dem", _synthetic_grid)
+    _patch_fetch(monkeypatch, _synthetic_grid)
     return server.Api(LeadStore(tmp_path / "lead-review"))
 
 
@@ -124,7 +133,7 @@ def test_detect_falls_back_to_the_cached_dem_when_3dep_is_down(api, monkeypatch)
     def _down(*_args, **_kwargs):
         raise server.DemUnavailable("connection refused")
 
-    monkeypatch.setattr(server, "fetch_dem", _down)
+    _patch_fetch(monkeypatch, _down)
     again = api.detect(project_id, {})
     assert again["detection"]["candidates"] == first["detection"]["candidates"]
     assert any("unavailable" in notice for notice in again["detection"]["notices"])
@@ -136,7 +145,7 @@ def test_detect_reports_an_error_when_3dep_is_down_and_nothing_is_cached(api, mo
     def _down(*_args, **_kwargs):
         raise server.DemUnavailable("connection refused")
 
-    monkeypatch.setattr(server, "fetch_dem", _down)
+    _patch_fetch(monkeypatch, _down)
     with pytest.raises(server.DemUnavailable):
         api.detect(created["project"]["id"], {})
 

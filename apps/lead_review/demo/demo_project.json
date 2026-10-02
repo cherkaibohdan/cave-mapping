@@ -29,15 +29,15 @@
     "file": "demo_property_dem.npz",
     "bbox": [
       -98.315,
-      30.195,
-      -98.285,
-      30.22
+      30.19498844221657,
+      -98.28496984516711,
+      30.220000000000002
     ],
-    "cell_m": 3.607,
-    "rows": 765,
+    "cell_m": 3.611,
+    "rows": 771,
     "cols": 800,
     "source": "USGS 3DEP ImageServer",
-    "fetched_at": "2026-09-30T20:29:08.625014+00:00"
+    "fetched_at": "2026-10-02T07:27:34.262809+00:00"
   },
   "params": {
     "min_depth_m": 0.4,
@@ -46,7 +46,10 @@
     "max_area_m2": 40000.0,
     "max_candidates": 400,
     "smooth_cells": 0.0,
-    "drop_edge_touching": true
+    "drop_edge_touching": true,
+    "flat_tolerance_m": 0.02,
+    "water_flat_fraction": 0.25,
+    "water_min_flat_cells": 6
   },
-  "expected_candidates": 32
+  "expected_candidates": 21
 }

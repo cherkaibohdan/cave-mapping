@@ -85,7 +85,7 @@ def main(argv=None) -> int:
         "boundary_area_m2": round(polygon_area_m2(boundary), 1),
         "dem": {
             "file": dem_path.name,
-            "bbox": list(DEMO_BBOX.as_tuple()),
+            "bbox": list(reloaded.bbox.as_tuple()),
             "cell_m": round(reloaded.cell_m, 3),
             "rows": int(reloaded.shape[0]),
             "cols": int(reloaded.shape[1]),

@@ -36,6 +36,7 @@ from cavemap.leads.dem import (  # noqa: E402
     DemUnavailable,
     candidate_chip_png,
     fetch_dem,
+    fetch_dem_tiled,
     hillshade_png,
     load_dem,
     save_dem,
@@ -172,7 +173,8 @@ class Api:
         reuse = bool(payload.get("use_cached_dem")) and dem_path.exists()
         if not reuse:
             try:
-                grid = fetch_dem(bbox, cell_m=cell_m, max_pixels=max_pixels)
+                grid, tile_notices = fetch_dem_tiled(bbox, cell_m=cell_m, tile_pixels=min(max_pixels, 600))
+                notices.extend(tile_notices)
             except DemUnavailable as exc:
                 if dem_path.exists():
                     notices.append(
