@@ -475,7 +475,9 @@ class LeadStore:
         shorter than `idle_gap_s` (a coffee break is not review time). It is
         approximate: `reviewed_at` is the last time a pin was touched.
         """
-        rows = [c for c in self.list_candidates(project_id) if c["origin"] == "detector"]
+        everything = self.list_candidates(project_id)
+        manual = sum(1 for c in everything if c["origin"] == "manual")
+        rows = [c for c in everything if c["origin"] == "detector"]
         stamps = sorted(
             datetime.fromisoformat(c["reviewed_at"]) for c in rows if c.get("reviewed_at")
         )
@@ -522,6 +524,7 @@ class LeadStore:
             "mean_score_priority_1_2": high,
             "mean_score_priority_4_5": low,
             "mean_score_rejected": rejected,
+            "manual_leads": manual,
         }
 
     def set_manual_order(self, project_id: int, ordered_ids: Sequence[int]) -> None:

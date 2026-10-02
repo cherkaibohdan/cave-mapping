@@ -175,3 +175,17 @@ def test_survey_thumbnail(api):
     call(api, "POST", f"/api/sites/{site['id']}/surveys", {"filename": "loop.svx", "text": SVX})
     svg = call(api, "GET", f"/api/sites/{site['id']}/thumb.svg")
     assert svg.startswith("<svg") and svg.count("<line") == 3
+
+
+def test_manual_lead_counts_as_detector_miss(api):
+    demo = call(api, "GET", "/api/demo")
+    pid = demo["project"]["id"]
+    before = len(demo["candidates"])
+    result = call(api, "POST", f"/api/projects/{pid}/manual", {"lon": -98.30, "lat": 30.21})
+    assert len(result["candidates"]) == before + 1
+    mine = [c for c in result["candidates"] if c["origin"] == "manual"]
+    assert mine and mine[0]["status"] == "accepted" and mine[0]["water_mapped"] is not None
+    assert call(api, "GET", f"/api/projects/{pid}/stats")["manual_leads"] == 1
+    # A detector re-run keeps hand-placed leads.
+    api.store.replace_candidates(pid, [])
+    assert any(c["origin"] == "manual" for c in api.store.list_candidates(pid))

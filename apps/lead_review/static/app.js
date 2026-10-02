@@ -357,6 +357,7 @@ async function renderStats() {
         <div><b>${mins(st.seconds_per_lead)}</b><span>per lead</span></div>
         <div><b>${st.field_checked}</b><span>field-checked</span></div>
       </div>
+      ${st.manual_leads ? `<p class="small">You added <b>${st.manual_leads}</b> lead${st.manual_leads > 1 ? 's' : ''} the detector missed.</p>` : ''}
       ${st.projected_total_seconds ? `<p class="small">At this pace the whole property takes about <b>${mins(st.projected_total_seconds)}</b> of review.</p>` : ''}
       ${st.field_checked ? `<p class="small">Field: ${field}. <b>${st.field_positive}</b> real sinks or caves out of ${st.field_checked} checked
         (${Math.round((st.field_hit_rate || 0) * 100)}%).</p>` : '<p class="muted small">Record what you find on the ground with the field-check buttons; this becomes the hit rate.</p>'}
@@ -417,9 +418,10 @@ function drawLocalHillshade() {
 function pinIcon(candidate, isCurrent) {
   const known = candidate.known_kind === 'confirmed_cave' ? 'known-cave'
     : candidate.known_kind === 'possible_cave' ? 'known-lead' : '';
+  const mine = candidate.origin === 'manual' ? 'manual' : '';
   const hinted = candidate.origin === 'detector' && (candidate.water_mapped || candidate.likely_water
     || (candidate.road_m !== null && candidate.road_m !== undefined && candidate.road_m <= ROAD_HINT_M)) ? 'hinted' : '';
-  const classes = ['pin', candidate.status, known, hinted, candidate.field_result ? 'checked' : '',
+  const classes = ['pin', candidate.status, known, hinted, mine, candidate.field_result ? 'checked' : '',
     isCurrent ? 'current' : ''].join(' ');
   const label = candidate.priority ? `P${candidate.priority}` : '';
   return L.divIcon({
@@ -477,7 +479,7 @@ function renderReview() {
   const candidate = state.candidates[state.index];
   el('cand-title').textContent = candidate.origin === 'import'
     ? (candidate.source_name || `Imported pin ${candidate.local_id}`)
-    : `Lead ${candidate.local_id}`;
+    : candidate.origin === 'manual' ? `Your lead ${candidate.local_id}` : `Lead ${candidate.local_id}`;
   el('cand-flags').innerHTML = flagChips(candidate);
   const aerial = el('cand-aerial');
   aerial.parentElement.classList.remove('failed');
@@ -982,6 +984,24 @@ function wire() {
   });
   el('btn-nearest').addEventListener('click', nearestUnchecked);
   el('btn-field-pack').addEventListener('click', prepareField);
+  el('btn-add-lead').addEventListener('click', () => {
+    if (!state.projectId) { banner('Open a property first.', true); return; }
+    banner('Click the map where you see a lead the detector missed.');
+    map.getContainer().style.cursor = 'crosshair';
+    map.once('click', async (event) => {
+      map.getContainer().style.cursor = '';
+      try {
+        const payload = await api(`/api/projects/${state.projectId}/manual`, {
+          method: 'POST', body: JSON.stringify({ lon: event.latlng.lng, lat: event.latlng.lat }),
+        });
+        applyProject(payload);
+        const i = state.candidates.findIndex((c) => c.origin === 'manual'
+          && Math.abs(c.lat - event.latlng.lat) < 1e-7 && Math.abs(c.lon - event.latlng.lng) < 1e-7);
+        if (i >= 0) { state.index = i; renderReview(); }
+        banner('Added as your own lead (priority 3). It counts as a detector miss in the results.');
+      } catch (error) { banner(error.message, true); }
+    });
+  });
   el('btn-promote').addEventListener('click', () => {
     const candidate = state.candidates[state.index];
     if (candidate && candidate.site_id) location.hash = `#/caves/${candidate.site_id}`;

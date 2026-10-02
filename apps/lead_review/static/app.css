@@ -491,3 +491,4 @@ ol.route li.out b { color: var(--amber); }
 .accepted li { list-style: decimal; }
 .rankbtns { float: right; display: inline-flex; gap: 2px; }
 .rankbtns button { padding: 0 6px; font-size: 10px; }
+.pin.manual { border-radius: 3px; background: #74c0fc; }

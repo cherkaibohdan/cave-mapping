@@ -877,6 +877,15 @@ class TerraApi:
             if tail == "known-check" and method == "GET":
                 rows = self.store.list_candidates(project_id)
                 return Response(known_cave_check(rows, float(q("radius", "40") or 40)))
+            if tail == "manual" and method == "POST":
+                lon, lat = float(payload["lon"]), float(payload["lat"])
+                self.store.add_points(project_id, [{
+                    "lon": lon, "lat": lat, "status": "accepted", "priority": int(payload.get("priority") or 3),
+                    "notes": payload.get("notes") or "Added by hand: the detector did not flag this spot.",
+                    "name": payload.get("name") or "My lead",
+                }], origin="manual")
+                self.apply_context(project_id)
+                return Response(self.leads.project(project_id), 201)
             if tail == "order" and method == "POST":
                 self.store.set_manual_order(project_id, [int(i) for i in payload.get("ids", [])])
                 return Response(self.leads.project(project_id))
