@@ -16,6 +16,8 @@ import argparse
 import base64
 import json
 import mimetypes
+mimetypes.add_type("application/manifest+json", ".webmanifest")
+mimetypes.add_type("text/javascript", ".js")
 import sys
 import threading
 import traceback

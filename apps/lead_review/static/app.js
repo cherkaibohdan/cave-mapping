@@ -12,8 +12,23 @@ const state = {
   boundaryLayer: null,
   drawing: null,
   hillshadeOverlay: null,
-  onlyUnreviewed: false,
+  contextLayer: null,
+  contextFor: null,
+  onlyUnreviewed: true,
 };
+
+const FIELD_LABELS = {
+  cave: 'Cave',
+  blocked_sink: 'Plugged sink · dig?',
+  sink_no_cave: 'Sink, no cave',
+  water: 'Water / tank',
+  human_made: 'Human-made',
+  nothing: 'Nothing there',
+  not_accessible: 'No access',
+};
+const ROAD_HINT_M = 50;
+const esc = (value) => String(value ?? '').replace(/[&<>"']/g,
+  (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const el = (id) => document.getElementById(id);
 const fmt = (value, digits = 1, suffix = '') =>
@@ -56,6 +71,9 @@ function buildBaseLayers() {
   baseLayers['usgs-slope'] = new UsgsImageLayer(templates.slope, {
     attribution: 'Elevation: USGS 3DEP', maxZoom: 19,
   });
+  baseLayers['imagery'] = L.tileLayer(
+    'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}',
+    { attribution: 'USGS The National Map imagery', maxNativeZoom: 16, maxZoom: 19 });
   baseLayers['topo'] = L.tileLayer(
     'https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}',
     { attribution: 'USGS The National Map', maxZoom: 16 });
@@ -214,6 +232,64 @@ function applyProject(payload) {
   renderReview();
   statusLine();
   updateExportLinks();
+  loadContext();
+  renderKnownCheck();
+}
+
+async function loadContext(force = false) {
+  if (!state.projectId) return;
+  if (!force && state.contextFor === state.projectId && state.contextLayer) {
+    toggleContextLayer();
+    return;
+  }
+  if (state.contextLayer) { map.removeLayer(state.contextLayer); state.contextLayer = null; }
+  state.contextFor = state.projectId;
+  try {
+    const ctx = await api(`/api/projects/${state.projectId}/context`);
+    const group = L.layerGroup();
+    (ctx.water || []).forEach((ring) => L.polygon(ring.map(([x, y]) => [y, x]), {
+      color: '#3b9ce8', weight: 1, fillColor: '#3b9ce8', fillOpacity: 0.35, interactive: false,
+    }).addTo(group));
+    (ctx.roads || []).forEach((road) => L.polyline(road.path.map(([x, y]) => [y, x]), {
+      color: road.kind === 'railroad' ? '#b197fc' : '#f59f00', weight: 2, opacity: 0.85,
+      dashArray: road.kind === '4wd' ? '4,4' : null, interactive: false,
+    }).addTo(group));
+    state.contextLayer = group;
+    toggleContextLayer();
+  } catch (error) {
+    state.contextLayer = null;
+  }
+}
+
+function toggleContextLayer() {
+  if (!state.contextLayer) return;
+  if (el('toggle-context').checked) state.contextLayer.addTo(map);
+  else map.removeLayer(state.contextLayer);
+}
+
+async function renderKnownCheck() {
+  const box = el('known-check');
+  if (!state.projectId) { box.innerHTML = ''; return; }
+  try {
+    const check = await api(`/api/projects/${state.projectId}/known-check`);
+    if (!check.known_caves) {
+      box.innerHTML = `<h3>Detector check against your known caves</h3>
+        <p class="muted small">Import your Gaia pins (KML/KMZ keeps colours: purple = confirmed cave,
+        red = possible). Terra then shows how many of your confirmed caves the detector finds and how
+        high it ranks them — a real accuracy number before anyone walks a new lead.</p>`;
+      return;
+    }
+    const pct = Math.round((check.recall || 0) * 100);
+    box.innerHTML = `<h3>Detector check against your known caves</h3>
+      <div class="bigstat"><b>${check.found}/${check.known_caves}</b><span>confirmed caves found within
+        ${check.radius_m} m · ${pct}%${check.median_rank ? ` · median rank ${check.median_rank} of ${check.detector_pins}` : ''}</span></div>
+      <ul class="knownlist">${check.rows.map((row) => `<li class="${row.found ? 'hit' : 'miss'}">
+        <b>${esc(row.name)}</b> ${row.found
+          ? `found · rank ${row.rank} · ${row.distance_m} m away${row.likely_water ? ' · flat floor' : ''}`
+          : `missed · nearest pin ${row.distance_m ?? '–'} m`}</li>`).join('')}</ul>`;
+  } catch (error) {
+    box.innerHTML = '';
+  }
 }
 
 function drawBoundary() {
@@ -234,12 +310,18 @@ function drawLocalHillshade() {
     [[bounds.south, bounds.west], [bounds.north, bounds.east]],
     { opacity: 0.55, interactive: false },
   ).addTo(map);
+  state.hillshadeOverlay.bringToBack();
 }
 
 /* -------------------------------------------------------------- markers --- */
 
 function pinIcon(candidate, isCurrent) {
-  const classes = ['pin', candidate.status, isCurrent ? 'current' : ''].join(' ');
+  const known = candidate.known_kind === 'confirmed_cave' ? 'known-cave'
+    : candidate.known_kind === 'possible_cave' ? 'known-lead' : '';
+  const hinted = candidate.origin === 'detector' && (candidate.water_mapped || candidate.likely_water
+    || (candidate.road_m !== null && candidate.road_m !== undefined && candidate.road_m <= ROAD_HINT_M)) ? 'hinted' : '';
+  const classes = ['pin', candidate.status, known, hinted, candidate.field_result ? 'checked' : '',
+    isCurrent ? 'current' : ''].join(' ');
   const label = candidate.priority ? `P${candidate.priority}` : '';
   return L.divIcon({
     className: '',
@@ -294,8 +376,19 @@ function renderReview() {
   el('review-card').classList.toggle('hidden', !hasCandidates);
   if (!hasCandidates) return;
   const candidate = state.candidates[state.index];
-  el('cand-title').textContent = `Lead ${candidate.local_id}`
-    + (candidate.origin === 'import' ? ' (imported pin)' : '');
+  el('cand-title').textContent = candidate.origin === 'import'
+    ? (candidate.source_name || `Imported pin ${candidate.local_id}`)
+    : `Lead ${candidate.local_id}`;
+  el('cand-flags').innerHTML = flagChips(candidate);
+  const aerial = el('cand-aerial');
+  aerial.parentElement.classList.remove('failed');
+  aerial.onerror = () => aerial.parentElement.classList.add('failed');
+  aerial.src = `/api/candidates/${candidate.id}/aerial.jpg`;
+  prefetchAerials();
+  for (const button of el('field-buttons').children) {
+    button.classList.toggle('on', button.dataset.result === candidate.field_result);
+  }
+  el('btn-promote').textContent = candidate.site_id ? 'Open cave record →' : 'Save as cave record →';
   el('cand-position').textContent = `${candidate.lat.toFixed(6)}, ${candidate.lon.toFixed(6)}`
     + (candidate.floor_elev_m ? ` · floor ${fmt(candidate.floor_elev_m, 0, ' m')}` : '');
   const chip = el('cand-status');
@@ -338,6 +431,85 @@ function renderReview() {
   el('pane-review').scrollTop = 0;  // a new candidate always starts at the top
   state.candidates.forEach((other, index) => refreshMarker(other, index === state.index));
   highlightRow(candidate.id);
+}
+
+function flagChips(candidate) {
+  const chips = [];
+  if (candidate.known_kind === 'confirmed_cave') chips.push('<span class="flag good">Your pin: confirmed cave</span>');
+  if (candidate.known_kind === 'possible_cave') {
+    chips.push(`<span class="flag lead">Your pin: possible cave${candidate.source_rating ? ` · ${esc(candidate.source_rating)}` : ''}</span>`);
+  }
+  if (candidate.road_m !== null && candidate.road_m !== undefined && candidate.road_m <= ROAD_HINT_M) {
+    chips.push(`<span class="flag warn">${Math.round(candidate.road_m)} m from ${esc(candidate.road_kind || '')} road · embankment?</span>`);
+  }
+  if (candidate.water_mapped) chips.push('<span class="flag water">Mapped water</span>');
+  else if (candidate.likely_water) chips.push('<span class="flag water">Flat floor · water?</span>');
+  if (candidate.field_result) chips.push(`<span class="flag field">Field: ${esc(FIELD_LABELS[candidate.field_result] || candidate.field_result)}</span>`);
+  if (!chips.length && candidate.origin === 'detector') chips.push('<span class="flag quiet">No road or mapped water nearby</span>');
+  return chips.join('');
+}
+
+function prefetchAerials() {
+  for (let offset = 1; offset <= 3; offset += 1) {
+    const next = state.candidates[(state.index + offset) % state.candidates.length];
+    if (next && !next._prefetched) {
+      next._prefetched = true;
+      const img = new Image();
+      img.src = `/api/candidates/${next.id}/aerial.jpg`;
+    }
+  }
+}
+
+async function recordField(result) {
+  const candidate = state.candidates[state.index];
+  if (!candidate) return;
+  const value = candidate.field_result === result ? null : result;
+  try {
+    const payload = await api(`/api/candidates/${candidate.id}/field`, {
+      method: 'POST', body: JSON.stringify({ result: value }),
+    });
+    Object.assign(candidate, payload.candidate);
+    state.summary = payload.summary;
+    renderReview();
+    renderList();
+    renderKnownCheck();
+  } catch (error) { banner(error.message, true); }
+}
+
+async function promote() {
+  const candidate = state.candidates[state.index];
+  if (!candidate) return;
+  try {
+    const payload = await api(`/api/candidates/${candidate.id}/promote`, { method: 'POST', body: '{}' });
+    candidate.site_id = payload.site.id;
+    location.hash = `#/caves/${payload.site.id}`;
+  } catch (error) { banner(error.message, true); }
+}
+
+async function bulkReject(filter) {
+  if (!state.projectId) return;
+  busy('Rejecting…');
+  try {
+    const payload = await api(`/api/projects/${state.projectId}/bulk-reject`, {
+      method: 'POST', body: JSON.stringify({ filter }),
+    });
+    applyProject(payload);
+    banner(`Rejected ${payload.bulk.rejected} unreviewed leads. You can still reopen any of them.`);
+  } catch (error) { banner(error.message, true); } finally { busy(null); }
+}
+
+function renderBulkBar() {
+  const open = state.candidates.filter((c) => c.status === 'unreviewed' && c.origin === 'detector');
+  const roads = open.filter((c) => c.road_m !== null && c.road_m !== undefined && c.road_m <= ROAD_HINT_M).length;
+  const water = open.filter((c) => c.water_mapped || c.likely_water).length;
+  const low = open.filter((c) => (c.score || 0) < 40).length;
+  el('bulk-bar').innerHTML = open.length ? `<span class="muted small">Clear obvious noise:</span>
+    <button class="ghost small" data-bulk="road" ${roads ? '' : 'disabled'}>Near roads (${roads})</button>
+    <button class="ghost small" data-bulk="water" ${water ? '' : 'disabled'}>Water (${water})</button>
+    <button class="ghost small" data-bulk="below_score" ${low ? '' : 'disabled'}>Score &lt; 40 (${low})</button>` : '';
+  el('bulk-bar').querySelectorAll('[data-bulk]').forEach((button) => {
+    button.addEventListener('click', () => bulkReject(button.dataset.bulk));
+  });
 }
 
 function step(delta) {
@@ -424,7 +596,17 @@ function sortedCandidates() {
   return filter === 'all' ? rows : rows.filter((row) => row.status === filter);
 }
 
+function hintIcons(candidate) {
+  const bits = [];
+  if (candidate.known_kind === 'confirmed_cave') bits.push('<i class="h-cave" title="your confirmed cave"></i>');
+  if (candidate.known_kind === 'possible_cave') bits.push('<i class="h-lead" title="your possible cave"></i>');
+  if (candidate.road_m !== null && candidate.road_m !== undefined && candidate.road_m <= ROAD_HINT_M) bits.push(`<i class="h-road" title="${Math.round(candidate.road_m)} m from road"></i>`);
+  if (candidate.water_mapped || candidate.likely_water) bits.push('<i class="h-water" title="water"></i>');
+  return bits.join('');
+}
+
 function renderList() {
+  renderBulkBar();
   const body = document.querySelector('#cand-table tbody');
   body.innerHTML = '';
   for (const candidate of sortedCandidates()) {
@@ -436,9 +618,9 @@ function renderList() {
       <td>${fmt(candidate.score, 1)}</td>
       <td>${fmt(candidate.depth_m, 2)}</td>
       <td>${fmt(candidate.area_m2, 0)}</td>
+      <td class="hints">${hintIcons(candidate)}</td>
       <td class="st-${candidate.status}">${candidate.status}</td>
-      <td>${candidate.lat.toFixed(5)}, ${candidate.lon.toFixed(5)}</td>
-      <td class="notes">${(candidate.notes || '').slice(0, 60)}</td>`;
+      <td>${candidate.field_result ? esc(FIELD_LABELS[candidate.field_result]) : ''}</td>`;
     row.addEventListener('click', () => {
       const index = state.candidates.findIndex((item) => item.id === candidate.id);
       if (index >= 0) { state.index = index; renderReview(); focusCurrent(true); }
@@ -520,25 +702,34 @@ async function detect() {
 
 async function importFile(file) {
   if (!file) return;
-  const text = await file.text();
+  const binary = /\.kmz$/i.test(file.name);
+  const text = binary ? null : await file.text();
+  const body = binary
+    ? { filename: file.name, data_base64: await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result));
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    }) }
+    : { filename: file.name, text };
   busy('Importing…');
   try {
     if (!state.projectId) {
       // No project open: treat the file as a boundary and create one.
       const probe = await api('/api/projects/0/import', {
-        method: 'POST', body: JSON.stringify({ text }),
+        method: 'POST', body: JSON.stringify(body),
       }).catch(async (error) => { throw error; });
       if (probe.kind === 'polygon') await createFromBoundary(probe.boundary, file.name);
       return;
     }
     const payload = await api(`/api/projects/${state.projectId}/import`, {
-      method: 'POST', body: JSON.stringify({ text }),
+      method: 'POST', body: JSON.stringify(body),
     });
     if (payload.kind === 'polygon') {
       await createFromBoundary(payload.boundary, file.name);
     } else {
       applyProject(payload);
-      banner(`Imported ${payload.imported.count} waypoints as candidates.`);
+      banner(`Imported ${payload.imported.count} of your pins. Confirmed caves and possible caves keep their colour and rating; unrelated waypoints were left out.`);
       await loadProjects();
     }
   } catch (error) {
@@ -618,6 +809,17 @@ function wire() {
   el('only-unreviewed').addEventListener('change', (event) => {
     state.onlyUnreviewed = event.target.checked;
   });
+  el('toggle-context').addEventListener('change', toggleContextLayer);
+  el('btn-promote').addEventListener('click', () => {
+    const candidate = state.candidates[state.index];
+    if (candidate && candidate.site_id) location.hash = `#/caves/${candidate.site_id}`;
+    else promote();
+  });
+  el('field-buttons').innerHTML = Object.entries(FIELD_LABELS)
+    .map(([key, label]) => `<button class="ghost small" data-result="${key}">${label}</button>`).join('');
+  for (const button of el('field-buttons').children) {
+    button.addEventListener('click', () => recordField(button.dataset.result));
+  }
   el('list-sort').addEventListener('change', renderList);
   el('list-filter').addEventListener('change', renderList);
   el('toggle-local-hillshade').addEventListener('change', drawLocalHillshade);
@@ -645,6 +847,8 @@ function wire() {
       || active.tagName === 'SELECT'
       || active.isContentEditable;
     if (typing) return;
+    if (!document.getElementById('view-discover').classList.contains('on')) return;
+    if (document.getElementById('modal') && !document.getElementById('modal').classList.contains('hidden')) return;
     if (event.key >= '1' && event.key <= '5') { setPriority(Number(event.key)); return; }
     const keys = {
       r: () => review({ status: 'rejected' }).then(() => { if (el('only-unreviewed').checked) step(1); }),
@@ -673,5 +877,21 @@ async function boot() {
     banner(`Startup failed: ${error.message}`, true);
   }
 }
+
+window.TerraDiscover = {
+  map,
+  state,
+  shown() {
+    setTimeout(() => {
+      map.invalidateSize();
+      if (state.project && state.project.bbox && !state.fittedOnce) {
+        state.fittedOnce = true;
+        map.fitBounds([[state.project.bbox.south, state.project.bbox.west],
+          [state.project.bbox.north, state.project.bbox.east]], { padding: [30, 30] });
+      }
+    }, 40);
+  },
+  open: (id) => openProject(id),
+};
 
 boot();

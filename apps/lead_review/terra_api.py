@@ -442,6 +442,53 @@ class TerraApi:
             added += 1
         return {"added": added, "skipped": skipped}
 
+    def load_sample_book(self) -> Dict:
+        """Fictional caves, a survey and trips, so the app can be explored before real data."""
+        from datetime import timedelta
+
+        from cavemap.terra.sample import sample_book, sample_survey
+        from cavemap.terra.store import parse_time
+
+        existing = {s["name"] for s in self.terra.list_sites()}
+        book = sample_book()
+        ids: Dict[str, int] = {}
+        for site in book["sites"]:
+            key = site.pop("key")
+            match = next((s for s in self.terra.list_sites() if s["name"] == site["name"]), None)
+            if match:
+                ids[key] = match["id"]
+                continue
+            ids[key] = self.terra.create_site({**site, "source": "sample"})
+        if "Fern Hollow Cave (sample)" not in existing:
+            text = sample_survey()
+            result = process_survey(text, "fern-hollow-sample.svx")
+            self.terra.add_survey(ids["fern"], "fern-hollow-sample.svx", result["format"], text.encode(), result,
+                                  result.get("anchor"))
+            self.terra.update_site(ids["fern"], {"length_m": result["stats"]["length_m"],
+                                                 "depth_m": result["stats"]["depth_m"]})
+            for trip in book["trips"]:
+                start = parse_time(trip["start"])
+                callout = trip.get("callout_hours", 10)
+                trip_id = self.terra.create_trip({
+                    "site_id": ids[trip["site"]],
+                    "title": trip["title"],
+                    "objective": trip.get("objective", ""),
+                    "team": trip["team"],
+                    "planned_start": start.isoformat(),
+                    "callout_at": (start + timedelta(hours=callout)).isoformat(),
+                    "surface_contact": trip.get("surface", ""),
+                    "gear": trip.get("gear", []),
+                })
+                if not trip.get("planned"):
+                    self.terra.set_trip_state(trip_id, "underground", trip["start"])
+                    self.terra.set_trip_state(trip_id, "out", trip["out"])
+                    self.terra.update_trip(trip_id, {
+                        "report": trip.get("report", ""),
+                        "discoveries": trip.get("discoveries", ""),
+                        "surveyed_m": trip.get("surveyed_m"),
+                    })
+        return {"sites": len(ids)}
+
     # --- dashboard --------------------------------------------------------
 
     def dashboard(self) -> Dict:
@@ -561,6 +608,9 @@ class TerraApi:
                                 "terra-caves.gpx")
             if n == 3 and parts[2] == "import" and method == "POST":
                 return Response(self.import_pack(payload))
+
+        if head == "sample-book" and method == "POST":
+            return Response(self.load_sample_book())
 
         if head == "demo" and method == "GET":
             result = self.leads.ensure_demo(force_new=q("new") == "1")
