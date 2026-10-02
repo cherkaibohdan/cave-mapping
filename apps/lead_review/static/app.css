@@ -414,3 +414,28 @@ button.on { border-color: var(--blue); color: #a5d8ff; }
 .fieldnav .arrow { font-size: 26px; line-height: 1; color: #74c0fc; display: inline-block; transition: transform .3s; }
 .fieldnav b { font-size: 18px; }
 .navbig { color: #a5d8ff; font-size: 14px; }
+
+/* underground navigation */
+.survey .stations circle.hit { fill: transparent; cursor: pointer; }
+.survey .stations circle.here { fill: #74c0fc; stroke: #fff; stroke-width: 2; }
+.survey polyline.route { fill: none; stroke: #74c0fc; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+.routebox { margin-top: 12px; }
+.routebox h3 { margin: 0; text-transform: none; letter-spacing: 0; font-size: 15px; color: #a5d8ff; }
+.routehead { display: flex; gap: 18px; flex-wrap: wrap; align-items: baseline; margin: 8px 0; }
+.routehead b { font-size: 18px; }
+ol.route { margin: 6px 0 8px; padding-left: 22px; display: grid; gap: 4px; }
+ol.route li.out b { color: var(--amber); }
+
+/* survey book entry */
+.modalbox.wide { width: min(1240px, 100%); }
+.surveyentry label.inline { display: inline-flex; align-items: center; gap: 6px; }
+.sebody { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; }
+.segrid { max-height: 62vh; overflow: auto; }
+.segrid table { font-size: 12.5px; }
+.segrid th { padding: 4px; }
+.segrid td { padding: 2px; border: 0; }
+.segrid input { width: 100%; min-width: 46px; padding: 5px 6px; border-radius: 6px; font-variant-numeric: tabular-nums; }
+.segrid td:nth-child(1) input, .segrid td:nth-child(2) input { min-width: 64px; }
+.sepreview { display: grid; gap: 8px; align-content: start; }
+.errtext { color: #ffa8a8; }
+@media (max-width: 860px) { .sebody { grid-template-columns: 1fr; } }

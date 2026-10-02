@@ -680,6 +680,12 @@ class TerraApi:
             self.terra.delete_media(int(parts[2]))
             return Response(self.site(item["site_id"]) if item and item.get("site_id") else {"deleted": True})
 
+        if head == "survey-preview" and method == "POST":
+            try:
+                return Response(process_survey(payload.get("text", ""), payload.get("filename") or "entry.svx"))
+            except SurveyError as exc:
+                raise ValueError(str(exc)) from exc
+
         if head == "surveys" and n >= 3:
             survey_id = int(parts[2])
             if n == 3 and method == "GET":

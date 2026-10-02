@@ -113,7 +113,7 @@
     const first = $('input:not([type=hidden]), textarea, select', el('modal-box'));
     if (first) setTimeout(() => first.focus(), 30);
   }
-  function closeModal() { el('modal').classList.add('hidden'); el('modal-box').innerHTML = ''; }
+  function closeModal() { el('modal').classList.add('hidden'); el('modal-box').innerHTML = ''; el('modal-box').classList.remove('wide'); }
   el('modal').addEventListener('click', (event) => { if (event.target === el('modal')) closeModal(); });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !el('modal').classList.contains('hidden')) closeModal();
@@ -510,7 +510,8 @@
 
       <section class="card" id="survey-card">
         <div class="cardtitle"><h2>Survey</h2>
-          <label class="filebtn ghost small">Import survey (.svx, .dat, .csv)<input type="file" id="survey-file" accept=".svx,.dat,.csv,.txt" hidden></label></div>
+          <div class="row tight"><button class="primary small" id="survey-entry">Enter survey book</button>
+          <label class="filebtn ghost small">Import .svx / .dat / .csv<input type="file" id="survey-file" accept=".svx,.dat,.csv,.txt" hidden></label></div></div>
         ${site.surveys.length ? surveyBlock(site) : `<p class="muted">Import a Survex (.svx), Compass (.dat) or TopoDroid/CSV shot file.
           Terra closes loops, draws the plan and profile with passage walls from your LRUDs, and overlays the line on the map.</p>`}
       </section>
@@ -548,6 +549,7 @@
         toast('Cave deleted');
         location.hash = '#/caves';
       }));
+    $('#survey-entry', view).addEventListener('click', () => surveyEntry(site));
     $('#survey-file', view).addEventListener('change', async (event) => {
       const file = event.target.files[0];
       if (!file) return;
@@ -772,13 +774,15 @@
       </div>
       <div class="surveystats" id="survey-stats"></div>
       <div class="surveyview" id="survey-svg"></div>
-      <div class="muted small" id="survey-warn"></div>`;
+      <div class="muted small" id="survey-warn"></div>
+      <div class="routebox" id="survey-route"></div>`;
   }
 
   function bindSurvey(view, site) {
     if (!site.surveys.length) return;
     let current = site.surveys[0];
     let mode = 'plan';
+    let here = null;
     const draw = () => {
       const r = current.result;
       const st = r.stats;
@@ -788,7 +792,15 @@
         <span><b>${st.max_leg_misclosure_m} m</b> max leg adjustment</span>
         <span class="muted">${esc(r.format)}${r.anchor ? ` · tied at station ${esc(r.anchor)}` : ''}</span>`;
       $('#survey-warn', view).textContent = (r.warnings || []).slice(0, 4).join(' · ');
-      $('#survey-svg', view).innerHTML = surveySvg(r, mode, $('#survey-labels', view).checked, $('#survey-splays', view).checked);
+      const route = here ? routeOut(r, here) : null;
+      $('#survey-svg', view).innerHTML = surveySvg(r, mode, $('#survey-labels', view).checked, $('#survey-splays', view).checked,
+        route ? route.path : (here ? [here] : null));
+      $('#survey-route', view).innerHTML = here
+        ? `<div class="cardtitle"><h3>You are at station ${esc(here.split('.').pop())}</h3><button class="ghost small" id="clear-here">Clear</button></div>${routeText(route)}`
+        : '<p class="muted small"><b>Underground?</b> Tap the survey station you are at to see the way out: distance, depth and turn-by-turn bearings back to the entrance.</p>';
+      const clear = $('#clear-here', view);
+      if (clear) clear.addEventListener('click', () => { here = null; draw(); });
+      $$('#survey-svg [data-st]', view).forEach((node) => node.addEventListener('click', () => { here = node.dataset.st; draw(); }));
     };
     $$('.seg button', view).forEach((b) => b.addEventListener('click', () => {
       $$('.seg button', view).forEach((x) => x.classList.toggle('on', x === b));
@@ -798,7 +810,7 @@
     $('#survey-labels', view).addEventListener('change', draw);
     $('#survey-splays', view).addEventListener('change', draw);
     const pick = $('#survey-pick', view);
-    if (pick) pick.addEventListener('change', () => { current = site.surveys.find((s) => s.id === Number(pick.value)); draw(); });
+    if (pick) pick.addEventListener('change', () => { current = site.surveys.find((s) => s.id === Number(pick.value)); here = null; draw(); });
     $('#survey-delete', view).addEventListener('click', () => confirmBox('Remove this survey?', 'The cave keeps its length and depth figures.', 'Remove', async () => {
       await api(`/api/surveys/${current.id}/delete`, { method: 'POST', body: '{}' });
       navigate();
@@ -806,7 +818,80 @@
     draw();
   }
 
-  function surveySvg(result, mode, labels, showSplays) {
+  /* Underground navigation v1: pick the station you are at; route out along the survey. */
+  function surveyGraph(result) {
+    const adj = new Map();
+    const byName = new Map(result.stations.map((s) => [s.name, s]));
+    result.legs.forEach((leg) => {
+      const a = byName.get(leg.from); const b = byName.get(leg.to);
+      if (!a || !b) return;
+      const d = Math.hypot(b.e - a.e, b.n - a.n, b.z - a.z);
+      if (!adj.has(a.name)) adj.set(a.name, []);
+      if (!adj.has(b.name)) adj.set(b.name, []);
+      adj.get(a.name).push([b.name, d]);
+      adj.get(b.name).push([a.name, d]);
+    });
+    return { adj, byName };
+  }
+
+  function routeOut(result, from) {
+    const { adj, byName } = surveyGraph(result);
+    const target = (result.stations.find((s) => s.entrance) || byName.get(result.anchor) || result.stations[0]).name;
+    const dist = new Map([[from, 0]]);
+    const prev = new Map();
+    const todo = new Set([from]);
+    while (todo.size) {
+      let u = null;
+      todo.forEach((n) => { if (u === null || dist.get(n) < dist.get(u)) u = n; });
+      todo.delete(u);
+      if (u === target) break;
+      (adj.get(u) || []).forEach(([v, w]) => {
+        const nd = dist.get(u) + w;
+        if (!dist.has(v) || nd < dist.get(v)) { dist.set(v, nd); prev.set(v, u); todo.add(v); }
+      });
+    }
+    if (!dist.has(target)) return null;
+    const path = [target];
+    while (path[0] !== from) path.unshift(prev.get(path[0]));
+    // Directions: merge consecutive legs heading the same way (within 35 degrees).
+    const steps = [];
+    for (let i = 1; i < path.length; i += 1) {
+      const a = byName.get(path[i - 1]); const b = byName.get(path[i]);
+      const h = Math.hypot(b.e - a.e, b.n - a.n);
+      const bearing = (Math.atan2(b.e - a.e, b.n - a.n) * 180 / Math.PI + 360) % 360;
+      const dz = b.z - a.z;
+      const last = steps[steps.length - 1];
+      const vertical = h < 0.5 * Math.abs(dz);
+      if (last && !vertical && !last.vertical && Math.abs(((bearing - last.bearing + 540) % 360) - 180) < 35) {
+        last.h += h; last.dz += dz; last.to = b.name;
+      } else steps.push({ bearing, h, dz, to: b.name, vertical });
+    }
+    const start = byName.get(from);
+    const end = byName.get(target);
+    return {
+      path, steps, target,
+      along: dist.get(target),
+      straight: Math.hypot(end.e - start.e, end.n - start.n, end.z - start.z),
+      depth: start.z - end.z,
+    };
+  }
+
+  function routeText(route) {
+    if (!route) return '<p class="muted small">This station is not connected to the entrance in this survey.</p>';
+    const items = route.steps.map((st) => {
+      const short = (n) => n.split('.').pop();
+      if (st.vertical) return `<li><b>${st.dz > 0 ? 'Climb' : 'Descend'} ${Math.abs(st.dz).toFixed(0)} m</b> <span class="muted">to station ${esc(short(st.to))}</span></li>`;
+      const slope = Math.abs(st.dz) >= 2 ? ` · ${st.dz > 0 ? 'up' : 'down'} ${Math.abs(st.dz).toFixed(0)} m` : '';
+      return `<li><b>${compassPoint(st.bearing)} ${st.h.toFixed(0)} m</b>${slope} <span class="muted">to station ${esc(short(st.to))}</span></li>`;
+    });
+    return `<div class="routehead"><span><b>${route.along.toFixed(0)} m</b> to the entrance along the survey</span>
+      <span><b>${Math.abs(route.depth).toFixed(0)} m</b> ${route.depth >= 0 ? 'above' : 'below'} the entrance</span>
+      <span class="muted small">${route.straight.toFixed(0)} m straight line</span></div>
+      <ol class="route">${items.join('')}<li class="out"><b>Entrance</b></li></ol>
+      <p class="muted small">Directions follow surveyed legs (bearings are magnetic unless your survey applied declination). Always confirm against the passage and your own route notes.</p>`;
+  }
+
+  function surveySvg(result, mode, labels, showSplays, routePath = null) {
     const W = 1000;
     const H = 520;
     const pad = 36;
@@ -856,10 +941,15 @@
       const [x1, y1] = P(a.e, a.n, a.z).split(','); const [x2, y2] = P(b.e, b.n, b.z).split(',');
       return `<line class="${leg.surface ? 'surf' : leg.duplicate ? 'dup' : ''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
     }).join('');
+    let route = '';
+    if (routePath && routePath.length > 1) {
+      route = `<polyline class="route" points="${routePath.map((n) => { const st = byName.get(n); return P(st.e, st.n, st.z).replace(',', ' ').split(' ').join(','); }).join(' ')}"/>`;
+    }
+    const here = routePath ? routePath[0] : null;
     const stations = result.stations.map((s) => {
       const [x, y] = P(s.e, s.n, s.z).split(',');
       const special = s.entrance || s.name === result.anchor;
-      return `<circle class="${special ? 'ent' : ''}" cx="${x}" cy="${y}" r="${special ? 5 : 2.2}"/>${labels || special
+      return `<circle class="${special ? 'ent' : ''}${s.name === here ? ' here' : ''}" data-st="${esc(s.name)}" cx="${x}" cy="${y}" r="${s.name === here ? 7 : special ? 5 : 3}"/><circle class="hit" data-st="${esc(s.name)}" cx="${x}" cy="${y}" r="9"/>${labels || special
         ? `<text x="${Number(x) + 6}" y="${Number(y) - 6}">${esc(special && !labels ? 'entrance' : s.name.split('.').pop())}</text>` : ''}`;
     }).join('');
     // Scale bar: a round length near 1/5 of the drawing width.
@@ -868,9 +958,138 @@
     const barPx = nice * scale;
     const north = mode === 'plan' ? `<g class="north" transform="translate(${W - 40},44)"><path d="M0,-18 L7,8 L0,3 L-7,8 Z"/><text y="24" text-anchor="middle">N</text></g>` : `<text class="axislabel" x="${W - 20}" y="24" text-anchor="end">projected on ${Math.round(result.stats.profile_azimuth)}°</text>`;
     return `<svg viewBox="0 0 ${W} ${H}" class="survey ${mode}" role="img" aria-label="Survey ${mode}">
-      <g class="passage">${passage}</g><g class="splays">${splays}</g><g class="legs">${legs}</g><g class="stations">${stations}</g>
+      <g class="passage">${passage}</g><g class="splays">${splays}</g><g class="legs">${legs}</g>${route}<g class="stations">${stations}</g>
       <g class="scalebar" transform="translate(${pad},${H - 18})"><rect width="${barPx.toFixed(1)}" height="5"/><text x="${(barPx + 8).toFixed(1)}" y="6">${nice} m</text></g>
       ${north}</svg>`;
+  }
+
+  /* -------------------------------------------------------- survey book -- */
+
+  function nextStation(name) {
+    const m = String(name || '').match(/^(.*?)(\d+)$/);
+    if (!m) return name ? `${name}1` : '1';
+    return `${m[1]}${String(Number(m[2]) + 1).padStart(m[2].length, '0')}`;
+  }
+
+  function surveyEntry(site) {
+    const COLS = ['from', 'to', 'tape', 'compass', 'clino', 'left', 'right', 'up', 'down'];
+    const HEAD = ['From', 'To', 'Length', 'Compass', 'Clino', 'L', 'R', 'U', 'D'];
+    const draftKey = `terra-survey-draft-${site.id}`;
+    let rows = JSON.parse(localStorage.getItem(draftKey) || 'null') || [{ from: '1', to: '2' }];
+    let units = localStorage.getItem('terra-survey-units') || 'metres';
+    openModal(`
+      <div class="form surveyentry">
+        <div class="modalhead"><h2>Survey book · ${esc(site.name)}</h2><button type="button" class="ghost icon" data-close>✕</button></div>
+        <div class="wide row tight">
+          <label class="inline">Units <select id="se-units"><option value="metres">metres</option><option value="feet">feet</option></select></label>
+          <label class="inline">Declination ° <input id="se-decl" inputmode="decimal" placeholder="0" style="width:70px"></label>
+          <label class="inline">Prefix <input id="se-prefix" placeholder="e.g. north" style="width:110px"></label>
+          <span class="muted small">Enter moves on · a new row continues from the last station · use <code>-</code> as To for a splay · <code>up</code>/<code>down</code> for vertical shots</span>
+        </div>
+        <div class="wide sebody">
+          <div class="segrid"><table><thead><tr>${HEAD.map((h) => `<th>${h}</th>`).join('')}<th></th></tr></thead><tbody id="se-rows"></tbody></table>
+            <button class="ghost small" id="se-add">+ Add shot</button></div>
+          <div class="sepreview"><div id="se-stats" class="muted small">Plot appears as you type.</div><div id="se-plot" class="surveyview"></div><div id="se-err" class="small"></div></div>
+        </div>
+        <div class="wide modalfoot"><button class="ghost" id="se-clear">Clear</button><span class="grow"></span>
+          <button class="ghost" data-close>Close (draft kept)</button><button class="primary" id="se-save">Save survey to cave</button></div>
+      </div>`, (box) => {
+      $('#se-units', box).value = units;
+      const tbody = $('#se-rows', box);
+      const save = () => localStorage.setItem(draftKey, JSON.stringify(rows));
+      const toSvx = () => {
+        const decl = $('#se-decl', box).value.trim();
+        const prefix = $('#se-prefix', box).value.trim().replace(/[^A-Za-z0-9_-]/g, '');
+        const lines = [];
+        if (prefix) lines.push(`*begin ${prefix}`);
+        lines.push(`*title "${site.name.replace(/"/g, "'")} — entered in Terra ${new Date().toISOString().slice(0, 10)}"`);
+        if (units === 'feet') lines.push('*units tape feet', '*units left right up down feet');
+        if (decl && !Number.isNaN(Number(decl))) lines.push(`*declination ${Number(decl)} degrees`);
+        lines.push('*entrance ' + (rows[0] && rows[0].from ? rows[0].from : '1'));
+        lines.push('*data normal from to tape compass clino left right up down');
+        rows.forEach((r) => {
+          if (!r.from || !r.to || !r.tape) return;
+          const v = (k, d = '-') => (r[k] === undefined || r[k] === '' ? d : r[k]);
+          lines.push(`${r.from} ${r.to} ${r.tape} ${v('compass')} ${v('clino', '0')} ${v('left')} ${v('right')} ${v('up')} ${v('down')}`);
+        });
+        if (prefix) lines.push(`*end ${prefix}`);
+        return lines.join('\n') + '\n';
+      };
+      let timer = null;
+      const preview = () => {
+        clearTimeout(timer);
+        timer = setTimeout(async () => {
+          const usable = rows.filter((r) => r.from && r.to && r.tape && r.to !== '-');
+          if (!usable.length) { $('#se-plot', box).innerHTML = ''; $('#se-stats', box).textContent = 'Plot appears as you type.'; return; }
+          try {
+            const r = await api('/api/survey-preview', { method: 'POST', body: JSON.stringify({ text: toSvx(), filename: 'entry.svx' }) });
+            $('#se-err', box).textContent = (r.warnings || []).join(' · ');
+            $('#se-err', box).className = 'small muted';
+            $('#se-stats', box).innerHTML = `<b>${len(r.stats.length_m)}</b> · ${r.stats.depth_m} m vertical · ${r.stats.stations} stations · ${r.stats.loops} loop${r.stats.loops === 1 ? '' : 's'}${r.stats.loops ? ` · max adjustment ${r.stats.max_leg_misclosure_m} m` : ''}`;
+            $('#se-plot', box).innerHTML = surveySvg(r, 'plan', true, true);
+          } catch (error) {
+            $('#se-err', box).textContent = error.message;
+            $('#se-err', box).className = 'small errtext';
+          }
+        }, 350);
+      };
+      const render = (focus) => {
+        tbody.innerHTML = rows.map((r, i) => `<tr>${COLS.map((c) => `<td><input data-r="${i}" data-c="${c}" value="${esc(r[c] ?? '')}"
+          ${['from', 'to'].includes(c) ? '' : 'inputmode="decimal"'} autocomplete="off"></td>`).join('')}<td><button class="ghost icon small" data-del="${i}" title="Delete shot">✕</button></td></tr>`).join('');
+        $$('input', tbody).forEach((input) => {
+          input.addEventListener('input', () => { rows[Number(input.dataset.r)][input.dataset.c] = input.value.trim(); save(); preview(); });
+          input.addEventListener('keydown', (event) => {
+            if (event.key !== 'Enter') return;
+            event.preventDefault();
+            const r = Number(input.dataset.r);
+            const c = COLS.indexOf(input.dataset.c);
+            const lastUseful = c >= 4 && (event.shiftKey || c === COLS.length - 1);
+            if (lastUseful || c === COLS.length - 1) {
+              if (r === rows.length - 1) addRow();
+              else render({ r: r + 1, c: 2 });
+            } else {
+              const next = $(`input[data-r="${r}"][data-c="${COLS[c + 1]}"]`, tbody);
+              if (next) { next.focus(); next.select(); }
+            }
+          });
+        });
+        $$('[data-del]', tbody).forEach((b) => b.addEventListener('click', () => {
+          rows.splice(Number(b.dataset.del), 1);
+          if (!rows.length) rows.push({ from: '1', to: '2' });
+          save(); render(); preview();
+        }));
+        if (focus) {
+          const input = $(`input[data-r="${focus.r}"][data-c="${COLS[focus.c]}"]`, tbody);
+          if (input) { input.focus(); input.select(); }
+        }
+      };
+      const addRow = () => {
+        const last = rows[rows.length - 1] || {};
+        const from = last.to && last.to !== '-' ? last.to : last.from || '1';
+        rows.push({ from, to: nextStation(from) });
+        save();
+        render({ r: rows.length - 1, c: 2 });
+      };
+      $('#se-add', box).addEventListener('click', addRow);
+      $('#se-units', box).addEventListener('change', (e) => { units = e.target.value; localStorage.setItem('terra-survey-units', units); preview(); });
+      $('#se-decl', box).addEventListener('input', preview);
+      $('#se-prefix', box).addEventListener('input', preview);
+      $('#se-clear', box).addEventListener('click', () => { rows = [{ from: '1', to: '2' }]; save(); render({ r: 0, c: 2 }); preview(); });
+      $('#se-save', box).addEventListener('click', async () => {
+        const usable = rows.filter((r) => r.from && r.to && r.tape);
+        if (!usable.length) { toast('Enter at least one shot', true); return; }
+        try {
+          await api(`/api/sites/${site.id}/surveys`, { method: 'POST', body: JSON.stringify({ filename: `survey-${new Date().toISOString().slice(0, 10)}.svx`, text: toSvx(), update_stats: true }) });
+          localStorage.removeItem(draftKey);
+          closeModal();
+          toast(`Saved ${usable.length} shots`);
+          navigate();
+        } catch (error) { toast(error.message, true); }
+      });
+      render({ r: rows.length - 1, c: rows[rows.length - 1].tape ? 0 : 2 });
+      preview();
+    });
+    el('modal-box').classList.add('wide');
   }
 
   function confirmBox(title, text, action, onYes) {
