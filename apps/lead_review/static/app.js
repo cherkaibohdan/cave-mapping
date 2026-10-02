@@ -521,7 +521,7 @@ function renderReview() {
   el('cand-notes').value = candidate.notes || '';
   const preview = el('cand-image-preview');
   if (candidate.image_path) {
-    preview.innerHTML = `<img src="/uploads/${candidate.image_path}" alt="attached photo">`;
+    preview.innerHTML = `<img src="/uploads/${encodeURIComponent(candidate.image_path)}" alt="attached photo">`;
     preview.classList.remove('hidden');
   } else {
     preview.innerHTML = '';
@@ -797,7 +797,7 @@ function renderAccepted() {
       <div class="meta">${candidate.lat.toFixed(5)}, ${candidate.lon.toFixed(5)} ·
       depth ${fmt(candidate.depth_m, 2, ' m')} · score ${fmt(candidate.score, 1)}
       ${candidate.image_path ? '· photo' : ''}</div>
-      ${candidate.notes ? `<div class="meta">${candidate.notes}</div>` : ''}`;
+      ${candidate.notes ? `<div class="meta">${esc(candidate.notes)}</div>` : ''}`;
     item.style.cursor = 'pointer';
     item.addEventListener('click', () => {
       const index = state.candidates.findIndex((item2) => item2.id === candidate.id);

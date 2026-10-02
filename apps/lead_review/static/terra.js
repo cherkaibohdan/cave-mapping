@@ -990,7 +990,7 @@
       const [x, y] = P(s.e, s.n, s.z).split(',');
       const special = s.entrance || s.name === result.anchor;
       return `<circle class="${special ? 'ent' : ''}${s.name === here ? ' here' : ''}" data-st="${esc(s.name)}" cx="${x}" cy="${y}" r="${s.name === here ? 7 : special ? 5 : 3}"/><circle class="hit" data-st="${esc(s.name)}" cx="${x}" cy="${y}" r="9"/>${labels || special
-        ? `<text x="${Number(x) + 6}" y="${Number(y) - 6}">${esc(special && !labels ? 'entrance' : s.name.split('.').pop())}</text>` : ''}`;
+        ? `<text x="${Number(x) > W - 90 ? Number(x) - 6 : Number(x) + 6}" y="${Number(y) - 6}" text-anchor="${Number(x) > W - 90 ? 'end' : 'start'}">${esc(special && !labels ? 'entrance' : s.name.split('.').pop())}</text>` : ''}`;
     }).join('');
     // Scale bar: a round length near 1/5 of the drawing width.
     const target = (W / 5) / scale;
