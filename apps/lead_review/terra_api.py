@@ -418,6 +418,37 @@ class TerraApi:
         parts.append("</trk></gpx>")
         return Response("\n".join(parts), 200, "application/gpx+xml", f"{stem}-survey.gpx")
 
+    def survey_thumb(self, site_id: int) -> Response:
+        """A small plan-view thumbnail of the latest survey, used as a cave's cover when it has no photo."""
+        surveys = self.terra.list_surveys(site_id)
+        if not surveys:
+            raise KeyError("no survey")
+        result = surveys[0]["result"]
+        pts = {s["name"]: (s["e"], s["n"]) for s in result["stations"]}
+        xs = [p[0] for p in pts.values()]
+        ys = [p[1] for p in pts.values()]
+        span = max(max(xs) - min(xs), max(ys) - min(ys), 1.0)
+        size, pad = 200.0, 16.0
+        scale = (size - 2 * pad) / span
+        ox = pad + ((size - 2 * pad) - (max(xs) - min(xs)) * scale) / 2
+        oy = pad + ((size - 2 * pad) - (max(ys) - min(ys)) * scale) / 2
+
+        def xy(name):
+            x, y = pts[name]
+            return f"{ox + (x - min(xs)) * scale:.1f},{oy + (max(ys) - y) * scale:.1f}"
+
+        lines = "".join(
+            f'<line x1="{xy(l["from"]).split(",")[0]}" y1="{xy(l["from"]).split(",")[1]}" '
+            f'x2="{xy(l["to"]).split(",")[0]}" y2="{xy(l["to"]).split(",")[1]}"/>'
+            for l in result["legs"] if l["from"] in pts and l["to"] in pts
+        )
+        svg = (
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size:.0f} {size:.0f}">'
+            f'<rect width="100%" height="100%" fill="#0f1418"/>'
+            f'<g stroke="#e8477f" stroke-width="2.4" stroke-linecap="round">{lines}</g></svg>'
+        )
+        return Response(svg, 200, "image/svg+xml")
+
     def create_site(self, payload: Dict) -> Dict:
         return self.site(self.terra.create_site(payload))
 
@@ -706,6 +737,8 @@ class TerraApi:
                 return Response(self.update_site(site_id, payload))
             if n == 3 and method == "DELETE":
                 return Response(self.delete_site(site_id))
+            if n == 4 and parts[3] == "thumb.svg" and method == "GET":
+                return self.survey_thumb(site_id)
             if n == 4 and parts[3] == "weather" and method == "GET":
                 site = self.terra.get_site(site_id)
                 if site is None:

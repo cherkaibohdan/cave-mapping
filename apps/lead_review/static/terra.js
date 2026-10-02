@@ -251,10 +251,13 @@
             <div class="bar"><i style="width:${pct}%"></i></div>
             <div class="muted small">${done}/${p.total} reviewed · ${p.accepted} worth a look</div></a>`;
         }).join('')}</div>`
-          : emptyState('Find new cave entrances from the air', 'Draw a property, and Terra scans public USGS bare-earth LiDAR for closed depressions, flags roads and ponds, and gives you a review queue you can take to the field in Gaia.', '<a class="primary small button" href="#/discover">Try it on demo data</a>')}
+          : emptyState('Find new cave entrances from the air', 'Draw a property, and Terra scans public USGS bare-earth LiDAR for closed depressions, flags roads and ponds, and gives you a review queue you can take to the field in Gaia.', '<a class="primary small button" href="#/discover" data-demo>Try it on demo data</a>')}
       </section>`;
     bindCommon(view);
     floodBadges(view);
+    $$('[data-demo]', view).forEach((link) => link.addEventListener('click', () => {
+      setTimeout(() => el('btn-demo').click(), 80);
+    }));
     $$('[data-project]', view).forEach((link) => link.addEventListener('click', () => {
       setTimeout(() => window.TerraDiscover.open(Number(link.dataset.project)), 50);
     }));
@@ -283,10 +286,16 @@
     return `<div class="emptystate"><h3>${title}</h3><p class="muted">${text}</p>${action}</div>`;
   }
 
+  function coverStyle(site) {
+    if (site.cover) return `style="background-image:url('/media/${encodeURIComponent(site.cover)}')"`;
+    if (site.survey_count) return `style="background:#0f1418 url('/api/sites/${site.id}/thumb.svg') center/contain no-repeat"`;
+    return '';
+  }
+
   function caveCard(site) {
     return `<a class="cavecard" href="#/caves/${site.id}">
-      <div class="cover" ${site.cover ? `style="background-image:url('/media/${encodeURIComponent(site.cover)}')"` : ''}>
-        ${site.cover ? '' : `<svg><use href="#i-cave"/></svg>`}
+      <div class="cover" ${coverStyle(site)}>
+        ${site.cover || site.survey_count ? '' : `<svg><use href="#i-cave"/></svg>`}
         ${site.favorite ? '<span class="fav">★</span>' : ''}
       </div>
       <div class="cavecardbody">
@@ -367,7 +376,7 @@
     el('caves-count').textContent = `${sites.length} cave${sites.length === 1 ? '' : 's'}${el('cave-search').value ? ' matching' : ''}`;
     el('cave-list').innerHTML = sites.length ? sites.map((site) => `
       <a class="caverow" href="#/caves/${site.id}" data-site="${site.id}">
-        <div class="thumb" ${site.cover ? `style="background-image:url('/media/${encodeURIComponent(site.cover)}')"` : ''}>${site.cover ? '' : '<svg><use href="#i-cave"/></svg>'}</div>
+        <div class="thumb" ${coverStyle(site)}>${site.cover || site.survey_count ? '' : '<svg><use href="#i-cave"/></svg>'}</div>
         <div class="grow">
           <div class="rowtitle"><b>${esc(site.name)}</b>${site.favorite ? ' <span class="pink">★</span>' : ''}</div>
           <div class="muted small">${esc(KIND_LABEL[site.kind])}${site.region ? ` · ${esc(site.region)}` : ''}

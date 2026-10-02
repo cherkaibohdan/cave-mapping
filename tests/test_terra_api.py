@@ -166,3 +166,12 @@ def test_survey_centerline_exports(api):
     page2 = call(api, "POST", f"/api/sites/{bare['id']}/surveys", {"filename": "loop.svx", "text": SVX})
     with pytest.raises(ValueError):
         call(api, "GET", f"/api/surveys/{page2['surveys'][0]['id']}/centerline.kml")
+
+
+def test_survey_thumbnail(api):
+    site = call(api, "POST", "/api/sites", {"name": "Thumb Cave"})
+    with pytest.raises(KeyError):
+        call(api, "GET", f"/api/sites/{site['id']}/thumb.svg")
+    call(api, "POST", f"/api/sites/{site['id']}/surveys", {"filename": "loop.svx", "text": SVX})
+    svg = call(api, "GET", f"/api/sites/{site['id']}/thumb.svg")
+    assert svg.startswith("<svg") and svg.count("<line") == 3
