@@ -877,6 +877,9 @@ class TerraApi:
             if tail == "known-check" and method == "GET":
                 rows = self.store.list_candidates(project_id)
                 return Response(known_cave_check(rows, float(q("radius", "40") or 40)))
+            if tail == "order" and method == "POST":
+                self.store.set_manual_order(project_id, [int(i) for i in payload.get("ids", [])])
+                return Response(self.leads.project(project_id))
             if tail == "stats" and method == "GET":
                 return Response(self.store.review_stats(project_id))
             if tail == "context" and method == "GET":

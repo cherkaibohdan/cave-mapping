@@ -1109,7 +1109,7 @@
     return `${m[1]}${String(Number(m[2]) + 1).padStart(m[2].length, '0')}`;
   }
 
-  function surveyEntry(site) {
+  function surveyEntry(site, opts = {}) {
     const COLS = ['from', 'to', 'tape', 'compass', 'clino', 'left', 'right', 'up', 'down'];
     const HEAD = ['From', 'To', 'Length', 'Compass', 'Clino', 'L', 'R', 'U', 'D'];
     const draftKey = `terra-survey-draft-${site.id}`;
@@ -1154,6 +1154,7 @@
         return lines.join('\n') + '\n';
       };
       let timer = null;
+      let lastLength = 0;
       const preview = () => {
         clearTimeout(timer);
         timer = setTimeout(async () => {
@@ -1161,6 +1162,7 @@
           if (!usable.length) { $('#se-plot', box).innerHTML = ''; $('#se-stats', box).textContent = 'Plot appears as you type.'; return; }
           try {
             const r = await api('/api/survey-preview', { method: 'POST', body: JSON.stringify({ text: toSvx(), filename: 'entry.svx' }) });
+            lastLength = r.stats.length_m;
             $('#se-err', box).textContent = (r.warnings || []).join(' · ');
             $('#se-err', box).className = 'small muted';
             $('#se-stats', box).innerHTML = `<b>${len(r.stats.length_m)}</b> · ${r.stats.depth_m} m vertical · ${r.stats.stations} stations · ${r.stats.loops} loop${r.stats.loops === 1 ? '' : 's'}${r.stats.loops ? ` · max adjustment ${r.stats.max_leg_misclosure_m} m` : ''}`;
@@ -1219,8 +1221,11 @@
         try {
           await api(`/api/sites/${site.id}/surveys`, { method: 'POST', body: JSON.stringify({ filename: `survey-${new Date().toISOString().slice(0, 10)}.svx`, text: toSvx(), update_stats: true }) });
           localStorage.removeItem(draftKey);
+          if (opts.trip) {
+            await api(`/api/trips/${opts.trip.id}`, { method: 'POST', body: JSON.stringify({ surveyed_m: Math.round(((opts.trip.surveyed_m || 0) + lastLength) * 10) / 10 }) });
+          }
           closeModal();
-          toast(`Saved ${usable.length} shots`);
+          toast(`Saved ${usable.length} shots${opts.trip ? ` · ${Math.round(lastLength)} m added to the trip` : ''}`);
           navigate();
         } catch (error) { toast(error.message, true); }
       });
@@ -1370,6 +1375,7 @@
           ${trip.state === 'underground' ? '<button class="primary" data-go="out">Everyone is out</button>' : ''}
           <button class="ghost" id="copy-watch">Copy surface-watch message</button>
           <button class="ghost" onclick="window.print()">Print</button>
+          ${trip.site_id && trip.state !== 'cancelled' ? '<button class="ghost" id="trip-survey">Enter survey from this trip</button>' : ''}
           <button class="ghost" id="edit-trip">Edit</button>
           ${trip.state === 'planned' ? '<button class="ghost" data-go="cancelled">Cancel trip</button>' : ''}
           <button class="ghost danger" id="delete-trip">Delete</button>
@@ -1404,6 +1410,8 @@
     $$('[data-go]', view).forEach((b) => b.addEventListener('click', () => setTripState(trip.id, b.dataset.go)));
     $$('[data-out]', view).forEach((b) => b.addEventListener('click', () => setTripState(trip.id, 'out')));
     $('#edit-trip', view).addEventListener('click', () => tripForm(trip));
+    const ts = $('#trip-survey', view);
+    if (ts) ts.addEventListener('click', async () => surveyEntry(await api(`/api/sites/${trip.site_id}`), { trip }));
     $('#copy-watch', view).addEventListener('click', () => {
       const text = watchMessage(trip);
       (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(

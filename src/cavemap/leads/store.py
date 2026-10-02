@@ -93,6 +93,7 @@ CANDIDATE_COLUMNS = (
     ("road_m", "REAL"),
     ("road_kind", "TEXT"),
     ("water_mapped", "INTEGER"),
+    ("manual_rank", "INTEGER"),
 )
 
 
@@ -330,7 +331,8 @@ class LeadStore:
     ) -> List[Dict]:
         order = {
             "score": "score DESC NULLS LAST, depth_m DESC",
-            "priority": "CASE WHEN priority IS NULL THEN 9 ELSE priority END ASC, score DESC",
+            "priority": "CASE WHEN manual_rank IS NULL THEN 1 ELSE 0 END, manual_rank ASC,"
+                        " CASE WHEN priority IS NULL THEN 9 ELSE priority END ASC, score DESC",
             "depth": "depth_m DESC NULLS LAST",
             "unreviewed": "CASE status WHEN 'unreviewed' THEN 0 WHEN 'accepted' THEN 1 ELSE 2 END, score DESC",
             "id": "local_id ASC",
@@ -521,6 +523,15 @@ class LeadStore:
             "mean_score_priority_4_5": low,
             "mean_score_rejected": rejected,
         }
+
+    def set_manual_order(self, project_id: int, ordered_ids: Sequence[int]) -> None:
+        """The operator's own field order for accepted leads (used for the GPX list)."""
+        with self._connect() as conn:
+            conn.execute("UPDATE candidates SET manual_rank=NULL WHERE project_id=?", (project_id,))
+            conn.executemany(
+                "UPDATE candidates SET manual_rank=? WHERE id=? AND project_id=?",
+                [(rank, int(cid), project_id) for rank, cid in enumerate(ordered_ids)],
+            )
 
     def link_site(self, candidate_id: int, site_id: Optional[int]) -> None:
         with self._connect() as conn:

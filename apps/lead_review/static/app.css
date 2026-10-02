@@ -488,3 +488,6 @@ ol.route li.out b { color: var(--amber); }
 .survey .leadmarks text { fill: #000; font-weight: 800; font-size: 12px; }
 .findloc { padding: 12px; border-radius: 10px; background: rgba(59, 156, 232, .1); border: 1px solid rgba(59, 156, 232, .4); display: flex; gap: 8px; align-items: center; }
 .form label.check { display: flex; align-items: center; gap: 8px; }
+.accepted li { list-style: decimal; }
+.rankbtns { float: right; display: inline-flex; gap: 2px; }
+.rankbtns button { padding: 0 6px; font-size: 10px; }

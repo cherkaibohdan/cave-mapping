@@ -153,3 +153,20 @@ def test_review_stats_measure_active_time_and_hit_rate(tmp_path):
     assert stats["active_seconds"] == 60 + 30 + 2 * 20  # gaps plus one typical decision per session
     assert stats["field_checked"] == 2 and stats["field_hit_rate"] == 0.5
     assert stats["mean_score_priority_1_2"] > stats["mean_score_priority_4_5"]
+
+
+def test_manual_order_drives_priority_sort(tmp_path):
+    from cavemap.leads.depressions import Candidate
+    from cavemap.leads.store import LeadStore
+
+    store = LeadStore(tmp_path)
+    pid = store.create_project("p", [(-98.3, 30.2), (-98.29, 30.2), (-98.29, 30.21)])
+    store.replace_candidates(pid, [Candidate(local_id=i, lon=-98.3 + i * 1e-3, lat=30.2, depth_m=1, mean_depth_m=1,
+                                             area_m2=50, width_m=8, compactness=1, depth_ratio=.1, score=90 - i)
+                                   for i in range(1, 4)])
+    rows = store.list_candidates(pid, sort="id")
+    for row in rows:
+        store.review_candidate(row["id"], priority=2)
+    store.set_manual_order(pid, [rows[2]["id"], rows[0]["id"], rows[1]["id"]])
+    ordered = [r["local_id"] for r in store.list_candidates(pid, status="accepted", sort="priority")]
+    assert ordered == [3, 1, 2]

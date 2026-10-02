@@ -788,17 +788,33 @@ function highlightRow(candidateId) {
 function renderAccepted() {
   const accepted = state.candidates
     .filter((candidate) => candidate.status === 'accepted')
-    .sort((a, b) => (a.priority || 9) - (b.priority || 9) || (b.score || 0) - (a.score || 0));
+    .sort((a, b) => ((a.manual_rank ?? 1e9) - (b.manual_rank ?? 1e9))
+      || (a.priority || 9) - (b.priority || 9) || (b.score || 0) - (a.score || 0));
   const list = el('accepted-list');
   list.innerHTML = accepted.length ? '' : '<li class="muted">Nothing accepted yet.</li>';
   for (const candidate of accepted) {
     const item = document.createElement('li');
-    item.innerHTML = `<strong>P${candidate.priority || '-'} · Lead ${candidate.local_id}</strong>
+    item.innerHTML = `<span class="rankbtns"><button class="ghost icon small" data-up title="Earlier">▲</button><button class="ghost icon small" data-down title="Later">▼</button></span>
+      <strong>P${candidate.priority || '-'} · ${candidate.origin === 'import' ? esc(candidate.source_name || 'Imported pin') : `Lead ${candidate.local_id}`}</strong>
       <div class="meta">${candidate.lat.toFixed(5)}, ${candidate.lon.toFixed(5)} ·
       depth ${fmt(candidate.depth_m, 2, ' m')} · score ${fmt(candidate.score, 1)}
       ${candidate.image_path ? '· photo' : ''}</div>
       ${candidate.notes ? `<div class="meta">${esc(candidate.notes)}</div>` : ''}`;
     item.style.cursor = 'pointer';
+    const move = async (delta, event) => {
+      event.stopPropagation();
+      const ids = accepted.map((c) => c.id);
+      const i = ids.indexOf(candidate.id);
+      const j = i + delta;
+      if (j < 0 || j >= ids.length) return;
+      [ids[i], ids[j]] = [ids[j], ids[i]];
+      try {
+        const payload = await api(`/api/projects/${state.projectId}/order`, { method: 'POST', body: JSON.stringify({ ids }) });
+        applyProject(payload);
+      } catch (error) { banner(error.message, true); }
+    };
+    item.querySelector('[data-up]').addEventListener('click', (e) => move(-1, e));
+    item.querySelector('[data-down]').addEventListener('click', (e) => move(1, e));
     item.addEventListener('click', () => {
       const index = state.candidates.findIndex((item2) => item2.id === candidate.id);
       if (index >= 0) { state.index = index; renderReview(); focusCurrent(true); }
