@@ -147,3 +147,22 @@ def test_scan_upload_validates_and_records_job(api, tmp_path):
         call(api, "GET", f"/api/scans/{job['id']}/sections.json")
     call(api, "POST", f"/api/scans/{job['id']}/delete", {})
     assert call(api, "GET", f"/api/sites/{site['id']}")["scans"] == []
+
+
+def test_survey_centerline_exports(api):
+    import xml.etree.ElementTree as ET
+
+    site = call(api, "POST", "/api/sites", {"name": "Export Cave", "lon": -98.3, "lat": 30.2, "elevation_m": 400})
+    page = call(api, "POST", f"/api/sites/{site['id']}/surveys", {"filename": "loop.svx", "text": SVX})
+    sid = page["surveys"][0]["id"]
+    kml = call(api, "GET", f"/api/surveys/{sid}/centerline.kml")
+    root = ET.fromstring(kml)
+    lines = [e for e in root.iter() if e.tag.endswith("LineString")]
+    assert len(lines) == 3
+    assert "absolute" in kml and ",400.00" in kml
+    gpx = call(api, "GET", f"/api/surveys/{sid}/centerline.gpx")
+    assert gpx.count("<trkseg>") == 3
+    bare = call(api, "POST", "/api/sites", {"name": "No location"})
+    page2 = call(api, "POST", f"/api/sites/{bare['id']}/surveys", {"filename": "loop.svx", "text": SVX})
+    with pytest.raises(ValueError):
+        call(api, "GET", f"/api/surveys/{page2['surveys'][0]['id']}/centerline.kml")

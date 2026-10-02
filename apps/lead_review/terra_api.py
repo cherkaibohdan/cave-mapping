@@ -357,6 +357,67 @@ class TerraApi:
         ]
         return {"lines": lines, "walls": walls}
 
+    def survey_export(self, survey_id: int, fmt: str) -> Response:
+        """Centerline (and stations) in lon/lat for Google Earth (KML) or Gaia (GPX)."""
+        survey = self.terra.get_survey(survey_id)
+        if survey is None:
+            raise KeyError(f"no survey {survey_id}")
+        site = self.terra.get_site(survey["site_id"])
+        if not site or site.get("lon") is None or site.get("lat") is None:
+            raise ValueError("add the cave's entrance coordinates first; the survey is placed from them")
+        result = survey["result"]
+        lon0, lat0 = site["lon"], site["lat"]
+        base = site.get("elevation_m")
+        stations = {s["name"]: s for s in result["stations"]}
+
+        def ll(name):
+            st = stations[name]
+            lon, lat = local_to_lonlat(st["e"], st["n"], lon0, lat0)
+            return lon, lat, (base + st["z"]) if base is not None else st["z"]
+
+        legs = [leg for leg in result["legs"] if leg["from"] in stations and leg["to"] in stations]
+        title = f"{site['name']} — {survey['name']}"
+        stem = "".join(c if c.isalnum() else "-" for c in site["name"]).strip("-").lower() or "cave"
+        if fmt == "kml":
+            mode = "absolute" if base is not None else "clampToGround"
+            parts = [
+                '<?xml version="1.0" encoding="UTF-8"?>',
+                '<kml xmlns="http://www.opengis.net/kml/2.2"><Document>',
+                f"<name>{escape(title)}</name>",
+                '<Style id="leg"><LineStyle><color>ff7f47e8</color><width>3</width></LineStyle></Style>',
+                '<Style id="st"><IconStyle><scale>0.4</scale></IconStyle><LabelStyle><scale>0.6</scale></LabelStyle></Style>',
+                "<Placemark><name>Centerline</name><styleUrl>#leg</styleUrl><MultiGeometry>",
+            ]
+            for leg in legs:
+                a, b = ll(leg["from"]), ll(leg["to"])
+                parts.append(
+                    f"<LineString><altitudeMode>{mode}</altitudeMode><coordinates>"
+                    f"{a[0]:.7f},{a[1]:.7f},{a[2]:.2f} {b[0]:.7f},{b[1]:.7f},{b[2]:.2f}</coordinates></LineString>"
+                )
+            parts.append("</MultiGeometry></Placemark><Folder><name>Stations</name><visibility>0</visibility>")
+            for name in stations:
+                lon, lat, alt = ll(name)
+                parts.append(
+                    f"<Placemark><name>{escape(name.split('.')[-1])}</name><visibility>0</visibility><styleUrl>#st</styleUrl>"
+                    f"<Point><altitudeMode>{mode}</altitudeMode><coordinates>{lon:.7f},{lat:.7f},{alt:.2f}</coordinates></Point></Placemark>"
+                )
+            parts.append("</Folder></Document></kml>")
+            return Response("\n".join(parts), 200, "application/vnd.google-earth.kml+xml", f"{stem}-survey.kml")
+        # GPX: one track segment per leg, which Gaia draws as the survey line.
+        parts = [
+            '<?xml version="1.0" encoding="UTF-8"?>',
+            '<gpx version="1.1" creator="Terra" xmlns="http://www.topografix.com/GPX/1/1">',
+            f"<trk><name>{escape(title)}</name>",
+        ]
+        for leg in legs:
+            a, b = ll(leg["from"]), ll(leg["to"])
+            parts.append(
+                f'<trkseg><trkpt lat="{a[1]:.7f}" lon="{a[0]:.7f}"><ele>{a[2]:.2f}</ele></trkpt>'
+                f'<trkpt lat="{b[1]:.7f}" lon="{b[0]:.7f}"><ele>{b[2]:.2f}</ele></trkpt></trkseg>'
+            )
+        parts.append("</trk></gpx>")
+        return Response("\n".join(parts), 200, "application/gpx+xml", f"{stem}-survey.gpx")
+
     def create_site(self, payload: Dict) -> Dict:
         return self.site(self.terra.create_site(payload))
 
@@ -693,6 +754,8 @@ class TerraApi:
                 if survey is None:
                     raise KeyError(f"no survey {survey_id}")
                 return Response(survey)
+            if n == 4 and parts[3] in ("centerline.kml", "centerline.gpx") and method == "GET":
+                return self.survey_export(survey_id, parts[3].rsplit(".", 1)[1])
             if n == 4 and parts[3] == "delete" and method == "POST":
                 survey = self.terra.get_survey(survey_id)
                 self.terra.delete_survey(survey_id)

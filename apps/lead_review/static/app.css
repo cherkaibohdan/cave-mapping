@@ -439,3 +439,30 @@ ol.route li.out b { color: var(--amber); }
 .sepreview { display: grid; gap: 8px; align-content: start; }
 .errtext { color: #ffa8a8; }
 @media (max-width: 860px) { .sebody { grid-template-columns: 1fr; } }
+
+.floodchip { margin-left: 8px; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 20px; }
+.floodchip.high { background: rgba(242, 85, 85, .2); color: #ffc9c9; border: 1px solid var(--red); }
+.floodchip.moderate { background: rgba(245, 165, 36, .14); color: #ffe3a3; border: 1px solid rgba(245, 165, 36, .6); }
+
+/* print: a clean cave / trip sheet */
+@media print {
+  :root { color-scheme: light; --text: #111; --text2: #222; --muted: #555; --line: #bbb; --line2: #999; --card: #fff; --card2: #f4f4f4; --bg: #fff; --bg2: #fff; }
+  @page { margin: 12mm; }
+  html, body, .app, .main, .view { background: #fff !important; color: #111; font-size: 11pt; }
+  .sidebar, .tabbar, .alertbar, .headactions, .back, button, .button, .filebtn, .leaflet-control-container, #scan-card, .gallery .del, .toast { display: none !important; }
+  .app { display: block; }
+  .view { padding: 0; max-width: none; }
+  .tile, .hazardbar, .period { break-inside: avoid; }
+  .card { box-shadow: none; border: 1px solid #bbb; background: #fff; }
+  .grid2, .tiles { gap: 8px; }
+  .surveyview { background: #fff; border-color: #bbb; }
+  .survey .passage polygon { fill: #f6d4e0; stroke: #b0214f; }
+  .survey .legs line { stroke: #b0214f; }
+  .survey text, .survey .north path { fill: #111; }
+  .survey .scalebar rect { fill: #111; }
+  .survey .stations circle { fill: #111; }
+  .badge, .hz, .flood, .period { border-color: #999 !important; color: #111 !important; background: #fff !important; }
+  .live { animation: none; border: 2px solid #111; background: #fff; }
+  .leafmap.small { height: 260px; }
+  a { color: #111; }
+}

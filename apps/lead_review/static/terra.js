@@ -254,10 +254,29 @@
           : emptyState('Find new cave entrances from the air', 'Draw a property, and Terra scans public USGS bare-earth LiDAR for closed depressions, flags roads and ponds, and gives you a review queue you can take to the field in Gaia.', '<a class="primary small button" href="#/discover">Try it on demo data</a>')}
       </section>`;
     bindCommon(view);
+    floodBadges(view);
     $$('[data-project]', view).forEach((link) => link.addEventListener('click', () => {
       setTimeout(() => window.TerraDiscover.open(Number(link.dataset.project)), 50);
     }));
     startTick(view);
+  }
+
+  // Upcoming trips within 3 days to flood-prone caves get the forecast's flood-watch level.
+  async function floodBadges(root) {
+    const soon = $$('[data-trip-site]', root).filter((li) => {
+      if (!li.dataset.tripSite) return false;
+      const start = new Date(li.dataset.tripStart);
+      return start - new Date() < 3 * 86400e3;
+    });
+    const bySite = new Map();
+    for (const li of soon) {
+      const id = li.dataset.tripSite;
+      if (!bySite.has(id)) bySite.set(id, api(`/api/sites/${id}/weather`).catch(() => null));
+      const w = await bySite.get(id);
+      if (!w || !w.available || !w.flood_prone || w.flood_level === 'low') continue;
+      const a = li.querySelector('a');
+      a.insertAdjacentHTML('beforeend', `<span class="floodchip ${w.flood_level}" title="${esc(w.advice)}">Flood watch ${w.flood_level}</span>`);
+    }
   }
 
   function emptyState(title, text, action = '') {
@@ -278,7 +297,7 @@
   }
 
   function tripRow(trip) {
-    return `<li><a href="#/trips/${trip.id}">
+    return `<li data-trip-site="${trip.state === 'planned' && trip.site_id ? trip.site_id : ''}" data-trip-start="${trip.planned_start || ''}"><a href="#/trips/${trip.id}">
       <span class="dot st-${trip.state}"></span>
       <span class="grow"><b>${esc(trip.title)}</b><span class="muted small"> ${trip.site_name ? `· ${esc(trip.site_name)}` : ''}</span></span>
       <span class="muted small">${trip.state === 'out' ? `${when(trip.exited_at, { time: false })} · ${hours(trip.duration_h)}`
@@ -459,6 +478,7 @@
         <div class="headactions">
           <button class="primary" id="plan-here"><svg><use href="#i-trip"/></svg>Plan trip</button>
           <button class="ghost" id="edit-cave">Edit</button>
+          <button class="ghost" id="print-cave">Print sheet</button>
           <a class="ghost button" href="/api/share/caves.geojson?ids=${site.id}&precision=0" download>Export</a>
           <button class="ghost danger" id="delete-cave">Delete</button>
         </div>
@@ -537,6 +557,7 @@
       ${site.nearby.length ? `<section class="card"><h2>Nearby in your book</h2><ul class="nearby">${site.nearby.map((n) => `<li><a href="#/caves/${n.id}">${esc(n.name)}</a> <span class="muted small">${esc(KIND_LABEL[n.kind])} · ${len(n.distance_m)}</span></li>`).join('')}</ul></section>` : ''}`;
 
     $('#edit-cave', view).addEventListener('click', () => caveForm(site));
+    $('#print-cave', view).addEventListener('click', () => window.print());
     $('#plan-here', view).addEventListener('click', () => tripForm(null, { site_id: site.id }));
     $('#plan-here-2', view).addEventListener('click', () => tripForm(null, { site_id: site.id }));
     $('#fav', view).addEventListener('click', async () => {
@@ -770,6 +791,9 @@
         <div class="seg"><button class="on" data-mode="plan">Plan</button><button data-mode="profile">Profile</button></div>
         <label class="checkline small"><input type="checkbox" id="survey-labels"> station names</label>
         <label class="checkline small"><input type="checkbox" id="survey-splays" checked> splays</label>
+        <span class="grow"></span>
+        ${site.lat !== null ? `<a class="ghost small button" id="survey-kml" href="/api/surveys/${survey.id}/centerline.kml" download>Google Earth (KML)</a>
+        <a class="ghost small button" id="survey-gpx" href="/api/surveys/${survey.id}/centerline.gpx" download>Gaia (GPX)</a>` : ''}
         <button class="ghost small danger" id="survey-delete">Remove</button>
       </div>
       <div class="surveystats" id="survey-stats"></div>
@@ -810,7 +834,14 @@
     $('#survey-labels', view).addEventListener('change', draw);
     $('#survey-splays', view).addEventListener('change', draw);
     const pick = $('#survey-pick', view);
-    if (pick) pick.addEventListener('change', () => { current = site.surveys.find((s) => s.id === Number(pick.value)); here = null; draw(); });
+    if (pick) pick.addEventListener('change', () => {
+      current = site.surveys.find((s) => s.id === Number(pick.value));
+      here = null;
+      const kml = $('#survey-kml', view); const gpx = $('#survey-gpx', view);
+      if (kml) kml.href = `/api/surveys/${current.id}/centerline.kml`;
+      if (gpx) gpx.href = `/api/surveys/${current.id}/centerline.gpx`;
+      draw();
+    });
     $('#survey-delete', view).addEventListener('click', () => confirmBox('Remove this survey?', 'The cave keeps its length and depth figures.', 'Remove', async () => {
       await api(`/api/surveys/${current.id}/delete`, { method: 'POST', body: '{}' });
       navigate();
@@ -1220,6 +1251,7 @@
           ${trip.state === 'planned' ? '<button class="primary" data-go="underground">Going underground</button>' : ''}
           ${trip.state === 'underground' ? '<button class="primary" data-go="out">Everyone is out</button>' : ''}
           <button class="ghost" id="copy-watch">Copy surface-watch message</button>
+          <button class="ghost" onclick="window.print()">Print</button>
           <button class="ghost" id="edit-trip">Edit</button>
           ${trip.state === 'planned' ? '<button class="ghost" data-go="cancelled">Cancel trip</button>' : ''}
           <button class="ghost danger" id="delete-trip">Delete</button>
