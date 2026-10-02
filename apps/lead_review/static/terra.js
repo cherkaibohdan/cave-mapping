@@ -495,7 +495,10 @@
               <div class="coords"><code>${site.lat.toFixed(6)}, ${site.lon.toFixed(6)}</code>${site.elevation_m ? ` · ${Math.round(site.elevation_m)} m` : ''}
                 <button class="ghost small" id="copy-coords">Copy</button>
                 <a class="ghost small button" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${site.lat},${site.lon}">Directions</a>
-                <label class="checkline small"><input type="checkbox" id="cave-imagery"> aerial</label></div>`
+                <label class="checkline small"><input type="checkbox" id="cave-imagery"> aerial</label></div>
+              <div class="coords"><button class="ghost small" id="cave-locate">◎ How far am I?</button>
+                <span id="cave-nav" class="muted small"></span><span class="grow"></span>
+                <button class="ghost small" id="cave-offline">Save for offline</button></div>`
               : `<div class="emptystate"><h3>No location</h3><p class="muted">Add coordinates to see the cave on the map and overlay its survey.</p></div>`}
           </section>
           ${hasLoc ? '<section class="card" id="weather-card"><div class="cardtitle"><h2>Weather &amp; flood watch</h2></div><p class="muted small">Loading forecast…</p></section>' : ''}
@@ -601,6 +604,24 @@
       });
       drawCaveMap(site);
       loadWeather(site.id, $('#weather-card', view));
+      $('#cave-locate', view).addEventListener('click', () => {
+        const update = (c) => {
+          const node = $('#cave-nav');
+          if (!node) return;
+          const d = distanceM(c.latitude, c.longitude, site.lat, site.lon);
+          const b = bearingDeg(c.latitude, c.longitude, site.lat, site.lon);
+          node.innerHTML = `<b class="navbig"><span class="arrow" style="display:inline-block;transform:rotate(${b}deg)">↑</span> ${fieldDistance(d)} ${compassPoint(b)}</b> · GPS ±${Math.round(c.accuracy)} m`;
+          if (T.caveMap) {
+            if (!T.meMarker || !T.caveMap.hasLayer(T.meMarker)) {
+              T.meMarker = L.circleMarker([c.latitude, c.longitude], { radius: 7, color: '#fff', weight: 2, fillColor: '#3b9ce8', fillOpacity: 1 }).addTo(T.caveMap);
+            } else T.meMarker.setLatLng([c.latitude, c.longitude]);
+          }
+        };
+        if (!startLocating(update)) toast('Location is not available', true);
+        else if (geo.pos) update(geo.pos);
+        $('#cave-nav', view).textContent = 'Finding you…';
+      });
+      $('#cave-offline', view).addEventListener('click', () => saveCaveOffline(site));
     }
     bindSurvey(view, site);
   }
@@ -627,6 +648,31 @@
     } catch (error) {
       card.innerHTML = `<div class="cardtitle"><h2>Weather &amp; flood watch</h2></div><p class="muted small">Forecast unavailable: ${esc(error.message)}</p>`;
     }
+  }
+
+  async function saveCaveOffline(site) {
+    const urls = [`/api/sites/${site.id}`, `/api/sites/${site.id}/weather`, '/api/sites', '/api/dashboard', '/api/trips'];
+    site.media.forEach((m) => urls.push(`/media/${encodeURIComponent(m.path)}`));
+    site.scans.filter((j) => j.status === 'done').forEach((j) => urls.push(`/api/scans/${j.id}/draft.svg`, `/api/scans/${j.id}/review.html`));
+    site.trips.forEach((t) => urls.push(`/api/trips/${t.id}`));
+    const d = 0.015;  // ~1.5 km around the entrance
+    const tiles = tileUrls({ west: site.lon - d, east: site.lon + d, south: site.lat - d, north: site.lat + d }, 11, 17);
+    let done = 0;
+    const total = urls.length + tiles.length;
+    busy(`Saving ${site.name} for offline… 0/${total}`);
+    const run = async (list, opts) => {
+      for (let i = 0; i < list.length; i += 6) {
+        await Promise.all(list.slice(i, i + 6).map((u) => fetch(u, opts).catch(() => null).then(() => {
+          done += 1;
+          if (done % 10 === 0) busy(`Saving ${site.name} for offline… ${done}/${total}`);
+        })));
+      }
+    };
+    try {
+      await run(urls, {});
+      await run(tiles, { mode: 'no-cors' });
+      toast(`Saved: cave page, ${site.media.length} photos, survey, forecast and ${tiles.length} map tiles`);
+    } finally { busy(null); }
   }
 
   function scanFeatures(candidates) {

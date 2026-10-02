@@ -27,6 +27,37 @@ const FIELD_LABELS = {
   not_accessible: 'No access',
 };
 const ROAD_HINT_M = 50;
+
+/* Shared field geometry (also used by terra.js). */
+function distanceM(lat1, lon1, lat2, lon2) {
+  const r = 6371000;
+  const toRad = (d) => (d * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return 2 * r * Math.asin(Math.sqrt(a));
+}
+function bearingDeg(lat1, lon1, lat2, lon2) {
+  const toRad = (d) => (d * Math.PI) / 180;
+  const y = Math.sin(toRad(lon2 - lon1)) * Math.cos(toRad(lat2));
+  const x = Math.cos(toRad(lat1)) * Math.sin(toRad(lat2))
+    - Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(toRad(lon2 - lon1));
+  return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
+}
+function compassPoint(deg) {
+  return ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'][Math.round(deg / 22.5) % 16];
+}
+function fieldDistance(m) { return m >= 1000 ? `${(m / 1000).toFixed(2)} km` : `${Math.round(m)} m`; }
+const geo = { pos: null, watch: null, listeners: new Set() };
+function startLocating(onUpdate) {
+  if (onUpdate) geo.listeners.add(onUpdate);
+  if (geo.watch !== null || !navigator.geolocation) return !!navigator.geolocation;
+  geo.watch = navigator.geolocation.watchPosition((pos) => {
+    geo.pos = pos.coords;
+    geo.listeners.forEach((fn) => fn(pos.coords));
+  }, (err) => banner(`Location: ${err.message}`, true), { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
+  return true;
+}
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g,
   (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -236,6 +267,49 @@ function applyProject(payload) {
   renderKnownCheck();
 }
 
+let meMarker = null;
+let meCircle = null;
+function onMyPosition(coords) {
+  const latlng = [coords.latitude, coords.longitude];
+  if (!meMarker) {
+    meMarker = L.circleMarker(latlng, { radius: 7, color: '#fff', weight: 2, fillColor: '#3b9ce8', fillOpacity: 1 }).addTo(map);
+    meCircle = L.circle(latlng, { radius: coords.accuracy, color: '#3b9ce8', weight: 1, fillOpacity: 0.08, interactive: false }).addTo(map);
+    map.setView(latlng, Math.max(map.getZoom(), 16));
+  } else {
+    meMarker.setLatLng(latlng);
+    meCircle.setLatLng(latlng).setRadius(coords.accuracy);
+  }
+  renderFieldNav();
+}
+
+function renderFieldNav() {
+  const node = el('field-nav');
+  const candidate = state.candidates[state.index];
+  if (!node) return;
+  if (!geo.pos || !candidate) { node.classList.add('hidden'); return; }
+  const d = distanceM(geo.pos.latitude, geo.pos.longitude, candidate.lat, candidate.lon);
+  const b = bearingDeg(geo.pos.latitude, geo.pos.longitude, candidate.lat, candidate.lon);
+  node.classList.remove('hidden');
+  node.innerHTML = `<span class="arrow" style="transform:rotate(${b}deg)">↑</span>
+    <span><b>${fieldDistance(d)}</b> ${compassPoint(b)} (${Math.round(b)}°)</span>
+    <span class="muted small">GPS ±${Math.round(geo.pos.accuracy)} m</span>`;
+}
+
+function nearestUnchecked() {
+  if (!geo.pos) { banner('Turn on Locate me first.'); return; }
+  let best = -1;
+  let bestD = Infinity;
+  state.candidates.forEach((c, i) => {
+    if (c.status !== 'accepted' || c.field_result) return;
+    const d = distanceM(geo.pos.latitude, geo.pos.longitude, c.lat, c.lon);
+    if (d < bestD) { bestD = d; best = i; }
+  });
+  if (best < 0) { banner('No accepted leads left to field-check.'); return; }
+  state.index = best;
+  renderReview();
+  focusCurrent(true);
+}
+
 async function loadContext(force = false) {
   if (!state.projectId) return;
   if (!force && state.contextFor === state.projectId && state.contextLayer) {
@@ -389,6 +463,7 @@ function renderReview() {
     button.classList.toggle('on', button.dataset.result === candidate.field_result);
   }
   el('btn-promote').textContent = candidate.site_id ? 'Open cave record →' : 'Save as cave record →';
+  renderFieldNav();
   el('cand-position').textContent = `${candidate.lat.toFixed(6)}, ${candidate.lon.toFixed(6)}`
     + (candidate.floor_elev_m ? ` · floor ${fmt(candidate.floor_elev_m, 0, ' m')}` : '');
   const chip = el('cand-status');
@@ -484,6 +559,55 @@ async function promote() {
     candidate.site_id = payload.site.id;
     location.hash = `#/caves/${payload.site.id}`;
   } catch (error) { banner(error.message, true); }
+}
+
+async function prepareField() {
+  // Cache what a field day needs: every accepted lead's terrain and aerial chip,
+  // the project data, and map tiles over the property, so it works with no signal.
+  if (!state.projectId) return;
+  const accepted = state.candidates.filter((c) => c.status === 'accepted');
+  const urls = [`/api/projects/${state.projectId}`, `/api/projects/${state.projectId}/context`,
+    `/api/projects/${state.projectId}/hillshade.png`];
+  accepted.forEach((c) => {
+    const span = Math.min(600, Math.max(80, Math.round((c.width_m || 25) * 4)));
+    urls.push(`/api/candidates/${c.id}/aerial.jpg`, `/api/candidates/${c.id}/terrain.png?span=${span}`);
+  });
+  const bbox = state.project && state.project.bbox;
+  const tiles = bbox ? tileUrls(bbox, 12, 17) : [];
+  let done = 0;
+  const total = urls.length + tiles.length;
+  busy(`Saving for offline… 0/${total}`);
+  const bump = () => { done += 1; if (done % 10 === 0) busy(`Saving for offline… ${done}/${total}`); };
+  const run = async (list, opts) => {
+    for (let i = 0; i < list.length; i += 6) {
+      await Promise.all(list.slice(i, i + 6).map((u) => fetch(u, opts).catch(() => null).then(bump)));
+    }
+  };
+  try {
+    await run(urls, {});
+    await run(tiles, { mode: 'no-cors' });
+    banner(`Saved for offline: ${accepted.length} accepted leads with photos, the property hillshade and ${tiles.length} map tiles. `
+      + 'Open this page in the field with no signal and it will still work (installed app or same browser).');
+  } finally { busy(null); }
+}
+
+function tileUrls(bbox, zMin, zMax) {
+  const out = [];
+  const lon2x = (lon, z) => Math.floor(((lon + 180) / 360) * 2 ** z);
+  const lat2y = (lat, z) => Math.floor(((1 - Math.log(Math.tan((lat * Math.PI) / 180)
+    + 1 / Math.cos((lat * Math.PI) / 180)) / Math.PI) / 2) * 2 ** z);
+  for (let z = zMin; z <= zMax; z += 1) {
+    const x0 = lon2x(bbox.west, z); const x1 = lon2x(bbox.east, z);
+    const y0 = lat2y(bbox.north, z); const y1 = lat2y(bbox.south, z);
+    if ((x1 - x0 + 1) * (y1 - y0 + 1) > 900) continue;  // keep a field pack bounded
+    for (let x = x0; x <= x1; x += 1) {
+      for (let y = y0; y <= y1; y += 1) {
+        out.push(`https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/${z}/${y}/${x}`);
+        if (z <= 16) out.push(`https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/${z}/${y}/${x}`);
+      }
+    }
+  }
+  return out;
 }
 
 async function bulkReject(filter) {
@@ -810,6 +934,13 @@ function wire() {
     state.onlyUnreviewed = event.target.checked;
   });
   el('toggle-context').addEventListener('change', toggleContextLayer);
+  el('btn-locate').addEventListener('click', () => {
+    if (!startLocating(onMyPosition)) banner('Location is not available in this browser.', true);
+    el('btn-locate').classList.add('on');
+    el('btn-nearest').classList.remove('hidden');
+  });
+  el('btn-nearest').addEventListener('click', nearestUnchecked);
+  el('btn-field-pack').addEventListener('click', prepareField);
   el('btn-promote').addEventListener('click', () => {
     const candidate = state.candidates[state.index];
     if (candidate && candidate.site_id) location.hash = `#/caves/${candidate.site_id}`;

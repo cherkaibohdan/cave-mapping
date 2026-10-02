@@ -101,6 +101,11 @@
               <button id="btn-cancel-draw" class="ghost hidden">Cancel</button>
               <button id="btn-detect" class="primary" disabled>Find depressions</button>
             </div>
+            <div class="toolgroup">
+              <button id="btn-locate" class="ghost solid">◎ Locate me</button>
+              <button id="btn-nearest" class="ghost solid hidden">Nearest unchecked lead</button>
+              <button id="btn-field-pack" class="ghost solid">Save for offline</button>
+            </div>
             <details class="settings">
               <summary>Layers &amp; detector</summary>
               <div class="settings-grid">
@@ -145,6 +150,7 @@
               </div>
 
               <div class="flags" id="cand-flags"></div>
+              <div class="fieldnav hidden" id="field-nav"></div>
 
               <div class="chips2">
                 <figure class="chip">

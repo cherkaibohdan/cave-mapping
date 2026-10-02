@@ -36,6 +36,8 @@ h3 { font-size: 13px; font-weight: 650; margin: 18px 0 8px; color: var(--text2);
 p { margin: 0 0 10px; }
 code { font-family: var(--mono); font-size: 12px; background: var(--card2); padding: 1px 6px; border-radius: 5px; }
 svg { width: 18px; height: 18px; flex: none; }
+/* Leaflet sizes its vector layer with attributes; the icon rule must not shrink it. */
+.leaflet-container svg { width: auto; height: auto; max-width: none; }
 .hidden { display: none !important; }
 .muted { color: var(--muted); }
 .small { font-size: 12px; }
@@ -404,3 +406,11 @@ td.hints i { display: inline-block; width: 9px; height: 9px; border-radius: 50%;
 .period.wet .pop { color: #74c0fc; }
 .inset { margin: 12px 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); }
 .inset .cardtitle h2 { font-size: 14px; }
+
+/* field navigation */
+button.solid { background: rgba(16, 21, 26, .94); }
+button.on { border-color: var(--blue); color: #a5d8ff; }
+.fieldnav { display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin-bottom: 10px; border-radius: 10px; background: rgba(59, 156, 232, .12); border: 1px solid rgba(59, 156, 232, .45); }
+.fieldnav .arrow { font-size: 26px; line-height: 1; color: #74c0fc; display: inline-block; transition: transform .3s; }
+.fieldnav b { font-size: 18px; }
+.navbig { color: #a5d8ff; font-size: 14px; }
