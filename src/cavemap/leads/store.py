@@ -21,6 +21,21 @@ from .depressions import Candidate
 
 STATUSES = ("unreviewed", "accepted", "rejected")
 
+# What was actually on the ground. Kept apart from the algorithm score and the
+# human priority so the three can be compared later (handoff section 6).
+FIELD_RESULTS = (
+    "cave",               # open cave or enterable entrance
+    "blocked_sink",       # real sink, plugged or diggable: still a lead
+    "sink_no_cave",       # natural sink, no passage
+    "water",              # pond, stock tank, flooded hollow
+    "human_made",         # quarry, borrow pit, ditch, foundation
+    "nothing",            # nothing notable on the ground
+    "not_accessible",     # could not reach or no permission
+)
+
+# Where an imported pin came from in the user's own records (e.g. Gaia colour).
+KNOWN_KINDS = ("confirmed_cave", "possible_cave", "other")
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS projects (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -61,6 +76,22 @@ CREATE TABLE IF NOT EXISTS candidates (
 CREATE INDEX IF NOT EXISTS candidates_project ON candidates(project_id);
 """
 
+# Columns added after the first prototype. Existing databases are upgraded in
+# place on open, so Ryan's earlier reviews are never lost to a schema change.
+CANDIDATE_COLUMNS = (
+    ("flat_floor_m2", "REAL"),
+    ("likely_water", "INTEGER NOT NULL DEFAULT 0"),
+    ("field_result", "TEXT"),
+    ("field_checked_at", "TEXT"),
+    ("field_notes", "TEXT NOT NULL DEFAULT ''"),
+    ("known_kind", "TEXT"),
+    ("source_name", "TEXT"),
+    ("source_rating", "TEXT"),
+    ("source_rating_value", "REAL"),
+    ("source_color", "TEXT"),
+    ("site_id", "INTEGER"),
+)
+
 
 def _now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -84,6 +115,10 @@ class LeadStore:
         self.db_path = self.root / "leads.db"
         with self._connect() as conn:
             conn.executescript(SCHEMA)
+            existing = {row[1] for row in conn.execute("PRAGMA table_info(candidates)")}
+            for name, decl in CANDIDATE_COLUMNS:
+                if name not in existing:
+                    conn.execute(f"ALTER TABLE candidates ADD COLUMN {name} {decl}")
 
     @contextmanager
     def _connect(self):
@@ -196,17 +231,23 @@ class LeadStore:
         review is carried over when a new candidate lands within half a metre of
         a previously reviewed one.
         """
-        previous = self.list_candidates(project_id)
+        previous = [c for c in self.list_candidates(project_id) if c["origin"] == "detector"]
         with self._connect() as conn:
-            conn.execute("DELETE FROM candidates WHERE project_id=?", (project_id,))
+            # Imported pins (Ryan's own Gaia records) are not detector output and
+            # must survive a re-run; only the detector's previous pins are replaced.
+            conn.execute(
+                "DELETE FROM candidates WHERE project_id=? AND origin='detector'", (project_id,)
+            )
             inserted = 0
             for candidate in candidates:
                 carried = _nearest_reviewed(previous, candidate.lon, candidate.lat)
                 conn.execute(
                     "INSERT INTO candidates (project_id, local_id, lon, lat, depth_m, mean_depth_m,"
                     " area_m2, width_m, compactness, depth_ratio, score, score_parts, rim_elev_m,"
-                    " floor_elev_m, origin, status, priority, notes, image_path, reviewed_at)"
-                    " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    " floor_elev_m, origin, status, priority, notes, image_path, reviewed_at,"
+                    " flat_floor_m2, likely_water, field_result, field_checked_at, field_notes,"
+                    " site_id)"
+                    " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                     (
                         project_id,
                         candidate.local_id,
@@ -228,6 +269,12 @@ class LeadStore:
                         carried["notes"] if carried else "",
                         carried["image_path"] if carried else None,
                         carried["reviewed_at"] if carried else None,
+                        getattr(candidate, "flat_floor_m2", None),
+                        1 if getattr(candidate, "likely_water", False) else 0,
+                        carried.get("field_result") if carried else None,
+                        carried.get("field_checked_at") if carried else None,
+                        (carried.get("field_notes") or "") if carried else "",
+                        carried.get("site_id") if carried else None,
                     ),
                 )
                 inserted += 1
@@ -248,8 +295,9 @@ class LeadStore:
             for offset, point in enumerate(points, start=1):
                 conn.execute(
                     "INSERT INTO candidates (project_id, local_id, lon, lat, score, origin,"
-                    " status, priority, notes, depth_m, area_m2)"
-                    " VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                    " status, priority, notes, depth_m, area_m2, known_kind, source_name,"
+                    " source_rating, source_rating_value, source_color)"
+                    " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                     (
                         project_id,
                         int(start) + offset,
@@ -262,6 +310,11 @@ class LeadStore:
                         point.get("notes", "") or "",
                         point.get("depth_m"),
                         point.get("area_m2"),
+                        point.get("known_kind"),
+                        point.get("name"),
+                        point.get("rating"),
+                        point.get("rating_value"),
+                        point.get("color"),
                     ),
                 )
         return len(points)
@@ -301,6 +354,8 @@ class LeadStore:
             data["score_parts"] = json.loads(data.get("score_parts") or "{}")
         except json.JSONDecodeError:
             data["score_parts"] = {}
+        if "likely_water" in data:
+            data["likely_water"] = bool(data["likely_water"])
         return data
 
     def review_candidate(
@@ -347,6 +402,44 @@ class LeadStore:
             conn.execute(f"UPDATE candidates SET {', '.join(fields)} WHERE id=?", args)
         return self.get_candidate(candidate_id)
 
+    def record_field_result(
+        self,
+        candidate_id: int,
+        result: Optional[str],
+        notes: Optional[str] = None,
+        checked_at: Optional[str] = None,
+    ) -> Optional[Dict]:
+        """Record what was found on the ground, separately from the review."""
+        if result is not None and result not in FIELD_RESULTS:
+            raise ValueError(f"field result must be one of {FIELD_RESULTS}, got {result!r}")
+        fields = ["field_result=?", "field_checked_at=?"]
+        args: List = [result, (checked_at or _now()) if result else None]
+        if notes is not None:
+            fields.append("field_notes=?")
+            args.append(notes)
+        args.append(candidate_id)
+        with self._connect() as conn:
+            conn.execute(f"UPDATE candidates SET {', '.join(fields)} WHERE id=?", args)
+        return self.get_candidate(candidate_id)
+
+    def bulk_reject(self, project_id: int, candidate_ids: Sequence[int], note: str = "") -> int:
+        """Reject several unreviewed detector pins at once (e.g. obvious ponds)."""
+        if not candidate_ids:
+            return 0
+        marks = ",".join("?" for _ in candidate_ids)
+        with self._connect() as conn:
+            cursor = conn.execute(
+                f"UPDATE candidates SET status='rejected', priority=NULL, reviewed_at=?,"
+                f" notes=CASE WHEN notes='' THEN ? ELSE notes END"
+                f" WHERE project_id=? AND status='unreviewed' AND id IN ({marks})",
+                [_now(), note, project_id, *[int(i) for i in candidate_ids]],
+            )
+            return int(cursor.rowcount)
+
+    def link_site(self, candidate_id: int, site_id: Optional[int]) -> None:
+        with self._connect() as conn:
+            conn.execute("UPDATE candidates SET site_id=? WHERE id=?", (site_id, candidate_id))
+
     def save_image(self, candidate_id: int, filename: str, blob: bytes) -> str:
         """Store an uploaded photo next to the database and link it."""
         suffix = Path(_safe_name(filename)).suffix.lower() or ".jpg"
@@ -376,6 +469,20 @@ class LeadStore:
         counts["total"] = sum(counts[s] for s in STATUSES)
         counts["with_notes"] = int(with_notes)
         counts["with_images"] = int(with_images)
+        with self._connect() as conn:
+            extra = conn.execute(
+                "SELECT"
+                " SUM(CASE WHEN likely_water=1 AND origin='detector' THEN 1 ELSE 0 END),"
+                " SUM(CASE WHEN likely_water=1 AND status='unreviewed' AND origin='detector' THEN 1 ELSE 0 END),"
+                " SUM(CASE WHEN field_result IS NOT NULL THEN 1 ELSE 0 END),"
+                " SUM(CASE WHEN origin<>'detector' THEN 1 ELSE 0 END)"
+                " FROM candidates WHERE project_id=?",
+                (project_id,),
+            ).fetchone()
+        counts["likely_water"] = int(extra[0] or 0)
+        counts["likely_water_unreviewed"] = int(extra[1] or 0)
+        counts["field_checked"] = int(extra[2] or 0)
+        counts["imported"] = int(extra[3] or 0)
         return counts
 
 

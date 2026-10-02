@@ -46,6 +46,12 @@ class DetectionParams:
     max_candidates: int = 400
     smooth_cells: float = 0.0         # optional pre-smoothing, in cells
     drop_edge_touching: bool = True
+    # Hydro-flattened water: 3DEP sets lakes and ponds to one constant elevation,
+    # so a depression whose floor is dead flat over a large share of its area is
+    # almost certainly standing water (a stock tank), not an open sink.
+    flat_tolerance_m: float = 0.02
+    water_flat_fraction: float = 0.25
+    water_min_flat_cells: int = 6
 
 
 @dataclass
@@ -65,6 +71,8 @@ class Candidate:
     score_parts: Dict[str, float] = field(default_factory=dict)
     rim_elev_m: float = 0.0
     floor_elev_m: float = 0.0
+    flat_floor_m2: float = 0.0        # area within flat_tolerance of the floor
+    likely_water: bool = False        # hydro-flattened floor: probably a pond
 
     def to_dict(self) -> Dict[str, object]:
         return asdict(self)
@@ -136,6 +144,22 @@ def score_candidate(
     return total, parts
 
 
+def flat_floor_cells(
+    elev: np.ndarray,
+    labels: np.ndarray,
+    window,
+    label: int,
+    tolerance_m: float,
+) -> int:
+    """Count cells of one depression lying within `tolerance_m` of its lowest cell."""
+    inside = labels[window] == label
+    values = elev[window][inside]
+    values = values[np.isfinite(values)]
+    if values.size == 0:
+        return 0
+    return int(np.count_nonzero(values <= values.min() + tolerance_m))
+
+
 def detect_depressions(
     grid: DemGrid,
     boundary: Optional[Sequence[Point]] = None,
@@ -191,6 +215,11 @@ def detect_depressions(
         row, col = peak_positions[index]
         lon, lat = grid.lonlat_of(row, col)
         score, parts = score_candidate(max_depth, area_m2, compactness, depth_ratio)
+        flat_cells = flat_floor_cells(grid.elev, labels, window, index + 1, p.flat_tolerance_m)
+        likely_water = bool(
+            flat_cells >= p.water_min_flat_cells
+            and flat_cells >= p.water_flat_fraction * float(sizes[index])
+        )
         rows.append(
             Candidate(
                 local_id=0,
@@ -206,6 +235,8 @@ def detect_depressions(
                 score_parts=parts,
                 rim_elev_m=round(float(filled[row, col]), 2),
                 floor_elev_m=round(float(grid.elev[row, col]), 2),
+                flat_floor_m2=round(flat_cells * cell_area, 1),
+                likely_water=likely_water,
             )
         )
 

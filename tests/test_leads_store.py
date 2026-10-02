@@ -54,7 +54,7 @@ def test_reviews_survive_a_restart(tmp_path):
     assert rejected["status"] == "rejected" and rejected["priority"] is None
 
     summary = reopened.summary(project_id)
-    assert summary == {
+    assert {k: summary[k] for k in ("unreviewed", "accepted", "rejected", "total", "with_notes", "with_images")} == {
         "unreviewed": 9,
         "accepted": 2,
         "rejected": 1,
