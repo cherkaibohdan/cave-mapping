@@ -498,6 +498,7 @@
                 <label class="checkline small"><input type="checkbox" id="cave-imagery"> aerial</label></div>`
               : `<div class="emptystate"><h3>No location</h3><p class="muted">Add coordinates to see the cave on the map and overlay its survey.</p></div>`}
           </section>
+          ${hasLoc ? '<section class="card" id="weather-card"><div class="cardtitle"><h2>Weather &amp; flood watch</h2></div><p class="muted small">Loading forecast…</p></section>' : ''}
           ${site.lead ? `<section class="card"><h2>From a LiDAR lead</h2><p class="muted small">Depression ${fmt(site.lead.depth_m, 1, ' m')} deep,
             ${fmt(site.lead.area_m2, 0, ' m²')} · score ${fmt(site.lead.score, 0)}${site.lead.field_result ? ` · field check: ${esc(site.lead.field_result.replace(/_/g, ' '))}` : ''}.</p>
             <a class="ghost small button" href="#/discover">Open in Discover</a></section>` : ''}
@@ -599,8 +600,33 @@
         navigator.clipboard.writeText(`${site.lat.toFixed(6)}, ${site.lon.toFixed(6)}`).then(() => toast('Coordinates copied'));
       });
       drawCaveMap(site);
+      loadWeather(site.id, $('#weather-card', view));
     }
     bindSurvey(view, site);
+  }
+
+  async function loadWeather(siteId, card, opts = {}) {
+    if (!card) return;
+    try {
+      const w = await api(`/api/sites/${siteId}/weather${opts.refresh ? '?refresh=1' : ''}`);
+      if (!w.available) { card.innerHTML = `<div class="cardtitle"><h2>Weather &amp; flood watch</h2></div><p class="muted small">${esc(w.reason)}</p>`; return; }
+      const level = w.flood_prone ? w.flood_level : null;
+      const mmToIn = (mm) => (mm / 25.4).toFixed(2);
+      card.innerHTML = `
+        <div class="cardtitle"><h2>${opts.title || 'Weather &amp; flood watch'}</h2>
+          <button class="ghost small" data-refresh-weather>Refresh</button></div>
+        ${level ? `<div class="flood ${level}"><b>${level === 'high' ? 'Flood watch: HIGH' : level === 'moderate' ? 'Flood watch: moderate' : 'Flood watch: low'}</b><span>${esc(w.advice)}</span></div>`
+          : '<p class="muted small">This cave is not marked flood-prone. Add a water, flood or sump hazard to get flood-watch levels.</p>'}
+        <div class="rainrow"><span><b>${w.rain.mm_24h} mm</b> next 24 h</span><span><b>${w.rain.mm_48h} mm</b> 48 h</span><span><b>${w.rain.mm_72h} mm</b> 72 h</span>
+          <span class="muted small">(${mmToIn(w.rain.mm_72h)} in)</span></div>
+        <div class="periods">${w.periods.slice(0, 6).map((p) => `<div class="period ${p.pop >= 60 ? 'wet' : p.pop >= 30 ? 'damp' : ''}">
+          <b>${esc(p.name)}</b><span class="pop">${p.pop}%</span><span class="muted small">${esc(p.short)}</span><span>${p.temp}°${esc(p.unit || '')}</span></div>`).join('')}</div>
+        <p class="muted small">${esc(w.place)} · ${esc(w.source)} · ${w.stale ? `offline copy from ${when(w.fetched_at)}` : `updated ${when(w.fetched_at)}`}</p>`;
+      const btn = card.querySelector('[data-refresh-weather]');
+      if (btn) btn.addEventListener('click', () => loadWeather(siteId, card, { ...opts, refresh: true }));
+    } catch (error) {
+      card.innerHTML = `<div class="cardtitle"><h2>Weather &amp; flood watch</h2></div><p class="muted small">Forecast unavailable: ${esc(error.message)}</p>`;
+    }
   }
 
   function scanFeatures(candidates) {
@@ -677,9 +703,12 @@
         bounds.push([a[1], a[0]], [b[1], b[0]]);
       });
     });
-    if (bounds.length > 1) m.fitBounds(bounds, { padding: [24, 24], maxZoom: 19 });
     T.caveMap = m;
-    setTimeout(() => m.invalidateSize(), 50);
+    // Fit only once the container has its real size, or Leaflet zooms to max.
+    setTimeout(() => {
+      m.invalidateSize();
+      if (bounds.length > 1) m.fitBounds(bounds, { padding: [24, 24], maxZoom: 18 });
+    }, 80);
   }
 
   /* ------------------------------------------------------ survey viewer -- */
@@ -952,6 +981,7 @@
           <h2>Team &amp; surface</h2>
           <p>${trip.team.length ? trip.team.map((p) => `<span class="person">${esc(p)}</span>`).join('') : '<span class="muted">No team listed</span>'}</p>
           <p class="muted small">Surface contact: ${esc(trip.surface_contact || 'none set — add one before you go')}</p>
+          ${trip.site_id && trip.state !== 'out' && trip.state !== 'cancelled' && trip.site_lat !== null ? '<div id="trip-weather" class="inset"></div>' : ''}
           <h3>Gear checklist</h3>
           ${trip.gear.length ? `<div class="checkgrid">${trip.gear.map((g) => `<label class="check"><input type="checkbox" data-gear="${esc(g)}" ${checked.has(g) ? 'checked' : ''}>${esc(g)}</label>`).join('')}</div>` : '<p class="muted">No gear list.</p>'}
         </section>
@@ -982,6 +1012,8 @@
       if (box.checked) set.add(box.dataset.gear); else set.delete(box.dataset.gear);
       localStorage.setItem(`terra-gear-${id}`, JSON.stringify([...set]));
     }));
+    const tw = $('#trip-weather', view);
+    if (tw) loadWeather(trip.site_id, tw, { title: 'Forecast at the cave' });
     startTick(view);
   }
 

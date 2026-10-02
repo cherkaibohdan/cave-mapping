@@ -36,6 +36,7 @@ from cavemap.terra.store import (
     fuzz_coordinate,
 )
 from cavemap.terra.survey import SurveyError, local_to_lonlat, process_survey
+from cavemap.terra.weather import WeatherCache, flood_prone
 
 MAX_SURVEY_BYTES = 8 * 1024 * 1024
 SCAN_SUFFIXES = (".glb", ".gltf", ".obj", ".stl", ".ply")
@@ -73,6 +74,7 @@ class TerraApi:
         self.terra = terra
         self.aerial_dir = self.store.root / "aerial"
         self.aerial_dir.mkdir(exist_ok=True)
+        self.weather = WeatherCache(terra.root / "weather")
         self.scan_dir = terra.root / "scans"
         self.scan_dir.mkdir(exist_ok=True)
         self.run_scans = run_scans
@@ -643,6 +645,12 @@ class TerraApi:
                 return Response(self.update_site(site_id, payload))
             if n == 3 and method == "DELETE":
                 return Response(self.delete_site(site_id))
+            if n == 4 and parts[3] == "weather" and method == "GET":
+                site = self.terra.get_site(site_id)
+                if site is None:
+                    raise KeyError(f"no cave {site_id}")
+                data = self.weather.get(site, refresh=q("refresh") == "1")
+                return Response({**data, "flood_prone": flood_prone(site)})
             if n == 4 and parts[3] == "media" and method == "POST":
                 return Response(self.add_media(site_id, payload))
             if n == 4 and parts[3] == "surveys" and method == "POST":

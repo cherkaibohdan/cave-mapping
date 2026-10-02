@@ -375,6 +375,11 @@ td.hints i { display: inline-block; width: 9px; height: 9px; border-radius: 50%;
   .panel { border-left: 0; border-top: 1px solid var(--line); }
   .counters { margin-left: 0; width: 100%; }
   .headactions input[type=search] { min-width: 0; flex: 1; }
+  .mapstatus { display: none; }
+  .topbar { padding: 10px 12px; gap: 8px; }
+  .topbar .brand span { display: none; }
+  .projectbar button, .projectbar .filebtn { padding: 5px 9px; font-size: 12.5px; }
+  .cavehead h1 { font-size: 26px; }
 }
 
 /* scans */
@@ -385,3 +390,17 @@ td.hints i { display: inline-block; width: 9px; height: 9px; border-radius: 50%;
 .draftview img { width: 100%; max-height: 500px; object-fit: contain; display: block; }
 .spinner.sm { width: 16px; height: 16px; border-width: 2px; margin: 0; }
 #scan-progress { margin-bottom: 10px; }
+
+/* weather */
+.flood { display: grid; gap: 3px; padding: 10px 12px; border-radius: 10px; margin-bottom: 10px; border: 1px solid var(--line2); }
+.flood.high { background: rgba(242, 85, 85, .16); border-color: var(--red); color: #ffc9c9; }
+.flood.moderate { background: rgba(245, 165, 36, .12); border-color: rgba(245, 165, 36, .6); color: #ffe3a3; }
+.flood.low { background: rgba(63, 184, 96, .1); border-color: rgba(63, 184, 96, .45); color: #b2f2bb; }
+.rainrow { display: flex; gap: 16px; flex-wrap: wrap; align-items: baseline; margin-bottom: 10px; }
+.periods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+.period { display: grid; gap: 1px; padding: 8px; border-radius: 9px; background: var(--card2); border: 1px solid var(--line); font-size: 12.5px; }
+.period .pop { font-weight: 700; font-size: 16px; }
+.period.damp .pop { color: #ffd479; }
+.period.wet .pop { color: #74c0fc; }
+.inset { margin: 12px 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); }
+.inset .cardtitle h2 { font-size: 14px; }
