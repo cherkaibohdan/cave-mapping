@@ -100,3 +100,36 @@ def test_cell_lookup_round_trips_in_mercator():
     ns = (lat0 - lat1) * 110_574.0 * 1.0
     ew = (lon1 - lon0) * 111_320.0 * np.cos(np.radians(lat0))
     assert abs(ns - ew) / ew < 0.01
+
+
+def test_legacy_dem_and_pins_are_corrected_in_place(tmp_path):
+    import json as _json
+
+    from cavemap.leads.store import LeadStore
+    from cavemap.leads.depressions import Candidate
+
+    # A DEM saved by the old code: requested box recorded, latitude actually wider.
+    path = tmp_path / "old.npz"
+    elev = np.zeros((765, 800), dtype=np.float32)
+    np.savez_compressed(path, elev=elev, bbox=np.array([-98.315, 30.195, -98.285, 30.22]),
+                        cell_m=np.array([3.607]),
+                        meta=np.array([_json.dumps({"source": "USGS", "fetched_at": "x"})]))
+    store = LeadStore(tmp_path / "db")
+    pid = store.create_project("old", [(-98.31, 30.20), (-98.29, 30.20), (-98.29, 30.215)], dem_path=str(path))
+    pin = Candidate(local_id=1, lon=-98.30, lat=30.22, depth_m=1, mean_depth_m=1, area_m2=50, width_m=8,
+                    compactness=1, depth_ratio=.1, score=50)
+    store.replace_candidates(pid, [pin])
+    cid = store.list_candidates(pid)[0]["id"]
+    store.review_candidate(cid, priority=1, notes="Ryan: definitely check")
+
+    fixed = dem.fix_legacy_extent(path)
+    assert fixed is not None
+    centre, stretch = fixed
+    store.stretch_detector_latitudes(pid, centre, stretch)
+    grid = dem.load_dem(path)
+    # The service's real extent for this request (verified against 3DEP on 2026-10-02).
+    assert abs(grid.bbox.south - 30.19315625) < 1e-7 and abs(grid.bbox.north - 30.22184375) < 1e-7
+    moved = store.get_candidate(cid)
+    assert abs(moved["lat"] - (30.2075 + 0.0125 * 0.0286875 / 0.025)) < 1e-9
+    assert moved["priority"] == 1 and moved["notes"] == "Ryan: definitely check"
+    assert dem.fix_legacy_extent(path) is None  # idempotent

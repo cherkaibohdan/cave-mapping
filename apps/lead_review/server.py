@@ -37,6 +37,7 @@ from cavemap.leads.dem import (  # noqa: E402
     candidate_chip_png,
     fetch_dem,
     fetch_dem_tiled,
+    fix_legacy_extent,
     hillshade_png,
     load_dem,
     save_dem,
@@ -105,6 +106,17 @@ class Api:
         project = self.store.get_project(project_id)
         if not project:
             raise KeyError(f"no project {project_id}")
+        notices = []
+        if project.get("dem_path") and Path(project["dem_path"]).exists():
+            fixed = fix_legacy_extent(project["dem_path"])
+            if fixed:
+                moved = self.store.stretch_detector_latitudes(project_id, *fixed)
+                notices.append(
+                    f"Corrected the position of {moved} leads from an older elevation download "
+                    f"(north-south scale was off by {abs(fixed[1] - 1) * 100:.0f}%). Reviews were kept."
+                )
+                _hillshade_cache.pop(project_id, None)
+                _depth_cache.pop(project_id, None)
         candidates = self.store.list_candidates(project_id, sort="score")
         boundary = project["boundary"]
         bbox = polygon_bbox(boundary) if len(boundary) >= 3 else None
@@ -135,6 +147,7 @@ class Api:
             },
             "summary": self.store.summary(project_id),
             "candidates": candidates,
+            "notices": notices,
         }
 
     def projects(self) -> Dict:

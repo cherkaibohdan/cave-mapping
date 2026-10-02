@@ -457,6 +457,15 @@ class LeadStore:
                 ],
             )
 
+    def stretch_detector_latitudes(self, project_id: int, centre: float, stretch: float) -> int:
+        """Move detector pins with their corrected DEM (see dem.fix_legacy_extent)."""
+        with self._connect() as conn:
+            cursor = conn.execute(
+                "UPDATE candidates SET lat = ? + (lat - ?) * ? WHERE project_id=? AND origin='detector'",
+                (centre, centre, stretch, project_id),
+            )
+            return int(cursor.rowcount)
+
     def link_site(self, candidate_id: int, site_id: Optional[int]) -> None:
         with self._connect() as conn:
             conn.execute("UPDATE candidates SET site_id=? WHERE id=?", (site_id, candidate_id))

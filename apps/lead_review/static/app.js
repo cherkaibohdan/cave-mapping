@@ -265,6 +265,7 @@ function applyProject(payload) {
   updateExportLinks();
   loadContext();
   renderKnownCheck();
+  if (payload.notices && payload.notices.length) banner(payload.notices.join(' '));
 }
 
 let meMarker = null;

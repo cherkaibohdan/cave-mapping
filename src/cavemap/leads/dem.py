@@ -19,7 +19,7 @@ import zlib
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 import tifffile
@@ -335,6 +335,40 @@ def save_dem(grid: DemGrid, path) -> Path:
                                    "mercator": bool(grid.mercator)})]),
     )
     return path
+
+
+def fix_legacy_extent(path) -> Optional[Tuple[float, float]]:
+    """Correct a DEM cached by the pre-2026-10-02 code, in place.
+
+    Those grids were requested in EPSG:4326 with square-metre pixel counts; the
+    service kept the longitude extent and widened latitude so pixels were square
+    in degrees, centred on the requested box, but the file recorded the requested
+    box. Returns (centre_lat, stretch) so stored pins can be moved the same way,
+    or None when the file is already correct.
+    """
+    path = Path(path)
+    with np.load(path, allow_pickle=False) as data:
+        meta = json.loads(str(data["meta"][0])) if "meta" in data else {}
+        if "mercator" in meta:
+            return None
+        elev = np.asarray(data["elev"], dtype=np.float32)
+        west, south, east, north = (float(v) for v in data["bbox"])
+        cell_m = float(data["cell_m"][0])
+    h, w = elev.shape
+    true_span = (east - west) / w * h
+    old_span = north - south
+    centre = (north + south) / 2.0
+    stretch = true_span / old_span
+    grid = DemGrid(
+        elev=elev,
+        bbox=BBox(west, centre - true_span / 2.0, east, centre + true_span / 2.0),
+        cell_m=cell_m,
+        source=meta.get("source", "unknown"),
+        fetched_at=meta.get("fetched_at", ""),
+        mercator=False,
+    )
+    save_dem(grid, path)
+    return (centre, stretch) if abs(stretch - 1.0) > 1e-6 else None
 
 
 def load_dem(path) -> DemGrid:
