@@ -86,3 +86,18 @@ def test_fuzzing_snaps_to_grid_and_is_stable():
     assert a == b  # nearby points land in the same cell: cannot be averaged back
     assert abs(a[1] - lat) < 1000 / 111_320.0
     assert fuzz_coordinate(lon, lat, 0) == (lon, lat)
+
+
+def test_cave_leads_lifecycle(store):
+    site_id = store.create_site({"name": "Lead Cave"})
+    lead = store.add_cave_lead(site_id, {"station": "23", "description": "Going passage, strong draught",
+                                         "needs": "ladder", "priority": 1})
+    store.add_cave_lead(site_id, {"description": "Aven, maybe 10 m", "priority": 4})
+    with pytest.raises(ValueError):
+        store.add_cave_lead(site_id, {"description": ""})
+    assert [l["priority"] for l in store.list_cave_leads(site_id)] == [1, 4]
+    pushed = store.update_cave_lead(lead["id"], {"status": "pushed", "outcome": "40 m to a sump"})
+    assert pushed["status"] == "pushed" and pushed["closed_at"]
+    assert [l["status"] for l in store.list_cave_leads(site_id)] == ["open", "pushed"]
+    with pytest.raises(ValueError):
+        store.update_cave_lead(lead["id"], {"status": "maybe"})

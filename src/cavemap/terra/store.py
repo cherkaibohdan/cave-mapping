@@ -38,6 +38,7 @@ MEDIA_KINDS = ("photo", "map", "scan", "document", "survey")
 
 # Coordinate precision options for sharing, in metres. 0 = exact.
 SHARE_PRECISIONS = (0, 100, 1000, 10000)
+LEAD_STATES = ("open", "pushed", "dead")
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS sites (
@@ -117,6 +118,18 @@ CREATE TABLE IF NOT EXISTS scan_jobs (
     summary_json  TEXT NOT NULL DEFAULT '{}',
     created_at    TEXT NOT NULL,
     finished_at   TEXT
+);
+CREATE TABLE IF NOT EXISTS cave_leads (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    site_id       INTEGER NOT NULL REFERENCES sites(id) ON DELETE CASCADE,
+    station       TEXT NOT NULL DEFAULT '',
+    description   TEXT NOT NULL,
+    needs         TEXT NOT NULL DEFAULT '',
+    priority      INTEGER NOT NULL DEFAULT 3,
+    status        TEXT NOT NULL DEFAULT 'open',
+    outcome       TEXT NOT NULL DEFAULT '',
+    created_at    TEXT NOT NULL,
+    closed_at     TEXT
 );
 CREATE INDEX IF NOT EXISTS trips_site ON trips(site_id);
 CREATE INDEX IF NOT EXISTS media_site ON media(site_id);
@@ -552,6 +565,63 @@ class TerraStore:
         with self._connect() as conn:
             conn.execute("DELETE FROM surveys WHERE id=?", (survey_id,))
         Path(item["source_path"]).unlink(missing_ok=True)
+
+    # --- leads inside a cave (unexplored passage) --------------------------
+
+    def add_cave_lead(self, site_id: int, data: Dict) -> Dict:
+        description = str(data.get("description") or "").strip()
+        if not description:
+            raise ValueError("describe the lead (what you saw and where)")
+        priority = int(data.get("priority") or 3)
+        if not 1 <= priority <= 5:
+            raise ValueError("priority must be 1-5")
+        with self._connect() as conn:
+            cursor = conn.execute(
+                "INSERT INTO cave_leads (site_id, station, description, needs, priority, created_at)"
+                " VALUES (?,?,?,?,?,?)",
+                (site_id, str(data.get("station") or "").strip()[:60], description[:1000],
+                 str(data.get("needs") or "").strip()[:300], priority, now_iso()),
+            )
+            lead_id = int(cursor.lastrowid)
+        return self.get_cave_lead(lead_id)
+
+    def get_cave_lead(self, lead_id: int) -> Optional[Dict]:
+        with self._connect() as conn:
+            row = conn.execute("SELECT * FROM cave_leads WHERE id=?", (lead_id,)).fetchone()
+        return dict(row) if row else None
+
+    def update_cave_lead(self, lead_id: int, data: Dict) -> Optional[Dict]:
+        fields: Dict = {}
+        for key in ("station", "description", "needs", "outcome"):
+            if key in data:
+                fields[key] = str(data[key] or "").strip()
+        if "priority" in data:
+            fields["priority"] = int(data["priority"])
+            if not 1 <= fields["priority"] <= 5:
+                raise ValueError("priority must be 1-5")
+        if "status" in data:
+            if data["status"] not in LEAD_STATES:
+                raise ValueError(f"status must be one of {LEAD_STATES}")
+            fields["status"] = data["status"]
+            fields["closed_at"] = None if data["status"] == "open" else now_iso()
+        if fields:
+            sets = ",".join(f"{k}=?" for k in fields)
+            with self._connect() as conn:
+                conn.execute(f"UPDATE cave_leads SET {sets} WHERE id=?", [*fields.values(), lead_id])
+        return self.get_cave_lead(lead_id)
+
+    def delete_cave_lead(self, lead_id: int) -> None:
+        with self._connect() as conn:
+            conn.execute("DELETE FROM cave_leads WHERE id=?", (lead_id,))
+
+    def list_cave_leads(self, site_id: int) -> List[Dict]:
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT * FROM cave_leads WHERE site_id=? ORDER BY"
+                " CASE status WHEN 'open' THEN 0 WHEN 'pushed' THEN 1 ELSE 2 END, priority, id",
+                (site_id,),
+            ).fetchall()
+        return [dict(r) for r in rows]
 
     # --- scans ------------------------------------------------------------
 

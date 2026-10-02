@@ -319,6 +319,7 @@ class TerraApi:
         return {
             **site,
             "scans": self.terra.list_scan_jobs(site_id),
+            "cave_leads": self.terra.list_cave_leads(site_id),
             "media": self.terra.list_media(site_id),
             "trips": self.terra.list_trips(site_id=site_id),
             "surveys": surveys,
@@ -651,6 +652,12 @@ class TerraApi:
                                   result.get("anchor"))
             self.terra.update_site(ids["fern"], {"length_m": result["stats"]["length_m"],
                                                  "depth_m": result["stats"]["depth_m"]})
+            for lead in (
+                {"station": "24", "description": "Pit continues past the ledge, rocks fall a long way", "needs": "60 m rope", "priority": 1},
+                {"station": "b6", "description": "Tight crawl with a strong cold draught", "needs": "dig", "priority": 2},
+                {"station": "x2", "description": "Aven above the oxbow", "needs": "bolt climb", "priority": 4},
+            ):
+                self.terra.add_cave_lead(ids["fern"], lead)
             for trip in book["trips"]:
                 start = parse_time(trip["start"])
                 callout = trip.get("callout_hours", 10)
@@ -737,6 +744,11 @@ class TerraApi:
                 return Response(self.update_site(site_id, payload))
             if n == 3 and method == "DELETE":
                 return Response(self.delete_site(site_id))
+            if n == 4 and parts[3] == "leads" and method == "POST":
+                if self.terra.get_site(site_id) is None:
+                    raise KeyError(f"no cave {site_id}")
+                self.terra.add_cave_lead(site_id, payload)
+                return Response(self.site(site_id), 201)
             if n == 4 and parts[3] == "thumb.svg" and method == "GET":
                 return self.survey_thumb(site_id)
             if n == 4 and parts[3] == "weather" and method == "GET":
@@ -751,6 +763,16 @@ class TerraApi:
                 return Response(self.add_survey(site_id, payload))
             if n == 4 and parts[3] == "delete" and method == "POST":
                 return Response(self.delete_site(site_id))
+
+        if head == "cave-leads" and n == 4 and method == "POST":
+            lead = self.terra.get_cave_lead(int(parts[2]))
+            if lead is None:
+                raise KeyError("no such lead")
+            if parts[3] == "delete":
+                self.terra.delete_cave_lead(lead["id"])
+            else:
+                self.terra.update_cave_lead(lead["id"], payload)
+            return Response(self.site(lead["site_id"]))
 
         if head == "scans" and n >= 3:
             job_id = int(parts[2])

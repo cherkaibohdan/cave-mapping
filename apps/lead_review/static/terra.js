@@ -545,6 +545,26 @@
           Terra closes loops, draws the plan and profile with passage walls from your LRUDs, and overlays the line on the map.</p>`}
       </section>
 
+      <section class="card" id="leads-card">
+        <div class="cardtitle"><h2>Leads in the cave</h2><span class="muted small">${site.cave_leads.filter((l) => l.status === 'open').length} open</span></div>
+        ${site.cave_leads.length ? `<ul class="caveleads">${site.cave_leads.map((l) => `<li class="cl ${l.status}">
+          <span class="clprio p${l.priority}">P${l.priority}</span>
+          <span class="grow"><b>${l.station ? `Station ${esc(l.station)} · ` : ''}${esc(l.description)}</b>
+            ${l.needs ? `<span class="muted small"> · needs ${esc(l.needs)}</span>` : ''}
+            ${l.outcome ? `<br><span class="small">${l.status === 'dead' ? 'Dead: ' : 'Pushed: '}${esc(l.outcome)}</span>` : ''}</span>
+          ${l.status === 'open' ? `<button class="ghost small" data-lead-push="${l.id}">Pushed</button><button class="ghost small" data-lead-dead="${l.id}">Dead</button>`
+            : `<button class="ghost small" data-lead-open="${l.id}">Reopen</button>`}
+          <button class="ghost icon small" data-lead-del="${l.id}" title="Delete">✕</button></li>`).join('')}</ul>` : '<p class="muted">Going passage, avens, digs, sumps to dive: keep the project\'s lead list with the cave. Leads with a station show as ? on the survey.</p>'}
+        <form class="leadform" id="lead-form">
+          <input name="station" placeholder="Station" list="station-list" style="width:110px">
+          <datalist id="station-list">${(site.surveys[0] ? site.surveys[0].result.stations : []).map((st) => `<option value="${esc(st.name.split('.').pop())}">`).join('')}</datalist>
+          <input name="description" placeholder="What did you see? e.g. tight crawl with strong draught" required class="grow">
+          <input name="needs" placeholder="Needs (ladder, dig, dive…)" style="width:190px">
+          <select name="priority"><option value="1">P1</option><option value="2">P2</option><option value="3" selected>P3</option><option value="4">P4</option><option value="5">P5</option></select>
+          <button class="primary small" type="submit">Add lead</button>
+        </form>
+      </section>
+
       <section class="card" id="scan-card">
         <div class="cardtitle"><h2>Scans → draft map</h2>
           <label class="filebtn ghost small">Upload phone LiDAR scan<input type="file" id="scan-file" accept=".glb,.gltf,.obj,.stl,.ply" hidden></label></div>
@@ -603,6 +623,27 @@
         navigate();
       } catch (error) { toast(error.message, true); } finally { busy(null); }
     });
+    $('#lead-form', view).addEventListener('submit', async (event) => {
+      event.preventDefault();
+      try {
+        await api(`/api/sites/${site.id}/leads`, { method: 'POST', body: JSON.stringify(formData(event.target)) });
+        toast('Lead added');
+        navigate();
+      } catch (error) { toast(error.message, true); }
+    });
+    const leadAction = async (id, body) => {
+      try { await api(`/api/cave-leads/${id}/${body ? 'update' : 'delete'}`, { method: 'POST', body: JSON.stringify(body || {}) }); navigate(); }
+      catch (error) { toast(error.message, true); }
+    };
+    const outcomeBox = (id, status) => openModal(`<form class="form" id="outcome-form"><div class="modalhead"><h2>${status === 'pushed' ? 'Lead pushed' : 'Lead is dead'}</h2><button type="button" class="ghost icon" data-close>✕</button></div>
+      <label class="wide">${status === 'pushed' ? 'What did it go to?' : 'Why is it dead?'}<input name="outcome" placeholder="${status === 'pushed' ? '40 m of walking passage to a sump' : 'Choked with breakdown'}"></label>
+      <div class="wide modalfoot"><button class="primary" type="submit">Save</button></div></form>`, (box) => {
+      $('#outcome-form', box).addEventListener('submit', (e) => { e.preventDefault(); closeModal(); leadAction(id, { status, outcome: e.target.outcome.value }); });
+    });
+    $$('[data-lead-push]', view).forEach((b) => b.addEventListener('click', () => outcomeBox(b.dataset.leadPush, 'pushed')));
+    $$('[data-lead-dead]', view).forEach((b) => b.addEventListener('click', () => outcomeBox(b.dataset.leadDead, 'dead')));
+    $$('[data-lead-open]', view).forEach((b) => b.addEventListener('click', () => leadAction(b.dataset.leadOpen, { status: 'open', outcome: '' })));
+    $$('[data-lead-del]', view).forEach((b) => b.addEventListener('click', () => leadAction(b.dataset.leadDel, null)));
     $('#scan-file', view).addEventListener('change', (event) => {
       if (event.target.files[0]) uploadScan(site, event.target.files[0]);
     });
@@ -827,7 +868,7 @@
       $('#survey-warn', view).textContent = (r.warnings || []).slice(0, 4).join(' · ');
       const route = here ? routeOut(r, here) : null;
       $('#survey-svg', view).innerHTML = surveySvg(r, mode, $('#survey-labels', view).checked, $('#survey-splays', view).checked,
-        route ? route.path : (here ? [here] : null));
+        route ? route.path : (here ? [here] : null), site.cave_leads);
       $('#survey-route', view).innerHTML = here
         ? `<div class="cardtitle"><h3>You are at station ${esc(here.split('.').pop())}</h3><button class="ghost small" id="clear-here">Clear</button></div>${routeText(route)}`
         : '<p class="muted small"><b>Underground?</b> Tap the survey station you are at to see the way out: distance, depth and turn-by-turn bearings back to the entrance.</p>';
@@ -931,7 +972,7 @@
       <p class="muted small">Directions follow surveyed legs (bearings are magnetic unless your survey applied declination). Always confirm against the passage and your own route notes.</p>`;
   }
 
-  function surveySvg(result, mode, labels, showSplays, routePath = null) {
+  function surveySvg(result, mode, labels, showSplays, routePath = null, leads = []) {
     const W = 1000;
     const H = 520;
     const pad = 36;
@@ -1000,7 +1041,7 @@
     return `<svg viewBox="0 0 ${W} ${H}" class="survey ${mode}" role="img" aria-label="Survey ${mode}">
       <g class="passage">${passage}</g><g class="splays">${splays}</g><g class="legs">${legs}</g>${route}<g class="stations">${stations}</g>
       <g class="scalebar" transform="translate(${pad},${H - 18})"><rect width="${barPx.toFixed(1)}" height="5"/><text x="${(barPx + 8).toFixed(1)}" y="6">${nice} m</text></g>
-      ${north}</svg>`;
+      ${leadMarks(leads, result, P)}${north}</svg>`;
   }
 
   /* -------------------------------------------------------- survey book -- */
@@ -1130,6 +1171,17 @@
       preview();
     });
     el('modal-box').classList.add('wide');
+  }
+
+  function leadMarks(leads, result, P) {
+    if (!leads || !leads.length) return '';
+    const byShort = new Map(result.stations.map((st) => [st.name.split('.').pop(), st]));
+    return `<g class="leadmarks">${leads.filter((l) => l.status === 'open' && l.station).map((l) => {
+      const st = byShort.get(l.station) || result.stations.find((x) => x.name === l.station);
+      if (!st) return '';
+      const [x, y] = P(st.e, st.n, st.z).split(',');
+      return `<g transform="translate(${x},${y})"><circle r="9"/><text text-anchor="middle" y="4">?</text><title>${esc(l.description)}</title></g>`;
+    }).join('')}</g>`;
   }
 
   function confirmBox(title, text, action, onYes) {
