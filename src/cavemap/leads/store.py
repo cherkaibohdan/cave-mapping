@@ -94,6 +94,7 @@ CANDIDATE_COLUMNS = (
     ("road_kind", "TEXT"),
     ("water_mapped", "INTEGER"),
     ("manual_rank", "INTEGER"),
+    ("outline_json", "TEXT"),
 )
 
 
@@ -250,8 +251,8 @@ class LeadStore:
                     " area_m2, width_m, compactness, depth_ratio, score, score_parts, rim_elev_m,"
                     " floor_elev_m, origin, status, priority, notes, image_path, reviewed_at,"
                     " flat_floor_m2, likely_water, field_result, field_checked_at, field_notes,"
-                    " site_id)"
-                    " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    " site_id, outline_json)"
+                    " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                     (
                         project_id,
                         candidate.local_id,
@@ -279,6 +280,7 @@ class LeadStore:
                         carried.get("field_checked_at") if carried else None,
                         (carried.get("field_notes") or "") if carried else "",
                         carried.get("site_id") if carried else None,
+                        json.dumps(getattr(candidate, "outline", []) or []),
                     ),
                 )
                 inserted += 1
@@ -361,6 +363,11 @@ class LeadStore:
             data["score_parts"] = {}
         if "likely_water" in data:
             data["likely_water"] = bool(data["likely_water"])
+        if "outline_json" in data:
+            try:
+                data["outline"] = json.loads(data.pop("outline_json") or "[]")
+            except json.JSONDecodeError:
+                data["outline"] = []
         if data.get("water_mapped") is not None:
             data["water_mapped"] = bool(data["water_mapped"])
         return data

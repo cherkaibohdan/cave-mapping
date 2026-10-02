@@ -73,6 +73,7 @@ class Candidate:
     floor_elev_m: float = 0.0
     flat_floor_m2: float = 0.0        # area within flat_tolerance of the floor
     likely_water: bool = False        # hydro-flattened floor: probably a pond
+    outline: List[List[float]] = field(default_factory=list)  # [[lon, lat], ...] of the closed depression
 
     def to_dict(self) -> Dict[str, object]:
         return asdict(self)
@@ -160,6 +161,31 @@ def flat_floor_cells(
     return int(np.count_nonzero(values <= values.min() + tolerance_m))
 
 
+def depression_outline(grid: DemGrid, labels: np.ndarray, window, label: int, max_points: int = 64) -> List[List[float]]:
+    """Simplified boundary of one depression in lon/lat, for drawing on the map."""
+    from skimage.measure import approximate_polygon, find_contours
+
+    r0 = max(window[0].start - 1, 0)
+    c0 = max(window[1].start - 1, 0)
+    r1 = min(window[0].stop + 1, labels.shape[0])
+    c1 = min(window[1].stop + 1, labels.shape[1])
+    mask = (labels[r0:r1, c0:c1] == label).astype(float)
+    mask = np.pad(mask, 1)
+    contours = find_contours(mask, 0.5)
+    if not contours:
+        return []
+    ring = max(contours, key=len)
+    tolerance = 0.5
+    simplified = approximate_polygon(ring, tolerance)
+    while len(simplified) > max_points:
+        tolerance *= 1.6
+        simplified = approximate_polygon(ring, tolerance)
+    rows = simplified[:, 0] - 1 + r0
+    cols = simplified[:, 1] - 1 + c0
+    lon, lat = grid.lonlat_of(rows - 0.5, cols - 0.5)
+    return [[round(float(x), 7), round(float(y), 7)] for x, y in zip(np.atleast_1d(lon), np.atleast_1d(lat))]
+
+
 def detect_depressions(
     grid: DemGrid,
     boundary: Optional[Sequence[Point]] = None,
@@ -237,6 +263,7 @@ def detect_depressions(
                 floor_elev_m=round(float(grid.elev[row, col]), 2),
                 flat_floor_m2=round(flat_cells * cell_area, 1),
                 likely_water=likely_water,
+                outline=depression_outline(grid, labels, window, index + 1),
             )
         )
 

@@ -450,6 +450,15 @@ function refreshMarker(candidate, isCurrent) {
   if (marker) marker.setIcon(pinIcon(candidate, isCurrent));
 }
 
+let outlineLayer = null;
+function drawOutline(candidate) {
+  if (outlineLayer) { map.removeLayer(outlineLayer); outlineLayer = null; }
+  if (!candidate || !candidate.outline || candidate.outline.length < 3) return;
+  outlineLayer = L.polygon(candidate.outline.map(([x, y]) => [y, x]), {
+    color: '#e8477f', weight: 2, dashArray: '4,3', fillColor: '#e8477f', fillOpacity: 0.12, interactive: false,
+  }).addTo(map);
+}
+
 function focusCurrent(zoom = true) {
   const candidate = state.candidates[state.index];
   if (!candidate) return;
@@ -491,6 +500,7 @@ function renderReview() {
   }
   el('btn-promote').textContent = candidate.site_id ? 'Open cave record →' : 'Save as cave record →';
   renderFieldNav();
+  drawOutline(candidate);
   el('cand-position').textContent = `${candidate.lat.toFixed(6)}, ${candidate.lon.toFixed(6)}`
     + (candidate.floor_elev_m ? ` · floor ${fmt(candidate.floor_elev_m, 0, ' m')}` : '');
   const chip = el('cand-status');
