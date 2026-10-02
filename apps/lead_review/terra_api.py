@@ -822,6 +822,8 @@ class TerraApi:
             if tail == "known-check" and method == "GET":
                 rows = self.store.list_candidates(project_id)
                 return Response(known_cave_check(rows, float(q("radius", "40") or 40)))
+            if tail == "stats" and method == "GET":
+                return Response(self.store.review_stats(project_id))
             if tail == "context" and method == "GET":
                 return Response(self.map_context(project_id))
             if tail == "context" and method == "POST":

@@ -466,3 +466,10 @@ ol.route li.out b { color: var(--amber); }
   .leafmap.small { height: 260px; }
   a { color: #111; }
 }
+
+.statgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 6px 0 10px; }
+.statgrid div { background: var(--card2); border: 1px solid var(--line); border-radius: 9px; padding: 8px; display: flex; flex-direction: column; }
+.statgrid b { font-size: 17px; }
+.statgrid span { font-size: 11px; color: var(--muted); }
+#pane-export .card { padding: 14px; }
+#pane-export .card h3 { margin-top: 0; }

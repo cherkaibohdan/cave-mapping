@@ -265,6 +265,7 @@ function applyProject(payload) {
   updateExportLinks();
   loadContext();
   renderKnownCheck();
+  renderStats();
   if (payload.notices && payload.notices.length) banner(payload.notices.join(' '));
 }
 
@@ -340,6 +341,29 @@ function toggleContextLayer() {
   if (!state.contextLayer) return;
   if (el('toggle-context').checked) state.contextLayer.addTo(map);
   else map.removeLayer(state.contextLayer);
+}
+
+async function renderStats() {
+  const box = el('review-stats');
+  if (!state.projectId || !box) return;
+  try {
+    const st = await api(`/api/projects/${state.projectId}/stats`);
+    const mins = (s) => (s === null || s === undefined ? '–' : s < 90 ? `${Math.round(s)} s` : `${(s / 60).toFixed(s < 600 ? 1 : 0)} min`);
+    const field = Object.entries(st.field).map(([k, v]) => `${v} ${esc(FIELD_LABELS[k] || k)}`).join(' · ');
+    box.innerHTML = `<h3>Review effort &amp; results</h3>
+      <div class="statgrid">
+        <div><b>${st.reviewed}/${st.detector_leads}</b><span>leads reviewed</span></div>
+        <div><b>${mins(st.active_seconds)}</b><span>active review time</span></div>
+        <div><b>${mins(st.seconds_per_lead)}</b><span>per lead</span></div>
+        <div><b>${st.field_checked}</b><span>field-checked</span></div>
+      </div>
+      ${st.projected_total_seconds ? `<p class="small">At this pace the whole property takes about <b>${mins(st.projected_total_seconds)}</b> of review.</p>` : ''}
+      ${st.field_checked ? `<p class="small">Field: ${field}. <b>${st.field_positive}</b> real sinks or caves out of ${st.field_checked} checked
+        (${Math.round((st.field_hit_rate || 0) * 100)}%).</p>` : '<p class="muted small">Record what you find on the ground with the field-check buttons; this becomes the hit rate.</p>'}
+      ${st.mean_score_priority_1_2 !== null && st.mean_score_priority_4_5 !== null
+        ? `<p class="muted small">Your top priorities average score ${st.mean_score_priority_1_2}; your lowest ${st.mean_score_priority_4_5}${st.mean_score_rejected !== null ? `; rejected ${st.mean_score_rejected}` : ''}. ${st.mean_score_priority_1_2 > st.mean_score_priority_4_5 ? 'The algorithm agrees with you so far.' : 'You and the algorithm disagree — your ratings are the better training signal.'}</p>` : ''}
+      <p class="muted small">Time is measured from your review clicks, leaving out pauses over 5 minutes.</p>`;
+  } catch (error) { box.innerHTML = ''; }
 }
 
 async function renderKnownCheck() {
@@ -966,6 +990,7 @@ function wire() {
       for (const name of ['review', 'list', 'export']) {
         el(`pane-${name}`).classList.toggle('hidden', name !== tab.dataset.tab);
       }
+      if (tab.dataset.tab === 'export') { renderStats(); renderKnownCheck(); }
     });
   });
 

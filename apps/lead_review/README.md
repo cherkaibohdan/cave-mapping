@@ -1,4 +1,38 @@
-# Terra LiDAR Lead Review (prototype)
+# Terra app
+
+The underground exploration app: **Discover → Explore → Map → Share**, running locally and private
+by default. Ian's LiDAR Lead Review (documented below) is the **Discover** view.
+
+```bash
+.venv/bin/python apps/lead_review/server.py        # macOS/Linux
+.venv\Scripts\python apps\lead_review\server.py    # Windows
+```
+
+Open <http://127.0.0.1:8765/>. First run: **Home → Load sample caves** (fictional) and
+**Discover → Demo data**. On the laptop (localhost) the app installs, works offline for everything
+you have opened or "saved for offline", and can use GPS. A phone on the same Wi-Fi can use it with
+`--host 0.0.0.0`, but browsers only allow GPS, offline mode and install over HTTPS, so phone field
+use needs the app hosted with a real certificate — the next deployment step.
+
+| View | What it does |
+|---|---|
+| Home | Who is underground, call-out countdowns, upcoming trips with flood-watch chips, recent caves, lead projects |
+| Caves | Searchable cave book and map; access levels, hazards, gear and rigging, photos, nearby caves, printable sheet |
+| Cave → Survey | Import Survex `.svx` / Compass `.dat` / CSV, or type the survey book in; loop closure, plan and profile with LRUD walls, map overlay, KML/GPX export; tap the station you are at for the route out |
+| Cave → Scans | Upload a phone LiDAR mesh (`.glb/.obj/.ply/.stl`); the cavemap engine drafts an editable plan in about a minute |
+| Cave → Weather | NWS rain forecast and flood-watch level for caves marked water / flood / sump |
+| Trips | Plan with a call-out time and surface contact; live countdown, overdue alerts and notifications, copyable surface-watch message, trip reports |
+| Discover | LiDAR depression leads with aerial photo, road and mapped-water hints, bulk reject, field results, GPS distance to lead, save for offline, Gaia KMZ import, known-cave check, review-time stats, save lead as cave |
+| Logbook / Share | Totals and records; cave packs with location fuzzing (sensitive caves never better than 1 km) |
+
+Data lives in `data/private/lead-review/` (git-ignored): one SQLite file plus photos, surveys and
+scan drafts. Tests: `.venv/bin/python -m pytest`. Code: `src/cavemap/terra/` (caves, trips,
+surveys, weather) and `src/cavemap/leads/` (detector, DEM, context, Gaia import), API in
+`apps/lead_review/terra_api.py`.
+
+---
+
+# Discover: LiDAR Lead Review
 
 A private working tool for finding **candidate cave-entrance leads** on a property from public
 LiDAR terrain, reviewing them one at a time, and exporting the ones worth walking to as GPX for

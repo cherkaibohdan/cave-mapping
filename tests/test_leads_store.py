@@ -123,3 +123,33 @@ def test_imported_points_append_after_detector_candidates(tmp_path):
     assert [row["local_id"] for row in rows] == [1, 2, 3]
     assert rows[2]["origin"] == "import"
     assert rows[2]["notes"].startswith("Gaia pin")
+
+
+def test_review_stats_measure_active_time_and_hit_rate(tmp_path):
+    from datetime import datetime, timedelta, timezone
+
+    from cavemap.leads.depressions import Candidate
+    from cavemap.leads.store import LeadStore
+
+    store = LeadStore(tmp_path)
+    pid = store.create_project("p", [(-98.3, 30.2), (-98.29, 30.2), (-98.29, 30.21)])
+    pins = [Candidate(local_id=i, lon=-98.3 + i * 1e-3, lat=30.2, depth_m=1, mean_depth_m=1, area_m2=50,
+                      width_m=8, compactness=1, depth_ratio=.1, score=80 - i * 5) for i in range(1, 7)]
+    store.replace_candidates(pid, pins)
+    rows = store.list_candidates(pid, sort="id")
+    t0 = datetime(2026, 10, 2, 9, 0, tzinfo=timezone.utc)
+    # 4 decisions 20 s apart, a 2-hour break, 2 more 30 s apart.
+    times = [t0, t0 + timedelta(seconds=20), t0 + timedelta(seconds=40), t0 + timedelta(seconds=60),
+             t0 + timedelta(hours=2), t0 + timedelta(hours=2, seconds=30)]
+    with store._connect() as conn:
+        for row, when, prio in zip(rows, times, (1, 2, None, 4, 5, None)):
+            status = "accepted" if prio else "rejected"
+            conn.execute("UPDATE candidates SET status=?, priority=?, reviewed_at=? WHERE id=?",
+                         (status, prio, when.isoformat(), row["id"]))
+    store.record_field_result(rows[0]["id"], "cave")
+    store.record_field_result(rows[1]["id"], "water")
+    stats = store.review_stats(pid)
+    assert stats["reviewed"] == 6 and stats["sessions"] == 2
+    assert stats["active_seconds"] == 60 + 30 + 2 * 20  # gaps plus one typical decision per session
+    assert stats["field_checked"] == 2 and stats["field_hit_rate"] == 0.5
+    assert stats["mean_score_priority_1_2"] > stats["mean_score_priority_4_5"]

@@ -466,6 +466,62 @@ class LeadStore:
             )
             return int(cursor.rowcount)
 
+    def review_stats(self, project_id: int, idle_gap_s: float = 300.0) -> Dict:
+        """Evidence for the business question: how long does review take, and what was found?
+
+        Active review time is the sum of gaps between consecutive review actions
+        shorter than `idle_gap_s` (a coffee break is not review time). It is
+        approximate: `reviewed_at` is the last time a pin was touched.
+        """
+        rows = [c for c in self.list_candidates(project_id) if c["origin"] == "detector"]
+        stamps = sorted(
+            datetime.fromisoformat(c["reviewed_at"]) for c in rows if c.get("reviewed_at")
+        )
+        active = 0.0
+        sessions = 1 if stamps else 0
+        gaps = []
+        for a, b in zip(stamps, stamps[1:]):
+            gap = (b - a).total_seconds()
+            if gap <= idle_gap_s:
+                active += gap
+                gaps.append(gap)
+            elif gap > 1800:
+                sessions += 1
+        if stamps:
+            # The first decision of each session took time too: count a typical gap.
+            typical = sorted(gaps)[len(gaps) // 2] if gaps else 20.0
+            active += typical * sessions
+        reviewed = sum(1 for c in rows if c["status"] != "unreviewed")
+        field: Dict[str, int] = {}
+        for c in rows:
+            if c.get("field_result"):
+                field[c["field_result"]] = field.get(c["field_result"], 0) + 1
+        checked = sum(field.values())
+        positives = field.get("cave", 0) + field.get("blocked_sink", 0)
+
+        def mean(values):
+            values = [v for v in values if v is not None]
+            return round(sum(values) / len(values), 1) if values else None
+
+        high = mean([c["score"] for c in rows if c.get("priority") in (1, 2)])
+        low = mean([c["score"] for c in rows if c.get("priority") in (4, 5)])
+        rejected = mean([c["score"] for c in rows if c["status"] == "rejected"])
+        return {
+            "detector_leads": len(rows),
+            "reviewed": reviewed,
+            "active_seconds": round(active),
+            "seconds_per_lead": round(active / reviewed, 1) if reviewed else None,
+            "projected_total_seconds": round(active / reviewed * len(rows)) if reviewed else None,
+            "sessions": sessions,
+            "field": field,
+            "field_checked": checked,
+            "field_positive": positives,
+            "field_hit_rate": round(positives / checked, 3) if checked else None,
+            "mean_score_priority_1_2": high,
+            "mean_score_priority_4_5": low,
+            "mean_score_rejected": rejected,
+        }
+
     def link_site(self, candidate_id: int, site_id: Optional[int]) -> None:
         with self._connect() as conn:
             conn.execute("UPDATE candidates SET site_id=? WHERE id=?", (site_id, candidate_id))
