@@ -1,0 +1,197 @@
+"""Map context that explains most false leads: roads and mapped water.
+
+Looking at aerial imagery of real detector output shows the usual culprits: a
+road or railway embankment dams a drainage (bare-earth LiDAR has no culverts,
+so the hollow behind it looks closed), and stock tanks and ponds. Both are
+mapped by USGS The National Map, free and keyless, so each candidate gets a
+distance to the nearest road and a mapped-water flag. These are hints shown to
+the reviewer and filters they can apply, never automatic deletions.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Dict, List, Optional, Sequence, Tuple
+
+from .geo import BBox
+
+TRANSPORT_URL = "https://carto.nationalmap.gov/arcgis/rest/services/transportation/MapServer"
+HYDRO_URL = "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer"
+IMAGERY_URL = "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export"
+
+# Layer ids verified against .../MapServer?f=json on 2026-10-02.
+ROAD_LAYERS = {
+    29: "highway",
+    30: "secondary",
+    31: "connector",
+    32: "local",
+    33: "ramp",
+    35: "4wd",
+    38: "railroad",
+}
+WATERBODY_LAYER = 12  # NHD Waterbody - Large Scale (lakes, ponds, stock tanks)
+
+ROAD_FLAG_M = 50.0
+WATER_FLAG_M = 10.0
+
+
+def _query(url: str, bbox: BBox, timeout: float) -> List[Dict]:
+    geometry = json.dumps(
+        {"xmin": bbox.west, "ymin": bbox.south, "xmax": bbox.east, "ymax": bbox.north,
+         "spatialReference": {"wkid": 4326}}
+    )
+    params = urllib.parse.urlencode(
+        {
+            "geometry": geometry,
+            "geometryType": "esriGeometryEnvelope",
+            "inSR": "4326",
+            "outSR": "4326",
+            "spatialRel": "esriSpatialRelIntersects",
+            "returnGeometry": "true",
+            "outFields": "OBJECTID",
+            "f": "json",
+        }
+    )
+    request = urllib.request.Request(
+        f"{url}/query?{params}", headers={"User-Agent": "terra-lead-review/0.2"}
+    )
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    if "error" in payload:
+        raise RuntimeError(str(payload["error"]))
+    return payload.get("features", [])
+
+
+def fetch_context(bbox: BBox, timeout: float = 45.0) -> Dict:
+    """Roads and waterbodies intersecting `bbox`. Partial failures are recorded."""
+    roads: List[Dict] = []
+    water: List[List[List[float]]] = []
+    errors: List[str] = []
+    for layer, kind in ROAD_LAYERS.items():
+        try:
+            for feature in _query(f"{TRANSPORT_URL}/{layer}", bbox, timeout):
+                for path in (feature.get("geometry") or {}).get("paths", []):
+                    if len(path) >= 2:
+                        roads.append({"kind": kind, "path": [[round(x, 7), round(y, 7)] for x, y in path]})
+        except (urllib.error.URLError, TimeoutError, OSError, RuntimeError, ValueError) as exc:
+            errors.append(f"roads/{kind}: {exc}")
+    try:
+        for feature in _query(f"{HYDRO_URL}/{WATERBODY_LAYER}", bbox, timeout):
+            for ring in (feature.get("geometry") or {}).get("rings", []):
+                if len(ring) >= 3:
+                    water.append([[round(x, 7), round(y, 7)] for x, y in ring])
+    except (urllib.error.URLError, TimeoutError, OSError, RuntimeError, ValueError) as exc:
+        errors.append(f"water: {exc}")
+    return {
+        "bbox": list(bbox.as_tuple()),
+        "roads": roads,
+        "water": water,
+        "errors": errors,
+        "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "source": "USGS The National Map (transportation, NHD waterbody)",
+    }
+
+
+def save_context(context: Dict, path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(context), encoding="utf-8")
+
+
+def load_context(path: Path) -> Optional[Dict]:
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def _to_xy(lon: float, lat: float, lat0: float) -> Tuple[float, float]:
+    return lon * 111_320.0 * math.cos(math.radians(lat0)), lat * 111_320.0
+
+
+def _segment_distance(p, a, b) -> float:
+    ax, ay = a
+    bx, by = b
+    px, py = p
+    dx, dy = bx - ax, by - ay
+    length2 = dx * dx + dy * dy
+    if length2 <= 0:
+        return math.hypot(px - ax, py - ay)
+    t = max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / length2))
+    return math.hypot(px - (ax + t * dx), py - (ay + t * dy))
+
+
+def _point_in_ring(x: float, y: float, ring: Sequence[Tuple[float, float]]) -> bool:
+    inside = False
+    j = len(ring) - 1
+    for i in range(len(ring)):
+        xi, yi = ring[i]
+        xj, yj = ring[j]
+        if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / ((yj - yi) or 1e-12) + xi:
+            inside = not inside
+        j = i
+    return inside
+
+
+def candidate_context(lon: float, lat: float, context: Optional[Dict]) -> Dict:
+    """Nearest road distance (m) and kind, and whether mapped water is at the pin."""
+    if not context:
+        return {"road_m": None, "road_kind": None, "water_mapped": None}
+    lat0 = lat
+    p = _to_xy(lon, lat, lat0)
+    best = None
+    best_kind = None
+    for road in context.get("roads", []):
+        pts = [_to_xy(x, y, lat0) for x, y in road["path"]]
+        for a, b in zip(pts, pts[1:]):
+            # Cheap reject: segments far outside the flag radius.
+            if min(a[0], b[0]) - p[0] > 500 or p[0] - max(a[0], b[0]) > 500:
+                continue
+            if min(a[1], b[1]) - p[1] > 500 or p[1] - max(a[1], b[1]) > 500:
+                continue
+            distance = _segment_distance(p, a, b)
+            if best is None or distance < best:
+                best, best_kind = distance, road["kind"]
+    water = False
+    for ring in context.get("water", []):
+        pts = [_to_xy(x, y, lat0) for x, y in ring]
+        if _point_in_ring(p[0], p[1], pts):
+            water = True
+            break
+        if any(_segment_distance(p, a, b) <= WATER_FLAG_M for a, b in zip(pts, pts[1:])):
+            water = True
+            break
+    return {
+        "road_m": None if best is None else round(best, 1),
+        "road_kind": best_kind,
+        "water_mapped": water,
+    }
+
+
+def imagery_png(lon: float, lat: float, span_m: float = 220.0, size: int = 320, timeout: float = 30.0) -> bytes:
+    """Aerial photo chip centred on a point, from the USGS imagery basemap."""
+    half_lat = span_m / 2.0 / 111_320.0
+    half_lon = span_m / 2.0 / (111_320.0 * max(0.05, math.cos(math.radians(lat))))
+    params = urllib.parse.urlencode(
+        {
+            "bbox": f"{lon - half_lon},{lat - half_lat},{lon + half_lon},{lat + half_lat}",
+            "bboxSR": "4326",
+            "imageSR": "4326",
+            "size": f"{size},{size}",
+            "format": "jpg",
+            "f": "image",
+        }
+    )
+    request = urllib.request.Request(
+        f"{IMAGERY_URL}?{params}", headers={"User-Agent": "terra-lead-review/0.2"}
+    )
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        blob = response.read()
+    if not blob.startswith(b"\xff\xd8") and not blob.startswith(b"\x89PNG"):
+        raise RuntimeError("imagery service returned no image")
+    return blob

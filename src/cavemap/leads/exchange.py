@@ -127,6 +127,11 @@ def gpx_to_points(text: str) -> List[Dict]:
             tag = child.tag.rsplit("}", 1)[-1]
             if tag == "name" and child.text:
                 record["name"] = child.text.strip()
+                from .gaia import parse_rating
+
+                rating, value = parse_rating(record["name"])
+                if rating:
+                    record["rating"], record["rating_value"] = rating, value
             elif tag == "desc" and child.text:
                 record["notes"] = child.text.strip()
             elif tag == "extensions":
@@ -268,9 +273,22 @@ def detect_and_import(text: str) -> Tuple[str, object]:
             return "polygon", geojson_to_polygon(text)
         except ValueError:
             return "points", geojson_to_points(text)
+    if "<kml" in stripped[:4000]:
+        from .gaia import import_points, kml_to_records
+
+        records = kml_to_records(text)
+        points = import_points(records)
+        if points:
+            return "points", points
+        if records["polygons"]:
+            return "polygon", records["polygons"][0]
+        raise ValueError(
+            "KML has no purple/red cave pins and no boundary polygon; "
+            f"{len(records['points'])} other pins and {records['tracks']} tracks were skipped"
+        )
     if "<gpx" in stripped[:2000]:
         points = gpx_to_points(text)
         if points:
             return "points", points
         return "polygon", gpx_to_polygon(text)
-    raise ValueError("unrecognised file: expected GPX or GeoJSON")
+    raise ValueError("unrecognised file: expected KML/KMZ, GPX or GeoJSON")

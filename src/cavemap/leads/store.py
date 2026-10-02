@@ -90,6 +90,9 @@ CANDIDATE_COLUMNS = (
     ("source_rating_value", "REAL"),
     ("source_color", "TEXT"),
     ("site_id", "INTEGER"),
+    ("road_m", "REAL"),
+    ("road_kind", "TEXT"),
+    ("water_mapped", "INTEGER"),
 )
 
 
@@ -356,6 +359,8 @@ class LeadStore:
             data["score_parts"] = {}
         if "likely_water" in data:
             data["likely_water"] = bool(data["likely_water"])
+        if data.get("water_mapped") is not None:
+            data["water_mapped"] = bool(data["water_mapped"])
         return data
 
     def review_candidate(
@@ -435,6 +440,22 @@ class LeadStore:
                 [_now(), note, project_id, *[int(i) for i in candidate_ids]],
             )
             return int(cursor.rowcount)
+
+    def set_context(self, rows: Sequence[Dict]) -> None:
+        """Store road distance / mapped-water hints: rows of {id, road_m, road_kind, water_mapped}."""
+        with self._connect() as conn:
+            conn.executemany(
+                "UPDATE candidates SET road_m=?, road_kind=?, water_mapped=? WHERE id=?",
+                [
+                    (
+                        r.get("road_m"),
+                        r.get("road_kind"),
+                        None if r.get("water_mapped") is None else (1 if r["water_mapped"] else 0),
+                        int(r["id"]),
+                    )
+                    for r in rows
+                ],
+            )
 
     def link_site(self, candidate_id: int, site_id: Optional[int]) -> None:
         with self._connect() as conn:

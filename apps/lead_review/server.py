@@ -47,6 +47,10 @@ from cavemap.leads.depressions import (  # noqa: E402
 )
 from cavemap.leads.geo import close_ring, polygon_area_m2, polygon_bbox  # noqa: E402
 from cavemap.leads.store import LeadStore  # noqa: E402
+from cavemap.terra.store import TerraStore  # noqa: E402
+
+sys.path.insert(0, str(APP_DIR))
+from terra_api import Response, TerraApi  # noqa: E402
 
 STATIC_DIR = APP_DIR / "static"
 DEMO_DIR = APP_DIR / "demo"
@@ -346,8 +350,9 @@ class Api:
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "TerraLeadReview/0.1"
+    server_version = "Terra/0.2"
     api: Api
+    terra: TerraApi
 
     def log_message(self, fmt: str, *args) -> None:  # quieter console
         line = fmt % args
@@ -384,6 +389,21 @@ class Handler(BaseHTTPRequestHandler):
         raw = self.rfile.read(length)
         return json.loads(raw.decode("utf-8"))
 
+    def _send_response(self, response: Response) -> None:
+        if response.content_type == "application/json" and not isinstance(response.body, (bytes, str)):
+            self._send_json(response.body, response.status)
+            return
+        blob = response.body.encode("utf-8") if isinstance(response.body, str) else response.body
+        self._send_bytes(blob, response.content_type, response.filename)
+
+    def _terra(self, method: str, route: str, query: Dict, payload: Dict) -> bool:
+        parts = route.strip("/").split("/")
+        response = self.terra.route(method, parts, query, payload)
+        if response is None:
+            return False
+        self._send_response(response)
+        return True
+
     def _serve_static(self, path: str) -> None:
         relative = path.lstrip("/") or "index.html"
         target = (STATIC_DIR / relative).resolve()
@@ -400,7 +420,7 @@ class Handler(BaseHTTPRequestHandler):
         route = parsed.path
         query = parse_qs(parsed.query)
         try:
-            if route == "/" or not route.startswith(("/api/", "/static/", "/uploads/")):
+            if route == "/" or not route.startswith(("/api/", "/static/", "/uploads/", "/media/")):
                 if route in ("/", "/index.html"):
                     self._serve_static("index.html")
                 else:
@@ -408,6 +428,17 @@ class Handler(BaseHTTPRequestHandler):
                 return
             if route.startswith("/static/"):
                 self._serve_static(route[len("/static/"):])
+                return
+            if route.startswith("/media/"):
+                name = Path(route[len("/media/"):]).name
+                target = self.terra.terra.media_dir / name
+                if not target.is_file():
+                    self._send_json({"error": "file not found"}, 404)
+                    return
+                content_type = mimetypes.guess_type(name)[0] or "application/octet-stream"
+                self._send_bytes(target.read_bytes(), content_type)
+                return
+            if self._terra("GET", route, query, {}):
                 return
             if route.startswith("/uploads/"):
                 name = Path(route[len("/uploads/"):]).name
@@ -476,6 +507,12 @@ class Handler(BaseHTTPRequestHandler):
         try:
             payload = self._read_json()
             parts = route.strip("/").split("/")
+            if len(parts) > 3 and parts[1] == "projects" and parts[3] == "detect":
+                with _state_lock:
+                    if self._terra("POST", route, parse_qs(parsed.query), payload):
+                        return
+            elif self._terra("POST", route, parse_qs(parsed.query), payload):
+                return
             if route == "/api/projects":
                 self._send_json(self.api.create_project(payload), 201)
                 return
@@ -516,17 +553,23 @@ class Handler(BaseHTTPRequestHandler):
     def do_DELETE(self) -> None:  # noqa: N802
         parts = urlparse(self.path).path.strip("/").split("/")
         try:
+            if self._terra("DELETE", urlparse(self.path).path, {}, {}):
+                return
             if len(parts) == 3 and parts[0] == "api" and parts[1] == "projects":
                 self._send_json(self.api.delete_project(int(parts[2])))
                 return
             self._send_json({"error": "unknown route"}, 404)
+        except KeyError as exc:
+            self._send_json({"error": str(exc)}, 404)
         except ValueError as exc:
             self._send_json({"error": str(exc)}, 400)
 
 
 def build_server(host: str, port: int, data_root: Path) -> ThreadingHTTPServer:
     store = LeadStore(data_root)
-    handler = type("BoundHandler", (Handler,), {"api": Api(store)})
+    api = Api(store)
+    terra = TerraApi(api, TerraStore(data_root))
+    handler = type("BoundHandler", (Handler,), {"api": api, "terra": terra})
     return ThreadingHTTPServer((host, port), handler)
 
 
