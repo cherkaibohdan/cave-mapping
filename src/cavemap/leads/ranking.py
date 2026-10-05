@@ -1,9 +1,9 @@
 """Trained sinkhole ranking for detected dips (beta).
 
-A logistic regression fitted on the Virginia pilot (docs/31): dips the app detected in 60 squares,
-labelled by whether they match the Virginia Energy sinkhole inventory. The weights live in
-``sinkhole_model.json`` next to this file so they can be read, diffed and refitted without code
-changes. The output is a 0-100 ranking of "looks like a mapped sinkhole"; it is not a probability
+A model fitted on dips the app itself detected in sample squares of Virginia and Kentucky karst,
+labelled by whether they match the state sinkhole inventories (docs/31). The model lives in
+``sinkhole_model.json`` next to this file, either logistic weights or a small boosted-tree
+ensemble, so it can be read, diffed and refitted without code changes and scored without numpy. The output is a 0-100 ranking of "looks like a mapped sinkhole"; it is not a probability
 that a cave is there, and it sits beside the transparent algorithm score rather than replacing it.
 
 Only detector pins are ranked; hand-placed and imported points have no measured shape.
@@ -28,6 +28,8 @@ FEATURES = [
     "flat_frac", "likely_water", "road_m", "major_road", "water_mapped",
     "nn_dist_m", "dips_within_250m",
 ]
+# Read from the project's elevation grid (terrain_stats); missing for a project without a grid.
+TERRAIN = ["tpi_300m", "tpi_1km", "ring_slope_deg"]
 
 
 def neighbour_stats(points: Sequence[Sequence[float]]) -> List[Dict[str, Optional[float]]]:
@@ -42,6 +44,68 @@ def neighbour_stats(points: Sequence[Sequence[float]]) -> List[Dict[str, Optiona
         dists = [math.hypot(x - u, y - v) for j, (u, v) in enumerate(xy) if j != i]
         out.append({"nn_dist_m": min(dists) if dists else None,
                     "dips_within_250m": sum(1 for d in dists if d <= NEIGHBOUR_M)})
+    return out
+
+
+def terrain_stats(grid, depth, points: Sequence[Sequence[float]],
+                  depth_threshold_m: float = 0.25) -> List[Dict[str, Optional[float]]]:
+    """Where each dip sits in the landscape, read from the project's elevation grid.
+
+    ``tpi_300m`` / ``tpi_1km``: the dip's spill-point elevation minus the mean ground within a
+    300 m / 1 km window (positive on uplands, negative in valley floors, where culvert ponds sit).
+    ``ring_slope_deg``: median slope of the surrounding ground in a ~10 m ring outside the dip
+    (dips cut into hillsides are mostly terraces and road cuts). ``grid`` is a DemGrid and
+    ``depth`` its depression depth (cavemap.leads.depressions.depression_depth).
+    """
+    import numpy as np
+    from scipy import ndimage
+
+    if not points:
+        return []
+    elev = grid.elev.astype(np.float64)
+    valid = np.isfinite(elev)
+    filled = np.where(valid, elev + depth, np.nan)
+    gy, gx = np.gradient(np.where(valid, filled, np.nanmedian(filled)), grid.cell_m)
+    slope = np.degrees(np.arctan(np.hypot(gx, gy)))
+    base = np.where(valid, filled, 0.0)
+
+    def local_mean(window_m: float):
+        size = max(3, int(round(window_m / grid.cell_m)) | 1)
+        total = ndimage.uniform_filter(base, size, mode="constant")
+        count = ndimage.uniform_filter(valid.astype(np.float64), size, mode="constant")
+        return total / np.maximum(count, 1e-9)
+
+    mean300, mean1k = local_mean(300.0), local_mean(1000.0)
+    labels, _ = ndimage.label(depth > depth_threshold_m, structure=np.ones((3, 3), dtype=int))
+    objects = ndimage.find_objects(labels)
+    ring_cells = max(1, int(round(10.0 / grid.cell_m)))
+    h, w = labels.shape
+    out = []
+    for lon, lat in points:
+        r, c = grid.rowcol_of(lon, lat)
+        label = int(labels[r, c])
+        if label == 0:  # pin a cell off the hollow: take the deepest labelled neighbour
+            r0, r1, c0, c1 = max(r - 1, 0), min(r + 2, h), max(c - 1, 0), min(c + 2, w)
+            win = np.where(labels[r0:r1, c0:c1] > 0, depth[r0:r1, c0:c1], -1.0)
+            if win.max() > 0:
+                dr, dc = np.unravel_index(int(np.argmax(win)), win.shape)
+                label = int(labels[r0 + dr, c0 + dc])
+        ring_slope = None
+        if label:
+            sl = objects[label - 1]
+            a0, a1 = max(sl[0].start - ring_cells, 0), min(sl[0].stop + ring_cells, h)
+            b0, b1 = max(sl[1].start - ring_cells, 0), min(sl[1].stop + ring_cells, w)
+            comp = labels[a0:a1, b0:b1] == label
+            ring = ndimage.binary_dilation(comp, iterations=ring_cells) & ~comp & valid[a0:a1, b0:b1]
+            if ring.any():
+                ring_slope = float(np.median(slope[a0:a1, b0:b1][ring]))
+        rim = filled[r, c]
+        ok = bool(np.isfinite(rim))
+        out.append({
+            "tpi_300m": round(float(rim - mean300[r, c]), 2) if ok else None,
+            "tpi_1km": round(float(rim - mean1k[r, c]), 2) if ok else None,
+            "ring_slope_deg": None if ring_slope is None else round(ring_slope, 2),
+        })
     return out
 
 
@@ -62,18 +126,51 @@ def features(c: Dict) -> List[float]:
     ]
 
 
+def model_features(c: Dict, names: Sequence[str]) -> List[float]:
+    """Base features plus any terrain features the model uses; NaN marks a missing value."""
+    x = features(c)
+    for name in names[len(FEATURES):]:
+        v = c.get(name)
+        x.append(math.nan if v is None else float(v))
+    return x
+
+
 @lru_cache(maxsize=1)
 def load_model(path: Path = MODEL_PATH) -> Optional[Dict]:
     if not path.exists():
         return None
     model = json.loads(path.read_text())
-    if model.get("features") != FEATURES:
+    names = model.get("features") or []
+    if names[: len(FEATURES)] != FEATURES or any(n not in TERRAIN for n in names[len(FEATURES):]):
         raise ValueError("sinkhole_model.json was fitted on a different feature list")
     return model
 
 
-def rank(candidates: Sequence[Dict], model: Optional[Dict] = None) -> Dict[int, float]:
-    """0-100 sinkhole ranking for detector pins, keyed by candidate id."""
+def _tree_value(nodes: List[List], x: List[float]) -> float:
+    """Walk one tree. Node: [feature, threshold, missing_goes_left, left, right, value, is_leaf]."""
+    i = 0
+    while True:
+        f, thr, miss_left, left, right, value, leaf = nodes[i]
+        if leaf:
+            return value
+        v = x[f]
+        i = (left if miss_left else right) if math.isnan(v) else (left if v <= thr else right)
+
+
+def raw_score(model: Dict, x: List[float]) -> float:
+    """Log-odds from either model kind."""
+    if model.get("kind") == "boosted_trees":
+        return model["baseline"] + sum(_tree_value(t, x) for t in model["trees"])
+    return model["intercept"] + sum(w * (0.0 if math.isnan(v) else (v - m) / sd)
+                                    for w, v, m, sd in zip(model["coef"], x, model["mean"], model["scale"]))
+
+
+def rank(candidates: Sequence[Dict], model: Optional[Dict] = None,
+         terrain: Optional[Dict[int, Dict]] = None) -> Dict[int, float]:
+    """0-100 sinkhole ranking for detector pins, keyed by candidate id.
+
+    ``terrain`` maps candidate id to terrain_stats() output; without it terrain features are missing.
+    """
     model = model or load_model()
     if model is None:
         return {}
@@ -81,8 +178,7 @@ def rank(candidates: Sequence[Dict], model: Optional[Dict] = None) -> Dict[int, 
     stats = neighbour_stats([(c["lon"], c["lat"]) for c in pins])
     out = {}
     for c, s in zip(pins, stats):
-        x = features({**c, **s})
-        z = model["intercept"] + sum(w * (v - m) / sd for w, v, m, sd in
-                                     zip(model["coef"], x, model["mean"], model["scale"]))
+        x = model_features({**c, **s, **((terrain or {}).get(int(c["id"])) or {})}, model["features"])
+        z = max(-40.0, min(40.0, raw_score(model, x)))
         out[int(c["id"])] = round(100.0 / (1.0 + math.exp(-z)), 1)
     return out

@@ -20,8 +20,8 @@ def _load(name):
     return module
 
 
-build = _load("build_va_dataset")
-train = _load("train_va_model")
+build = _load("build_dataset")
+train = _load("train_model")
 
 
 def _cand(lon, lat, half=0.0001):
@@ -83,3 +83,71 @@ def test_store_keeps_sinkhole_scores(tmp_path):
     cid = store.list_candidates(pid)[0]["id"]
     store.set_sinkhole_scores({cid: 42.5})
     assert store.list_candidates(pid)[0]["sinkhole_score"] == 42.5
+
+
+def _grid(elev, cell_m=3.0):
+    import numpy as np
+    from cavemap.leads.dem import DemGrid
+    from cavemap.leads.geo import BBox
+
+    h, w = elev.shape
+    dlat, dlon = h * cell_m / 110540.0, w * cell_m / (111320.0 * np.cos(np.radians(37.0)))
+    return DemGrid(elev=elev.astype(np.float32), bbox=BBox(-86.0, 37.0, -86.0 + dlon, 37.0 + dlat), cell_m=cell_m)
+
+
+def test_terrain_stats_upland_valley_and_hillside():
+    import numpy as np
+    from cavemap.leads import ranking
+    from cavemap.leads.depressions import depression_depth
+
+    n = 200  # 600 m square at 3 m
+    yy, xx = np.mgrid[0:n, 0:n]
+    elev = 100.0 + 20.0 * np.exp(-((xx - 50) ** 2 + (yy - 100) ** 2) / (2 * 30.0 ** 2))  # a hill on the west
+    elev = elev - 15.0 * np.exp(-((xx - 150) ** 2) / (2 * 15.0 ** 2))                   # a valley on the east
+
+    def pit(r, c):
+        elev[(yy - r) ** 2 + (xx - c) ** 2 <= 16] -= 2.0
+
+    pit(100, 50)    # on the hilltop
+    pit(100, 150)   # on the valley floor
+    pit(100, 125)   # on the valley side
+    grid = _grid(elev)
+    depth = depression_depth(grid.elev)
+    pts = []
+    for c in (50, 150, 125):  # pin the deepest cell, as the detector does
+        win = depth[92:109, c - 8:c + 9]
+        r, dc = np.unravel_index(int(np.argmax(win)), win.shape)
+        pts.append(tuple(float(v) for v in grid.lonlat_of(92 + r, c - 8 + dc)))
+    top, floor, side = ranking.terrain_stats(grid, depth, pts)
+    assert top["tpi_300m"] > 5 > -5 > floor["tpi_300m"]
+    assert side["ring_slope_deg"] > top["ring_slope_deg"] + 5
+    assert floor["ring_slope_deg"] < 5
+
+
+def test_boosted_tree_model_routes_missing_values():
+    import math
+    from cavemap.leads import ranking
+
+    n = len(ranking.FEATURES)
+    # One stump on tpi_300m: high ground scores up; a missing value goes left (down).
+    tree = [[n, 0.0, 1, 1, 2, 0.0, 0], [0, 0.0, 0, 0, 0, -1.0, 1], [0, 0.0, 0, 0, 0, 1.0, 1]]
+    model = {"name": "t", "kind": "boosted_trees", "features": ranking.FEATURES + ["tpi_300m"],
+             "baseline": 0.0, "trees": [tree]}
+    pins = [dict(_cand(-79.44 + i * 0.001, 37.78), id=i + 1, origin="detector") for i in range(3)]
+    scores = ranking.rank(pins, model, terrain={1: {"tpi_300m": 4.0}, 2: {"tpi_300m": -3.0}})
+    assert scores[1] == round(100 / (1 + math.exp(-1)), 1)
+    assert scores[2] == scores[3] == round(100 / (1 + math.exp(1)), 1)
+
+
+def test_store_records_which_model_scored(tmp_path):
+    from cavemap.leads import ranking
+    from cavemap.leads.store import LeadStore
+
+    model = ranking.load_model()
+    assert model["name"] and "Not a probability" in model["meaning"]
+    store = LeadStore(tmp_path)
+    pid = store.create_project("t", [(-79.44, 37.78), (-79.43, 37.78), (-79.43, 37.79)])
+    store.add_points(pid, [{"lon": -79.435, "lat": 37.785, "name": "x"}], origin="manual")
+    cid = store.list_candidates(pid)[0]["id"]
+    store.set_sinkhole_scores({cid: 42.5}, model["name"])
+    assert store.list_candidates(pid)[0]["sinkhole_model"] == model["name"]

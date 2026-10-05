@@ -50,7 +50,10 @@ from cavemap.leads.depressions import (  # noqa: E402
     detect_depressions,
 )
 from cavemap.leads.geo import close_ring, polygon_area_m2, polygon_bbox  # noqa: E402
+from cavemap.leads.ranking import FEATURES as RANK_FEATURES  # noqa: E402
+from cavemap.leads.ranking import load_model as load_sinkhole_model  # noqa: E402
 from cavemap.leads.ranking import rank as rank_dips  # noqa: E402
+from cavemap.leads.ranking import terrain_stats  # noqa: E402
 from cavemap.leads.store import LeadStore  # noqa: E402
 from cavemap.terra.store import TerraStore  # noqa: E402
 
@@ -119,7 +122,7 @@ class Api:
                 _hillshade_cache.pop(project_id, None)
                 _depth_cache.pop(project_id, None)
         candidates = self.store.list_candidates(project_id, sort="score")
-        if any(c.get("sinkhole_score") is None and c.get("origin") == "detector" for c in candidates):
+        if self._ranking_stale(candidates):
             self.rerank(project_id)
             candidates = self.store.list_candidates(project_id, sort="score")
         boundary = project["boundary"]
@@ -154,15 +157,49 @@ class Api:
             "notices": notices,
         }
 
-    def rerank(self, project_id: int) -> None:
-        """Refresh the trained sinkhole ranking; it depends on neighbours and road context."""
+    @staticmethod
+    def _ranking_stale(candidates: List[Dict]) -> bool:
+        """True when any detector pin lacks a score from the current sinkhole model."""
         try:
-            scores = rank_dips(self.store.list_candidates(project_id))
+            model = load_sinkhole_model()
+        except (ValueError, OSError):
+            return False
+        if model is None:
+            return False
+        return any(c.get("origin") == "detector" and (c.get("sinkhole_score") is None
+                                                       or c.get("sinkhole_model") != model.get("name"))
+                   for c in candidates)
+
+    def _terrain(self, project_id: int, candidates: List[Dict]) -> Dict[int, Dict]:
+        """Terrain-position features for the ranking, from the project's cached elevation grid."""
+        pins = [c for c in candidates if c.get("origin") == "detector"]
+        try:
+            path, grid = self._project_dem(project_id)
+        except (KeyError, OSError, ValueError):
+            return {}
+        stamp = path.stat().st_mtime
+        cached = _depth_cache.get(project_id)
+        if cached and cached[0] == stamp:
+            depth = cached[1]
+        else:
+            depth = depression_depth(grid.elev)
+            _depth_cache[project_id] = (stamp, depth)
+        stats = terrain_stats(grid, depth, [(c["lon"], c["lat"]) for c in pins])
+        return {int(c["id"]): s for c, s in zip(pins, stats)}
+
+    def rerank(self, project_id: int) -> None:
+        """Refresh the trained sinkhole ranking; it depends on neighbours, terrain and road context."""
+        try:
+            model = load_sinkhole_model()
+            candidates = self.store.list_candidates(project_id)
+            uses_terrain = model is not None and len(model["features"]) > len(RANK_FEATURES)
+            terrain = self._terrain(project_id, candidates) if uses_terrain else None
+            scores = rank_dips(candidates, model, terrain=terrain)
         except (ValueError, OSError) as exc:  # a bad model file must never break review
             print(f"sinkhole ranking unavailable: {exc}", file=sys.stderr)
             return
         if scores:
-            self.store.set_sinkhole_scores(scores)
+            self.store.set_sinkhole_scores(scores, model.get("name"))
 
     def projects(self) -> Dict:
         return {"projects": self.store.list_projects()}
