@@ -247,7 +247,7 @@ class Api:
             depth_threshold_m=float(payload.get("depth_threshold_m", 0.25)),
             min_area_m2=float(payload.get("min_area_m2", 25.0)),
             max_area_m2=float(payload.get("max_area_m2", 40_000.0)),
-            max_candidates=int(payload.get("max_candidates", 400)),
+            max_candidates=int(payload.get("max_candidates", 3000)),
             smooth_cells=float(payload.get("smooth_cells", 0.0)),
         )
         cell_m = float(payload.get("cell_m", 3.0))

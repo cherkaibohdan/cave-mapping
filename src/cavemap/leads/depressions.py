@@ -43,7 +43,7 @@ class DetectionParams:
     depth_threshold_m: float = 0.25   # cell counts as "in a depression" above this
     min_area_m2: float = 25.0         # ~5 m across
     max_area_m2: float = 40_000.0     # 4 ha: bigger is a valley or reservoir
-    max_candidates: int = 400
+    max_candidates: int = 3000        # all of them on a big ranch, so the trained model ranks every dip
     smooth_cells: float = 0.0         # optional pre-smoothing, in cells
     drop_edge_touching: bool = True
     # Hydro-flattened water: 3DEP sets lakes and ponds to one constant elevation,
