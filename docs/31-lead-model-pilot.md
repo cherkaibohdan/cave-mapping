@@ -72,10 +72,35 @@ explain the sparse and empty squares: 5% and 0% of their dips match.
 * **Pilot scale.** Each region has 20 squares; the gain is consistent across all three regions but
   confidence intervals were not computed.
 
+## Spot-check: are the "false" top dips really false? (2026-10-04)
+
+`scripts/lead_training/spot_check.py`. The 50 highest-ranked dips the inventory did *not* match
+(out-of-region model scores 0.82–1.00) were shuffled with 20 high-ranked matched dips (known
+sinkholes) and 20 of the lowest-ranked unmatched dips. Claude graded all 90 blind from a 220 m
+USGS aerial photo with the dip outline and the app's terrain close-up, then joined the key.
+
+| Group | Called sinkhole | Unclear | Called not |
+|---|---|---|---|
+| Top-ranked, not in inventory (the question) | **31 (62%)** | 9 | 10 |
+| Known sinkholes (control) | 16 | 2 | 2 |
+| Lowest-ranked, not in inventory (control) | 2 | 0 | 18 |
+
+* The reviewer recognised 80% of known sinkholes and rejected 90% of low-ranked dips, so the calls
+  carry signal. Correcting for those rates, roughly 60–75% of the top-ranked "misses" look like real
+  sinkholes absent from the state inventory. Measured precision in the results table above is
+  therefore a lower bound; the real top-of-list precision is higher.
+* The 10 clear rejections: road or embankment fill 4, quarries 2, farm ponds with dams 2, a stream
+  channel and one man-made rectangle. Roads remain the main residual error.
+* Two of the reviewer's control "misses" were very large (5,000 and 39,000 m²) inventory basins
+  that look like valleys or ponds from the air; the inventory includes compound karst basins.
+* Both low-ranked dips the reviewer called sinkholes were small and shallow (0.65 and 0.83 m deep).
+  This fits the label-bias concern above: small shallow sinkholes are under-represented in the
+  inventory, so the model learns to rank them low.
+* One grader (Claude), from imagery, not the field. A caver's grading would be better evidence.
+
 ## Next
 
-1. Spot-check about 50 "unmatched" high-ranked dips on aerial imagery to estimate how many are real
-   sinkholes the inventory missed (label noise).
+1. Done above: spot-check of unmatched top-ranked dips.
 2. Add Kentucky (≈101,000 inventory polygons, partly LiDAR-derived, which reduces the small-sinkhole
    bias) and test across states.
 3. Put the model in the app as an optional ranking beside the current score, keeping the score
