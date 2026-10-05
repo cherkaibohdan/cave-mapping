@@ -193,3 +193,73 @@ def rank(candidates: Sequence[Dict], model: Optional[Dict] = None,
     if model is None:
         return {}
     return {r["id"]: to_score(r["logit"]) for r in score_rows(candidates, model, terrain)}
+
+
+# Measurements explained together (correlated ones would otherwise be counted twice).
+REASON_GROUPS = {
+    "depth": ("depth_m", "mean_depth_m"),
+    "size": ("log_area", "width_m"),
+    "shape": ("compactness",),
+    "sides": ("depth_ratio",),
+    "floor": ("flat_frac", "likely_water"),
+    "road": ("road_m", "major_road"),
+    "water": ("water_mapped",),
+    "cluster": ("nn_dist_m", "dips_within_250m"),
+}
+MIN_EFFECT = 0.15  # log-odds; smaller effects are not worth a word
+
+
+def _reason_text(group: str, v: Dict[str, float], ref: Dict[str, float]) -> str:
+    if group == "depth":
+        return f"{'deep' if v['depth_m'] >= ref['depth_m'] else 'shallow'} ({v['depth_m']:.1f} m)"
+    if group == "size":
+        area = 10 ** v["log_area"]
+        return f"{'large' if v['log_area'] >= ref['log_area'] else 'small'} ({area:,.0f} m²)"
+    if group == "shape":
+        return "round" if v["compactness"] >= ref["compactness"] else "elongated, like a ditch or gully"
+    if group == "sides":
+        return "steep-sided" if v["depth_ratio"] >= ref["depth_ratio"] else "gently sloping sides"
+    if group == "floor":
+        if v["likely_water"]:
+            return "dead-flat floor, probably water"
+        return "flat floor" if v["flat_frac"] > max(0.15, 3 * ref["flat_frac"]) else "bowl-shaped floor"
+    if group == "road":
+        if v["road_m"] >= CAP_M:
+            return f"no road within {CAP_M:.0f} m"
+        kind = "a highway or railroad" if v["major_road"] else "the nearest road"
+        return f"{v['road_m']:.0f} m from {kind}"
+    if group == "water":
+        return "on mapped water" if v["water_mapped"] else "no mapped water"
+    n = int(v["dips_within_250m"])
+    if not n:
+        return "no other dips within 250 m"
+    lead = "only " if n < ref["dips_within_250m"] else ""
+    return f"{lead}{n} other dip{'s' if n != 1 else ''} within 250 m"
+
+
+def explain(model: Dict, x: List[float]) -> Dict[str, List[Dict]]:
+    """Why the model ranks a dip where it does, in words.
+
+    For each group of measurements: how much the log-odds would move if that group were typical
+    (the training medians in ``model['reference']``). Returns up to three reasons for and two
+    against, largest first. Only base features are explained.
+    """
+    ref_list = model.get("reference")
+    if not ref_list:
+        return {"for": [], "against": []}
+    names = model["features"]
+    x = list(x) + [math.nan] * (len(names) - len(x))
+    base = raw_score(model, x)
+    v = dict(zip(FEATURES, x[: len(FEATURES)]))
+    ref = dict(zip(FEATURES, ref_list))
+    effects = []
+    for group, members in REASON_GROUPS.items():
+        y = list(x)
+        for name in members:
+            y[names.index(name)] = ref[name]
+        effect = base - raw_score(model, y)
+        if abs(effect) >= MIN_EFFECT:
+            effects.append({"group": group, "effect": round(effect, 2), "text": _reason_text(group, v, ref)})
+    effects.sort(key=lambda e: -abs(e["effect"]))
+    return {"for": [e for e in effects if e["effect"] > 0][:3],
+            "against": [e for e in effects if e["effect"] < 0][:2]}

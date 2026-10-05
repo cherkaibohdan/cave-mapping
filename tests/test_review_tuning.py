@@ -89,6 +89,27 @@ def test_trainer_reads_app_decision_logs(tmp_path):
     assert np.isnan(X[:, len(ranking.FEATURES):]).all()  # no terrain in decision logs
 
 
+def test_reasons_name_what_moved_the_score():
+    model = ranking.load_model()
+    assert len(model["reference"]) == len(ranking.FEATURES)
+    # A deep, round, large bowl far from roads among other dips vs. a shallow ditch beside a highway.
+    bowl = {"depth_m": 4.0, "mean_depth_m": 1.8, "area_m2": 2500, "width_m": 56, "compactness": 0.9,
+            "depth_ratio": 0.07, "flat_floor_m2": 0, "road_m": 450, "road_kind": "local",
+            "nn_dist_m": 60, "dips_within_250m": 6}
+    ditch = {"depth_m": 0.7, "mean_depth_m": 0.3, "area_m2": 60, "width_m": 9, "compactness": 0.2,
+             "depth_ratio": 0.08, "flat_floor_m2": 30, "road_m": 6, "road_kind": "highway",
+             "nn_dist_m": 500, "dips_within_250m": 0}
+    good = ranking.explain(model, ranking.features(bowl))
+    bad = ranking.explain(model, ranking.features(ditch))
+    assert good["for"] and bad["against"]
+    assert all(r["effect"] > 0 for r in good["for"]) and all(r["effect"] < 0 for r in bad["against"])
+    assert len(good["for"]) <= 3 and len(bad["against"]) <= 2
+    words = " ".join(r["text"] for r in bad["against"])
+    assert any(w in words for w in ("highway", "small", "shallow", "elongated", "no other dips", "flat floor"))
+    # The effects explain the gap between the two scores in the right direction.
+    assert ranking.raw_score(model, ranking.features(bowl)) > ranking.raw_score(model, ranking.features(ditch))
+
+
 def test_explore_order_mixes_in_low_ranked_leads_stably():
     ids = list(range(1, 101))
     order = tuning.explore_order(ids, seed="project-3")

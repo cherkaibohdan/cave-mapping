@@ -502,6 +502,23 @@ function focusCurrent(zoom = true) {
 
 /* --------------------------------------------------------------- review --- */
 
+// Why the model scored this lead as it did: the measurements that moved it most.
+async function renderWhy(candidate) {
+  const box = el('m-why');
+  if (!box) return;
+  box.textContent = '';
+  if (candidate.origin !== 'detector' || candidate.sinkhole_score == null) return;
+  try {
+    const why = await api(`/api/candidates/${candidate.id}/why`);
+    if (state.candidates[state.index] !== candidate) return;  // moved on while loading
+    const part = (label, items) => (items.length
+      ? `<div><span class="k">${label}</span> ${items.map((r) => esc(r.text)).join(' · ')}</div>` : '');
+    box.innerHTML = part('Raises the score:', why.for || []) + part('Lowers it:', why.against || []);
+  } catch (error) {
+    box.textContent = '';
+  }
+}
+
 function renderRankNote() {
   const r = state.ranking || {};
   const note = el('rank-note');
@@ -564,6 +581,7 @@ function renderReview() {
   el('m-width').textContent = fmt(candidate.width_m, 1, ' m');
   el('m-score').textContent = fmt(candidate.score, 1);
   el('m-sinkhole').textContent = fmt(candidate.sinkhole_score, 0);
+  renderWhy(candidate);
   const parts = candidate.score_parts || {};
   el('m-parts').textContent = Object.keys(parts).length
     ? `score parts — ${Object.entries(parts).map(([k, v]) => `${k} ${v}`).join(', ')}`
