@@ -21,6 +21,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Delete `_claude-test.txt` from the Box folder once you've confirmed it synced
 
 ## Ian
+- [ ] Read docs/31 (trained dip ranking beats our hand score on Virginia sinkholes). Would the Virginia Speleological Survey let us test against cave locations under confidentiality? Nothing would leave our machines.
 - [ ] Try the Terra app (now on `main`): pull, `pip install -r requirements.txt` in your venv, run `.venv\Scripts\python apps\lead_review\server.py`, open http://127.0.0.1:8765/. Start with **Discover → Demo data**, then draw a boundary on any karst area you know and click Find depressions (keep areas ~2 km across for now; a 4 km box failed with a USGS 502 on 2026-10-04). Tell us which leads you recognize as real caves and which are junk. Guide: apps/lead_review/README.md.
 - [ ] Re-open any property you reviewed with the prototype: pins from older downloads were up to ~200 m off north-south near the edges; the app corrects them in place and keeps reviews. Send Ryan's Gaia folder as **KMZ** (keeps purple/red) to run the known-cave check.
 - [ ] Send Ryan's ranch boundary (GeoJSON, GPX track, or just point us at the parcel) and his current Gaia GPX export so the lead-review prototype can run on his real property (docs/30).
@@ -40,6 +41,7 @@ Check a box and add the date when done; move finished items to the bottom.
 
 ## Claude
 - [x] 2026-10-04 Terra app merged to main (fast-forward of `claude/terra-app`) at Bohdan's request.
+- [ ] Lead model (docs/31): spot-check ~50 unmatched high-ranked dips on aerial imagery; add Kentucky; offer the model as an optional ranking in the app beside the current score.
 - [ ] Investigate the 2026-10-04 USGS 502 on a ~4 x 4 km Lexington box (2 km box worked, 63 candidates); large areas should tile.
 - [x] 2026-10-02 Tiled large properties (seamless, verified live), bulk reject for roads/water/low score, georeferencing fix. Still open: hand re-ranking of the accepted list.
 - [ ] Host the app over HTTPS so phones get GPS, install and offline mode in the field (needs Bohdan's go-ahead; outward-facing).

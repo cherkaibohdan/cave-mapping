@@ -29,8 +29,9 @@ MAJOR_ROADS = {"highway", "secondary", "ramp", "railroad"}
 FEATURES = [
     "depth_m", "mean_depth_m", "log_area", "width_m", "compactness", "depth_ratio",
     "flat_frac", "likely_water", "road_m", "major_road", "water_mapped",
-    "nn_dist_m", "dips_within_250m", "carbonate",
+    "nn_dist_m", "dips_within_250m", "carbonate", "carbonate_dist_m",
 ]
+N_GEOLOGY = 2
 
 
 def featurize(r: dict) -> list:
@@ -45,6 +46,7 @@ def featurize(r: dict) -> list:
         500.0 if r.get("nn_dist_m") is None else min(r["nn_dist_m"], 500.0),
         r["dips_within_250m"],
         np.nan if r.get("carbonate") is None else r["carbonate"],
+        np.nan if r.get("carbonate_dist_m") is None else r["carbonate_dist_m"],
     ]
 
 
@@ -69,14 +71,16 @@ def metrics(rows, y, scores) -> dict:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--data", required=True, type=Path)
+    ap.add_argument("--no-geology", action="store_true", help="drop the bedrock features (ablation)")
     args = ap.parse_args(argv)
 
-    rows = [json.loads(l) for l in (args.data / "dips.jsonl").open()]
+    geo = args.data / "dips_geology.jsonl"
+    rows = [json.loads(l) for l in (geo if geo.exists() else args.data / "dips.jsonl").open()]
     X = np.array([featurize(r) for r in rows], dtype=float)
     y = np.array([r["label"] for r in rows])
     regions = np.array([r["region"] for r in rows])
     has_carb = not np.isnan(X[:, FEATURES.index("carbonate")]).all()
-    feats = FEATURES if has_carb else FEATURES[:-1]
+    feats = FEATURES if has_carb and not args.no_geology else FEATURES[:-N_GEOLOGY]
     X = X[:, : len(feats)]
 
     report = {"dips": len(rows), "squares": len({r["square"] for r in rows}), "positives": int(y.sum()),
@@ -110,7 +114,7 @@ def main(argv=None) -> int:
     report["feature_importance_avg_precision_drop"] = dict(sorted(
         ((k, round(float(np.mean(v)), 4)) for k, v in importances.items()), key=lambda t: -t[1]))
 
-    out = args.data / "model_report.json"
+    out = args.data / ("model_report_no_geology.json" if args.no_geology else "model_report.json")
     out.write_text(json.dumps(report, indent=1))
     print(json.dumps(report, indent=1))
     return 0
