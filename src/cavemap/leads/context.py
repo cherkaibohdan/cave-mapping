@@ -135,21 +135,84 @@ def fetch_context(bbox: BBox, timeout: float = 45.0) -> Dict:
                         roads.append({"kind": kind, "path": [[round(x, 7), round(y, 7)] for x, y in path]})
         except (urllib.error.URLError, TimeoutError, OSError, RuntimeError, ValueError) as exc:
             errors.append(f"roads/{kind}: {exc}")
+    water_source = "USGS NHD waterbody"
     try:
         for feature in _query_all(f"{HYDRO_URL}/{WATERBODY_LAYER}", bbox, timeout):
             for ring in (feature.get("geometry") or {}).get("rings", []):
                 if len(ring) >= 3:
                     water.append([[round(x, 7), round(y, 7)] for x, y in ring])
     except (urllib.error.URLError, TimeoutError, OSError, RuntimeError, ValueError) as exc:
-        errors.append(f"water: {exc}")
+        # USGS hydrography is often down; OpenStreetMap maps most ponds and stock tanks too.
+        try:
+            water = osm_water(bbox, timeout)
+            water_source = "OpenStreetMap water (USGS NHD unavailable)"
+        except (urllib.error.URLError, TimeoutError, OSError, RuntimeError, ValueError) as osm_exc:
+            errors.append(f"water: {exc}; OpenStreetMap backup: {osm_exc}")
+            water_source = "none"
     return {
         "bbox": list(bbox.as_tuple()),
         "roads": roads,
         "water": water,
         "errors": errors,
+        "water_source": water_source,
         "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "source": "USGS The National Map (transportation, NHD waterbody)",
+        "source": f"USGS The National Map (transportation); {water_source}",
     }
+
+
+OSM_BUDGET_S = 45.0  # total for the backup, all mirrors included
+# Public Overpass instances, tried in order (the main one is often busy).
+OVERPASS_URLS = (
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
+)
+
+
+def osm_water(bbox: BBox, timeout: float = 45.0) -> List[List[List[float]]]:
+    """Water polygons (ponds, lakes, reservoirs, basins) from OpenStreetMap's Overpass API."""
+    box_ = f"{bbox.south},{bbox.west},{bbox.north},{bbox.east}"
+    query = (f"[out:json][timeout:25];("
+             f'way["natural"="water"]({box_});relation["natural"="water"]({box_});'
+             f'way["landuse"="reservoir"]({box_});way["landuse"="basin"]({box_});'
+             f'way["water"]({box_});'
+             ");out geom;")
+    import time
+
+    deadline = time.monotonic() + OSM_BUDGET_S
+    last: Exception = RuntimeError("no Overpass instance tried")
+    for url in OVERPASS_URLS:
+        left = deadline - time.monotonic()
+        if left < 3.0:
+            raise RuntimeError(f"OpenStreetMap water gave up after {OSM_BUDGET_S:.0f} s ({last})")
+        request = urllib.request.Request(
+            url, data=urllib.parse.urlencode({"data": query}).encode(),
+            headers={"User-Agent": "terra-lead-review/0.3"})
+        try:
+            with urllib.request.urlopen(request, timeout=min(timeout, left)) as response:
+                return osm_rings(json.loads(response.read().decode("utf-8")))
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
+            last = exc
+    raise last
+
+
+def osm_rings(payload: Dict) -> List[List[List[float]]]:
+    """Closed outer rings from an Overpass ``out geom`` answer, as [[lon, lat], ...]."""
+    rings: List[List[List[float]]] = []
+
+    def add(geometry):
+        pts = [[round(g["lon"], 7), round(g["lat"], 7)] for g in geometry or []]
+        if len(pts) >= 4 and pts[0] == pts[-1]:
+            rings.append(pts)
+
+    for el in payload.get("elements", []):
+        if el.get("type") == "way":
+            add(el.get("geometry"))
+        elif el.get("type") == "relation":
+            for member in el.get("members", []):
+                if member.get("role") in ("outer", "") and member.get("type") == "way":
+                    add(member.get("geometry"))
+    return rings
 
 
 def save_context(context: Dict, path: Path) -> None:
