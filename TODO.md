@@ -4,7 +4,8 @@ Single shared list. Split by owner, ordered by priority within each. Each active
 Check a box and add the date when done; move finished items to the bottom.
 
 ## Bohdan
-- [ ] Try the Terra app (branch `claude/terra-app`, apps/lead_review/README.md): Home → Load sample caves, Discover → Demo data. Decide what to merge to main and what to show Ian/Ryan first.
+- [x] 2026-10-04 Merged the Terra app to main so Ian can run it.
+- [ ] Decide what to show Ryan first (recommend Discover only; the rest is unvalidated).
 - [ ] Rehearse the 2026-09-29 presentation from START_HERE.md: six main slides with four minutes of notes, then one minute for questions. Use the financial backup only if asked.
 - [ ] Decide whether show caves get their own row in the Oct 15 interview plan (notes/2026-09-29-alltrails-and-commercial-caving.md §3).
 - [ ] Review the September 29 model and decision in docs/26; confirm actual time/cost inputs and choose the proposed 40-hour/$250 validation cap before any spending or external offer.
@@ -20,7 +21,8 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Delete `_claude-test.txt` from the Box folder once you've confirmed it synced
 
 ## Ian
-- [ ] Re-open any property you reviewed with the prototype on `claude/terra-app`: pins from older downloads were up to ~200 m off north-south near the edges; the app corrects them in place and keeps reviews. Send Ryan's Gaia folder as **KMZ** (keeps purple/red) to run the known-cave check.
+- [ ] Try the Terra app (now on `main`): pull, `pip install -r requirements.txt` in your venv, run `.venv\Scripts\python apps\lead_review\server.py`, open http://127.0.0.1:8765/. Start with **Discover → Demo data**, then draw a boundary on any karst area you know and click Find depressions (keep areas ~2 km across for now; a 4 km box failed with a USGS 502 on 2026-10-04). Tell us which leads you recognize as real caves and which are junk. Guide: apps/lead_review/README.md.
+- [ ] Re-open any property you reviewed with the prototype: pins from older downloads were up to ~200 m off north-south near the edges; the app corrects them in place and keeps reviews. Send Ryan's Gaia folder as **KMZ** (keeps purple/red) to run the known-cave check.
 - [ ] Send Ryan's ranch boundary (GeoJSON, GPX track, or just point us at the parcel) and his current Gaia GPX export so the lead-review prototype can run on his real property (docs/30).
 - [ ] After Ryan runs one review session: record candidates generated, minutes spent reviewing, how many he accepted, and how many he later confirmed in the field. That is the first real accuracy and time-saving evidence for this product.
 - [ ] Do you know the Wuests (Natural Bridge Caverns), Bill Steele, or anyone at Cumberland Caverns? Would a show cave let us scan a newly found passage as a paid pilot? (notes/2026-09-29-alltrails-and-commercial-caving.md)
@@ -37,7 +39,8 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Stance on cave location sensitivity and whose scans we may use
 
 ## Claude
-- [ ] LiDAR Lead Review + Terra app: Ian's branch is pushed; `claude/terra-app` builds on it (not merged). Decide with Bohdan what merges, and whether `tifffile` belongs in the pinned requirements.
+- [x] 2026-10-04 Terra app merged to main (fast-forward of `claude/terra-app`) at Bohdan's request.
+- [ ] Investigate the 2026-10-04 USGS 502 on a ~4 x 4 km Lexington box (2 km box worked, 63 candidates); large areas should tile.
 - [x] 2026-10-02 Tiled large properties (seamless, verified live), bulk reject for roads/water/low score, georeferencing fix. Still open: hand re-ranking of the accepted list.
 - [ ] Host the app over HTTPS so phones get GPS, install and offline mode in the field (needs Bohdan's go-ahead; outward-facing).
 - [ ] Synchronize the latest narrative PDF/HTML deck with its editable PowerPoint; f548474 updates the 16-slide narrative PDF, while the PPTX was last updated at bc74dcb. Confirm the chosen matching pair before changing the primary presentation shortcut (g-088).
