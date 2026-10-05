@@ -52,9 +52,10 @@ from cavemap.leads.depressions import (  # noqa: E402
 from cavemap.leads.geo import close_ring, polygon_area_m2, polygon_bbox  # noqa: E402
 from cavemap.leads.ranking import FEATURES as RANK_FEATURES  # noqa: E402
 from cavemap.leads.ranking import load_model as load_sinkhole_model  # noqa: E402
-from cavemap.leads.ranking import rank as rank_dips  # noqa: E402
+from cavemap.leads.ranking import score_rows, to_score  # noqa: E402
 from cavemap.leads.ranking import terrain_stats  # noqa: E402
 from cavemap.leads.store import LeadStore  # noqa: E402
+from cavemap.leads.tuning import MIN_DECISIONS, decision_log, explore_order, tune  # noqa: E402
 from cavemap.terra.store import TerraStore  # noqa: E402
 
 sys.path.insert(0, str(APP_DIR))
@@ -121,10 +122,13 @@ class Api:
                 )
                 _hillshade_cache.pop(project_id, None)
                 _depth_cache.pop(project_id, None)
+        # Re-rank on every open: picks up a new shipped model and the caver's latest decisions,
+        # without reshuffling the list while they are reviewing.
+        ranking = self.rerank(project_id)
         candidates = self.store.list_candidates(project_id, sort="score")
-        if self._ranking_stale(candidates):
-            self.rerank(project_id)
-            candidates = self.store.list_candidates(project_id, sort="score")
+        position = {cid: n for n, cid in enumerate(ranking.get("explore_order") or [])}
+        for c in candidates:
+            c["model_rank"] = position.get(c["id"])
         boundary = project["boundary"]
         bbox = polygon_bbox(boundary) if len(boundary) >= 3 else None
         dem_bounds = None
@@ -154,21 +158,9 @@ class Api:
             },
             "summary": self.store.summary(project_id),
             "candidates": candidates,
+            "ranking": {k: v for k, v in ranking.items() if k != "explore_order"},
             "notices": notices,
         }
-
-    @staticmethod
-    def _ranking_stale(candidates: List[Dict]) -> bool:
-        """True when any detector pin lacks a score from the current sinkhole model."""
-        try:
-            model = load_sinkhole_model()
-        except (ValueError, OSError):
-            return False
-        if model is None:
-            return False
-        return any(c.get("origin") == "detector" and (c.get("sinkhole_score") is None
-                                                       or c.get("sinkhole_model") != model.get("name"))
-                   for c in candidates)
 
     def _terrain(self, project_id: int, candidates: List[Dict]) -> Dict[int, Dict]:
         """Terrain-position features for the ranking, from the project's cached elevation grid."""
@@ -187,19 +179,50 @@ class Api:
         stats = terrain_stats(grid, depth, [(c["lon"], c["lat"]) for c in pins])
         return {int(c["id"]): s for c, s in zip(pins, stats)}
 
-    def rerank(self, project_id: int) -> None:
-        """Refresh the trained sinkhole ranking; it depends on neighbours, terrain and road context."""
+    def rerank(self, project_id: int) -> Dict:
+        """Refresh the trained sinkhole ranking, tuned to this property's decisions when that helps.
+
+        It depends on neighbours, road context and the caver's reviews. Also writes the decisions,
+        measurements only, to training/ for pooled releases of the shared model.
+        """
         try:
             model = load_sinkhole_model()
+            if model is None:
+                return {}
             candidates = self.store.list_candidates(project_id)
-            uses_terrain = model is not None and len(model["features"]) > len(RANK_FEATURES)
+            uses_terrain = len(model["features"]) > len(RANK_FEATURES)
             terrain = self._terrain(project_id, candidates) if uses_terrain else None
-            scores = rank_dips(candidates, model, terrain=terrain)
-        except (ValueError, OSError) as exc:  # a bad model file must never break review
+            rows = score_rows(candidates, model, terrain)
+            tuned = tune(rows, candidates)
+        except (ValueError, OSError, ArithmeticError) as exc:  # ranking must never break review
             print(f"sinkhole ranking unavailable: {exc}", file=sys.stderr)
+            return {}
+        if not rows:
+            return {"model": model.get("name"), "tuned": False, "decisions": 0, "needed": MIN_DECISIONS}
+        logits = tuned["logits"] if tuned["used"] else {r["id"]: r["logit"] for r in rows}
+        name = model.get("name")
+        if tuned["used"]:
+            name = f"{name}, tuned to {tuned['decisions']} of your decisions"
+        self.store.set_sinkhole_scores({cid: to_score(z) for cid, z in logits.items()}, name)
+        self._write_decisions(project_id, rows, candidates)
+        ids = sorted(logits, key=lambda cid: -logits[cid])
+        return {"model": name, "tuned": tuned["used"], "decisions": tuned["decisions"],
+                "needed": MIN_DECISIONS, "auc": tuned.get("auc"),
+                "explore_order": explore_order(ids, seed=f"project-{project_id}")}
+
+    def _write_decisions(self, project_id: int, rows: List[Dict], candidates: List[Dict]) -> None:
+        """Measurements-only decision log for pooled training (cavemap.leads.tuning.decision_log)."""
+        project = self.store.get_project(project_id) or {}
+        records = decision_log(f"{project_id}:{project.get('created_at', '')}", rows, candidates)
+        if not records:
             return
-        if scores:
-            self.store.set_sinkhole_scores(scores, model.get("name"))
+        folder = self.store.root / "training"
+        try:
+            folder.mkdir(exist_ok=True)
+            path = folder / f"decisions-{records[0]['property']}.jsonl"
+            path.write_text("".join(json.dumps(r) + "\n" for r in records))
+        except OSError as exc:
+            print(f"could not write decision log: {exc}", file=sys.stderr)
 
     def projects(self) -> Dict:
         return {"projects": self.store.list_projects()}
