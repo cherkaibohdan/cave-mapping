@@ -453,6 +453,34 @@ function refreshMarker(candidate, isCurrent) {
 }
 
 let outlineLayer = null;
+// Ground width (m) shown by both review pictures, so the terrain view and the aerial photo
+// cover exactly the same spot: about four times the hollow's width, wider on request.
+function chipSpan(candidate, wide = el('chip-wide') && el('chip-wide').checked) {
+  const base = Math.min(600, Math.max(80, Math.round((candidate.width_m || 25) * 4)));
+  return Math.round(wide ? Math.min(1200, base * 2.5) : base);
+}
+
+// Crosshair at the lead and its outline, drawn over the aerial photo in the same frame the
+// server used (imagery_png: square of `span` metres centred on the lead).
+function renderAerialMark(candidate, span) {
+  const svg = el('aerial-mark');
+  if (!svg) return;
+  const halfLat = span / 2 / 111320;
+  const halfLon = span / 2 / (111320 * Math.max(0.05, Math.cos(candidate.lat * Math.PI / 180)));
+  const px = ([lon, lat]) => [
+    (((lon - candidate.lon) / (2 * halfLon)) + 0.5) * 100,
+    (0.5 - (lat - candidate.lat) / (2 * halfLat)) * 100,
+  ];
+  let outline = '';
+  if (candidate.outline && candidate.outline.length >= 3) {
+    const pts = candidate.outline.map((p) => px(p).map((v) => v.toFixed(2)).join(',')).join(' ');
+    outline = `<polygon points="${pts}" class="mark-outline"/>`;
+  }
+  svg.innerHTML = `${outline}
+    <line x1="50" y1="38" x2="50" y2="46" class="mark-cross"/><line x1="50" y1="54" x2="50" y2="62" class="mark-cross"/>
+    <line x1="38" y1="50" x2="46" y2="50" class="mark-cross"/><line x1="54" y1="50" x2="62" y2="50" class="mark-cross"/>`;
+}
+
 function drawOutline(candidate) {
   if (outlineLayer) { map.removeLayer(outlineLayer); outlineLayer = null; }
   if (!candidate || !candidate.outline || candidate.outline.length < 3) return;
@@ -515,7 +543,9 @@ function renderReview() {
   const aerial = el('cand-aerial');
   aerial.parentElement.classList.remove('failed');
   aerial.onerror = () => aerial.parentElement.classList.add('failed');
-  aerial.src = `/api/candidates/${candidate.id}/aerial.jpg`;
+  const span = chipSpan(candidate);
+  aerial.src = `/api/candidates/${candidate.id}/aerial.jpg?span=${span}`;
+  renderAerialMark(candidate, span);
   prefetchAerials();
   for (const button of el('field-buttons').children) {
     button.classList.toggle('on', button.dataset.result === candidate.field_result);
@@ -544,9 +574,6 @@ function renderReview() {
   }
   const terrainChip = el('cand-chip');
   if (state.project && state.project.has_dem) {
-    // Frame the hollow itself: about four times its width, wider on request.
-    const base = Math.min(600, Math.max(80, Math.round((candidate.width_m || 25) * 4)));
-    const span = el('chip-wide').checked ? Math.min(1200, base * 2.5) : base;
     terrainChip.src = `/api/candidates/${candidate.id}/terrain.png?span=${span}`;
     terrainChip.parentElement.classList.remove('hidden');
   } else {
@@ -590,7 +617,7 @@ function prefetchAerials() {
     if (next && !next._prefetched) {
       next._prefetched = true;
       const img = new Image();
-      img.src = `/api/candidates/${next.id}/aerial.jpg`;
+      img.src = `/api/candidates/${next.id}/aerial.jpg?span=${chipSpan(next)}`;
     }
   }
 }
@@ -629,8 +656,8 @@ async function prepareField() {
   const urls = [`/api/projects/${state.projectId}`, `/api/projects/${state.projectId}/context`,
     `/api/projects/${state.projectId}/hillshade.png`];
   accepted.forEach((c) => {
-    const span = Math.min(600, Math.max(80, Math.round((c.width_m || 25) * 4)));
-    urls.push(`/api/candidates/${c.id}/aerial.jpg`, `/api/candidates/${c.id}/terrain.png?span=${span}`);
+    const span = chipSpan(c, false);
+    urls.push(`/api/candidates/${c.id}/aerial.jpg?span=${span}`, `/api/candidates/${c.id}/terrain.png?span=${span}`);
   });
   const bbox = state.project && state.project.bbox;
   const tiles = bbox ? tileUrls(bbox, 12, 17) : [];

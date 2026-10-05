@@ -297,6 +297,10 @@ tbody tr:hover { background: var(--card2); }
 .chips2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .chip { margin: 0; background: #0a0d0f; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; position: relative; }
 .chip img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.chip .chipmark { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1; pointer-events: none; }
+.chipmark .mark-outline { fill: rgba(232, 71, 127, .10); stroke: #ff5c95; stroke-width: .7; stroke-dasharray: 2 1.4; vector-effect: non-scaling-stroke; }
+.chipmark .mark-cross { stroke: #fff; stroke-width: 2.2; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 1.5px #000); }
+.chip.failed .chipmark { display: none; }
 .chip figcaption { font-size: 11px; color: var(--muted); padding: 4px 8px; display: flex; gap: 6px; align-items: center; }
 .chip.failed img { visibility: hidden; }
 .chip.failed::after { content: "Aerial needs a connection"; position: absolute; inset: 0 0 24px; display: grid; place-items: center; color: var(--muted); font-size: 12px; }

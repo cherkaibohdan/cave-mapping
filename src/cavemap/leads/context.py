@@ -41,7 +41,60 @@ ROAD_FLAG_M = 50.0
 WATER_FLAG_M = 10.0
 
 
-def _query(url: str, bbox: BBox, timeout: float) -> List[Dict]:
+MAX_SPLIT_DEPTH = 3   # a failing or truncated query splits into quarters up to 64 pieces
+RETRIES = 3
+LAYER_BUDGET_S = 60.0  # total time one layer may take, retries and splits included
+
+
+class _OutOfTime(RuntimeError):
+    pass
+
+
+def _query_all(url: str, bbox: BBox, timeout: float, depth: int = 0, sleep=None,
+               deadline: float = None, clock=None) -> List[Dict]:
+    """Every feature in ``bbox``: retries busy-server errors and splits the box when the service
+    fails or truncates its answer (ArcGIS caps features per request and only flags it). The whole
+    effort stops at ``deadline`` so a hung service cannot stall detection."""
+    import time
+
+    sleep = sleep or time.sleep
+    clock = clock or time.monotonic
+    if deadline is None:
+        deadline = clock() + LAYER_BUDGET_S
+    last: Exception = RuntimeError("no attempt made")
+    for attempt in range(RETRIES):
+        left = deadline - clock()
+        if left <= 1.0:
+            raise _OutOfTime(f"gave up after {LAYER_BUDGET_S:.0f} s ({last})")
+        try:
+            features, truncated = _query(url, bbox, min(timeout, left), with_flag=True)
+            if not truncated:
+                return features
+            last = RuntimeError("answer truncated by the service")
+            break
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
+            last = exc
+            if attempt < RETRIES - 1:
+                sleep(min(2.0 * (attempt + 1), max(0.0, deadline - clock())))
+        except RuntimeError as exc:  # the service answered with an error message
+            last = exc
+            break
+    if depth >= MAX_SPLIT_DEPTH:
+        raise last
+    mx, my = (bbox.west + bbox.east) / 2, (bbox.south + bbox.north) / 2
+    out: List[Dict] = []
+    seen = set()
+    for w, s_, e, n in ((bbox.west, bbox.south, mx, my), (mx, bbox.south, bbox.east, my),
+                        (bbox.west, my, mx, bbox.north), (mx, my, bbox.east, bbox.north)):
+        for feature in _query_all(url, BBox(w, s_, e, n), timeout, depth + 1, sleep, deadline, clock):
+            key = (feature.get("attributes") or {}).get("OBJECTID")
+            if key is None or key not in seen:
+                seen.add(key)
+                out.append(feature)
+    return out
+
+
+def _query(url: str, bbox: BBox, timeout: float, with_flag: bool = False):
     geometry = json.dumps(
         {"xmin": bbox.west, "ymin": bbox.south, "xmax": bbox.east, "ymax": bbox.north,
          "spatialReference": {"wkid": 4326}}
@@ -65,7 +118,8 @@ def _query(url: str, bbox: BBox, timeout: float) -> List[Dict]:
         payload = json.loads(response.read().decode("utf-8"))
     if "error" in payload:
         raise RuntimeError(str(payload["error"]))
-    return payload.get("features", [])
+    features = payload.get("features", [])
+    return (features, bool(payload.get("exceededTransferLimit"))) if with_flag else features
 
 
 def fetch_context(bbox: BBox, timeout: float = 45.0) -> Dict:
@@ -75,14 +129,14 @@ def fetch_context(bbox: BBox, timeout: float = 45.0) -> Dict:
     errors: List[str] = []
     for layer, kind in ROAD_LAYERS.items():
         try:
-            for feature in _query(f"{TRANSPORT_URL}/{layer}", bbox, timeout):
+            for feature in _query_all(f"{TRANSPORT_URL}/{layer}", bbox, timeout):
                 for path in (feature.get("geometry") or {}).get("paths", []):
                     if len(path) >= 2:
                         roads.append({"kind": kind, "path": [[round(x, 7), round(y, 7)] for x, y in path]})
         except (urllib.error.URLError, TimeoutError, OSError, RuntimeError, ValueError) as exc:
             errors.append(f"roads/{kind}: {exc}")
     try:
-        for feature in _query(f"{HYDRO_URL}/{WATERBODY_LAYER}", bbox, timeout):
+        for feature in _query_all(f"{HYDRO_URL}/{WATERBODY_LAYER}", bbox, timeout):
             for ring in (feature.get("geometry") or {}).get("rings", []):
                 if len(ring) >= 3:
                     water.append([[round(x, 7), round(y, 7)] for x, y in ring])

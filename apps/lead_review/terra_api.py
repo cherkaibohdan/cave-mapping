@@ -207,14 +207,16 @@ class TerraApi:
             "fetched_at": context.get("fetched_at"),
         }
 
-    def aerial(self, candidate_id: int) -> bytes:
+    def aerial(self, candidate_id: int, span_m: float = 220.0) -> bytes:
+        """Aerial photo centred on the lead, covering ``span_m`` of ground like the terrain view."""
         candidate = self.store.get_candidate(candidate_id)
         if candidate is None:
             raise KeyError(f"no candidate {candidate_id}")
-        cached = self.aerial_dir / f"cand{candidate_id}-{candidate['lon']:.6f}-{candidate['lat']:.6f}.jpg"
+        span = int(round(min(1200.0, max(60.0, span_m))))
+        cached = self.aerial_dir / f"cand{candidate_id}-{candidate['lon']:.6f}-{candidate['lat']:.6f}-{span}m.jpg"
         if cached.exists():
             return cached.read_bytes()
-        blob = imagery_png(candidate["lon"], candidate["lat"])
+        blob = imagery_png(candidate["lon"], candidate["lat"], span_m=span)
         cached.write_bytes(blob)
         return blob
 
@@ -911,7 +913,7 @@ class TerraApi:
         if head == "candidates" and n == 4:
             candidate_id = int(parts[2])
             if parts[3] == "aerial.jpg" and method == "GET":
-                return Response(self.aerial(candidate_id), 200, "image/jpeg")
+                return Response(self.aerial(candidate_id, float(q("span", "220"))), 200, "image/jpeg")
             if parts[3] == "field" and method == "POST":
                 return Response(self.field_result(candidate_id, payload))
             if parts[3] == "promote" and method == "POST":
