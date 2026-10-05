@@ -205,3 +205,8 @@ def test_opening_a_project_learns_from_reviews_without_extra_input(api):
     assert len(records) == 6 and records[0]["source"] in {"field", "review"}
     assert not any(k in r for r in records for k in ("lon", "lat", "notes", "name"))
     assert any(r["field_result"] == "water" and r["label"] == 0 for r in records)
+
+    # Each lead can say why the model scored it as it did.
+    why = api.why(detector[0]["id"])
+    assert set(why) == {"for", "against"}
+    assert all({"text", "effect", "group"} <= set(r) for r in why["for"] + why["against"])

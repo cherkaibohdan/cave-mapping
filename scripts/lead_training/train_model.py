@@ -270,6 +270,8 @@ def main(argv=None) -> int:
                                        f"{report['decisions']['properties']} properties (measurements only)")
                 info["held_out"]["caver_properties"] = report["decisions"]["check"]["mean_property_auc_gain"]
         if args.export:
+            # Typical values per measurement, for the app's plain-language reasons (ranking.explain).
+            info["reference"] = [round(float(v), 4) for v in np.nanmedian(X_base, axis=0)]
             all_rows = rows + dec_rows
             X = matrix(all_rows, names)
             yy = np.array([r["label"] for r in all_rows])

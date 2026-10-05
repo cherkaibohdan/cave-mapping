@@ -52,6 +52,7 @@ from cavemap.leads.depressions import (  # noqa: E402
 from cavemap.leads.geo import close_ring, polygon_area_m2, polygon_bbox  # noqa: E402
 from cavemap.leads.ranking import FEATURES as RANK_FEATURES  # noqa: E402
 from cavemap.leads.ranking import load_model as load_sinkhole_model  # noqa: E402
+from cavemap.leads.ranking import explain as explain_rank  # noqa: E402
 from cavemap.leads.ranking import score_rows, to_score  # noqa: E402
 from cavemap.leads.ranking import terrain_stats  # noqa: E402
 from cavemap.leads.store import LeadStore  # noqa: E402
@@ -71,6 +72,8 @@ MAX_SCAN_BYTES = 600 * 1024 * 1024
 _state_lock = threading.Lock()
 _hillshade_cache: Dict[int, Tuple[float, bytes]] = {}
 _depth_cache: Dict[int, Tuple[float, object]] = {}
+# Model inputs per lead from the last ranking, so "why" answers without recomputing neighbours.
+_features_cache: Dict[int, Dict[int, List[float]]] = {}
 
 
 class Api:
@@ -193,6 +196,7 @@ class Api:
             uses_terrain = len(model["features"]) > len(RANK_FEATURES)
             terrain = self._terrain(project_id, candidates) if uses_terrain else None
             rows = score_rows(candidates, model, terrain)
+            _features_cache[project_id] = {r["id"]: r["x"] for r in rows}
             tuned = tune(rows, candidates)
         except (ValueError, OSError, ArithmeticError) as exc:  # ranking must never break review
             print(f"sinkhole ranking unavailable: {exc}", file=sys.stderr)
@@ -209,6 +213,20 @@ class Api:
         return {"model": name, "tuned": tuned["used"], "decisions": tuned["decisions"],
                 "needed": MIN_DECISIONS, "auc": tuned.get("auc"),
                 "explore_order": explore_order(ids, seed=f"project-{project_id}")}
+
+    def why(self, candidate_id: int) -> Dict:
+        """Plain-language reasons behind a lead's model score (cavemap.leads.ranking.explain)."""
+        candidate = self.store.get_candidate(candidate_id)
+        if candidate is None:
+            raise KeyError(f"no candidate {candidate_id}")
+        project_id = candidate["project_id"]
+        if candidate_id not in _features_cache.get(project_id, {}):
+            self.rerank(project_id)
+        x = _features_cache.get(project_id, {}).get(candidate_id)
+        model = load_sinkhole_model()
+        if x is None or model is None:
+            return {"for": [], "against": []}
+        return explain_rank(model, x)
 
     def _write_decisions(self, project_id: int, rows: List[Dict], candidates: List[Dict]) -> None:
         """Measurements-only decision log for pooled training (cavemap.leads.tuning.decision_log)."""
@@ -545,6 +563,9 @@ class Handler(BaseHTTPRequestHandler):
                 candidate_id = int(route.split("/")[3])
                 span = float((query.get("span") or ["120"])[0])
                 self._send_bytes(self.api.candidate_chip(candidate_id, span), "image/png")
+                return
+            if len(route.split("/")) == 5 and route.startswith("/api/candidates/") and route.endswith("/why"):
+                self._send_json(self.api.why(int(route.split("/")[3])))
                 return
             if route == "/api/config":
                 self._send_json(self.api.config())

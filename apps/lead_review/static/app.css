@@ -497,3 +497,7 @@ ol.route li.out b { color: var(--amber); }
 .rankbtns { float: right; display: inline-flex; gap: 2px; }
 .rankbtns button { padding: 0 6px; font-size: 10px; }
 .pin.manual { border-radius: 3px; background: #74c0fc; }
+
+.metrics > .why { grid-column: 1 / -1; font-size: 12px; line-height: 1.45; color: var(--text, #dfe6ea); }
+.metrics .why .k { display: inline; text-transform: none; letter-spacing: 0; font-size: 12px; color: var(--muted); margin-right: 4px; }
+.why:empty { display: none; }
