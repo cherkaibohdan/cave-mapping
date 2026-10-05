@@ -103,8 +103,12 @@ USGS aerial photo with the dip outline and the app's terrain close-up, then join
 1. Done above: spot-check of unmatched top-ranked dips.
 2. Add Kentucky (≈101,000 inventory polygons, partly LiDAR-derived, which reduces the small-sinkhole
    bias) and test across states.
-3. Put the model in the app as an optional ranking beside the current score, keeping the score
-   visible, and collect Ryan's and Ian's accept/reject decisions as the cave-specific labels.
+3. Done 2026-10-04: the logistic model ships in the app as **Sinkhole model (beta)**, a sort option,
+   list column and review-panel number beside the unchanged algorithm score
+   (`src/cavemap/leads/ranking.py`, weights in `sinkhole_model.json`, refit with
+   `train_va_model.py --export`). Existing projects are scored on open. On the Lexington town test
+   square it matched the current score (7 vs 8 of the top 10 on mapped sinkholes; only 12 mapped
+   sinkholes there). Next: collect Ryan's and Ian's accept/reject decisions as cave-specific labels.
 4. Ask the Virginia Speleological Survey whether cave locations can be used for a confidential test.
 
 ## Reproduce

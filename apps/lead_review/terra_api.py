@@ -183,12 +183,14 @@ class TerraApi:
         elif context is not None:
             save_context(context, path)
         if context is None:
+            self.leads.rerank(project_id)
             return {"context": False, "notices": notices}
         rows = []
         for candidate in self.store.list_candidates(project_id):
             hint = candidate_context(candidate["lon"], candidate["lat"], context)
             rows.append({"id": candidate["id"], **hint})
         self.store.set_context(rows)
+        self.leads.rerank(project_id)  # road distance is a ranking feature
         return {
             "context": True,
             "roads": len(context.get("roads", [])),

@@ -511,6 +511,7 @@ function renderReview() {
   el('m-area').textContent = fmt(candidate.area_m2, 0, ' m²');
   el('m-width').textContent = fmt(candidate.width_m, 1, ' m');
   el('m-score').textContent = fmt(candidate.score, 1);
+  el('m-sinkhole').textContent = fmt(candidate.sinkhole_score, 0);
   const parts = candidate.score_parts || {};
   el('m-parts').textContent = Object.keys(parts).length
     ? `score parts — ${Object.entries(parts).map(([k, v]) => `${k} ${v}`).join(', ')}`
@@ -744,6 +745,7 @@ function sortedCandidates() {
   const sort = el('list-sort').value;
   const comparators = {
     score: (a, b) => (b.score || 0) - (a.score || 0),
+    sinkhole: (a, b) => (b.sinkhole_score ?? -1) - (a.sinkhole_score ?? -1) || (b.score || 0) - (a.score || 0),
     priority: (a, b) => (a.priority || 9) - (b.priority || 9) || (b.score || 0) - (a.score || 0),
     depth: (a, b) => (b.depth_m || 0) - (a.depth_m || 0),
     unreviewed: (a, b) => {
@@ -777,6 +779,7 @@ function renderList() {
       <td>${candidate.local_id}</td>
       <td>${candidate.priority || '–'}</td>
       <td>${fmt(candidate.score, 1)}</td>
+      <td>${fmt(candidate.sinkhole_score, 0)}</td>
       <td>${fmt(candidate.depth_m, 2)}</td>
       <td>${fmt(candidate.area_m2, 0)}</td>
       <td class="hints">${hintIcons(candidate)}</td>

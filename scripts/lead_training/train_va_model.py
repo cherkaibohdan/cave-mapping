@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -24,27 +25,16 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-# Kinds from cavemap.leads.context.ROAD_LAYERS that are usually built up on embankments.
-MAJOR_ROADS = {"highway", "secondary", "ramp", "railroad"}
-FEATURES = [
-    "depth_m", "mean_depth_m", "log_area", "width_m", "compactness", "depth_ratio",
-    "flat_frac", "likely_water", "road_m", "major_road", "water_mapped",
-    "nn_dist_m", "dips_within_250m", "carbonate", "carbonate_dist_m",
-]
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+from cavemap.leads import ranking  # noqa: E402
+
+FEATURES = ranking.FEATURES + ["carbonate", "carbonate_dist_m"]
 N_GEOLOGY = 2
 
 
 def featurize(r: dict) -> list:
-    road = r.get("road_m")
-    return [
-        r["depth_m"], r["mean_depth_m"], math.log10(max(r["area_m2"], 1.0)), r["width_m"],
-        r["compactness"], r["depth_ratio"],
-        (r.get("flat_floor_m2") or 0.0) / max(r["area_m2"], 1.0), r.get("likely_water") or 0,
-        500.0 if road is None else min(road, 500.0),
-        int(str(r.get("road_kind") or "").lower() in MAJOR_ROADS),
-        r.get("water_mapped") or 0,
-        500.0 if r.get("nn_dist_m") is None else min(r["nn_dist_m"], 500.0),
-        r["dips_within_250m"],
+    """The app's own features (cavemap.leads.ranking) plus optional bedrock."""
+    return ranking.features(r) + [
         np.nan if r.get("carbonate") is None else r["carbonate"],
         np.nan if r.get("carbonate_dist_m") is None else r["carbonate_dist_m"],
     ]
@@ -72,6 +62,8 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--data", required=True, type=Path)
     ap.add_argument("--no-geology", action="store_true", help="drop the bedrock features (ablation)")
+    ap.add_argument("--export", type=Path, help="fit the logistic model on all data (no bedrock) and write "
+                                                 "it as JSON for cavemap.leads.ranking")
     args = ap.parse_args(argv)
 
     geo = args.data / "dips_geology.jsonl"
@@ -113,6 +105,26 @@ def main(argv=None) -> int:
             importances[name].append(v)
     report["feature_importance_avg_precision_drop"] = dict(sorted(
         ((k, round(float(np.mean(v)), 4)) for k, v in importances.items()), key=lambda t: -t[1]))
+
+    if args.export:
+        Xb = X[:, : len(ranking.FEATURES)]
+        scaler = StandardScaler().fit(Xb)
+        lr = LogisticRegression(max_iter=2000).fit(scaler.transform(Xb), y)
+        held_out = {k: v["logistic"] for k, v in report["folds"].items()}
+        args.export.write_text(json.dumps({
+            "name": "Virginia sinkhole ranking v1 (beta)",
+            "fitted": "2026-10-04",
+            "trained_on": f"{len(rows)} app-detected dips in {report['squares']} Virginia squares, labelled by the "
+                          "Virginia Energy DGMR sinkhole inventory (2023-07); see docs/31",
+            "meaning": "0-100 ranking of 'looks like a mapped sinkhole'. Not a probability of a cave.",
+            "held_out_by_region": held_out,
+            "features": ranking.FEATURES,
+            "mean": [round(float(v), 6) for v in scaler.mean_],
+            "scale": [round(float(v), 6) for v in scaler.scale_],
+            "coef": [round(float(v), 6) for v in lr.coef_[0]],
+            "intercept": round(float(lr.intercept_[0]), 6),
+        }, indent=1) + "\n")
+        print(f"model written to {args.export}")
 
     out = args.data / ("model_report_no_geology.json" if args.no_geology else "model_report.json")
     out.write_text(json.dumps(report, indent=1))

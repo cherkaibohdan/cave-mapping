@@ -54,3 +54,32 @@ def test_region_split_blocks():
     assert build.region_of(36.9) == "southwest"
     assert build.region_of(37.78) == "central"
     assert build.region_of(38.6) == "north"
+
+
+def test_app_ranking_matches_trainer_and_skips_manual_points():
+    from cavemap.leads import ranking
+
+    model = ranking.load_model()
+    assert model is not None and model["features"] == ranking.FEATURES
+    pits = [dict(_cand(-79.44 + i * 0.001, 37.78), id=i + 1, origin="detector", road_m=200.0) for i in range(3)]
+    deep_round = dict(pits[0], depth_m=6.0, mean_depth_m=2.5, compactness=0.9)
+    road_ditch = dict(pits[1], depth_m=0.7, mean_depth_m=0.3, compactness=0.2, road_m=4.0, road_kind="highway")
+    manual = {"id": 9, "origin": "manual", "lon": -79.45, "lat": 37.78}
+    scores = ranking.rank([deep_round, road_ditch, pits[2], manual])
+    assert set(scores) == {1, 2, 3}
+    assert all(0.0 <= v <= 100.0 for v in scores.values())
+    assert scores[1] > scores[2]
+    # The trainer must featurise exactly as the app does (geology columns appended at the end).
+    row = {**deep_round, "nn_dist_m": 88.0, "dips_within_250m": 2}
+    assert train.featurize(row)[: len(ranking.FEATURES)] == ranking.features(row)
+
+
+def test_store_keeps_sinkhole_scores(tmp_path):
+    from cavemap.leads.store import LeadStore
+
+    store = LeadStore(tmp_path)
+    pid = store.create_project("t", [(-79.44, 37.78), (-79.43, 37.78), (-79.43, 37.79)])
+    store.add_points(pid, [{"lon": -79.435, "lat": 37.785, "name": "x"}], origin="manual")
+    cid = store.list_candidates(pid)[0]["id"]
+    store.set_sinkhole_scores({cid: 42.5})
+    assert store.list_candidates(pid)[0]["sinkhole_score"] == 42.5

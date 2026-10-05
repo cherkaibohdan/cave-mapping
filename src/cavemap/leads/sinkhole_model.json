@@ -1,0 +1,87 @@
+{
+ "name": "Virginia sinkhole ranking v1 (beta)",
+ "fitted": "2026-10-04",
+ "trained_on": "2249 app-detected dips in 60 Virginia squares, labelled by the Virginia Energy DGMR sinkhole inventory (2023-07); see docs/31",
+ "meaning": "0-100 ranking of 'looks like a mapped sinkhole'. Not a probability of a cave.",
+ "held_out_by_region": {
+  "test_on_central": {
+   "auc": 0.879,
+   "avg_precision": 0.842,
+   "precision_top10": 0.594,
+   "precision_top5": 0.558
+  },
+  "test_on_north": {
+   "auc": 0.864,
+   "avg_precision": 0.708,
+   "precision_top10": 0.483,
+   "precision_top5": 0.537
+  },
+  "test_on_southwest": {
+   "auc": 0.832,
+   "avg_precision": 0.74,
+   "precision_top10": 0.544,
+   "precision_top5": 0.568
+  }
+ },
+ "features": [
+  "depth_m",
+  "mean_depth_m",
+  "log_area",
+  "width_m",
+  "compactness",
+  "depth_ratio",
+  "flat_frac",
+  "likely_water",
+  "road_m",
+  "major_road",
+  "water_mapped",
+  "nn_dist_m",
+  "dips_within_250m"
+ ],
+ "mean": [
+  2.123357,
+  1.015896,
+  2.704017,
+  34.373499,
+  0.699963,
+  0.073186,
+  0.058728,
+  0.001779,
+  145.767897,
+  0.117386,
+  0.036905,
+  127.155728,
+  4.886616
+ ],
+ "scale": [
+  2.092863,
+  0.795221,
+  0.666059,
+  30.69147,
+  0.216583,
+  0.042895,
+  0.077702,
+  0.042136,
+  144.837858,
+  0.321879,
+  0.188529,
+  103.904468,
+  4.314559
+ ],
+ "coef": [
+  0.202867,
+  0.420821,
+  1.63382,
+  -0.393711,
+  0.823009,
+  0.042739,
+  -0.023645,
+  0.014821,
+  0.164257,
+  -0.273034,
+  -0.176429,
+  -0.594673,
+  0.092597
+ ],
+ "intercept": -1.047993
+}

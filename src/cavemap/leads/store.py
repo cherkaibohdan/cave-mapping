@@ -95,6 +95,7 @@ CANDIDATE_COLUMNS = (
     ("water_mapped", "INTEGER"),
     ("manual_rank", "INTEGER"),
     ("outline_json", "TEXT"),
+    ("sinkhole_score", "REAL"),
 )
 
 
@@ -465,6 +466,12 @@ class LeadStore:
                     for r in rows
                 ],
             )
+
+    def set_sinkhole_scores(self, scores: Dict[int, float]) -> None:
+        """Store the trained sinkhole ranking (cavemap.leads.ranking), keyed by candidate id."""
+        with self._connect() as conn:
+            conn.executemany("UPDATE candidates SET sinkhole_score=? WHERE id=?",
+                             [(v, int(k)) for k, v in scores.items()])
 
     def stretch_detector_latitudes(self, project_id: int, centre: float, stretch: float) -> int:
         """Move detector pins with their corrected DEM (see dem.fix_legacy_extent)."""

@@ -50,6 +50,7 @@ from cavemap.leads.depressions import (  # noqa: E402
     detect_depressions,
 )
 from cavemap.leads.geo import close_ring, polygon_area_m2, polygon_bbox  # noqa: E402
+from cavemap.leads.ranking import rank as rank_dips  # noqa: E402
 from cavemap.leads.store import LeadStore  # noqa: E402
 from cavemap.terra.store import TerraStore  # noqa: E402
 
@@ -118,6 +119,9 @@ class Api:
                 _hillshade_cache.pop(project_id, None)
                 _depth_cache.pop(project_id, None)
         candidates = self.store.list_candidates(project_id, sort="score")
+        if any(c.get("sinkhole_score") is None and c.get("origin") == "detector" for c in candidates):
+            self.rerank(project_id)
+            candidates = self.store.list_candidates(project_id, sort="score")
         boundary = project["boundary"]
         bbox = polygon_bbox(boundary) if len(boundary) >= 3 else None
         dem_bounds = None
@@ -149,6 +153,16 @@ class Api:
             "candidates": candidates,
             "notices": notices,
         }
+
+    def rerank(self, project_id: int) -> None:
+        """Refresh the trained sinkhole ranking; it depends on neighbours and road context."""
+        try:
+            scores = rank_dips(self.store.list_candidates(project_id))
+        except (ValueError, OSError) as exc:  # a bad model file must never break review
+            print(f"sinkhole ranking unavailable: {exc}", file=sys.stderr)
+            return
+        if scores:
+            self.store.set_sinkhole_scores(scores)
 
     def projects(self) -> Dict:
         return {"projects": self.store.list_projects()}

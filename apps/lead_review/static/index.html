@@ -170,6 +170,7 @@
                 <div><span class="k">Area</span><span class="v" id="m-area">–</span></div>
                 <div><span class="k">Width</span><span class="v" id="m-width">–</span></div>
                 <div><span class="k">Score</span><span class="v" id="m-score">–</span></div>
+                <div title="Trained on the Virginia state sinkhole map (docs/31). How much this dip looks like a mapped sinkhole, 0-100. Not a probability that a cave is there."><span class="k">Sinkhole model <em>beta</em></span><span class="v" id="m-sinkhole">–</span></div>
               </div>
               <div class="scoreparts muted" id="m-parts"></div>
 
@@ -216,6 +217,7 @@
               <label>Sort
                 <select id="list-sort">
                   <option value="score">Score</option>
+                  <option value="sinkhole">Sinkhole model (beta)</option>
                   <option value="priority">Your priority</option>
                   <option value="depth">Depth</option>
                   <option value="unreviewed">Unreviewed first</option>
@@ -233,7 +235,7 @@
             </div>
             <div class="tablewrap">
               <table id="cand-table">
-                <thead><tr><th>ID</th><th>Prio</th><th>Score</th><th>Depth</th><th>Area</th><th>Hints</th><th>Status</th><th>Field</th></tr></thead>
+                <thead><tr><th>ID</th><th>Prio</th><th>Score</th><th title="Trained sinkhole ranking (beta), docs/31">Model</th><th>Depth</th><th>Area</th><th>Hints</th><th>Status</th><th>Field</th></tr></thead>
                 <tbody></tbody>
               </table>
             </div>
