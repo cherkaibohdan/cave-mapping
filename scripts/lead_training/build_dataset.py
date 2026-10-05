@@ -1,14 +1,20 @@
-"""Build a labelled dip dataset for Virginia from the app's own detector.
+"""Build a labelled dip dataset for one state from the app's own detector.
 
-Samples ~2 km squares across Virginia's karst, runs the Lead Review detector on each through a
+Samples ~2 km squares across a state's mapped karst, runs the Lead Review detector on each through a
 private local server (same pipeline and defaults as the app, including road/water context), and
-labels every detected dip by whether it overlaps a sinkhole in the Virginia Energy DGMR inventory.
+labels every detected dip by whether it overlaps a polygon in the state sinkhole inventory.
 
-The inventory was digitised from topographic maps and aerial photos and is incomplete, so
-"unmatched" means "not in the state inventory", not "confirmed junk".
+* Virginia: Virginia Energy DGMR inventory, digitised from topographic maps and aerial photos.
+* Kentucky: KGS LiDAR-derived sinkholes (2015-, visually checked, >85% confirmed in field checks).
+  Mapped county by county, so ``--coverage`` limits squares to the mapped counties. ``--also`` labels
+  the same dips against the older KGS topographic-map inventory for comparison.
 
-    python scripts/lead_training/build_va_dataset.py \
+Inventories are incomplete, so "unmatched" means "not in the inventory", not "confirmed junk".
+
+    python scripts/lead_training/build_dataset.py --state va \
         --sinkholes <va_sinkholes.geojson> --out data/private/training/va-pilot
+    python scripts/lead_training/build_dataset.py --state ky --sinkholes <ky_lidar.geojson> \
+        --coverage <mapped_counties.geojson> --also topo=<ky_topo.geojson> --out data/private/training/ky-pilot
 
 Re-runs skip squares already in squares.jsonl and reuse the cached elevation grids.
 """
@@ -28,7 +34,8 @@ from collections import Counter
 from pathlib import Path
 
 from shapely.geometry import Point, Polygon, box, shape
-from shapely.ops import transform
+from shapely.ops import transform, unary_union
+from shapely.prepared import prep
 from shapely.strtree import STRtree
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -37,8 +44,8 @@ MATCH_TOL_M = 10.0
 PORT = 8798
 
 
-def region_of(lat: float) -> str:
-    """Three geographic blocks along the Valley and Ridge, used for held-out testing."""
+def region_of(lat: float, lon: float = 0.0) -> str:
+    """Virginia: three geographic blocks along the Valley and Ridge, used for held-out testing."""
     if lat < 37.4:
         return "southwest"
     if lat < 38.2:
@@ -46,16 +53,36 @@ def region_of(lat: float) -> str:
     return "north"
 
 
-def sample_squares(centroids, per_region: int, seed: int):
-    """Dense, sparse and empty-but-nearby cells in each region, chosen at random."""
+def ky_region_of(lat: float, lon: float) -> str:
+    """Kentucky: Western Pennyroyal (Bowling Green), Mammoth Cave-Elizabethtown belt, Bluegrass."""
+    if lon < -86.25:
+        return "west"
+    if lon < -85.25:
+        return "mammoth"
+    return "bluegrass"
+
+
+STATES = {"va": (region_of, ("southwest", "central", "north")),
+          "ky": (ky_region_of, ("west", "mammoth", "bluegrass"))}
+
+
+def sample_squares(centroids, per_region: int, seed: int, state: str = "va", coverage=None):
+    """Dense, sparse and empty-but-nearby cells in each region, chosen at random.
+
+    ``coverage`` (a prepared geometry) keeps only cells whose centre lies in the mapped area, so an
+    empty square means "mapped, no sinkholes", not "never mapped".
+    """
+    region_fn, regions = STATES[state]
     cells = Counter((round(x / W), round(y / H)) for x, y in centroids)
+    inside = (lambda c: coverage.contains(Point(c[0] * W, c[1] * H))) if coverage is not None else (lambda c: True)
     rng = random.Random(seed)
     picks = []
-    for region in ("southwest", "central", "north"):
-        mine = {c: n for c, n in cells.items() if region_of(c[1] * H) == region}
+    for region in regions:
+        mine = {c: n for c, n in cells.items() if region_fn(c[1] * H, c[0] * W) == region and inside(c)}
         dense = [c for c, n in mine.items() if n >= 10]
         sparse = [c for c, n in mine.items() if n < 10]
-        empty = sorted({(i + di, j + dj) for i, j in mine for di in (-2, 2) for dj in (-2, 2)} - set(cells))
+        empty = sorted(c for c in {(i + di, j + dj) for i, j in mine for di in (-2, 2) for dj in (-2, 2)} - set(cells)
+                       if inside(c))
         n_dense, n_sparse = round(per_region * 0.6), round(per_region * 0.25)
         n_empty = per_region - n_dense - n_sparse
         for kind, pool, k in (("dense", dense, n_dense), ("sparse", sparse, n_sparse), ("empty", empty, n_empty)):
@@ -73,12 +100,17 @@ def call(path: str, body: dict, timeout: float = 600.0) -> dict:
         return json.load(exc)
 
 
-def label_square(sq: dict, cands: list, refs, tree) -> list:
+def label_square(sq: dict, cands: list, refs, tree, also=None) -> list:
+    """Label each dip 1 if its outline is within MATCH_TOL_M of an inventory polygon.
+
+    ``also`` maps a name to another (refs, tree) inventory; each adds a ``label_<name>`` column.
+    """
     cx, cy = sq["cx"], sq["cy"]
     kx = 111320.0 * math.cos(math.radians(cy))
     to_m = lambda g: transform(lambda x, y, z=None: ((x - cx) * kx, (y - cy) * 110540.0), g)
     area = box(cx - W / 2, cy - H / 2, cx + W / 2, cy + H / 2).buffer(0.002)
     near = [to_m(refs[i]).buffer(MATCH_TOL_M) for i in tree.query(area)]
+    near_also = {name: [to_m(r[i]).buffer(MATCH_TOL_M) for i in t.query(area)] for name, (r, t) in (also or {}).items()}
     pts = [to_m(Point(c["lon"], c["lat"])) for c in cands]
     rows = []
     for c, pt in zip(cands, pts):
@@ -103,13 +135,18 @@ def label_square(sq: dict, cands: list, refs, tree) -> list:
             "nn_dist_m": dists[0] if dists else None,
             "dips_within_250m": sum(1 for d in dists if d <= 250.0),
             "outline_vertices": len(c.get("outline") or []),
+            **{f"label_{name}": int(any(poly.intersects(r) for r in polys)) for name, polys in near_also.items()},
         })
     return rows
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--state", choices=sorted(STATES), default="va")
     ap.add_argument("--sinkholes", required=True, type=Path)
+    ap.add_argument("--coverage", type=Path, help="GeoJSON polygons of the area the inventory covers")
+    ap.add_argument("--also", action="append", default=[], metavar="NAME=GEOJSON",
+                    help="another inventory to label against (adds a label_NAME column)")
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--per-region", type=int, default=20)
     ap.add_argument("--seed", type=int, default=7)
@@ -120,7 +157,15 @@ def main(argv=None) -> int:
     refs = [shape(f["geometry"]) for f in feats]
     tree = STRtree(refs)
     centroids = [(g.centroid.x, g.centroid.y) for g in refs]
-    squares = sample_squares(centroids, args.per_region, args.seed)
+    coverage = None
+    if args.coverage:
+        coverage = prep(unary_union([shape(f["geometry"]) for f in json.load(args.coverage.open())["features"]]))
+    also = {}
+    for item in args.also:
+        name, path = item.split("=", 1)
+        other = [shape(f["geometry"]) for f in json.load(open(path))["features"] if f.get("geometry")]
+        also[name] = (other, STRtree(other))
+    squares = sample_squares(centroids, args.per_region, args.seed, args.state, coverage)
     (args.out / "plan.json").write_text(json.dumps(squares, indent=1))
 
     done_path, rows_path = args.out / "squares.jsonl", args.out / "dips.jsonl"
@@ -147,7 +192,7 @@ def main(argv=None) -> int:
                 print(f"[{n}/{len(squares)}] {sq['id']} FAILED: {d['error']}", flush=True)
                 continue
             cands = d.get("candidates") or []
-            rows = label_square(sq, cands, refs, tree)
+            rows = label_square(sq, cands, refs, tree, also)
             with rows_path.open("a") as fh:
                 for r in rows:
                     fh.write(json.dumps(r) + "\n")

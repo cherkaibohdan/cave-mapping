@@ -34,7 +34,7 @@ from PIL import Image, ImageDraw
 from sklearn.ensemble import HistGradientBoostingClassifier
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import train_va_model as T  # noqa: E402
+import train_model as T  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 PORT = 8797
