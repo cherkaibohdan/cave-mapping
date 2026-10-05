@@ -22,7 +22,7 @@ use needs the app hosted with a real certificate — the next deployment step.
 | Cave → Scans | Upload a phone LiDAR mesh (`.glb/.obj/.ply/.stl`); the cavemap engine drafts an editable plan in about a minute |
 | Cave → Weather | NWS rain forecast and flood-watch level for caves marked water / flood / sump |
 | Trips | Plan with a call-out time and surface contact; live countdown, overdue alerts and notifications, copyable surface-watch message, trip reports |
-| Discover | LiDAR depression leads with aerial photo, road and mapped-water hints, bulk reject, field results, GPS distance to lead, save for offline, Gaia KMZ import, known-cave check, review-time stats, save lead as cave, **Sinkhole model (beta)** ranking trained on the Virginia sinkhole map (docs/31) |
+| Discover | LiDAR depression leads with aerial photo, road and mapped-water hints, bulk reject, field results, GPS distance to lead, save for offline, Gaia KMZ import, known-cave check, review-time stats, save lead as cave, **Sinkhole model (beta)** ranking (v2, trained on the Kentucky LiDAR sinkhole map; docs/31) |
 | Logbook / Share | Totals and records; cave packs with location fuzzing (sensitive caves never better than 1 km) |
 
 Data lives in `data/private/lead-review/` (git-ignored): one SQLite file plus photos, surveys and

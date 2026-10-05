@@ -50,6 +50,7 @@ from cavemap.leads.depressions import (  # noqa: E402
     detect_depressions,
 )
 from cavemap.leads.geo import close_ring, polygon_area_m2, polygon_bbox  # noqa: E402
+from cavemap.leads.ranking import FEATURES as RANK_FEATURES  # noqa: E402
 from cavemap.leads.ranking import load_model as load_sinkhole_model  # noqa: E402
 from cavemap.leads.ranking import rank as rank_dips  # noqa: E402
 from cavemap.leads.ranking import terrain_stats  # noqa: E402
@@ -191,7 +192,9 @@ class Api:
         try:
             model = load_sinkhole_model()
             candidates = self.store.list_candidates(project_id)
-            scores = rank_dips(candidates, model, terrain=self._terrain(project_id, candidates))
+            uses_terrain = model is not None and len(model["features"]) > len(RANK_FEATURES)
+            terrain = self._terrain(project_id, candidates) if uses_terrain else None
+            scores = rank_dips(candidates, model, terrain=terrain)
         except (ValueError, OSError) as exc:  # a bad model file must never break review
             print(f"sinkhole ranking unavailable: {exc}", file=sys.stderr)
             return

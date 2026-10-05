@@ -123,8 +123,9 @@ def export_trees(gbm, names, X, info: dict) -> dict:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--data", required=True, type=Path, action="append")
-    ap.add_argument("--export", type=Path, help="fit boosted trees with terrain features on all data and write "
-                                                 "them as JSON for cavemap.leads.ranking")
+    ap.add_argument("--export", type=Path, help="fit boosted trees on all given data and write them as JSON for "
+                                                 "cavemap.leads.ranking")
+    ap.add_argument("--terrain", action="store_true", help="include terrain features in the exported model")
     ap.add_argument("--report", type=Path, help="where to write the evaluation report (default: first --data)")
     args = ap.parse_args(argv)
 
@@ -163,22 +164,22 @@ def main(argv=None) -> int:
         ((k, round(float(np.mean(v)), 4)) for k, v in importances.items()), key=lambda t: -t[1]))
 
     if args.export:
-        by_state = {s: {"squares": len({r["square"] for r in rows if r["state"] == s}),
-                        "dips": int((states == s).sum())} for s in sorted(set(states))}
+        kind = "boosted_trees_terrain" if args.terrain else "boosted_trees"
+        names = ALL_FEATURES if args.terrain else ranking.FEATURES
+        X = X_all if args.terrain else X_base
+        sources = {"va": "Virginia Energy DGMR sinkhole inventory (2023-07)",
+                   "ky": "Kentucky Geological Survey LiDAR-derived sinkhole map"}
+        present = sorted(set(states))
         info = {
-            "name": "Sinkhole ranking v2 (beta): Virginia + Kentucky",
+            "name": "Sinkhole ranking v2 (beta): " + " + ".join({"va": "Virginia", "ky": "Kentucky"}[s] for s in present),
             "fitted": date.today().isoformat(),
-            "trained_on": f"{len(rows)} app-detected dips in {report['squares']} squares "
-                          + ", ".join(f"({s.upper()}: {v['squares']} squares)" for s, v in by_state.items())
-                          + ", labelled by the Virginia Energy DGMR inventory and the Kentucky Geological Survey "
-                            "LiDAR sinkhole map; see docs/31",
+            "trained_on": f"{len(rows)} app-detected dips in {report['squares']} squares, labelled by the "
+                          + " and the ".join(sources[s] for s in present) + "; see docs/31",
             "meaning": "0-100 ranking of 'looks like a mapped sinkhole'. Not a probability of a cave.",
-            "held_out": {
-                "leave_region_out_mean": report["leave_region_out_mean"]["boosted_trees_terrain"],
-                **{k: v["boosted_trees_terrain"] for k, v in report["cross_state"].items()},
-            },
+            "held_out": {"leave_region_out_mean": report["leave_region_out_mean"][kind],
+                         "current_score_same_test": report["leave_region_out_mean"]["current_score"]},
         }
-        model = export_trees(fit_gbm(X_all, y), ALL_FEATURES, X_all, info)
+        model = export_trees(fit_gbm(X, y), names, X, info)
         args.export.write_text(json.dumps(model, separators=(",", ":")) + "\n")
         print(f"model written to {args.export} ({len(model['trees'])} trees)")
 
