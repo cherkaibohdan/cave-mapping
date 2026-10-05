@@ -63,6 +63,35 @@ def test_a_hung_service_gives_up_within_the_budget():
     assert now[0] <= context.LAYER_BUDGET_S + 1
 
 
+def test_osm_rings_keep_closed_outer_rings():
+    sq = [{"lon": 0, "lat": 0}, {"lon": 1, "lat": 0}, {"lon": 1, "lat": 1}, {"lon": 0, "lat": 0}]
+    payload = {"elements": [
+        {"type": "way", "geometry": sq},
+        {"type": "way", "geometry": sq[:3]},  # open: not a pond outline
+        {"type": "relation", "members": [{"type": "way", "role": "outer", "geometry": sq},
+                                         {"type": "way", "role": "inner", "geometry": sq}]},
+    ]}
+    rings = context.osm_rings(payload)
+    assert len(rings) == 2 and rings[0][0] == rings[0][-1] == [0, 0]
+
+
+def test_water_falls_back_to_openstreetmap_when_usgs_is_down():
+    def query_all(url, bbox, timeout, *a, **k):
+        if "hydro" in url:
+            raise urllib.error.URLError("HTTP Error 504: Gateway Time-out")
+        return []
+
+    originals = context._query_all, context.osm_water
+    context._query_all = query_all
+    context.osm_water = lambda bbox, timeout=45.0: [[[0, 0], [1, 0], [1, 1], [0, 0]]]
+    try:
+        out = context.fetch_context(BBox(-86.1, 37.0, -86.0, 37.1))
+    finally:
+        context._query_all, context.osm_water = originals
+    assert out["water"] and out["errors"] == []
+    assert "OpenStreetMap" in out["water_source"]
+
+
 def test_failure_after_all_splits_is_reported():
     def down(url, bbox, timeout, with_flag=False):
         raise urllib.error.URLError("down")
