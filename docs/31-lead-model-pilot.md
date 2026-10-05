@@ -172,6 +172,40 @@ Ian's and Ryan's existing projects pick up v2 on open with reviews untouched.
 was mapped from 1.5 m LiDAR while the app uses 3 m 3DEP. No Texas data: Ryan's ranch is a third
 geology, and his accept/reject decisions there are the real test.
 
+## Learning from cavers' reviews (2026-10-05)
+
+Bohdan's call: no extra input from the caver (no reason lists, no settings), on by default, and
+every review should improve the shared model. Code: `src/cavemap/leads/tuning.py`.
+
+* **Labels from what cavers already do.** Accept = yes, reject = no; field results count three times
+  (cave, blocked or natural sink = yes; water, man-made, nothing = no; "not accessible" ignored).
+* **Per property, immediately.** Opening a project re-ranks it with a small correction on top of the
+  shipped model, fitted to that property's decisions. It is used only after 40 decisions (8 of each)
+  and only if it ranks held-out decisions better (AUC +0.03, at least 0.60, three repeats of 5-fold).
+  The list says "Model learns from your reviews: n/40" or "Model tuned to your n decisions".
+* **Shared model, every release.** Each copy of the app writes its decisions to
+  `data/private/lead-review/training/decisions-<hash>.jsonl`: measurements, labels and scores only,
+  no coordinates, names, notes or photos, and a hashed property key. `train_model.py --decisions DIR`
+  trains on all of them with the map data and writes a new model only if it beats the shipped one on
+  each caver's property held out (mean AUC +0.02, more than half improve) and loses at most 0.03
+  average precision on the held-out map regions. Cavers' decisions are the real target; the maps
+  guard against a retrain that breaks the ranking.
+* **Hidden exploration.** In the model sort, every 10th slot shows a lead from the bottom half (stable
+  per project), so the model also hears about leads it ranks low.
+
+**Simulated on Virginia** (cavers following the Virginia inventory, 10–15% mistakes; properties of
+three pilot squares; v2 never trained on Virginia):
+
+| Test | Result |
+|---|---|
+| Per-property, 40 decisions, first version of the gate | Tuned 4 properties, all measurable ones got worse (one 0.80 → 0.50): gate too loose, fit unstable |
+| Per-property, 80 decisions, final gate | Tuned 7 of 18; held-out AUC 0.754 → 0.781; 1 slightly worse |
+| Per-property, 80 coin-flip decisions | Tuned 0 of 18 |
+| Shared retrain, 1,241 decisions from 18 properties | Held-out properties +0.047 AUC (14 of 18 better); map regions −0.015 AP; ships |
+
+Not yet automatic: getting decision files from each laptop to us. That needs a small hosted upload
+endpoint (or the app hosted outright). Until then the files are collected by hand.
+
 ## Next
 
 1. Done above: spot-check of unmatched top-ranked dips.

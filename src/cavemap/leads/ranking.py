@@ -165,6 +165,24 @@ def raw_score(model: Dict, x: List[float]) -> float:
                                     for w, v, m, sd in zip(model["coef"], x, model["mean"], model["scale"]))
 
 
+def score_rows(candidates: Sequence[Dict], model: Dict,
+               terrain: Optional[Dict[int, Dict]] = None) -> List[Dict]:
+    """Per detector pin: id, model log-odds and the base feature vector (used by review tuning)."""
+    pins = [c for c in candidates if c.get("origin", "detector") == "detector" and c.get("depth_m") is not None]
+    stats = neighbour_stats([(c["lon"], c["lat"]) for c in pins])
+    rows = []
+    for c, s in zip(pins, stats):
+        merged = {**c, **s, **((terrain or {}).get(int(c["id"])) or {})}
+        x = model_features(merged, model["features"])
+        rows.append({"id": int(c["id"]), "logit": max(-40.0, min(40.0, raw_score(model, x))),
+                     "x": x[: len(FEATURES)]})
+    return rows
+
+
+def to_score(logit: float) -> float:
+    return round(100.0 / (1.0 + math.exp(-logit)), 1)
+
+
 def rank(candidates: Sequence[Dict], model: Optional[Dict] = None,
          terrain: Optional[Dict[int, Dict]] = None) -> Dict[int, float]:
     """0-100 sinkhole ranking for detector pins, keyed by candidate id.
@@ -174,11 +192,4 @@ def rank(candidates: Sequence[Dict], model: Optional[Dict] = None,
     model = model or load_model()
     if model is None:
         return {}
-    pins = [c for c in candidates if c.get("origin", "detector") == "detector" and c.get("depth_m") is not None]
-    stats = neighbour_stats([(c["lon"], c["lat"]) for c in pins])
-    out = {}
-    for c, s in zip(pins, stats):
-        x = model_features({**c, **s, **((terrain or {}).get(int(c["id"])) or {})}, model["features"])
-        z = max(-40.0, min(40.0, raw_score(model, x)))
-        out[int(c["id"])] = round(100.0 / (1.0 + math.exp(-z)), 1)
-    return out
+    return {r["id"]: to_score(r["logit"]) for r in score_rows(candidates, model, terrain)}

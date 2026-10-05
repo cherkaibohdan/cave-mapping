@@ -252,6 +252,8 @@ function applyProject(payload) {
   state.project = payload.project;
   state.candidates = payload.candidates || [];
   state.summary = payload.summary || {};
+  state.ranking = payload.ranking || {};
+  renderRankNote();
   el('btn-detect').disabled = !state.project;
   drawBoundary();
   drawLocalHillshade();
@@ -471,6 +473,26 @@ function focusCurrent(zoom = true) {
 }
 
 /* --------------------------------------------------------------- review --- */
+
+function renderRankNote() {
+  const r = state.ranking || {};
+  const note = el('rank-note');
+  if (!note) return;
+  if (r.tuned) {
+    note.textContent = `Model tuned to your ${r.decisions} decisions`;
+    note.title = 'Re-ranked from your accepts, rejects and field results on this property. Updates each time you open it.';
+  } else if (r.decisions) {
+    note.textContent = r.decisions < (r.needed || 40)
+      ? `Model learns from your reviews: ${r.decisions}/${r.needed || 40}`
+      : `Model checked against your ${r.decisions} decisions`;
+    note.title = r.decisions < (r.needed || 40)
+      ? 'After enough accepts and rejects, opening this property re-ranks it to match your calls.'
+      : 'Your decisions did not yet improve on the shared model, so it is used as is.';
+  } else {
+    note.textContent = '';
+    note.title = '';
+  }
+}
 
 function renderCounters() {
   const summary = state.summary || {};
@@ -745,7 +767,10 @@ function sortedCandidates() {
   const sort = el('list-sort').value;
   const comparators = {
     score: (a, b) => (b.score || 0) - (a.score || 0),
-    sinkhole: (a, b) => (b.sinkhole_score ?? -1) - (a.sinkhole_score ?? -1) || (b.score || 0) - (a.score || 0),
+    // Server order: model ranking with an occasional lower-ranked lead mixed in, so the model
+    // also hears about leads it ranks low (cavemap.leads.tuning.explore_order).
+    sinkhole: (a, b) => (a.model_rank ?? 1e9) - (b.model_rank ?? 1e9)
+      || (b.sinkhole_score ?? -1) - (a.sinkhole_score ?? -1) || (b.score || 0) - (a.score || 0),
     priority: (a, b) => (a.priority || 9) - (b.priority || 9) || (b.score || 0) - (a.score || 0),
     depth: (a, b) => (b.depth_m || 0) - (a.depth_m || 0),
     unreviewed: (a, b) => {

@@ -1,7 +1,7 @@
 /* Terra offline support. The app shell is cached on install; everything you
    open (caves, trips, photos, map tiles you have viewed) is cached as you go,
    so the last-seen copy is available underground with no signal. */
-const SHELL = 'terra-shell-v3';
+const SHELL = 'terra-shell-v4';
 const DATA = 'terra-data-v1';
 const TILES = 'terra-tiles-v1';
 const SHELL_FILES = [

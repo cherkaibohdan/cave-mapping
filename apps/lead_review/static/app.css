@@ -320,6 +320,7 @@ tbody tr:hover { background: var(--card2); }
 .navrow { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 6px; }
 .listcontrols { display: flex; gap: 10px; margin-bottom: 10px; }
 .listcontrols label { display: flex; gap: 6px; align-items: center; font-size: 12.5px; color: var(--muted); }
+.listcontrols .ranknote { align-self: center; margin-left: auto; font-size: 12px; color: var(--muted); }
 .bulkbar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
 tbody tr.current { background: rgba(232, 71, 127, .12); }
 .st-accepted { color: #8ce99a; } .st-rejected { color: #ffa8a8; } .st-unreviewed { color: var(--muted); }

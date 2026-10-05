@@ -9,6 +9,12 @@ inventories (see build_dataset.py), which are incomplete, so absolute precision 
         --data data/private/training/ky-pilot [--export src/cavemap/leads/sinkhole_model.json]
 
 Each dataset directory is read from dips_terrain.jsonl if present (add_terrain.py), else dips.jsonl.
+
+``--decisions DIR`` (repeatable) adds cavers' review decisions: the measurements-only
+decisions-*.jsonl files every copy of the app writes (cavemap.leads.tuning.decision_log), searched
+recursively. They join training with field results weighted x3, and a ship check reports whether
+the retrained model beats the shipped one on each caver's property held out, without losing ground
+on the held-out map regions.
 """
 
 from __future__ import annotations
@@ -34,6 +40,8 @@ from cavemap.leads import ranking  # noqa: E402
 ALL_FEATURES = ranking.FEATURES + ranking.TERRAIN
 GEOLOGY = ["carbonate", "carbonate_dist_m"]
 N_GEOLOGY = len(GEOLOGY)
+SHIP_GAIN = 0.02      # mean held-out AUC gain on cavers' properties needed to ship a retrained model
+SHIP_MAP_LOSS = 0.03  # largest average-precision loss tolerated on the held-out map regions
 GBM = dict(max_iter=250, learning_rate=0.05, max_leaf_nodes=15, min_samples_leaf=30, l2_regularization=1.0,
            random_state=0)
 
@@ -74,8 +82,30 @@ def load(dirs) -> list:
     return rows
 
 
+def load_decisions(dirs) -> list:
+    """Cavers' decisions from decision logs; each property is its own group, never split."""
+    from cavemap.leads.tuning import FIELD_WEIGHT
+
+    rows = []
+    for d in dirs:
+        for path in sorted(Path(d).rglob("decisions-*.jsonl")):
+            for line in path.open():
+                r = json.loads(line)
+                rows.append({
+                    "_x": [np.nan if r.get(n) is None else float(r[n]) for n in ranking.FEATURES],
+                    "label": int(r["label"]), "weight": FIELD_WEIGHT if r.get("source") == "field" else 1.0,
+                    "state": "user", "group": f"user:{r['property']}", "square": f"user:{r['property']}",
+                    "score": float(r.get("algorithm_score") or 0.0), "shipped_logit": float(r["shipped_logit"]),
+                })
+    return rows
+
+
 def matrix(rows, names) -> np.ndarray:
-    return np.array([ranking.model_features(r, names) for r in rows], dtype=float)
+    def vec(r):
+        if "_x" in r:  # decision-log rows carry base features only
+            return r["_x"] + [np.nan] * (len(names) - len(ranking.FEATURES))
+        return ranking.model_features(r, names)
+    return np.array([vec(r)[: len(names)] for r in rows], dtype=float)
 
 
 def fit_logistic(X, y):
@@ -84,8 +114,51 @@ def fit_logistic(X, y):
     return lambda Z: model.predict_proba(np.where(np.isnan(Z), mean, Z))[:, 1]
 
 
-def fit_gbm(X, y):
-    return HistGradientBoostingClassifier(**GBM).fit(X, y)
+def fit_gbm(X, y, w=None):
+    return HistGradientBoostingClassifier(**GBM).fit(X, y, sample_weight=w)
+
+
+def decision_check(map_rows, dec_rows, names) -> dict:
+    """Would retraining on cavers' decisions improve the shared model? Everything held out.
+
+    Per caver property: the model trained on maps plus every *other* property vs the shipped
+    model's own scores. Per map region: trained with vs without all decisions.
+    """
+    rows = map_rows + dec_rows
+    X = matrix(rows, names)
+    y = np.array([r["label"] for r in rows])
+    w = np.array([r.get("weight", 1.0) for r in rows])
+    groups = np.array([r["group"] for r in rows])
+    is_dec = np.array(["_x" in r for r in rows])
+    out = {"properties": {}, "map_regions": {}}
+    for g in sorted({r["group"] for r in dec_rows}):
+        te = groups == g
+        if len(set(y[te])) < 2 or te.sum() < 10:
+            continue
+        te_rows = [r for r, k in zip(rows, te) if k]
+        shipped = np.array([r["shipped_logit"] for r in te_rows])
+        retrained = fit_gbm(X[~te], y[~te], w[~te]).predict_proba(X[te])[:, 1]
+        out["properties"][g] = {"decisions": int(te.sum()),
+                                "shipped_auc": round(roc_auc_score(y[te], shipped, sample_weight=w[te]), 3),
+                                "retrained_auc": round(roc_auc_score(y[te], retrained, sample_weight=w[te]), 3)}
+    for g in sorted({r["group"] for r in map_rows}):
+        te = groups == g
+        te_rows = [r for r, k in zip(rows, te) if k]
+        without = fit_gbm(X[~te & ~is_dec], y[~te & ~is_dec]).predict_proba(X[te])[:, 1]
+        with_dec = fit_gbm(X[~te], y[~te], w[~te]).predict_proba(X[te])[:, 1]
+        out["map_regions"][g] = {"ap_without_decisions": metrics(te_rows, y[te], without)["avg_precision"],
+                                 "ap_with_decisions": metrics(te_rows, y[te], with_dec)["avg_precision"]}
+    props, regs = out["properties"].values(), out["map_regions"].values()
+    gain = float(np.mean([p["retrained_auc"] - p["shipped_auc"] for p in props])) if props else 0.0
+    loss = float(np.mean([r["ap_without_decisions"] - r["ap_with_decisions"] for r in regs])) if regs else 0.0
+    better = sum(p["retrained_auc"] > p["shipped_auc"] for p in props)
+    out["mean_property_auc_gain"] = round(gain, 3)
+    out["properties_improved"] = f"{better} of {len(props)}"
+    out["mean_map_ap_loss"] = round(loss, 3)
+    # Cavers' decisions are the product's real target; the state maps are a proxy that guards
+    # against a retrain that breaks the ranking, so a small loss on them is acceptable.
+    out["ship"] = bool(props) and gain >= SHIP_GAIN and better > len(props) / 2 and loss <= SHIP_MAP_LOSS
+    return out
 
 
 def evaluate(rows, y, train_mask, test_mask, X_base, X_all) -> dict:
@@ -126,6 +199,8 @@ def main(argv=None) -> int:
     ap.add_argument("--export", type=Path, help="fit boosted trees on all given data and write them as JSON for "
                                                  "cavemap.leads.ranking")
     ap.add_argument("--terrain", action="store_true", help="include terrain features in the exported model")
+    ap.add_argument("--decisions", type=Path, action="append", default=[],
+                    help="folder of app decision logs (decisions-*.jsonl, searched recursively)")
     ap.add_argument("--report", type=Path, help="where to write the evaluation report (default: first --data)")
     args = ap.parse_args(argv)
 
@@ -163,6 +238,12 @@ def main(argv=None) -> int:
     report["feature_importance_avg_precision_drop"] = dict(sorted(
         ((k, round(float(np.mean(v)), 4)) for k, v in importances.items()), key=lambda t: -t[1]))
 
+    dec_rows = load_decisions(args.decisions) if args.decisions else []
+    if dec_rows:
+        names = ALL_FEATURES if args.terrain else ranking.FEATURES
+        report["decisions"] = {"count": len(dec_rows), "properties": len({r["group"] for r in dec_rows}),
+                               "check": decision_check(rows, dec_rows, names)}
+
     if args.export:
         kind = "boosted_trees_terrain" if args.terrain else "boosted_trees"
         names = ALL_FEATURES if args.terrain else ranking.FEATURES
@@ -179,14 +260,29 @@ def main(argv=None) -> int:
             "held_out": {"leave_region_out_mean": report["leave_region_out_mean"][kind],
                          "current_score_same_test": report["leave_region_out_mean"]["current_score"]},
         }
-        model = export_trees(fit_gbm(X, y), names, X, info)
-        args.export.write_text(json.dumps(model, separators=(",", ":")) + "\n")
-        print(f"model written to {args.export} ({len(model['trees'])} trees)")
+        if dec_rows:
+            if not report["decisions"]["check"]["ship"]:
+                print("ship check failed: cavers' decisions did not improve held-out results; model not written")
+                args.export = None
+            else:
+                info["name"] += f", + {len(dec_rows)} caver decisions"
+                info["trained_on"] += (f"; plus {len(dec_rows)} review decisions from "
+                                       f"{report['decisions']['properties']} properties (measurements only)")
+                info["held_out"]["caver_properties"] = report["decisions"]["check"]["mean_property_auc_gain"]
+        if args.export:
+            all_rows = rows + dec_rows
+            X = matrix(all_rows, names)
+            yy = np.array([r["label"] for r in all_rows])
+            ww = np.array([r.get("weight", 1.0) for r in all_rows])
+            model = export_trees(fit_gbm(X, yy, ww), names, X, info)
+            args.export.write_text(json.dumps(model, separators=(",", ":")) + "\n")
+            print(f"model written to {args.export} ({len(model['trees'])} trees)")
 
     out = args.report or (args.data[0] / "model_report.json")
     out.write_text(json.dumps(report, indent=1))
     print(json.dumps({k: report[k] for k in ("dips", "squares", "positives", "by_group", "leave_region_out_mean",
-                                             "cross_state", "feature_importance_avg_precision_drop")}, indent=1))
+                                             "cross_state", "feature_importance_avg_precision_drop",
+                                             "decisions") if k in report}, indent=1))
     return 0
 
 

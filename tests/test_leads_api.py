@@ -182,3 +182,26 @@ def test_demo_project_loads_from_bundled_sample_data(api):
     assert demo["summary"]["total"] >= 10
     # Asking again reuses the same demo project rather than piling up copies.
     assert api.ensure_demo()["project"]["id"] == demo["project"]["id"]
+
+
+def test_opening_a_project_learns_from_reviews_without_extra_input(api):
+    import json
+
+    project_id = api.create_project({"name": "Ranch", "boundary": BOUNDARY})["project"]["id"]
+    candidates = api.detect(project_id, {"cell_m": 3.0, "min_depth_m": 0.6})["candidates"]
+    for index, candidate in enumerate(candidates[:6]):
+        api.review(candidate["id"], {"status": "rejected" if index % 2 else "accepted"})
+    api.store.record_field_result(candidates[0]["id"], "water")
+
+    opened = api.project(project_id)
+    ranking = opened["ranking"]
+    assert ranking["decisions"] == 6 and ranking["tuned"] is False  # below the threshold: shipped model as is
+    detector = [c for c in opened["candidates"] if c["origin"] == "detector"]
+    assert sorted(c["model_rank"] for c in detector) == list(range(len(detector)))
+
+    logs = list((api.store.root / "training").glob("decisions-*.jsonl"))
+    assert len(logs) == 1
+    records = [json.loads(line) for line in logs[0].read_text().splitlines()]
+    assert len(records) == 6 and records[0]["source"] in {"field", "review"}
+    assert not any(k in r for r in records for k in ("lon", "lat", "notes", "name"))
+    assert any(r["field_result"] == "water" and r["label"] == 0 for r in records)
