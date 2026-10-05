@@ -206,6 +206,26 @@ three pilot squares; v2 never trained on Virginia):
 Not yet automatic: getting decision files from each laptop to us. That needs a small hosted upload
 endpoint (or the app hosted outright). Until then the files are collected by hand.
 
+## 1 m vs 3 m elevation (2026-10-05)
+
+`scripts/lead_training/compare_resolution.py`: 24 Kentucky squares (8 per region, dense and sparse),
+the app's own detection at each cell size, scored against the KGS LiDAR sinkhole map (616 mapped
+sinkholes inside the squares).
+
+| | 3 m (default) | 1 m |
+|---|---|---|
+| Mapped sinkholes found | 477 (77%) | 489 (79%) |
+| … under 100 m² | 49 of 78 (63%) | 56 of 78 (72%) |
+| … 100–300 m² | 75 of 97 (77%) | 78 of 97 (80%) |
+| Dips flagged (share on mapped sinkholes) | 1,051 (58%) | 1,123 (56%) |
+| v2 top-10 precision per square | **0.82** | 0.75 |
+| Median time per 2 km square | 56 s | 65 s (9x the cells) |
+
+**Decision: keep 3 m.** 1 m finds a few more small sinkholes, but v2 was fitted on 3 m measurements
+and ranks 1 m dips worse, and 9x the cells means big properties would be coarsened anyway by the
+memory guard. 1 m stays available as a detection setting for small areas. Worth revisiting with a
+model trained on 1 m runs (rebuild the Kentucky dataset at `cell_m=1`).
+
 ## Next
 
 1. Done above: spot-check of unmatched top-ranked dips.
