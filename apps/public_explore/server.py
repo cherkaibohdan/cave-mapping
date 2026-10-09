@@ -1,26 +1,31 @@
-"""Serve only the public catalogue; never mount the repository or private Terra API."""
-from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path
+"""Run the public Terra app separately from the private mapping server."""
 import argparse
-
-STATIC = Path(__file__).resolve().parent / 'static'
-
-class PublicHandler(SimpleHTTPRequestHandler):
-    def end_headers(self):
-        self.send_header('X-Content-Type-Options', 'nosniff')
-        self.send_header('Referrer-Policy', 'strict-origin-when-cross-origin')
-        self.send_header('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.tile.openstreetmap.org; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
-        super().end_headers()
-
-    def list_directory(self, path):
-        self.send_error(404)
-        return None
+import os
+from pathlib import Path
+import uvicorn
+from api import create_app
+from store import Store
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--host', default='127.0.0.1')
-    parser.add_argument('--port', type=int, default=8780)
-    args = parser.parse_args()
-    print(f'Terra public exploration: http://{args.host}:{args.port}', flush=True)
-    ThreadingHTTPServer((args.host, args.port), partial(PublicHandler, directory=str(STATIC))).serve_forever()
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--host',default='127.0.0.1')
+    parser.add_argument('--port',type=int,default=8781)
+    parser.add_argument('--make-admin',metavar='EMAIL')
+    parser.add_argument('--backup',metavar='PATH')
+    args=parser.parse_args()
+    if args.make_admin or args.backup:
+        store=Store(os.environ.get('TERRA_DATA',str(Path(__file__).resolve().parents[2]/'data/private/public-explore')))
+        with store.connect() as db:
+            if args.make_admin:
+                cursor=db.execute("UPDATE users SET role='admin' WHERE email=?",(args.make_admin.lower(),))
+                if cursor.rowcount!=1: raise SystemExit('Register this account first')
+                print('Reviewer enabled')
+            if args.backup:
+                import sqlite3
+                with sqlite3.connect(args.backup) as destination: db.backup(destination)
+                print('Database backed up. Also back up the files directory.')
+    else:
+        origin=os.environ.get('TERRA_ORIGIN',f'http://127.0.0.1:{args.port}')
+        if args.host not in {'127.0.0.1','localhost','::1'} and not origin.startswith('https://'):
+            raise SystemExit('Set TERRA_ORIGIN to the HTTPS public origin before binding externally')
+        uvicorn.run(create_app(origin=origin),host=args.host,port=args.port,proxy_headers=bool(os.environ.get('TERRA_PROXY_IPS')),forwarded_allow_ips=os.environ.get('TERRA_PROXY_IPS',''))

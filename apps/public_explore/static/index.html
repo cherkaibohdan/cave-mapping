@@ -1,8 +1,191 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Discover managed underground places. Plan with official access information and keep a personal exploration journal."><title>Terra — Explore below</title><link rel="stylesheet" href="vendor/leaflet/leaflet.css"><link rel="stylesheet" href="style.css"><script src="vendor/leaflet/leaflet.js" defer></script><script src="model.js" defer></script><script src="app.js" defer></script></head>
-<body><a class="skip" href="#results">Skip to places</a><header><a class="brand" href="#/">T<span>ER</span>RA<i>↘</i></a><nav aria-label="Main"><a href="#/" id="discover-nav">Discover</a><a href="#/saved" id="saved-nav">Saved <span id="saved-count">0</span></a><a href="#/journal" id="journal-nav">Journal</a></nav><span class="edition">FIELD EDITION / 01</span></header>
-<main><section class="intro"><div><p class="eyebrow">A DIFFERENT KIND OF OUTDOORS</p><h1>Go beyond<br>the surface<span>.</span></h1><p class="lede">Caverns, old tunnels, and the stories beneath our feet.<br>Find your next underground experience.</p></div><aside><span class="contour">◎</span><p>Stay curious.<br>Tread lightly.</p><small>A small, curated US launch catalogue.<br>Managed visitor sites. Official sources.</small></aside></section>
-<div id="storage-notice" role="status" hidden></div><section class="workspace" aria-label="Discover places"><div class="sidebar"><div class="search"><label for="search">FIND YOUR NEXT PLACE</label><input id="search" type="search" placeholder="Search places or states…"></div><div class="filters"><label>Type<select id="type"><option value="">All underground</option><option>Cave</option><option>Tunnel</option><option>Heritage site</option></select></label><label>Access<select id="access"><option value="">All access types</option><option value="Tour">Ticketed / guided</option><option value="Trail">Public trail</option><option value="Viewpoint">Viewpoint only</option></select></label></div><div class="result-heading"><h2 id="view-title">Discover places</h2><span id="result-count" aria-live="polite"></span></div><button id="clear" class="text-button">Reset filters</button><div id="results" tabindex="-1"></div></div><div class="map-shell"><div id="map" aria-label="Map of approximate visitor areas"></div><div class="map-caption"><b>Explore below</b><span>Regional markers · not entrance coordinates</span><button id="fit">Show results</button></div><p id="map-status" role="status" hidden>Basemap unavailable. Place cards and detail pages still work.</p></div></section>
-<section id="journal" hidden><div class="section-heading"><div><p class="eyebrow">YOUR FIELD NOTES</p><h2>Exploration journal</h2><p>Private to this browser. Export a backup before switching devices.</p></div><button id="export">Export journal & saves</button></div><div id="entries"></div></section>
-<section class="principles"><p class="eyebrow">GOOD EXPLORATION STARTS WITH GOOD INFORMATION</p><div><h2>Leave a place<br>better than you found it.</h2><p>A listing is a starting point, not permission to enter. Check the land manager’s current rules, bookings, closures, and conditions. Sensitive caves and private locations don’t belong in this public catalogue.</p></div></section></main><footer><b>TERRA ↘</b><span>Built for the curious. Respect what’s below.</span><a href="#/about">Sources & privacy</a></footer>
-<dialog id="detail" aria-labelledby="detail-title"><button id="close-detail" class="close" aria-label="Close place details">×</button><div id="detail-content"></div></dialog><dialog id="about"><button id="close-about" class="close" aria-label="Close sources and privacy">×</button><p class="eyebrow">THE SMALL PRINT, IN PLAIN ENGLISH</p><h2>Sources & privacy</h2><p>Our original summaries link to official land-manager pages. Source review dates describe editorial review, not live access verification. Regional markers are manually estimated to one decimal degree and are not cave entrances or directions.</p><p>Only publicly promoted, managed visitor sites are included. No private surveys, scraped urbex listings, sensitive wild caves, or copied photographs. Send location corrections to the land manager through the official source link. Public submissions are not enabled in this MVP.</p><p>Saves and journal entries stay in local browser storage. They are not sent to Terra, synced, or backed up automatically. Clear browser data to remove them. Map tiles load from OpenStreetMap, which receives your IP address and requested map area. No analytics or location tracking is enabled.</p><p>Advanced Terra survey, scan, and LiDAR tools remain a separate private app; this public app cannot access them.</p></dialog></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Terra</title>
+    <meta name="description" content="Underground places, maps and notes." />
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="vendor/leaflet/leaflet.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#/">Terra</a>
+      <nav>
+        <a href="#/">Map</a><a href="#/saved">Saved</a
+        ><a href="#/mine">My places</a><a href="#/journal">Journal</a>
+      </nav>
+      <button id="add-place">Add place</button
+      ><button id="account">Sign in</button>
+    </header>
+    <p id="message" role="status" hidden></p>
+    <main>
+      <aside id="sidebar">
+        <section id="browse">
+          <input
+            type="search"
+            id="search"
+            aria-label="Search places"
+            placeholder="Search places"
+          />
+          <div class="filters">
+            <select id="type" aria-label="Type">
+              <option value="">All types</option>
+              <option>Cave</option>
+              <option>Tunnel</option>
+              <option>Storm drain</option>
+              <option>Mine</option>
+              <option>Heritage site</option>
+              <option>Other</option></select
+            ><select id="access" aria-label="Access">
+              <option value="">All access</option>
+              <option value="Tour">Tour</option>
+              <option value="Trail">Public trail</option>
+              <option value="Viewpoint">Viewpoint</option>
+              <option>Permit</option>
+              <option>Permission</option>
+              <option>Closed</option>
+              <option>Unknown</option>
+            </select>
+          </div>
+          <div class="row">
+            <h1 id="list-title">Places</h1>
+            <span id="count"></span><button id="fit">Fit map</button>
+          </div>
+          <div id="results"></div>
+        </section>
+        <section id="detail" hidden></section>
+        <section id="editor" hidden></section>
+        <section id="journal" hidden></section>
+      </aside>
+      <section id="map-area">
+        <div id="map" aria-label="Map"></div>
+        <div id="layers">
+          <label
+            >Map
+            <select id="basemap">
+              <option value="street">Street</option>
+              <option value="satellite">Satellite</option>
+              <option value="elevation">LiDAR / elevation</option>
+            </select></label
+          ><label><input type="checkbox" id="karst" /> Karst</label
+          ><button id="layer-info">Sources</button>
+        </div>
+        <div id="drawing" hidden>
+          <span id="drawing-status"></span
+          ><button id="finish-drawing">Finish</button
+          ><button id="cancel-drawing">Cancel</button>
+        </div>
+        <span id="map-error" role="status" hidden>Map layer unavailable</span>
+      </section>
+    </main>
+    <dialog id="auth">
+      <form id="auth-form">
+        <div class="row">
+          <h2 id="auth-title">Sign in</h2>
+          <button type="button" id="close-auth" aria-label="Close">×</button>
+        </div>
+        <label id="name-label" hidden
+          >Name<input
+            id="auth-name"
+            autocomplete="name"
+            maxlength="80" /></label
+        ><label id="auth-email-label"
+          >Email<input
+            id="auth-email"
+            type="email"
+            autocomplete="email"
+            required
+            maxlength="254" /></label
+        ><label
+          >Password<input
+            id="auth-password"
+            type="password"
+            autocomplete="current-password"
+            required
+            minlength="12"
+            maxlength="200"
+        /></label>
+        <p id="auth-error" role="status"></p>
+        <button type="submit" class="primary" id="auth-submit">Sign in</button
+        ><button type="button" id="auth-toggle">Create account</button
+        ><button type="button" id="forgot-password" hidden>
+          Forgot password
+        </button>
+      </form>
+    </dialog>
+    <dialog id="account-dialog">
+      <div class="row">
+        <h2>Account</h2>
+        <button id="close-account" aria-label="Close">×</button>
+      </div>
+      <p id="account-name"></p>
+      <a href="/api/export" download>Export my records</a>
+      <form id="password-form">
+        <h3>Change password</h3>
+        <label
+          >Current password<input
+            name="current"
+            type="password"
+            autocomplete="current-password"
+            required /></label
+        ><label
+          >New password<input
+            name="password"
+            type="password"
+            autocomplete="new-password"
+            required
+            minlength="12"
+            maxlength="200" /></label
+        ><button class="primary">Update password</button>
+        <p id="password-status" role="status"></p>
+      </form>
+      <button id="logout">Sign out</button>
+    </dialog>
+    <dialog id="source-dialog">
+      <div class="row">
+        <h2>Map sources</h2>
+        <button id="close-sources" aria-label="Close">×</button>
+      </div>
+      <p>
+        <a
+          href="https://www.openstreetmap.org/copyright"
+          target="_blank"
+          rel="noopener"
+          >OpenStreetMap</a
+        >: street map.
+      </p>
+      <p>
+        <a
+          href="https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer"
+          target="_blank"
+          rel="noopener"
+          >USGS 3DEP</a
+        >: bare-earth hillshade. Resolution and LiDAR coverage vary.
+      </p>
+      <p>
+        <a
+          href="https://tiles.arcgis.com/tiles/hoKRg7d6zCP8hwp2/arcgis/rest/services/uskarst/MapServer"
+          target="_blank"
+          rel="noopener"
+          >US karst</a
+        >: regional geology, based on the 1984 USGS map. Not site-level
+        evidence.
+      </p>
+      <p>
+        <a
+          href="https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer"
+          target="_blank"
+          rel="noopener"
+          >USGS imagery</a
+        >: satellite / aerial map.
+      </p>
+      <p>
+        Map providers receive your IP and map area. Private records stay on
+        Terra’s server. Public contributions are reviewed.
+      </p>
+    </dialog>
+  </body>
+</html>

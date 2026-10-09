@@ -1,0 +1,20 @@
+name: Public Terra
+on:
+  push:
+    paths: ['apps/public_explore/**', '.github/workflows/public-terra.yml']
+  pull_request:
+    paths: ['apps/public_explore/**', '.github/workflows/public-terra.yml']
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r apps/public_explore/requirements.txt -r apps/public_explore/requirements-test.txt
+      - run: python -m pytest apps/public_explore/test_server.py -q
+      - run: node --check apps/public_explore/static/app.js

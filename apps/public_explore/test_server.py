@@ -1,44 +1,280 @@
-import importlib.util
-import threading
-import unittest
-from functools import partial
-from http.server import ThreadingHTTPServer
+import json
+import sys
+import time
 from pathlib import Path
-from urllib.request import urlopen
-from urllib.error import HTTPError
 
-ROOT = Path(__file__).resolve().parent
-spec = importlib.util.spec_from_file_location('public_server', ROOT / 'server.py')
-server = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(server)
+import pytest
+from fastapi.testclient import TestClient
 
-class IsolationTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.http = ThreadingHTTPServer(('127.0.0.1', 0), partial(server.PublicHandler, directory=str(server.STATIC)))
-        cls.thread = threading.Thread(target=cls.http.serve_forever, daemon=True)
-        cls.thread.start()
-        cls.url = f'http://127.0.0.1:{cls.http.server_port}'
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from api import create_app, MAX_FILE
+from store import Store, geometry, place_document, password_matches
 
-    @classmethod
-    def tearDownClass(cls):
-        cls.http.shutdown()
-        cls.http.server_close()
-        cls.thread.join()
+ORIGIN='http://testserver'
 
-    def test_assets_and_security_headers(self):
-        for path in ['/', '/app.js', '/model.js', '/style.css', '/vendor/leaflet/leaflet.js']:
-            with self.subTest(path=path), urlopen(self.url + path) as response:
-                self.assertEqual(response.status, 200)
-                self.assertEqual(response.headers['X-Content-Type-Options'], 'nosniff')
-                self.assertIn("frame-ancestors 'none'", response.headers['Content-Security-Policy'])
-                self.assertTrue(response.read())
+@pytest.fixture
+def setup(tmp_path):
+    app=create_app(tmp_path,ORIGIN)
+    return app,TestClient(app,headers={'Origin':ORIGIN})
 
-    def test_private_files_and_apis_are_unreachable(self):
-        for path in ['/../server.py', '/%2e%2e/server.py', '/.git/config', '/data/private/', '/api/caves', '/server.py', '/vendor/']:
-            with self.subTest(path=path), self.assertRaises(HTTPError) as error:
-                urlopen(self.url + path)
-            self.assertEqual(error.exception.code, 404)
+def register(client,email='alice@example.com'):
+    result=client.post('/api/register',json={'email':email,'name':email.split('@')[0],'password':'long-test-password'})
+    assert result.status_code==200,result.text
+    client.headers['X-CSRF-Token']=result.json()['csrf']
+    return client.get('/api/session').json()['user']
 
-if __name__ == '__main__':
-    unittest.main()
+def doc(**changes):
+    return {'name':'Test tunnel','region':'Test region','type':'Storm drain','access':'Unknown','lat':38.1,'lng':-85.2,'source_url':'https://example.com/public-source','permit_url':'https://example.com/permit','permission':'Owner approved publication','geometry':{'type':'FeatureCollection','features':[{'type':'Feature','geometry':{'type':'Point','coordinates':[-85.2,38.1]},'properties':{'name':'Entry A'}},{'type':'Feature','geometry':{'type':'Point','coordinates':[-85.19,38.11]},'properties':{'name':'Entry B'}},{'type':'Feature','geometry':{'type':'LineString','coordinates':[[-85.2,38.1],[-85.19,38.11]]},'properties':{'name':'Passage'}}]},**changes}
+
+def create(client,**changes):
+    result=client.post('/api/places',json=doc(**changes))
+    assert result.status_code==200,result.text
+    return result.json()
+
+def promote(app,ident):
+    with app.state.store.connect() as db: db.execute("UPDATE users SET role='admin' WHERE id=?",(ident,))
+
+def publish(app,client,ident):
+    assert client.post('/api/places/'+ident+'/submit').status_code==200
+    promote(app,client.get('/api/session').json()['user']['id'])
+    result=client.post('/api/places/'+ident+'/review',json={'publish':True,'confirmed':True})
+    assert result.status_code==200,result.text
+
+def test_register_login_logout_password_storage(setup):
+    app,c=setup;u=register(c)
+    with app.state.store.connect() as db: row=db.execute('SELECT * FROM users WHERE id=?',(u['id'],)).fetchone()
+    assert row['password']!='long-test-password' and password_matches('long-test-password',row['password'])
+    assert c.post('/api/logout').status_code==200
+    assert c.get('/api/session').json()['user'] is None
+    assert c.post('/api/login',json={'email':'alice@example.com','password':'wrong-password'}).status_code==401
+    assert c.post('/api/login',json={'email':'alice@example.com','password':'long-test-password'}).status_code==200
+
+def test_no_first_user_admin_and_secure_cookie(tmp_path):
+    app=create_app(tmp_path,'https://terra.example');c=TestClient(app,base_url='https://terra.example',headers={'Origin':'https://terra.example'})
+    register(c)
+    assert c.get('/api/session').json()['user']['role']=='user'
+    cookie=c.cookies.get('terra_session')
+    assert cookie
+    response=c.post('/api/login',json={'email':'alice@example.com','password':'long-test-password'})
+    assert 'Secure' in response.headers['set-cookie'] and 'HttpOnly' in response.headers['set-cookie']
+
+def test_csrf_origin_and_unauthenticated_mutations(setup):
+    app,c=setup
+    assert c.post('/api/places',json=doc()).status_code==401
+    register(c)
+    assert c.post('/api/places',json=doc(),headers={'Origin':'https://evil.example'}).status_code==403
+    assert c.post('/api/places',json=doc(),headers={'X-CSRF-Token':'bad'}).status_code==403
+    assert c.post('/api/register',json={'email':'x@y.z','name':'X','password':'long-test-password'},headers={'Origin':''}).status_code==403
+
+def test_private_place_geometry_notes_and_files_do_not_leak(setup):
+    app,a=setup;register(a);p=create(a)
+    a.post('/api/places/'+p['id']+'/notes',json={'body':'Private coordinates','shared':True})
+    f=a.post('/api/places/'+p['id']+'/files',content=b'secret',headers={'X-File-Name':'map.txt','X-File-Shared':'true'}).json()
+    b=TestClient(app,headers={'Origin':ORIGIN});register(b,'bob@example.com')
+    for client in [b,TestClient(app)]:
+        assert p['id'] not in [r['id'] for r in client.get('/api/places').json()['places']]
+        assert client.get('/api/places/'+p['id']).status_code==404
+        assert client.get('/api/files/'+f['id']).status_code==404
+    assert b.put('/api/places/'+p['id'],json=doc(version=p['version'])).status_code==404
+    assert b.delete('/api/places/'+p['id']).status_code==404
+
+def test_review_rejects_sensitive_or_unsourced_places(setup):
+    app,c=setup;register(c)
+    for changes in [{'sensitive':True},{'source_url':''},{'permission':''}]:
+        p=create(c,**changes)
+        assert c.post('/api/places/'+p['id']+'/submit').status_code==422
+    p=create(c)
+    c.post('/api/places/'+p['id']+'/submit')
+    assert c.post('/api/places/'+p['id']+'/review',json={'publish':True,'confirmed':True}).status_code==403
+    promote(app,c.get('/api/session').json()['user']['id'])
+    assert c.post('/api/places/'+p['id']+'/review',json={'publish':True}).status_code==422
+
+def test_publication_and_edit_hide_changes_until_review(setup):
+    app,c=setup;register(c);p=create(c);publish(app,c,p['id'])
+    visitor=TestClient(app)
+    assert visitor.get('/api/places/'+p['id']).status_code==200
+    record=c.get('/api/places/'+p['id']).json()['place']
+    assert c.put('/api/places/'+p['id'],json=doc(name='Changed',version=record['version'])).status_code==200
+    assert visitor.get('/api/places/'+p['id']).status_code==404
+    assert c.put('/api/places/'+p['id'],json=doc(version=record['version'])).status_code==409
+
+def test_private_notes_files_on_public_place(setup):
+    app,a=setup;register(a);place='mammoth-cave'
+    private=a.post('/api/places/'+place+'/notes',json={'body':'<script>literal text</script>','date':'2026-10-08'}).json()
+    shared=a.post('/api/places/'+place+'/notes',json={'body':'Public note','shared':True}).json()
+    private_file=a.post('/api/places/'+place+'/files',content=b'private',headers={'X-File-Name':'notes.txt'}).json()
+    shared_file=a.post('/api/places/'+place+'/files',content=b'public',headers={'X-File-Name':'map.txt','X-File-Shared':'true'}).json()
+    b=TestClient(app,headers={'Origin':ORIGIN});register(b,'bob@example.com')
+    assert [n['id'] for n in b.get('/api/places/'+place).json()['notes']]==[shared['id']]
+    assert b.get('/api/files/'+private_file['id']).status_code==404
+    response=b.get('/api/files/'+shared_file['id'])
+    assert response.content==b'public' and response.headers['content-type']=='application/octet-stream'
+    assert response.headers['content-disposition'].startswith('attachment;')
+    assert b.delete('/api/notes/'+private['id']).status_code==404
+    assert b.delete('/api/files/'+shared_file['id']).status_code==404
+    assert next(n for n in a.get('/api/journal').json()['notes'] if n['id']==private['id'])['body']=='<script>literal text</script>'
+
+def test_note_dates_and_file_validation(setup):
+    app,c=setup;register(c)
+    for date in ['2026-99-99','2039-01-01']:
+        assert c.post('/api/places/mammoth-cave/notes',json={'body':'x','date':date}).status_code==422
+    for name in ['../escape.txt','bad.html','bad.svg']:
+        assert c.post('/api/places/mammoth-cave/files',content=b'x',headers={'X-File-Name':name}).status_code==422
+    assert c.post('/api/places/mammoth-cave/files',content=b'',headers={'X-File-Name':'blank.txt'}).status_code==422
+    assert c.post('/api/places/mammoth-cave/files',content=b'x',headers={'X-File-Name':'big.txt','Content-Length':str(MAX_FILE+1)}).status_code==413
+    assert not list(app.state.store.files.iterdir())
+
+def test_save_export_and_password_rotation(setup):
+    app,c=setup;register(c);p=create(c)
+    assert c.put('/api/saves/'+p['id'],json={'saved':True}).status_code==200
+    assert c.get('/api/saves').json()['saved']==[p['id']]
+    assert c.get('/api/export').json()['places'][0]['id']==p['id']
+    previous=c.cookies.get('terra_session')
+    response=c.post('/api/password',json={'current':'long-test-password','password':'changed-password-123'})
+    assert response.status_code==200 and c.cookies.get('terra_session')!=previous
+    assert app.state.store.session(previous) is None
+    assert c.post('/api/login',json={'email':'alice@example.com','password':'long-test-password'}).status_code==401
+
+def test_expired_session_and_rate_limit(setup):
+    app,c=setup;register(c)
+    with app.state.store.connect() as db: db.execute('UPDATE sessions SET expires=?',(time.time()-1,))
+    assert c.get('/api/session').json()['user'] is None
+    assert c.get('/api/export').status_code==401
+    results=[c.post('/api/login',json={'email':'no@example.com','password':'long-test-password'}).status_code for _ in range(11)]
+    assert 429 in results
+
+def test_restart_persistence_and_file_delete(setup,tmp_path):
+    app,c=setup;register(c);p=create(c)
+    f=c.post('/api/places/'+p['id']+'/files',content=b'abc',headers={'X-File-Name':'map.txt'}).json()
+    other=create_app(tmp_path,ORIGIN)
+    assert other.state.store.session(c.cookies.get('terra_session'))
+    assert other.state.store.get_place(p['id'],other.state.store.session(c.cookies.get('terra_session')))
+    assert c.delete('/api/places/'+p['id']).status_code==200
+    assert not (app.state.store.files/f['id']).exists()
+
+def test_static_isolation_and_headers(setup):
+    app,c=setup
+    assert c.get('/').status_code==200
+    for path in ['/api.py','/.git/config','/data/private/','/vendor/','/../server.py','/%2e%2e/server.py']:
+        assert c.get(path).status_code==404
+    response=c.get('/api/session')
+    assert response.headers['cache-control']=='no-store'
+    assert "frame-ancestors 'none'" in response.headers['content-security-policy']
+
+@pytest.mark.parametrize('bad',[{'type':'Point','coordinates':[181,1]},{'type':'Point','coordinates':[1,float('nan')]},{'type':'LineString','coordinates':[[1,2]]},{'type':'Polygon','coordinates':[[[0,0],[0,1],[1,1],[1,0]]]},{'type':'GeometryCollection','geometries':[]}])
+def test_bad_geometry(bad):
+    with pytest.raises(ValueError): geometry({'type':'FeatureCollection','features':[{'type':'Feature','geometry':bad}]})
+
+def test_two_entrances_and_passage_and_footprint():
+    data=place_document(doc());assert len(data['geometry']['features'])==3
+    data['geometry']['features'].append({'type':'Feature','geometry':{'type':'Polygon','coordinates':[[[0,0],[0,1],[1,1],[0,0]]]},'properties':{'kind':'passage'}})
+    assert len(geometry(data['geometry'])['features'])==4
+
+def test_source_links_and_seed_precision(setup):
+    app,c=setup
+    for p in c.get('/api/places').json()['places']:
+        assert p['precision']=='regional' and p['permission'] and p['source_url'].startswith('https://')
+    with pytest.raises(ValueError): place_document(doc(source_url='javascript:alert(1)'))
+    with pytest.raises(ValueError): place_document(doc(permit_url='https://user:secret@example.com'))
+
+
+def test_password_recovery_single_use_and_revokes_sessions(tmp_path):
+    sent=[]
+    app=create_app(tmp_path,ORIGIN,mailer=lambda email,token:sent.append((email,token)))
+    c=TestClient(app,headers={'Origin':ORIGIN});register(c)
+    original=c.cookies.get('terra_session')
+    assert c.post('/api/forgot-password',json={'email':'alice@example.com'}).json()=={'ok':True}
+    assert len(sent)==1 and c.get('/api/session').json()['password_reset_available']
+    token=sent[0][1]
+    with app.state.store.connect() as db:
+        row=db.execute('SELECT hash FROM reset_tokens').fetchone()
+        assert row['hash']!=token
+    response=c.post('/api/reset-password',json={'token':token,'password':'new-password-for-recovery'})
+    assert response.status_code==200 and app.state.store.session(original) is None
+    assert c.post('/api/reset-password',json={'token':token,'password':'another-new-password'}).status_code==400
+    assert c.post('/api/forgot-password',json={'email':'not-registered@example.com'}).json()=={'ok':True}
+    assert len(sent)==1
+
+def test_recovery_mail_failure_does_not_leak_account(tmp_path):
+    def fail(email,token): raise RuntimeError('Mailbox unavailable')
+    app=create_app(tmp_path,ORIGIN,mailer=fail);c=TestClient(app,headers={'Origin':ORIGIN});register(c)
+    assert c.post('/api/forgot-password',json={'email':'alice@example.com'}).json()=={'ok':True}
+    with app.state.store.connect() as db: assert db.execute('SELECT COUNT(*) FROM reset_tokens').fetchone()[0]==0
+
+def test_shared_content_moderation(setup):
+    app,a=setup;register(a)
+    note=a.post('/api/places/mammoth-cave/notes',json={'body':'Shared note','shared':True}).json()
+    attachment=a.post('/api/places/mammoth-cave/files',content=b'x',headers={'X-File-Name':'shared.txt','X-File-Shared':'true'}).json()
+    private=a.post('/api/places/mammoth-cave/notes',json={'body':'Private note'}).json()
+    reviewer=TestClient(app,headers={'Origin':ORIGIN});ident=register(reviewer,'reviewer@example.com')['id'];promote(app,ident)
+    assert reviewer.delete('/api/notes/'+note['id']).status_code==200
+    assert reviewer.delete('/api/files/'+attachment['id']).status_code==200
+    assert reviewer.delete('/api/notes/'+private['id']).status_code==404
+
+def test_filename_decoding_and_windows_path_rejection(setup):
+    app,c=setup;register(c)
+    assert c.post('/api/places/mammoth-cave/files',content=b'x',headers={'X-File-Name':'..%5Cescape.txt'}).status_code==422
+    result=c.post('/api/places/mammoth-cave/files',content=b'x',headers={'X-File-Name':'caf%C3%A9.txt'})
+    assert result.status_code==200 and result.json()['name']=='café.txt'
+
+
+def test_expired_reset_token(tmp_path):
+    sent=[];app=create_app(tmp_path,ORIGIN,mailer=lambda email,token:sent.append(token));c=TestClient(app,headers={'Origin':ORIGIN});register(c)
+    c.post('/api/forgot-password',json={'email':'alice@example.com'})
+    with app.state.store.connect() as db: db.execute('UPDATE reset_tokens SET expires=?',(time.time()-1,))
+    assert c.post('/api/reset-password',json={'token':sent[0],'password':'new-test-password'}).status_code==400
+
+
+def test_recovery_smtp_verifies_server_before_credentials(monkeypatch):
+    import smtplib
+    import ssl
+    from api import smtp_mailer
+    calls=[]
+    class SMTP:
+        def __init__(self, host, port, timeout):
+            assert host=='smtp.example.invalid' and port==587 and timeout==15
+        def __enter__(self): return self
+        def __exit__(self, *args): return False
+        def starttls(self, *, context):
+            assert context.verify_mode==ssl.CERT_REQUIRED and context.check_hostname
+            calls.append('tls')
+        def login(self, username, password):
+            assert calls==['tls'] and username=='test-user' and password=='test-secret'
+            calls.append('login')
+        def send_message(self, message):
+            assert calls==['tls','login']
+            assert message['To']=='alice@example.invalid'
+            assert 'https://terra.example.invalid/#/reset/test-token' in message.get_content()
+            calls.append('sent')
+    monkeypatch.setenv('TERRA_SMTP_HOST','smtp.example.invalid')
+    monkeypatch.setenv('TERRA_MAIL_FROM','terra@example.invalid')
+    monkeypatch.setenv('TERRA_SMTP_USER','test-user')
+    monkeypatch.setenv('TERRA_SMTP_PASSWORD','test-secret')
+    monkeypatch.setenv('TERRA_SMTP_PORT','587')
+    monkeypatch.setattr(smtplib,'SMTP',SMTP)
+    smtp_mailer('https://terra.example.invalid')('alice@example.invalid','test-token')
+    assert calls==['tls','login','sent']
+
+
+def test_database_and_attachment_backup_restore(setup,tmp_path):
+    import shutil
+    import sqlite3
+    app,c=setup
+    register(c)
+    p=create(c)
+    note=c.post('/api/places/'+p['id']+'/notes',json={'body':'Restored note'}).json()
+    attachment=c.post('/api/places/'+p['id']+'/files',content=b'restored bytes',headers={'X-File-Name':'map.txt'}).json()
+    restored=tmp_path/'restored'
+    restored.mkdir()
+    with app.state.store.connect() as source, sqlite3.connect(restored/'terra.sqlite3') as destination:
+        source.backup(destination)
+    shutil.copytree(app.state.store.files,restored/'files')
+    recovered=create_app(restored,ORIGIN)
+    reader=TestClient(recovered,headers={'Origin':ORIGIN})
+    reader.cookies.set('terra_session',c.cookies.get('terra_session'))
+    assert reader.get('/api/session').json()['user']['email']=='alice@example.com'
+    details=reader.get('/api/places/'+p['id']).json()
+    assert len(details['place']['geometry']['features'])==3
+    assert details['notes'][0]['id']==note['id']
+    assert reader.get('/api/files/'+attachment['id']).content==b'restored bytes'
+    assert TestClient(recovered).get('/api/places/'+p['id']).status_code==404

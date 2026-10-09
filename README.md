@@ -1,6 +1,6 @@
 # Terra (working name)
 
-A platform for underground explorers, starting with LiDAR-to-map drafting. The current prototype produces editable passage outlines, centerlines, dimensions and cross-sections. Expedition records, shared knowledge and landscape analysis are later phases, not implemented products.
+A platform for underground explorers. The private mapping prototype produces editable passage outlines, centerlines, dimensions and cross-sections. The separate public app in `apps/public_explore/` provides places, map layers, accounts, notes and files; it has been tested locally and is awaiting public deployment.
 
 **Open the current files:** [Start Here](START_HERE.md) or the grouped [Open Project](<Open Project>) folder. The index points to the presentation, reviewed financial model, live website, private maps and project tasks.
 
@@ -25,6 +25,7 @@ Raw scans and live pilot records remain in Box; the old Box `Shared/` mirror is 
 - `data/processed`                Outputs (gitignored)
 
 ## Status log
+- 2026-10-09: Public app now uses a plain map workspace with server accounts, private/reviewed places, notes/files, saved records, multiple entrances and GeoJSON passage overlays. Added USGS elevation/imagery and regional karst layers, recovery infrastructure and deploy configuration. 26 focused tests pass; local browser workflows verified. VPS/SMTP deployment not yet available. See apps/public_explore/README.md.
 - 2026-10-08: Added a separate public discovery MVP on codex/public-exploration-mvp: map/search/access filters, six officially sourced visitor sites, regional markers, saved places and device-local journal/export. Existing mapping tools unchanged. 7 model tests and 2 HTTP isolation tests pass; desktop/mobile browser reviewed. VPS deployment pending access. See apps/public_explore/README.md.
 - 2026-10-05: Discover hardening, PRs #2-#6 merged (docs/31). The model learns from cavers' accept/reject and field results with no extra input: per property after 40 decisions (only if it ranks held-out decisions better), and every copy writes a measurements-only decision log for retraining the shared model. Big properties work (10 x 10 km in ~3 min, up to 3,000 leads; map lookups retry, split and time out). The aerial photo covers the same ground as the terrain view and marks the lead; each lead says what raised and lowered its score; water hints fall back to OpenStreetMap when USGS is down. 1 m elevation tested and not adopted (79% vs 77% recall, worse top-10). 743 tests pass.
 - 2026-10-04: Sinkhole model v2 in the app (docs/31): 90 Kentucky squares, 3,393 dips labelled against the KGS LiDAR sinkhole map. Topo-era inventories (Virginia's, Kentucky's older one) contain only 4-7% of dips under 100 m² against 45% on the LiDAR map, so v1 had learned to rank small pits low. v2 is boosted trees trained on the LiDAR map: on held-out Kentucky regions, average precision 0.78 (hand score) -> 0.83 (v1) -> 0.89 (v2), top-10 precision 0.56 -> 0.64. Existing projects re-score on open. 729 tests pass.

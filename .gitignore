@@ -19,3 +19,4 @@ data/private/
 
 # Standalone public-only deployment checkout
 /site/.publish-workspace/
+.venv-public/
