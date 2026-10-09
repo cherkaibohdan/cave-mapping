@@ -20,6 +20,11 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Answer the interview script yourself if you've been on survey trips (`docs/02-discovery-interviews.md`)
 - [ ] Delete `_claude-test.txt` from the Box folder once you've confirmed it synced
 
+## Public exploration MVP — 2026-10-08
+- [x] Built browse map, filters, source/access details, saved places and device-local journal/export on a separate branch; private mapping tools preserved.
+- [ ] Supply authorized VPS connection and intended public domain for staging deployment.
+- [ ] Target-browser fault-injection checks for blocked storage and unavailable basemap; then a short unfamiliar-user trial with the permitted regional catalogue.
+
 ## Ian
 - [ ] New on `main` (2026-10-04): **Sinkhole model v2**. Pull and restart the app; every project re-scores itself on open (reviews untouched). Trained on Kentucky's LiDAR sinkhole map, which includes the small pits older maps miss, so small entrance-scale dips now rise in the "Sinkhole model (beta)" sort. On a held-out Kentucky region the top-10 lists hold 64% mapped sinkholes against 56% for our hand score. In Discover, sort by Sinkhole model on a karst area you know: are the small top picks real? Details: docs/31, section "Kentucky and model v2".
 - [ ] Read docs/31 (trained dip ranking beats our hand score on Virginia sinkholes). Would the Virginia Speleological Survey let us test against cave locations under confidentiality? Nothing would leave our machines.

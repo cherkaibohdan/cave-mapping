@@ -1,0 +1,10 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {places,filterPlaces,cleanState}=require('./static/model.js');
+test('search real catalogue by region and ignore case',()=>assert.equal(filterPlaces(places,{query:'  KENTUCKY  '})[0].id,'mammoth-cave'));
+test('combine search, type and access filters',()=>{assert.equal(filterPlaces(places,{query:'South Dakota',type:'Cave',access:'Tour'}).length,2);assert.equal(filterPlaces(places,{type:'Tunnel',access:'Tour'}).length,0);});
+test('saved-only excludes unsaved and unknown IDs',()=>assert.deepEqual(filterPlaces(places,{savedOnly:true,saved:['staple-bend','private-cave']}).map(p=>p.id),['staple-bend']));
+test('empty and unmatched search',()=>{assert.equal(filterPlaces(places).length,6);assert.equal(filterPlaces(places,{query:'not-in-catalogue'}).length,0);});
+test('malformed persisted data does not create records',()=>{for(const value of [null,{},[],{saved:'wrong',logs:[null,{},'bad']}])assert.deepEqual(cleanState(value),{saved:[],logs:[]});});
+test('state removes unknown locations and excess properties',()=>assert.deepEqual(cleanState({saved:['staple-bend','staple-bend','secret'],logs:[{id:'1',placeId:'staple-bend',date:'2026-10-08',note:'<b>literal</b>',private:'drop'},{id:'2',placeId:'secret',date:'2026-10-08',note:'no'}]}),{saved:['staple-bend'],logs:[{id:'1',placeId:'staple-bend',date:'2026-10-08',note:'<b>literal</b>'}]}));
+test('catalogue only has regional markers and official sources',()=>{assert.equal(new Set(places.map(p=>p.id)).size,places.length);for(const p of places){assert.ok(['www.nps.gov','www.dcr.virginia.gov'].includes(new URL(p.source).hostname));assert.equal(p.lat*10,Math.round(p.lat*10));assert.equal(p.lng*10,Math.round(p.lng*10));assert.ok(p.rules&&p.hazards&&p.reviewed&&p.provenance);}});
