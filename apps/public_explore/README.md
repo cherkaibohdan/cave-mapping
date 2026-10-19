@@ -1,4 +1,4 @@
-# Terra public app — 2026-10-09
+# Terra public app — 2026-10-19
 
 A plain map workspace with persistent accounts and contributions. This app is separate from the existing private survey, scan and LiDAR-review tools. No private mapping APIs or stores are mounted.
 
@@ -26,6 +26,19 @@ Open http://127.0.0.1:8781/. Data is stored in the ignored `data/private/public-
 - Private-by-default locations; a public submission requires a source and publication permission, then reviewer approval. Sensitive records cannot be submitted. Editing a public place hides it until reviewed again. Optimistic versions protect edits and review from stale overwrites.
 - Reviewer controls to approve/return places and remove shared notes/files. Account promotion is a local operator command; signing up never grants reviewer powers. Place authors and reviewers can view private/pending place records; personal unshared notes/files stay scoped to their author in the app.
 - Separate container deployment configuration, HTTPS reverse proxy, persistent volume, health check, backup command and focused GitHub Actions workflow.
+- Owner setup through a local-operator, email-bound, one-time invitation; the owner chooses their own password. The secret is hashed, expires after 24 hours, and is passed in a URL fragment. Normal signup never grants administrator access.
+- Campaign briefs, review/published versions, history, export, a public beta/feedback form and private inquiry records. Editing a draft leaves the last reviewed public snapshot intact. Materials are explicit templates, not a runtime AI claim. Qualification is an operator assessment; test responses are separate from real responses and page requests are not unique people.
+- Editable personal notes with version conflicts; removing public places archives them, preserving other contributors' journals/files without exposing a withdrawn place's new private details. Password changes invalidate recovery links. Seed records load once rather than reappearing after removal.
+
+## Class demo and owner setup
+
+The current temporary HTTPS demo is [open here](https://runner-instrument-mean-reported.trycloudflare.com/). [Beta and feedback page](https://runner-instrument-mean-reported.trycloudflare.com/join.html?campaign=terra-beta). Once signed in as an owner, open `/studio.html` for campaigns and responses. The one-time owner link is kept privately and is not committed.
+
+Local operator: `python apps/public_explore/server.py --owner-invite EMAIL` prints an email-bound owner setup link for the configured `TERRA_ORIGIN`. `seed_beta.py` explicitly prepares the factual free-beta campaign without overwriting existing operator edits or inventing traffic/contacts. Neither command is exposed through an HTTP route.
+
+On the authorized VPS, `/home/tradingbot/terra/` contains versioned releases, the current-release link, its own virtual environment, private data and configuration. Only this app is deployed; repository/private mapping data is excluded. `terra-web.service` runs on loopback and `terra-demo-tunnel.service` supplies a temporary HTTPS hostname. Existing VPS services were left unchanged. The supervisor updates the exact allowed Origin if the tunnel hostname changes. Access logs are disabled; the database does not store visitor IPs. Rate limits remain process-local and conservative behind the tunnel.
+
+The official Cloudflare binary was checksum-verified. [Quick Tunnels are temporary testing facilities](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/), with no uptime guarantee and a new hostname after restart. A stable domain, verified recovery-mail delivery and production checks are still required before the November 5 launch. No customer outreach, paid advertising, email or purchase occurred.
 
 ## Map layers and source limits
 
@@ -57,7 +70,7 @@ From `apps/public_explore/` on a VPS with Docker/Compose and ports 80/443 availa
 3. Run `docker compose up -d --build`. Caddy terminates HTTPS; the app has no directly published port. `TERRA_ORIGIN` must match the browser's public origin exactly for cookie/CSRF checks.
 4. Register and locally promote the intended reviewer. Confirm HTTPS, registration/login, recovery delivery, upload/download permissions, map tiles and moderation in the deployed browser.
 
-The Docker build copies only this app and its curated seed data. It never includes the private mapping app, repository root or private data. The app container runs as an unprivileged user. Production containers/HTTPS were not run here: Docker and authorized VPS access are unavailable. This configuration is reviewable deployment work, not a claim of live production readiness. For an existing proxy, run the app privately behind it with `TERRA_ORIGIN=https://your-domain`; external binding without an HTTPS origin is refused.
+The Docker build copies only this app and its curated seed data. It never includes the private mapping app, repository root or private data. The app container runs as an unprivileged user. This container-based production path remains untested; the actual HTTPS class demo uses the user services described above. For an existing proxy, run the app privately behind it with `TERRA_ORIGIN=https://your-domain`; external binding without an HTTPS origin is refused.
 
 Rate limits are process-local. The supplied proxy uses a dedicated network and fixed IP; Uvicorn trusts forwarded client addresses only from that proxy IP. If using another proxy, set `TERRA_PROXY_IPS` to its exact trusted IPs, keep the app port private, and verify client-address handling. If the chosen Docker subnet conflicts with the VPS, change the network and both fixed IPs together. Without trusted forwarding, limits apply to the immediate client (and can be shared behind a proxy). Use one app instance for this SQLite launch and add proxy abuse controls before broad traffic. Session cookies have a seven-day expiry. No email ownership verification, cross-account collaboration invitations, reports queue, offline maps, photos displayed inline, or bulk importer yet. No load test or independent security audit has been completed.
 
@@ -73,16 +86,16 @@ python apps/public_explore/server.py --backup /private/path/terra.sqlite3
 
 Account JSON export contains owned places, notes, save IDs and file metadata. File bytes require a full server backup or individual downloads. It is an export, not an automatic full restore.
 
-## Verification — 2026-10-09
+## Verification — 2026-10-19
 
 ```sh
 pip install -r apps/public_explore/requirements.txt -r apps/public_explore/requirements-test.txt
-python -m pytest apps/public_explore/test_server.py -q
+python -m pytest apps/public_explore -q
 node --check apps/public_explore/static/app.js
 ```
 
-24/26 focused tests passed: accounts, password hashing and rotation, cookie flags, CSRF/Origin checks, login throttling, session expiry, private record/file isolation, reviewer publication, edit-version conflicts, sensitive/unsourced rejection, public-vs-private notes/files, date/URL/geometry validation, file limits and path handling, Unicode filenames, save/export, persistence across app recreation, cascading attachment removal, shared-content moderation, password recovery single-use/expiry/revocation/failure, SMTP certificate verification before credentials, database-and-attachment restore, and static isolation.
+67/67 focused tests pass on Windows Python 3.12 and Linux Python 3.14 on the VPS. GitHub's Linux test job also passes. Coverage includes accounts/passwords, CSRF/Origin checks, private records/files, reviewed versions, archive/migration/retention, editable notes, recovery, owner invitation replay/expiry/concurrency, the full campaign-to-inquiry workflow, snapshots/history and test/real count separation. The Starlette TestClient emits a deprecation warning for httpx; tests pass.
 
-Browser verification: account creation, private storm-drain record, two separately placed entrances and a drawn passage, permit link display, literal-text note storage, file upload, layer selection and overlay display. These UI fixtures are synthetic and private; they establish functionality, not real passage accuracy or safe traversal. Desktop/mobile map layouts and persistence through an actual local server restart were inspected. The disposable private UI fixture was deleted afterward. A database backup of seven pre-cleanup records passed SQLite integrity checking; a separate local test restored an account, place geometry, note and attachment from a database-and-files backup. Deployed-volume restoration remains untested. Old local MVP styling was removed. Existing scientific tools were not edited or retested.
+Browser verification: account creation, private storm-drain record, two separately placed entrances and a drawn passage, permit link display, literal-text note storage, file upload, layer selection and overlay display. These UI fixtures are synthetic and private; they establish functionality, not real passage accuracy or safe traversal. Desktop/mobile layouts and restart persistence were inspected. Disposable deployed records were removed. Backup/restore tests include an account, geometry, note and attachment. The actual VPS snapshot was also restored into an isolated directory: integrity passed, with six public sites, one campaign and zero users/responses/files; restored health and published campaign passed. No real-customer attachment restore is claimed. Existing scientific tools were not edited or retested.
 
-VPS host, SSH user/authorized connection, intended domain and SMTP settings remain necessary to deploy and validate the actual public service. Next product test: unfamiliar users create and revisit legitimate records across two devices, followed by a source-grounded, permitted regional catalogue expansion.
+October 19 deployed checks: HTTPS login with Secure cookies, private note creation/edit/reload in the browser; API upload/download, saved place, two entrances/passage geometry, anonymous isolation and persistence across an actual service restart. Disposable deployed account/records were removed afterward. Campaign offer change, review/publish, feedback intake and test-only qualification were verified through the browser in an isolated localhost database; no deployed test administrator was created. Actual customer responses and three outside-user trials remain unverified. See docs/32 for the syllabus and remaining launch work.

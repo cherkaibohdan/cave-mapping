@@ -136,11 +136,13 @@ function renderReview() {
   body.replaceChildren();
   draft.forEach(([label, text], i) => {
     const liveCell = el("td");
+    liveCell.setAttribute("data-label", p ? "Published v" + p.version : "Published");
     if (live[i]) {
       const liveText = live[i][1];
       liveCell.append(el("pre", liveText), button("Copy", () => copy(liveText)));
     } else liveCell.textContent = "Not published";
     const tr = row([label, el("pre", text)]);
+    tr.cells[1].setAttribute("data-label", "Draft v" + c.version);
     if (live[i] && live[i][1] !== text) tr.cells[1].className = "changed";
     tr.append(liveCell);
     body.append(tr);

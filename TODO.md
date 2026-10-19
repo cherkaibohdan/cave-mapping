@@ -28,7 +28,8 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] October 29: peer-test onboarding/sales/support and a sandbox payment workflow after deciding the actual offer.
 - [ ] November 5: stable launch domain, recovery-email delivery, permission/payment/refund responsibilities and acquisition/support process.
 - [x] Built browse map, filters, source/access details, saved places and device-local journal/export on a separate branch; private mapping tools preserved.
-- [ ] Supply authorized VPS connection and intended public domain for staging deployment.
+- [x] 2026-10-19 Recovered authorized VPS connection and deployed/tested an isolated temporary HTTPS class demo; existing services preserved.
+- [ ] Connect a stable public domain for the November launch; the class-demo hostname is temporary.
 - [x] 2026-10-09 Replaced the decorative MVP with a plain map app and server accounts, private/reviewed places, notes/files, multi-entrance/passage mapping, elevation/karst/imagery layers and recovery/deployment infrastructure. 26 focused tests pass.
 - [ ] Configure HTTPS VPS and SMTP; verify deployed flows, backups/restore and real mail delivery before public launch.
 - [ ] Unfamiliar-user trial and permitted source expansion; broad scraping/imports and SCCI integrations remain future work.

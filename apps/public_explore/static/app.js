@@ -319,7 +319,6 @@ function input(name, value = "", type = "text") {
   i.name = name;
   i.type = type;
   i.value = value;
-  if (type !== "checkbox") i.id = "field-" + name;
   return i;
 }
 function checkbox(name, label) {
