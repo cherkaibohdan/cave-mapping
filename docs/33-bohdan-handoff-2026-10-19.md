@@ -46,3 +46,5 @@ See [the class walkthrough](32-class-launch-2026-10-19.md#five-minute-walkthroug
 ## Audit evidence
 
 At the handoff audit, remote branch and local HEAD matched `6e241a0a21209a914aa4fd8626c2bba8282f2903`; the public app tree matched deployed code `707232449e4649bad0bec7639191a0dc86c130ea` across all 52 files. The [HEAD GitHub check](https://github.com/cherkaibohdan/cave-mapping/actions/runs/39300257677/job/118223288419) passed; both checks for the deployed code passed. Later commits and release evidence are recorded in docs/32 and the PR. No merge, privilege change, invitation regeneration or message to Bohdan occurred.
+
+The later verified release is `498f0ef`, deployed October 19 at 15:11 EDT: 52 source hashes match Git, both GitHub jobs pass, 157 Python tests/16 subtests pass on Windows and Linux, and 14 Node checks pass. The guarded seed correction preserved all non-seed records; the source library is staged separately. See [the deployed checkpoint](32-class-launch-2026-10-19.md#verified-deployed-checkpoint--october-19-1511-edt).
