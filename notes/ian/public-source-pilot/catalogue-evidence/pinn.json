@@ -1,0 +1,546 @@
+{
+  "CacheResults": false,
+  "CacheFilterCounts": false,
+  "DisplayAttribute": "Related Collection matches 'HFC Cartography' and Park = 'Pinnacles National Park'",
+  "Page": 1,
+  "PageSize": 24,
+  "SearchType": "MAIN",
+  "Branding": "HFC",
+  "Workflow": "DEFAULT",
+  "SearchID": "505c04cb-4cd0-4297-b85b-1a923ca9208f",
+  "IsUserQuery": false,
+  "Save": false,
+  "MergeGroups": false,
+  "Operand": {
+    "LeftOperand": {
+      "MatchType": "Exact",
+      "Term": "RelatedCollections",
+      "Attribute": "HFC Cartography"
+    },
+    "RightOperand": {
+      "MatchType": "ContainsText",
+      "Term": "UnitCode",
+      "Attribute": "PINN"
+    },
+    "Operator": "AND"
+  },
+  "ActionFilter": "Search",
+  "StatusFilter": "Active",
+  "SortTerms": [
+    {
+      "Term": "SubmittedDateTime",
+      "Ascending": false
+    }
+  ],
+  "ResultTerms": [
+    "Title",
+    "NPSUnits",
+    "Description",
+    "AltText",
+    "ImageCreateDate",
+    "OriginalFileName",
+    "PrimaryType",
+    "SubType",
+    "ResourceType",
+    "Copyright",
+    "FileInfo",
+    "Downloads",
+    "Roles",
+    "Locked",
+    "Brandings"
+  ],
+  "UnfilteredCount": 4,
+  "ResultCount": 4,
+  "Results": [
+    {
+      "ItemNumber": 1,
+      "Asset": {
+        "AltText": "Wilderness map of Pinnacles National Park in California. The roughly rectangular High Peaks area takes up most of the map. It and the smaller surrounding areas are shaded with green along the outer edges. Red roads enter the area from either side. ",
+        "AssetBaseType": "File",
+        "AssetID": "52a943fa-5031-4bbc-9536-38150e509db9",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 1545376,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/52a943fa-5031-4bbc-9536-38150e509db9",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 2152073,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/52a943fa-5031-4bbc-9536-38150e509db9/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 60327,
+            "Width": 972,
+            "Height": 1112,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/52a943fa-5031-4bbc-9536-38150e509db9/ProxyHiRes",
+            "Label": "JPG version"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 1545376
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 972,
+            "Height": 1112
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 60327,
+            "Width": 972,
+            "Height": 1112
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 27457,
+            "Width": 437,
+            "Height": 500
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 33930,
+            "Width": 174,
+            "Height": 200
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 19787,
+            "Width": 118,
+            "Height": 135
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 13793,
+            "Width": 87,
+            "Height": 100
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 10394,
+            "Width": 65,
+            "Height": 75
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 2152073
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2023-03-12"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Pinnacles National Park",
+            "Type": "National Park",
+            "Code": "PINN"
+          }
+        ],
+        "OriginalFileName": "PINNmap3.pdf",
+        "PrimaryType": "application",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Wilderness Map - Pinnacles National Park"
+      }
+    },
+    {
+      "ItemNumber": 2,
+      "Asset": {
+        "AltText": "Oblique map of Pinnacles National Park in California. Terrain surrounding the roughly star-shaped park fades to a lighter brown outside the boundary. Two park roads, indicated in red, enter from the east and west but do not connect.",
+        "AssetBaseType": "File",
+        "AssetID": "245fbfaa-5bec-4d6e-a251-edac22cddb47",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 13001257,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/245fbfaa-5bec-4d6e-a251-edac22cddb47",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 191063514,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/245fbfaa-5bec-4d6e-a251-edac22cddb47/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 1547643,
+            "Width": 3451,
+            "Height": 2459,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/245fbfaa-5bec-4d6e-a251-edac22cddb47/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/245fbfaa-5bec-4d6e-a251-edac22cddb47/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 13001257
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 6903,
+            "Height": 4920
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 1547643,
+            "Width": 3451,
+            "Height": 2459
+          },
+          "ProxyMdRes": {
+            "Kind": "ProxyMdRes",
+            "FileType": "jpg",
+            "Size": 483731,
+            "Width": 1725,
+            "Height": 1229
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 135666,
+            "Width": 862,
+            "Height": 614
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 64925,
+            "Width": 200,
+            "Height": 142
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 32929,
+            "Width": 135,
+            "Height": 96
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 20619,
+            "Width": 100,
+            "Height": 71
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 13895,
+            "Width": 75,
+            "Height": 53
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 191063514
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 3674,
+            "OriginalFileName": "PINNmap1.txt",
+            "LastModifiedDate": "10/16/2024"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2023-03-12"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Pinnacles National Park",
+            "Type": "National Park",
+            "Code": "PINN"
+          }
+        ],
+        "OriginalFileName": "PINNmap1.pdf",
+        "PrimaryType": "application",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Park Map  - Pinnacles National Park"
+      }
+    },
+    {
+      "ItemNumber": 3,
+      "Asset": {
+        "AltText": "Area map of Pinnacles National Park in California. The state, represented in tan, takes up most of the map with Monterey Bay and Pacific Ocean, represented in blue, along the left edge.",
+        "AssetBaseType": "File",
+        "AssetID": "3877b20a-aa32-4e89-9917-800bdb5a2d4a",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 897010,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/3877b20a-aa32-4e89-9917-800bdb5a2d4a",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 1645569,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/3877b20a-aa32-4e89-9917-800bdb5a2d4a/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 277203,
+            "Width": 4500,
+            "Height": 4500,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/3877b20a-aa32-4e89-9917-800bdb5a2d4a/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/3877b20a-aa32-4e89-9917-800bdb5a2d4a/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 897010
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 749,
+            "Height": 700
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 277203,
+            "Width": 4500,
+            "Height": 4500
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 61637,
+            "Width": 500,
+            "Height": 467
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 58610,
+            "Width": 200,
+            "Height": 186
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 33056,
+            "Width": 135,
+            "Height": 126
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 22070,
+            "Width": 100,
+            "Height": 93
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 15709,
+            "Width": 75,
+            "Height": 70
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 1645569
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 2400,
+            "OriginalFileName": "PINNmap2.txt",
+            "LastModifiedDate": "1/16/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2023-03-12"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Pinnacles National Park",
+            "Type": "National Park",
+            "Code": "PINN"
+          }
+        ],
+        "OriginalFileName": "PINNmap2.pdf",
+        "PrimaryType": "application",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Area map  - Pinnacles National Park"
+      }
+    },
+    {
+      "ItemNumber": 4,
+      "Asset": {
+        "AltText": "Map of Pinnacles National Park in California. Several trails together create a circuit around terrain represented with pearl-white terrain. ",
+        "AssetBaseType": "File",
+        "AssetID": "4206e123-f7c3-4398-aac3-807e7e4949fe",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 14475258,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/4206e123-f7c3-4398-aac3-807e7e4949fe",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 27393479,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/4206e123-f7c3-4398-aac3-807e7e4949fe/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 153383,
+            "Width": 860,
+            "Height": 715,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/4206e123-f7c3-4398-aac3-807e7e4949fe/ProxyHiRes",
+            "Label": "JPG version"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 14475258
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 27393479
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 2391,
+            "Height": 1987
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 153383,
+            "Width": 860,
+            "Height": 715
+          },
+          "ProxyMdRes": {
+            "Kind": "ProxyMdRes",
+            "FileType": "jpg",
+            "Size": 201109,
+            "Width": 1000,
+            "Height": 831
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 64411,
+            "Width": 500,
+            "Height": 415
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 82228,
+            "Width": 200,
+            "Height": 166
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 41500,
+            "Width": 135,
+            "Height": 112
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 25396,
+            "Width": 100,
+            "Height": 83
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 16646,
+            "Width": 75,
+            "Height": 62
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2018-10-25"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Pinnacles National Park",
+            "Type": "National Park",
+            "Code": "PINN"
+          }
+        ],
+        "OriginalFileName": "PINNmap3.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Detail map  - Pinnacles National Park"
+      }
+    }
+  ],
+  "UnfilteredPageCount": 1,
+  "PageCount": 1
+}

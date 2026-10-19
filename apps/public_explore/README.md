@@ -16,7 +16,7 @@ Open http://127.0.0.1:8781/. Data is stored in the ignored `data/private/public-
 
 ## Built
 
-- Map, search, type/access filters, saved places, My places and journal; no hero section or marketing panels.
+- Map, search, type/access filters, saved places, My places and My notes; no hero section or marketing panels.
 - Account creation, sign-in/out, password changes, hashed passwords, expiring server sessions, HttpOnly/SameSite cookies, Origin and CSRF checks, and basic rate limits.
 - Password recovery with expiring, hashed, single-use tokens and session revocation. Email delivery requires SMTP configuration. No email sent during development. Recovery token, expiry and mail-failure behavior tested with a fake mailer; real deliverability remains unverified.
 - Server-backed places, dated/private or shared notes, file attachments, per-account saves and JSON export.
@@ -34,7 +34,7 @@ Open http://127.0.0.1:8781/. Data is stored in the ignored `data/private/public-
 
 October 20 marketing preparation now includes a matching 1200 × 1200 image ad, private before/after previews and reviewed PNG/bundle exports. The bundle preserves the exact brief/image/copy version and includes an acquisition plan plus observed counts, with unknown delivery/conversion values left null. Exporting does not publish or send. Existing published pages acquire no image until a new reviewed version is explicitly published. `prepare_oct20.py` stages the caver campaign privately without overwriting edits. Direct Studio links accept `?campaign=terra-cavers-oct20`. See docs/32 for the corrected October 7 syllabus and five-minute run-through; the investment presentation was cancelled.
 
-The current temporary HTTPS demo is [open here](https://runner-instrument-mean-reported.trycloudflare.com/). [Beta and feedback page](https://runner-instrument-mean-reported.trycloudflare.com/join.html?campaign=terra-beta). Once signed in as an owner, open `/studio.html` for campaigns and responses. The one-time owner link is kept privately and is not committed.
+The current temporary HTTPS demo is [open here](https://runner-instrument-mean-reported.trycloudflare.com/). [Beta and feedback page](https://runner-instrument-mean-reported.trycloudflare.com/join.html?campaign=terra-beta). Once signed in as an owner, open `/studio.html` for campaigns and responses. Ian completed owner setup on October 19. Use normal Sign in with the password Ian chose; the consumed one-use link is no longer needed. GitHub repository access is separate from Terra accounts; see docs/33-bohdan-handoff-2026-10-19.md.
 
 The optional [practice starter](https://runner-instrument-mean-reported.trycloudflare.com/#/new/example) opens an unsaved draft with three explicitly fictional points near 0,0. Connect Entrance A to Bend and Bend to Exit B, then save privately. It describes no real site and has no source/publication permission. It is only opened by its direct link; normal beta users start with a blank place. The [five-minute class walkthrough](../../docs/32-class-launch-2026-10-19.md#five-minute-walkthrough) covers the product and required campaign demo. Real-user feedback is deferred at Ian's request, not fabricated.
 
@@ -53,7 +53,7 @@ The official Cloudflare binary was checksum-verified. [Quick Tunnels are tempora
 
 All three external geology/elevation/imagery services returned real image responses for a representative Mammoth Cave-area request on 2026-10-09 (HTTP 200; 3DEP 10,551 bytes, karst 8,293 bytes, imagery 12,025 bytes). That validates those requests, not nationwide coverage or continuous availability. Browser layer switching and the karst overlay were also inspected. External map services receive IP/map-area requests, even for private records. No browser geolocation or analytics.
 
-Six managed visitor sites seed the public catalogue. The original editorial summaries cite NPS or Virginia DCR pages checked on 2026-10-08. Their regional markers are manual estimates to 0.1 degree, not entrance positions. Their absence of mapped passages is intentional; no invented public underground routes were added.
+Six managed visitor sites seed the public catalogue. The original editorial summaries cite NPS or Virginia DCR pages. The October 19 audit recovered official visitor-access coordinates for five, retaining regional/not-an-entrance labels and unknown positional accuracy. Staple Bend stays approximate; its interior closure is stated explicitly while the approach trail remains open. Coordinate provenance is in notes/ian/public-source-pilot/coordinate-audit.json. Their absence of mapped passages is intentional; no invented public underground routes were added.
 
 ## Review and permitted data
 
@@ -63,7 +63,7 @@ Register a reviewer account, then run on the authorized server:
 python apps/public_explore/server.py --make-admin reviewer@example.com
 ```
 
-Review pending records in the app, inspect the actual source/publication permission and sensitivity, then confirm publication. No automated account may self-approve a new place. This app does not scrape the internet. Broad ingestion is later work: use licensed/publicly permitted source material, retain provenance and access restrictions, and queue records for review. A visible coordinate is not automatically appropriate for public cave publication. Ian's scans, cave names and exact locations must never enter the public catalogue.
+Review pending records in the app, inspect the actual source/publication permission and sensitivity, then confirm publication. Agents must not self-approve a new place. The software allows a human admin to review their own submission; it does not enforce separate author/reviewer identities. This app does not scrape the internet. New collection remains in the separate offline review pilot; broad live ingestion is later work: use licensed/publicly permitted source material, retain provenance and access restrictions, and queue records for review. An offline, unpublished source pilot now retains 93 government source documents including 39 PDFs, linked to 18 visitor-site groups (12 new candidates). It is outside this app and cannot import or publish records; see notes/ian/public-source-pilot/REPORT.md. A visible coordinate is not automatically appropriate for public cave publication. Ian's scans, cave names and exact locations must never enter the public catalogue.
 
 ## HTTPS deployment
 
@@ -89,6 +89,8 @@ python apps/public_explore/server.py --backup /private/path/terra.sqlite3
 ```
 
 Account JSON export contains owned places, notes, save IDs and file metadata. File bytes require a full server backup or individual downloads. It is an export, not an automatic full restore.
+
+Private publication-permission and reviewer-note text is returned only to the place owner and reviewers. Public place geometry and source/access fields remain public; note/file sharing remains a separate opt-in. Shared items on private places become publicly visible if the place is later published.
 
 ## Verification — 2026-10-19
 

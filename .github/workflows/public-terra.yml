@@ -1,9 +1,9 @@
 name: Public Terra
 on:
   push:
-    paths: ['apps/public_explore/**', '.github/workflows/public-terra.yml']
+    paths: ['apps/public_explore/**', 'notes/ian/public-source-pilot/**', '.github/workflows/public-terra.yml']
   pull_request:
-    paths: ['apps/public_explore/**', '.github/workflows/public-terra.yml']
+    paths: ['apps/public_explore/**', 'notes/ian/public-source-pilot/**', '.github/workflows/public-terra.yml']
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: '22'
       - run: pip install -r apps/public_explore/requirements.txt -r apps/public_explore/requirements-test.txt
-      - run: python -m pytest apps/public_explore -q
+      - run: python -m pytest apps/public_explore notes/ian/public-source-pilot -q
       - run: node --test apps/public_explore/test_tiles.cjs apps/public_explore/test_waypoints.cjs
       - run: |
           for file in apps/public_explore/static/*.js; do node --check "$file"; done

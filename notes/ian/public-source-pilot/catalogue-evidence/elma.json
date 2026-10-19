@@ -1,0 +1,189 @@
+{
+  "CacheResults": false,
+  "CacheFilterCounts": false,
+  "DisplayAttribute": "Related Collection matches 'HFC Cartography' and Park = 'El Malpais National Monument'",
+  "Page": 1,
+  "PageSize": 24,
+  "SearchType": "MAIN",
+  "Branding": "HFC",
+  "Workflow": "DEFAULT",
+  "SearchID": "ccd8f18e-f3ed-4589-8b46-6639686689a6",
+  "IsUserQuery": false,
+  "Save": false,
+  "MergeGroups": false,
+  "Operand": {
+    "LeftOperand": {
+      "MatchType": "Exact",
+      "Term": "RelatedCollections",
+      "Attribute": "HFC Cartography"
+    },
+    "RightOperand": {
+      "MatchType": "ContainsText",
+      "Term": "UnitCode",
+      "Attribute": "ELMA"
+    },
+    "Operator": "AND"
+  },
+  "ActionFilter": "Search",
+  "StatusFilter": "Active",
+  "SortTerms": [
+    {
+      "Term": "SubmittedDateTime",
+      "Ascending": false
+    }
+  ],
+  "ResultTerms": [
+    "Title",
+    "NPSUnits",
+    "Description",
+    "AltText",
+    "ImageCreateDate",
+    "OriginalFileName",
+    "PrimaryType",
+    "SubType",
+    "ResourceType",
+    "Copyright",
+    "FileInfo",
+    "Downloads",
+    "Roles",
+    "Locked",
+    "Brandings"
+  ],
+  "UnfilteredCount": 1,
+  "ResultCount": 1,
+  "Results": [
+    {
+      "ItemNumber": 1,
+      "Asset": {
+        "AltText": "Park map of El Malpais National Monument in New Mexico. The park is outlined in green and filled in with shades of brown. The surrounding areas are beige.",
+        "AssetBaseType": "File",
+        "AssetID": "2656f009-5dfe-4f14-bede-201fa463662d",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 131895684,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/2656f009-5dfe-4f14-bede-201fa463662d",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 146650839,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/2656f009-5dfe-4f14-bede-201fa463662d/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 1229593,
+            "Width": 2508,
+            "Height": 3501,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/2656f009-5dfe-4f14-bede-201fa463662d/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/2656f009-5dfe-4f14-bede-201fa463662d/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 131895684
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 146650839
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 5017,
+            "Height": 7002
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 1229593,
+            "Width": 2508,
+            "Height": 3501
+          },
+          "ProxyMdRes": {
+            "Kind": "ProxyMdRes",
+            "FileType": "jpg",
+            "Size": 402194,
+            "Width": 1253,
+            "Height": 1750
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 116895,
+            "Width": 626,
+            "Height": 875
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 56489,
+            "Width": 143,
+            "Height": 200
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 29371,
+            "Width": 96,
+            "Height": 135
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 19092,
+            "Width": 71,
+            "Height": 100
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 13287,
+            "Width": 53,
+            "Height": 75
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 11554,
+            "OriginalFileName": "ELMAParkMap.txt",
+            "LastModifiedDate": "3/6/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2021-03-03"
+        },
+        "NPSUnits": [
+          {
+            "Name": "El Malpais National Monument",
+            "Type": "National Monument",
+            "Code": "ELMA"
+          }
+        ],
+        "OriginalFileName": "ELMAParkMap.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Park Map  - El Malpais National Monument"
+      }
+    }
+  ],
+  "UnfilteredPageCount": 1,
+  "PageCount": 1
+}

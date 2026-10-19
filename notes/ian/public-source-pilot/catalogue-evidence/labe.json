@@ -1,0 +1,577 @@
+{
+  "CacheResults": false,
+  "CacheFilterCounts": false,
+  "DisplayAttribute": "Related Collection matches 'HFC Cartography' and Park = 'Lava Beds National Monument'",
+  "Page": 1,
+  "PageSize": 24,
+  "SearchType": "MAIN",
+  "Branding": "HFC",
+  "Workflow": "DEFAULT",
+  "SearchID": "8a44fe92-c93a-4f5b-9052-c49dd626b1d7",
+  "IsUserQuery": false,
+  "Save": false,
+  "MergeGroups": false,
+  "Operand": {
+    "LeftOperand": {
+      "MatchType": "Exact",
+      "Term": "RelatedCollections",
+      "Attribute": "HFC Cartography"
+    },
+    "RightOperand": {
+      "MatchType": "ContainsText",
+      "Term": "UnitCode",
+      "Attribute": "LABE"
+    },
+    "Operator": "AND"
+  },
+  "ActionFilter": "Search",
+  "StatusFilter": "Active",
+  "SortTerms": [
+    {
+      "Term": "SubmittedDateTime",
+      "Ascending": false
+    }
+  ],
+  "ResultTerms": [
+    "Title",
+    "NPSUnits",
+    "Description",
+    "AltText",
+    "ImageCreateDate",
+    "OriginalFileName",
+    "PrimaryType",
+    "SubType",
+    "ResourceType",
+    "Copyright",
+    "FileInfo",
+    "Downloads",
+    "Roles",
+    "Locked",
+    "Brandings"
+  ],
+  "UnfilteredCount": 4,
+  "ResultCount": 4,
+  "Results": [
+    {
+      "ItemNumber": 1,
+      "Asset": {
+        "AltText": "Perspective map of Lava Beds National Monument in California. The active Medicine Lake Volcano erupts, showing plumes of smoke emerging from the lava flow. The present-day park boundary and surrounding terrain are shown in shades of brown to the northeast of the volcano.",
+        "AssetBaseType": "File",
+        "AssetID": "93a01961-0d4e-47e3-80cc-2dbd798f0d98",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 13410674,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/93a01961-0d4e-47e3-80cc-2dbd798f0d98",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 25469599,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/93a01961-0d4e-47e3-80cc-2dbd798f0d98/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 809470,
+            "Width": 2064,
+            "Height": 1536,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/93a01961-0d4e-47e3-80cc-2dbd798f0d98/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/93a01961-0d4e-47e3-80cc-2dbd798f0d98/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 13410674
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 25469599
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 2064,
+            "Height": 1536
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 809470,
+            "Width": 2064,
+            "Height": 1536
+          },
+          "ProxyMdRes": {
+            "Kind": "ProxyMdRes",
+            "FileType": "jpg",
+            "Size": 105779,
+            "Width": 1000,
+            "Height": 744
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 32636,
+            "Width": 500,
+            "Height": 372
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 49898,
+            "Width": 200,
+            "Height": 148
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 27234,
+            "Width": 135,
+            "Height": 100
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 17905,
+            "Width": 100,
+            "Height": 74
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 12563,
+            "Width": 75,
+            "Height": 55
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 3438,
+            "OriginalFileName": "LABEmap4.txt",
+            "LastModifiedDate": "1/16/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2015-10-08"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Lava Beds National Monument",
+            "Type": "National Monument",
+            "Code": "LABE"
+          }
+        ],
+        "OriginalFileName": "LABEmap4.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Volcano Map  - Lava Beds National Monument"
+      }
+    },
+    {
+      "ItemNumber": 2,
+      "Asset": {
+        "AltText": "Map of Lava Beds National Monument in California. The Visitor Center is to the north and the Cave Loop Road creates a long circuit that nearly reaches the bottom edge of the map.",
+        "AssetBaseType": "File",
+        "AssetID": "91097165-8374-4f02-8db8-b2a9d0ded4b0",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 81034,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/91097165-8374-4f02-8db8-b2a9d0ded4b0",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 1235340,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/91097165-8374-4f02-8db8-b2a9d0ded4b0/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 182225,
+            "Width": 1281,
+            "Height": 1444,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/91097165-8374-4f02-8db8-b2a9d0ded4b0/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/91097165-8374-4f02-8db8-b2a9d0ded4b0/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 81034
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 1235340
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 1281,
+            "Height": 1444
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 182225,
+            "Width": 1281,
+            "Height": 1444
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 38379,
+            "Width": 443,
+            "Height": 500
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 32507,
+            "Width": 177,
+            "Height": 200
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 19812,
+            "Width": 119,
+            "Height": 135
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 14420,
+            "Width": 88,
+            "Height": 100
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 11255,
+            "Width": 66,
+            "Height": 75
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 5542,
+            "OriginalFileName": "LABEmap3.txt",
+            "LastModifiedDate": "1/16/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2015-10-08"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Lava Beds National Monument",
+            "Type": "National Monument",
+            "Code": "LABE"
+          }
+        ],
+        "OriginalFileName": "LABEmap3.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Cave Loop Map  - Lava Beds National Monument"
+      }
+    },
+    {
+      "ItemNumber": 3,
+      "Asset": {
+        "AltText": "Area map of Lava Beds National Monument in California. Park property is indicated in green and the surrounding areas in tan.",
+        "AssetBaseType": "File",
+        "AssetID": "cb84baa5-9472-413d-90a3-aaa9384c1f40",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 726476,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/cb84baa5-9472-413d-90a3-aaa9384c1f40",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 1377873,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/cb84baa5-9472-413d-90a3-aaa9384c1f40/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 75713,
+            "Width": 799,
+            "Height": 695,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/cb84baa5-9472-413d-90a3-aaa9384c1f40/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/cb84baa5-9472-413d-90a3-aaa9384c1f40/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 726476
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 1377873
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Size": 75713,
+            "Width": 799,
+            "Height": 695
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 75713,
+            "Width": 799,
+            "Height": 695
+          },
+          "ProxyMdRes": {
+            "Kind": "ProxyMdRes",
+            "FileType": "jpg",
+            "Size": 125752,
+            "Width": 799,
+            "Height": 695
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 68668,
+            "Width": 500,
+            "Height": 434
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 37378,
+            "Width": 200,
+            "Height": 173
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 24637,
+            "Width": 135,
+            "Height": 116
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 16896,
+            "Width": 100,
+            "Height": 85
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 11765,
+            "Width": 75,
+            "Height": 63
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 3928,
+            "OriginalFileName": "LABEmap2.txt",
+            "LastModifiedDate": "1/16/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2021/04/01"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Lava Beds National Monument",
+            "Type": "National Monument",
+            "Code": "LABE"
+          }
+        ],
+        "OriginalFileName": "LABEmap2.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Area Map  - Lava Beds National Monument"
+      }
+    },
+    {
+      "ItemNumber": 4,
+      "Asset": {
+        "AltText": "Map of Lava Beds National Monument in California. Represented in green, the park’s border is dark green with areas of white and pale green within the boundary. Dozens of named rivers, buttes, peaks, caves, trails, and other features are labeled.",
+        "AssetBaseType": "File",
+        "AssetID": "e67da17a-880a-446a-b9d2-9e516433be38",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 19968062,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/e67da17a-880a-446a-b9d2-9e516433be38",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 20765327,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/e67da17a-880a-446a-b9d2-9e516433be38/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 1306139,
+            "Width": 5531,
+            "Height": 6270,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/e67da17a-880a-446a-b9d2-9e516433be38/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/e67da17a-880a-446a-b9d2-9e516433be38/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 19968062
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 20765327
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Size": 1306139,
+            "Width": 5531,
+            "Height": 6270
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 1306139,
+            "Width": 5531,
+            "Height": 6270
+          },
+          "ProxyMdRes": {
+            "Kind": "ProxyMdRes",
+            "FileType": "jpg",
+            "Size": 248563,
+            "Width": 1000,
+            "Height": 1133
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 79877,
+            "Width": 500,
+            "Height": 566
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 69055,
+            "Width": 200,
+            "Height": 226
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 38003,
+            "Width": 135,
+            "Height": 152
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 23705,
+            "Width": 100,
+            "Height": 112
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 15635,
+            "Width": 75,
+            "Height": 84
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 10416,
+            "OriginalFileName": "LABEmap1.txt",
+            "LastModifiedDate": "1/16/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2021/04/01"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Lava Beds National Monument",
+            "Type": "National Monument",
+            "Code": "LABE"
+          }
+        ],
+        "OriginalFileName": "LABEmap1.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Park Map  - Lava Beds National Monument"
+      }
+    }
+  ],
+  "UnfilteredPageCount": 1,
+  "PageCount": 1
+}

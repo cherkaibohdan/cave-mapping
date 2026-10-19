@@ -1,0 +1,943 @@
+{
+  "CacheResults": false,
+  "CacheFilterCounts": false,
+  "DisplayAttribute": "Related Collection matches 'HFC Cartography' and Park = 'Craters of the Moon National Monument and Preserve'",
+  "Page": 1,
+  "PageSize": 24,
+  "SearchType": "MAIN",
+  "Branding": "HFC",
+  "Workflow": "DEFAULT",
+  "SearchID": "f8047a38-4498-4842-889c-7f07d657d72c",
+  "IsUserQuery": false,
+  "Save": false,
+  "MergeGroups": false,
+  "Operand": {
+    "LeftOperand": {
+      "MatchType": "Exact",
+      "Term": "RelatedCollections",
+      "Attribute": "HFC Cartography"
+    },
+    "RightOperand": {
+      "MatchType": "ContainsText",
+      "Term": "UnitCode",
+      "Attribute": "CRMO"
+    },
+    "Operator": "AND"
+  },
+  "ActionFilter": "Search",
+  "StatusFilter": "Active",
+  "SortTerms": [
+    {
+      "Term": "SubmittedDateTime",
+      "Ascending": false
+    }
+  ],
+  "ResultTerms": [
+    "Title",
+    "NPSUnits",
+    "Description",
+    "AltText",
+    "ImageCreateDate",
+    "OriginalFileName",
+    "PrimaryType",
+    "SubType",
+    "ResourceType",
+    "Copyright",
+    "FileInfo",
+    "Downloads",
+    "Roles",
+    "Locked",
+    "Brandings"
+  ],
+  "UnfilteredCount": 7,
+  "ResultCount": 7,
+  "Results": [
+    {
+      "ItemNumber": 1,
+      "Asset": {
+        "AltText": "Craters of the Moon National Monument and Preserve Boundary Map",
+        "AssetBaseType": "File",
+        "AssetID": "2fbeeb8a-bf2b-476a-9538-9b3c72e53367",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 80671820,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/2fbeeb8a-bf2b-476a-9538-9b3c72e53367",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 79127000,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/2fbeeb8a-bf2b-476a-9538-9b3c72e53367/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 2351000,
+            "Width": 2000,
+            "Height": 2729,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/2fbeeb8a-bf2b-476a-9538-9b3c72e53367/ProxyHiRes",
+            "Label": "JPG version"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 80671820
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 79127000
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 2770,
+            "Height": 3794
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 2351000,
+            "Width": 2000,
+            "Height": 2729
+          },
+          "ProxyMdRes": {
+            "Kind": "ProxyMdRes",
+            "FileType": "jpg",
+            "Size": 687000,
+            "Width": 1000,
+            "Height": 1369
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 85430,
+            "Width": 365,
+            "Height": 500
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 86893,
+            "Width": 146,
+            "Height": 200
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 41949,
+            "Width": 98,
+            "Height": 135
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 25806,
+            "Width": 73,
+            "Height": 100
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 16604,
+            "Width": 54,
+            "Height": 75
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2022/09/01"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Craters of the Moon National Monument and Preserve",
+            "Type": "National Monument and Preserve",
+            "Code": "CRMO"
+          }
+        ],
+        "OriginalFileName": "CRMOmap7.pdf",
+        "PrimaryType": "application",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Boundary Map - Craters of the Moon National Monument and Preserve"
+      }
+    },
+    {
+      "ItemNumber": 2,
+      "Asset": {
+        "AltText": "Detail map of Craters of the Moon National Monument and Preserve in Idaho. A road loops around various park features, including the Visitor Center, craters, cones, and trails. A green boundary line divides the park into wilderness and non-wilderness areas.",
+        "AssetBaseType": "File",
+        "AssetID": "3f577c4f-4156-4c99-96c4-3015d263f2e3",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 36650669,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/3f577c4f-4156-4c99-96c4-3015d263f2e3",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 17324880,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/3f577c4f-4156-4c99-96c4-3015d263f2e3/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 629951,
+            "Width": 2411,
+            "Height": 2348,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/3f577c4f-4156-4c99-96c4-3015d263f2e3/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/3f577c4f-4156-4c99-96c4-3015d263f2e3/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 36650669
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 17324880
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 2411,
+            "Height": 2348
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 629951,
+            "Width": 2411,
+            "Height": 2348
+          },
+          "ProxyMdRes": {
+            "Kind": "ProxyMdRes",
+            "FileType": "jpg",
+            "Size": 153066,
+            "Width": 1000,
+            "Height": 973
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 51665,
+            "Width": 500,
+            "Height": 486
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 56775,
+            "Width": 200,
+            "Height": 194
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 30620,
+            "Width": 135,
+            "Height": 131
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 19999,
+            "Width": 100,
+            "Height": 97
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 14108,
+            "Width": 75,
+            "Height": 73
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 8090,
+            "OriginalFileName": "CRMOmap2.txt",
+            "LastModifiedDate": "6/24/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2022/09/01"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Craters of the Moon National Monument and Preserve",
+            "Type": "National Monument and Preserve",
+            "Code": "CRMO"
+          }
+        ],
+        "OriginalFileName": "CRMOmap2.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Detail Map  - Craters of the Moon National Monument and Preserve"
+      }
+    },
+    {
+      "ItemNumber": 3,
+      "Asset": {
+        "AltText": "Area map for Craters of the Moon National Monument and Preserve in Idaho. The map shows the green triangular park area above the Snake River in relation to other National Park sites around the western parts of Montana and Wyoming.",
+        "AssetBaseType": "File",
+        "AssetID": "d72c0aa4-b336-4526-b706-ec5b00d24a82",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 769621,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/d72c0aa4-b336-4526-b706-ec5b00d24a82",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 1055406,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/d72c0aa4-b336-4526-b706-ec5b00d24a82/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 294437,
+            "Width": 3075,
+            "Height": 2617,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/d72c0aa4-b336-4526-b706-ec5b00d24a82/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/d72c0aa4-b336-4526-b706-ec5b00d24a82/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 769621
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 1055406
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 3075,
+            "Height": 2617
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 294437,
+            "Width": 3075,
+            "Height": 2617
+          },
+          "ProxyMdRes": {
+            "Kind": "ProxyMdRes",
+            "FileType": "jpg",
+            "Size": 36159,
+            "Width": 1000,
+            "Height": 851
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 13224,
+            "Width": 500,
+            "Height": 425
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 11803,
+            "Width": 200,
+            "Height": 170
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 8641,
+            "Width": 135,
+            "Height": 114
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 7351,
+            "Width": 100,
+            "Height": 85
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 6613,
+            "Width": 75,
+            "Height": 63
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 7350,
+            "OriginalFileName": "CRMOmap1.txt",
+            "LastModifiedDate": "6/24/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2022/09/01"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Craters of the Moon National Monument and Preserve",
+            "Type": "National Monument and Preserve",
+            "Code": "CRMO"
+          }
+        ],
+        "OriginalFileName": "CRMOmap1.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Area Map  - Craters of the Moon National Monument and Preserve"
+      }
+    },
+    {
+      "ItemNumber": 4,
+      "Asset": {
+        "AltText": "Map of Craters of the Moon National Monument and Preserve in Idaho. The map shows the path of the 1920 Limbert Trek, which cuts diagonally through the green-shaded park from the bottom right side toward the top right corner.",
+        "AssetBaseType": "File",
+        "AssetID": "2e4325a8-dd7a-4e2d-8606-da2e29641c94",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 22959,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/2e4325a8-dd7a-4e2d-8606-da2e29641c94",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 9471,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/2e4325a8-dd7a-4e2d-8606-da2e29641c94/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 106357,
+            "Width": 704,
+            "Height": 750,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/2e4325a8-dd7a-4e2d-8606-da2e29641c94/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/2e4325a8-dd7a-4e2d-8606-da2e29641c94/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 22959
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 9471
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 704,
+            "Height": 750
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 106357,
+            "Width": 704,
+            "Height": 750
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 52932,
+            "Width": 469,
+            "Height": 500
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 44041,
+            "Width": 187,
+            "Height": 200
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 26168,
+            "Width": 126,
+            "Height": 135
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 18431,
+            "Width": 93,
+            "Height": 100
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 14102,
+            "Width": 70,
+            "Height": 75
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 3994,
+            "OriginalFileName": "CRMOmap3.txt",
+            "LastModifiedDate": "6/24/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2011-03-23"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Craters of the Moon National Monument and Preserve",
+            "Type": "National Monument and Preserve",
+            "Code": "CRMO"
+          }
+        ],
+        "OriginalFileName": "CRMOmap3.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Park Map featuring the 1920 Limbert Trek  - Craters of the Moon National Monument and Preserve"
+      }
+    },
+    {
+      "ItemNumber": 5,
+      "Asset": {
+        "AltText": "Map of Craters of the Moon National Monument and Preserve in Idaho. The map shows the Snake River, Oregon Trail, Goodale’s Cutoff, and Craters of the Moon within Shoshone Bannock territory in the mid-1800s.",
+        "AssetBaseType": "File",
+        "AssetID": "1bbf9e36-b5e7-4b5a-bdf6-60705d6d976e",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 593937,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/1bbf9e36-b5e7-4b5a-bdf6-60705d6d976e",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 913274,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/1bbf9e36-b5e7-4b5a-bdf6-60705d6d976e/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 55676,
+            "Width": 967,
+            "Height": 917,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/1bbf9e36-b5e7-4b5a-bdf6-60705d6d976e/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/1bbf9e36-b5e7-4b5a-bdf6-60705d6d976e/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 593937
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 913274
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 967,
+            "Height": 917
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 55676,
+            "Width": 967,
+            "Height": 917
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 19494,
+            "Width": 500,
+            "Height": 474
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 16812,
+            "Width": 200,
+            "Height": 189
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 11379,
+            "Width": 135,
+            "Height": 128
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 8972,
+            "Width": 100,
+            "Height": 94
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 7678,
+            "Width": 75,
+            "Height": 71
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 2626,
+            "OriginalFileName": "CRMOmap4.txt",
+            "LastModifiedDate": "6/24/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2012-05-22"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Craters of the Moon National Monument and Preserve",
+            "Type": "National Monument and Preserve",
+            "Code": "CRMO"
+          }
+        ],
+        "OriginalFileName": "CRMOmap4.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Historic Map  - Craters of the Moon National Monument and Preserve"
+      }
+    },
+    {
+      "ItemNumber": 6,
+      "Asset": {
+        "AltText": "Map of deer migration routes through Craters of the Moon National Monument and Preserve in Idaho. The seasonal migration paths are shown by blue arrows in and out of the park area, which is shown in green.",
+        "AssetBaseType": "File",
+        "AssetID": "c7decaa0-c24d-4d3e-8a27-14cef56d95b8",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 20037,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/c7decaa0-c24d-4d3e-8a27-14cef56d95b8",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 9060,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/c7decaa0-c24d-4d3e-8a27-14cef56d95b8/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 118659,
+            "Width": 704,
+            "Height": 750,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/c7decaa0-c24d-4d3e-8a27-14cef56d95b8/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/c7decaa0-c24d-4d3e-8a27-14cef56d95b8/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 20037
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 9060
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 704,
+            "Height": 750
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 118659,
+            "Width": 704,
+            "Height": 750
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 56265,
+            "Width": 469,
+            "Height": 500
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 46513,
+            "Width": 187,
+            "Height": 200
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 26769,
+            "Width": 126,
+            "Height": 135
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 18624,
+            "Width": 93,
+            "Height": 100
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 14138,
+            "Width": 70,
+            "Height": 75
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 2548,
+            "OriginalFileName": "CRMOmap5.txt",
+            "LastModifiedDate": "6/24/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2011-03-23"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Craters of the Moon National Monument and Preserve",
+            "Type": "National Monument and Preserve",
+            "Code": "CRMO"
+          }
+        ],
+        "OriginalFileName": "CRMOmap5.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Deer Migration Map  - Craters of the Moon National Monument and Preserve"
+      }
+    },
+    {
+      "ItemNumber": 7,
+      "Asset": {
+        "AltText": "Map of Idaho, showing the Snake River Plain around Craters of the Moon National Monument and Preserve. The state is beige, and the river plain is shaded a dusty pale green, forming a wide U-shape across the southern part of the state from its west boundary up toward its east boundary.",
+        "AssetBaseType": "File",
+        "AssetID": "991870ec-52d5-40f4-90bd-f311aa33bcf5",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 687224,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/991870ec-52d5-40f4-90bd-f311aa33bcf5",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 1398417,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/991870ec-52d5-40f4-90bd-f311aa33bcf5/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 564441,
+            "Width": 9449,
+            "Height": 9449,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/991870ec-52d5-40f4-90bd-f311aa33bcf5/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/991870ec-52d5-40f4-90bd-f311aa33bcf5/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 687224
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 1398417
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 9449,
+            "Height": 9449
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 564441,
+            "Width": 9449,
+            "Height": 9449
+          },
+          "ProxyMdRes": {
+            "Kind": "ProxyMdRes",
+            "FileType": "jpg",
+            "Size": 39794,
+            "Width": 2362,
+            "Height": 2362
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 12560,
+            "Width": 1181,
+            "Height": 1181
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 5880,
+            "Width": 200,
+            "Height": 200
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 5701,
+            "Width": 135,
+            "Height": 135
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 5626,
+            "Width": 100,
+            "Height": 100
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 5567,
+            "Width": 75,
+            "Height": 75
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 1642,
+            "OriginalFileName": "CRMOmap6.txt",
+            "LastModifiedDate": "6/24/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2012-05-22"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Craters of the Moon National Monument and Preserve",
+            "Type": "National Monument and Preserve",
+            "Code": "CRMO"
+          }
+        ],
+        "OriginalFileName": "CRMOmap6.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Snake River Plain Map  - Craters of the Moon National Monument and Preserve"
+      }
+    }
+  ],
+  "UnfilteredPageCount": 1,
+  "PageCount": 1
+}

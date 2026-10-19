@@ -4,7 +4,7 @@
 
 **October 20 marketing demo:** [open the prepared private campaign](https://runner-instrument-mean-reported.trycloudflare.com/studio.html?campaign=terra-cavers-oct20), change the offer, review the matching image/text and export PNG/bundle. See the [five-minute walkthrough](docs/32-class-launch-2026-10-19.md#five-minute-walkthrough). This preparation uses the October 7 syllabus; the investment presentation was cancelled. The acquisition campaign is staged, not sent or published; real response evidence is still missing.
 
-[Open the HTTPS explorer demo](https://runner-instrument-mean-reported.trycloudflare.com/) · [Beta and feedback](https://runner-instrument-mean-reported.trycloudflare.com/join.html?campaign=terra-beta) · [Review PR #7](https://github.com/cherkaibohdan/cave-mapping/pull/7). The demo hostname is temporary and changes if its tunnel restarts; owner setup is a separate private invitation.
+[Open the HTTPS explorer demo](https://runner-instrument-mean-reported.trycloudflare.com/) · [Beta and feedback](https://runner-instrument-mean-reported.trycloudflare.com/join.html?campaign=terra-beta) · [Review PR #7](https://github.com/cherkaibohdan/cave-mapping/pull/7). The demo hostname is temporary and changes if its tunnel restarts; Ian owner setup is complete; use normal Sign in. [Bohdan review/run handoff](docs/33-bohdan-handoff-2026-10-19.md).
 
 Current entrypoints, organized on 2026-09-28. For the **2026-09-29 class presentation**, start with the PowerPoint and its matching speaker notes below.
 

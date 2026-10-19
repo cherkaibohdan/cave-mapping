@@ -1,0 +1,723 @@
+[
+  {
+    "id": "mammoth-cave",
+    "name": "Mammoth Cave",
+    "region": "Kentucky",
+    "type": "Cave",
+    "existing_seed": true,
+    "source_ids": [
+      "mammoth-cave-directions",
+      "mammoth-cave-maps",
+      "mammoth-cave-visitor",
+      "nps-map-b7b020c3-a5df-45b7-8943-bf16ddf3858f"
+    ],
+    "document_count": 4,
+    "map_files": [
+      "nps-map-b7b020c3-a5df-45b7-8943-bf16ddf3858f"
+    ],
+    "coordinate": {
+      "original": "+37.186976 ¦ -86.101444",
+      "lat": 37.186976,
+      "lng": -86.101444,
+      "datum": null,
+      "role": "visitor center",
+      "accuracy_m": null,
+      "method": "Publisher-reported public visitor-access coordinate; DMS converted arithmetically where supplied.",
+      "assertion_text": "Decimal Degrees: +37.186976",
+      "classification": "reported_coordinate_unknown_accuracy"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -86.101444,
+        37.186976
+      ]
+    },
+    "position_role": "visitor center",
+    "uncertainty": {
+      "classification": "reported_coordinate_unknown_accuracy",
+      "reported_accuracy_m": null,
+      "coordinate_rounding_accuracy_m": null,
+      "georeferencing_error_m": null,
+      "deliberately_obscured": null,
+      "method": "Publisher-reported public visitor-access coordinate; DMS converted arithmetically where supplied."
+    },
+    "field_observations": [],
+    "correction_policy": "Future observations are separate proposed corrections with source/date/method; source position remains retained.",
+    "access_review": "needs_current_restriction_review",
+    "reuse_review": "Each linked item has its own retained terms; candidate coordinates are not publication permission.",
+    "staging_only": true,
+    "publication_approved": false
+  },
+  {
+    "id": "carlsbad-caverns",
+    "name": "Carlsbad Caverns",
+    "region": "New Mexico",
+    "type": "Cave",
+    "existing_seed": true,
+    "source_ids": [
+      "carlsbad-accessibility-map",
+      "carlsbad-accessibility",
+      "carlsbad-caverns-directions",
+      "carlsbad-caverns-maps",
+      "carlsbad-caverns-visitor",
+      "carlsbad-publications",
+      "nps-map-12b41d3e-f951-4400-b970-9d562ef37b26",
+      "nps-map-e6e19d73-fae6-4968-8c44-331dd9378ab2"
+    ],
+    "document_count": 8,
+    "map_files": [
+      "carlsbad-accessibility-map",
+      "nps-map-12b41d3e-f951-4400-b970-9d562ef37b26",
+      "nps-map-e6e19d73-fae6-4968-8c44-331dd9378ab2"
+    ],
+    "coordinate": {
+      "original": "Longitude: 104.445855° W Latitude: 32.174212° N",
+      "lat": 32.174212,
+      "lng": -104.445855,
+      "datum": "WGS 1984",
+      "role": "visitor-access reference",
+      "accuracy_m": null,
+      "method": "Publisher-reported public visitor-access coordinate; DMS converted arithmetically where supplied.",
+      "assertion_text": "32.174212",
+      "classification": "reported_coordinate_unknown_accuracy"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -104.445855,
+        32.174212
+      ]
+    },
+    "position_role": "visitor-access reference",
+    "uncertainty": {
+      "classification": "reported_coordinate_unknown_accuracy",
+      "reported_accuracy_m": null,
+      "coordinate_rounding_accuracy_m": null,
+      "georeferencing_error_m": null,
+      "deliberately_obscured": null,
+      "method": "Publisher-reported public visitor-access coordinate; DMS converted arithmetically where supplied."
+    },
+    "field_observations": [],
+    "correction_policy": "Future observations are separate proposed corrections with source/date/method; source position remains retained.",
+    "access_review": "needs_current_restriction_review",
+    "reuse_review": "Each linked item has its own retained terms; candidate coordinates are not publication permission.",
+    "staging_only": true,
+    "publication_approved": false
+  },
+  {
+    "id": "jewel-cave",
+    "name": "Jewel Cave",
+    "region": "South Dakota",
+    "type": "Cave",
+    "existing_seed": true,
+    "source_ids": [
+      "jewel-cave-directions",
+      "jewel-cave-maps",
+      "jewel-cave-visitor",
+      "nps-map-367319d6-3a63-41a4-8118-20b2744decae"
+    ],
+    "document_count": 4,
+    "map_files": [
+      "nps-map-367319d6-3a63-41a4-8118-20b2744decae"
+    ],
+    "coordinate": {
+      "original": "43 43' 46.6153\" N 103 49' 46.6522\" W",
+      "lat": 43.729615361111115,
+      "lng": -103.82962561111111,
+      "datum": null,
+      "role": "monument visitor-access reference",
+      "accuracy_m": null,
+      "method": "Publisher-reported public visitor-access coordinate; DMS converted arithmetically where supplied.",
+      "assertion_text": "46.6153",
+      "classification": "reported_coordinate_unknown_accuracy"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -103.82962561111111,
+        43.729615361111115
+      ]
+    },
+    "position_role": "monument visitor-access reference",
+    "uncertainty": {
+      "classification": "reported_coordinate_unknown_accuracy",
+      "reported_accuracy_m": null,
+      "coordinate_rounding_accuracy_m": null,
+      "georeferencing_error_m": null,
+      "deliberately_obscured": null,
+      "method": "Publisher-reported public visitor-access coordinate; DMS converted arithmetically where supplied."
+    },
+    "field_observations": [],
+    "correction_policy": "Future observations are separate proposed corrections with source/date/method; source position remains retained.",
+    "access_review": "needs_current_restriction_review",
+    "reuse_review": "Each linked item has its own retained terms; candidate coordinates are not publication permission.",
+    "staging_only": true,
+    "publication_approved": false
+  },
+  {
+    "id": "wind-cave",
+    "name": "Wind Cave",
+    "region": "South Dakota",
+    "type": "Cave",
+    "existing_seed": true,
+    "source_ids": [
+      "nps-map-b36e6786-5888-4dbc-905a-5bc895d46346",
+      "nps-map-d3ccd12a-ba24-42a9-966e-9a6cb45cb66b",
+      "nps-map-fda6b33b-cfa2-4973-841f-64d059e71cfc",
+      "wind-cave-directions",
+      "wind-cave-maps",
+      "wind-cave-visitor"
+    ],
+    "document_count": 6,
+    "map_files": [
+      "nps-map-b36e6786-5888-4dbc-905a-5bc895d46346",
+      "nps-map-d3ccd12a-ba24-42a9-966e-9a6cb45cb66b",
+      "nps-map-fda6b33b-cfa2-4973-841f-64d059e71cfc"
+    ],
+    "coordinate": {
+      "original": "N43 33' 22\" W103 28' 38\"",
+      "lat": 43.55611111111111,
+      "lng": -103.47722222222222,
+      "datum": null,
+      "role": "visitor center",
+      "accuracy_m": null,
+      "method": "Publisher-reported public visitor-access coordinate; DMS converted arithmetically where supplied.",
+      "assertion_text": "N43 33",
+      "classification": "reported_coordinate_unknown_accuracy"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -103.47722222222222,
+        43.55611111111111
+      ]
+    },
+    "position_role": "visitor center",
+    "uncertainty": {
+      "classification": "reported_coordinate_unknown_accuracy",
+      "reported_accuracy_m": null,
+      "coordinate_rounding_accuracy_m": null,
+      "georeferencing_error_m": null,
+      "deliberately_obscured": null,
+      "method": "Publisher-reported public visitor-access coordinate; DMS converted arithmetically where supplied."
+    },
+    "field_observations": [],
+    "correction_policy": "Future observations are separate proposed corrections with source/date/method; source position remains retained.",
+    "access_review": "needs_current_restriction_review",
+    "reuse_review": "Each linked item has its own retained terms; candidate coordinates are not publication permission.",
+    "staging_only": true,
+    "publication_approved": false
+  },
+  {
+    "id": "natural-tunnel",
+    "name": "Natural Tunnel State Park",
+    "region": "Virginia",
+    "type": "Heritage site",
+    "existing_seed": true,
+    "source_ids": [
+      "natural-tunnel-directions"
+    ],
+    "document_count": 1,
+    "map_files": [],
+    "coordinate": {
+      "original": "36.696984. Longitude, -82.738577",
+      "lat": 36.696984,
+      "lng": -82.738577,
+      "datum": null,
+      "role": "park visitor-access reference",
+      "accuracy_m": null,
+      "method": "Publisher-reported public visitor-access coordinate; DMS converted arithmetically where supplied.",
+      "assertion_text": "36.696984",
+      "classification": "reported_coordinate_unknown_accuracy"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -82.738577,
+        36.696984
+      ]
+    },
+    "position_role": "park visitor-access reference",
+    "uncertainty": {
+      "classification": "reported_coordinate_unknown_accuracy",
+      "reported_accuracy_m": null,
+      "coordinate_rounding_accuracy_m": null,
+      "georeferencing_error_m": null,
+      "deliberately_obscured": null,
+      "method": "Publisher-reported public visitor-access coordinate; DMS converted arithmetically where supplied."
+    },
+    "field_observations": [],
+    "correction_policy": "Future observations are separate proposed corrections with source/date/method; source position remains retained.",
+    "access_review": "needs_current_restriction_review",
+    "reuse_review": "Each linked item has its own retained terms; candidate coordinates are not publication permission.",
+    "staging_only": true,
+    "publication_approved": false
+  },
+  {
+    "id": "staple-bend",
+    "name": "Staple Bend Tunnel",
+    "region": "Pennsylvania",
+    "type": "Tunnel",
+    "existing_seed": true,
+    "source_ids": [
+      "nps-map-56c13b3e-7ee1-4bf0-9d67-c1b3ed4fa7b1",
+      "staple-bend-access",
+      "staple-bend-maps",
+      "staple-bend-trailhead"
+    ],
+    "document_count": 4,
+    "map_files": [
+      "nps-map-56c13b3e-7ee1-4bf0-9d67-c1b3ed4fa7b1"
+    ],
+    "coordinate": null,
+    "geometry": null,
+    "position_role": null,
+    "uncertainty": {
+      "classification": "unknown",
+      "reported_accuracy_m": null,
+      "coordinate_rounding_accuracy_m": null,
+      "georeferencing_error_m": null,
+      "deliberately_obscured": null,
+      "method": "No source-supported coordinate selected; no point or search radius invented."
+    },
+    "field_observations": [],
+    "correction_policy": "Future observations are separate proposed corrections with source/date/method; source position remains retained.",
+    "access_review": "needs_current_restriction_review",
+    "reuse_review": "Each linked item has its own retained terms; candidate coordinates are not publication permission.",
+    "staging_only": true,
+    "publication_approved": false
+  },
+  {
+    "id": "lehman-caves",
+    "name": "Lehman Caves",
+    "region": "Nevada",
+    "type": "Cave",
+    "existing_seed": false,
+    "source_ids": [
+      "lehman-caves-maps",
+      "lehman-caves-visitor",
+      "lehman-geologic-map",
+      "nps-map-d6dfffa9-8fba-47cc-a708-2a10d3f81825"
+    ],
+    "document_count": 4,
+    "map_files": [
+      "nps-map-d6dfffa9-8fba-47cc-a708-2a10d3f81825"
+    ],
+    "coordinate": null,
+    "geometry": null,
+    "position_role": null,
+    "uncertainty": {
+      "classification": "unknown",
+      "reported_accuracy_m": null,
+      "coordinate_rounding_accuracy_m": null,
+      "georeferencing_error_m": null,
+      "deliberately_obscured": null,
+      "method": "No source-supported coordinate selected; no point or search radius invented."
+    },
+    "field_observations": [],
+    "correction_policy": "Future observations are separate proposed corrections with source/date/method; source position remains retained.",
+    "access_review": "needs_current_restriction_review",
+    "reuse_review": "Each linked item has its own retained terms; candidate coordinates are not publication permission.",
+    "staging_only": true,
+    "publication_approved": false
+  },
+  {
+    "id": "oregon-caves",
+    "name": "Oregon Caves",
+    "region": "Oregon",
+    "type": "Cave",
+    "existing_seed": false,
+    "source_ids": [
+      "nps-map-662ddee7-655c-4b89-843a-0b4fe00a417d",
+      "nps-map-8ddb3e4b-467d-419f-859b-55cc5824fe80",
+      "oregon-caves-maps",
+      "oregon-caves-visitor"
+    ],
+    "document_count": 4,
+    "map_files": [
+      "nps-map-662ddee7-655c-4b89-843a-0b4fe00a417d",
+      "nps-map-8ddb3e4b-467d-419f-859b-55cc5824fe80"
+    ],
+    "coordinate": null,
+    "geometry": null,
+    "position_role": null,
+    "uncertainty": {
+      "classification": "unknown",
+      "reported_accuracy_m": null,
+      "coordinate_rounding_accuracy_m": null,
+      "georeferencing_error_m": null,
+      "deliberately_obscured": null,
+      "method": "No source-supported coordinate selected; no point or search radius invented."
+    },
+    "field_observations": [],
+    "correction_policy": "Future observations are separate proposed corrections with source/date/method; source position remains retained.",
+    "access_review": "needs_current_restriction_review",
+    "reuse_review": "Each linked item has its own retained terms; candidate coordinates are not publication permission.",
+    "staging_only": true,
+    "publication_approved": false
+  },
+  {
+    "id": "timpanogos-cave",
+    "name": "Timpanogos Cave",
+    "region": "Utah",
+    "type": "Cave",
+    "existing_seed": false,
+    "source_ids": [
+      "nps-map-dbd6c0a1-d11b-4fcc-9adb-ffece21f6a2d",
+      "timpanogos-cave-maps",
+      "timpanogos-cave-visitor"
+    ],
+    "document_count": 3,
+    "map_files": [
+      "nps-map-dbd6c0a1-d11b-4fcc-9adb-ffece21f6a2d"
+    ],
+    "coordinate": null,
+    "geometry": null,
+    "position_role": null,
+    "uncertainty": {
+      "classification": "unknown",
+      "reported_accuracy_m": null,
+      "coordinate_rounding_accuracy_m": null,
+      "georeferencing_error_m": null,
+      "deliberately_obscured": null,
+      "method": "No source-supported coordinate selected; no point or search radius invented."
+    },
+    "field_observations": [],
+    "correction_policy": "Future observations are separate proposed corrections with source/date/method; source position remains retained.",
+    "access_review": "needs_current_restriction_review",
+    "reuse_review": "Each linked item has its own retained terms; candidate coordinates are not publication permission.",
+    "staging_only": true,
+    "publication_approved": false
+  },
+  {
+    "id": "lava-beds",
+    "name": "Lava Beds visitor caving area",
+    "region": "California",
+    "type": "Caving area",
+    "existing_seed": false,
+    "source_ids": [
+      "lava-beds-maps",
+      "lava-beds-visitor",
+      "nps-map-91097165-8374-4f02-8db8-b2a9d0ded4b0",
+      "nps-map-93a01961-0d4e-47e3-80cc-2dbd798f0d98",
+      "nps-map-cb84baa5-9472-413d-90a3-aaa9384c1f40",
+      "nps-map-e67da17a-880a-446a-b9d2-9e516433be38"
+    ],
+    "document_count": 6,
+    "map_files": [
+      "nps-map-91097165-8374-4f02-8db8-b2a9d0ded4b0",
+      "nps-map-93a01961-0d4e-47e3-80cc-2dbd798f0d98",
+      "nps-map-cb84baa5-9472-413d-90a3-aaa9384c1f40",
+      "nps-map-e67da17a-880a-446a-b9d2-9e516433be38"
+    ],
+    "coordinate": null,
+    "geometry": null,
+    "position_role": null,
+    "uncertainty": {
+      "classification": "unknown",
+      "reported_accuracy_m": null,
+      "coordinate_rounding_accuracy_m": null,
+      "georeferencing_error_m": null,
+      "deliberately_obscured": null,
+      "method": "No source-supported coordinate selected; no point or search radius invented."
+    },
+    "field_observations": [],
+    "correction_policy": "Future observations are separate proposed corrections with source/date/method; source position remains retained.",
+    "access_review": "needs_current_restriction_review",
+    "reuse_review": "Each linked item has its own retained terms; candidate coordinates are not publication permission.",
+    "staging_only": true,
+    "publication_approved": false
+  },
+  {
+    "id": "craters-of-the-moon",
+    "name": "Craters of the Moon visitor caving area",
+    "region": "Idaho",
+    "type": "Caving area",
+    "existing_seed": false,
+    "source_ids": [
+      "craters-cave-permitting",
+      "craters-of-the-moon-maps",
+      "craters-of-the-moon-visitor",
+      "nps-map-1bbf9e36-b5e7-4b5a-bdf6-60705d6d976e",
+      "nps-map-2e4325a8-dd7a-4e2d-8606-da2e29641c94",
+      "nps-map-991870ec-52d5-40f4-90bd-f311aa33bcf5",
+      "nps-map-c7decaa0-c24d-4d3e-8a27-14cef56d95b8",
+      "nps-map-d72c0aa4-b336-4526-b706-ec5b00d24a82"
+    ],
+    "document_count": 8,
+    "map_files": [
+      "nps-map-1bbf9e36-b5e7-4b5a-bdf6-60705d6d976e",
+      "nps-map-2e4325a8-dd7a-4e2d-8606-da2e29641c94",
+      "nps-map-991870ec-52d5-40f4-90bd-f311aa33bcf5",
+      "nps-map-c7decaa0-c24d-4d3e-8a27-14cef56d95b8",
+      "nps-map-d72c0aa4-b336-4526-b706-ec5b00d24a82"
+    ],
+    "coordinate": null,
+    "geometry": null,
+    "position_role": null,
+    "uncertainty": {
+      "classification": "unknown",
+      "reported_accuracy_m": null,
+      "coordinate_rounding_accuracy_m": null,
+      "georeferencing_error_m": null,
+      "deliberately_obscured": null,
+      "method": "No source-supported coordinate selected; no point or search radius invented."
+    },
+    "field_observations": [],
+    "correction_policy": "Future observations are separate proposed corrections with source/date/method; source position remains retained.",
+    "access_review": "needs_current_restriction_review",
+    "reuse_review": "Each linked item has its own retained terms; candidate coordinates are not publication permission.",
+    "staging_only": true,
+    "publication_approved": false
+  },
+  {
+    "id": "el-malpais",
+    "name": "El Malpais visitor caving area",
+    "region": "New Mexico",
+    "type": "Caving area",
+    "existing_seed": false,
+    "source_ids": [
+      "el-malpais-maps",
+      "el-malpais-visitor"
+    ],
+    "document_count": 2,
+    "map_files": [],
+    "coordinate": null,
+    "geometry": null,
+    "position_role": null,
+    "uncertainty": {
+      "classification": "unknown",
+      "reported_accuracy_m": null,
+      "coordinate_rounding_accuracy_m": null,
+      "georeferencing_error_m": null,
+      "deliberately_obscured": null,
+      "method": "No source-supported coordinate selected; no point or search radius invented."
+    },
+    "field_observations": [],
+    "correction_policy": "Future observations are separate proposed corrections with source/date/method; source position remains retained.",
+    "access_review": "needs_current_restriction_review",
+    "reuse_review": "Each linked item has its own retained terms; candidate coordinates are not publication permission.",
+    "staging_only": true,
+    "publication_approved": false
+  },
+  {
+    "id": "nahuku",
+    "name": "Nāhuku (Thurston Lava Tube)",
+    "region": "Hawaii",
+    "type": "Lava tube",
+    "existing_seed": false,
+    "source_ids": [
+      "nahuku-maps",
+      "nahuku-visitor",
+      "nps-map-056c1e01-5854-4c77-9b04-08afc1e0db09",
+      "nps-map-7c3b2378-0d18-4950-ab3b-9de0ff0c312f",
+      "nps-map-927f3691-dd21-4abe-8726-07e1dfe46469",
+      "nps-map-e6ee73e2-0fd3-4786-a2fd-e83bc1522881"
+    ],
+    "document_count": 6,
+    "map_files": [
+      "nps-map-056c1e01-5854-4c77-9b04-08afc1e0db09",
+      "nps-map-7c3b2378-0d18-4950-ab3b-9de0ff0c312f",
+      "nps-map-927f3691-dd21-4abe-8726-07e1dfe46469",
+      "nps-map-e6ee73e2-0fd3-4786-a2fd-e83bc1522881"
+    ],
+    "coordinate": null,
+    "geometry": null,
+    "position_role": null,
+    "uncertainty": {
+      "classification": "unknown",
+      "reported_accuracy_m": null,
+      "coordinate_rounding_accuracy_m": null,
+      "georeferencing_error_m": null,
+      "deliberately_obscured": null,
+      "method": "No source-supported coordinate selected; no point or search radius invented."
+    },
+    "field_observations": [],
+    "correction_policy": "Future observations are separate proposed corrections with source/date/method; source position remains retained.",
+    "access_review": "needs_current_restriction_review",
+    "reuse_review": "Each linked item has its own retained terms; candidate coordinates are not publication permission.",
+    "staging_only": true,
+    "publication_approved": false
+  },
+  {
+    "id": "pinnacles-talus-caves",
+    "name": "Pinnacles public talus caves",
+    "region": "California",
+    "type": "Caving area",
+    "existing_seed": false,
+    "source_ids": [
+      "nps-map-245fbfaa-5bec-4d6e-a251-edac22cddb47",
+      "nps-map-3877b20a-aa32-4e89-9917-800bdb5a2d4a",
+      "nps-map-4206e123-f7c3-4398-aac3-807e7e4949fe",
+      "nps-map-52a943fa-5031-4bbc-9536-38150e509db9",
+      "pinnacles-bats",
+      "pinnacles-talus-caves-maps",
+      "pinnacles-talus-caves-visitor"
+    ],
+    "document_count": 7,
+    "map_files": [
+      "nps-map-245fbfaa-5bec-4d6e-a251-edac22cddb47",
+      "nps-map-3877b20a-aa32-4e89-9917-800bdb5a2d4a",
+      "nps-map-4206e123-f7c3-4398-aac3-807e7e4949fe",
+      "nps-map-52a943fa-5031-4bbc-9536-38150e509db9"
+    ],
+    "coordinate": null,
+    "geometry": null,
+    "position_role": null,
+    "uncertainty": {
+      "classification": "unknown",
+      "reported_accuracy_m": null,
+      "coordinate_rounding_accuracy_m": null,
+      "georeferencing_error_m": null,
+      "deliberately_obscured": null,
+      "method": "No source-supported coordinate selected; no point or search radius invented."
+    },
+    "field_observations": [],
+    "correction_policy": "Future observations are separate proposed corrections with source/date/method; source position remains retained.",
+    "access_review": "needs_current_restriction_review",
+    "reuse_review": "Each linked item has its own retained terms; candidate coordinates are not publication permission.",
+    "staging_only": true,
+    "publication_approved": false
+  },
+  {
+    "id": "russell-cave",
+    "name": "Russell Cave visitor site",
+    "region": "Alabama",
+    "type": "Archaeological visitor site",
+    "existing_seed": false,
+    "source_ids": [
+      "nps-map-15bac7fb-89e1-4771-b898-5a33c3024ed7",
+      "nps-map-4627cd90-65b4-49b9-9e33-1d501a0b2b39",
+      "nps-map-a1a8d725-37cf-4bba-8e9f-9feeab469227",
+      "russell-cave-maps",
+      "russell-cave-visitor"
+    ],
+    "document_count": 5,
+    "map_files": [
+      "nps-map-15bac7fb-89e1-4771-b898-5a33c3024ed7",
+      "nps-map-4627cd90-65b4-49b9-9e33-1d501a0b2b39",
+      "nps-map-a1a8d725-37cf-4bba-8e9f-9feeab469227"
+    ],
+    "coordinate": null,
+    "geometry": null,
+    "position_role": null,
+    "uncertainty": {
+      "classification": "unknown",
+      "reported_accuracy_m": null,
+      "coordinate_rounding_accuracy_m": null,
+      "georeferencing_error_m": null,
+      "deliberately_obscured": null,
+      "method": "No source-supported coordinate selected; no point or search radius invented."
+    },
+    "field_observations": [],
+    "correction_policy": "Future observations are separate proposed corrections with source/date/method; source position remains retained.",
+    "access_review": "needs_current_restriction_review",
+    "reuse_review": "Each linked item has its own retained terms; candidate coordinates are not publication permission.",
+    "staging_only": true,
+    "publication_approved": false
+  },
+  {
+    "id": "gap-cave",
+    "name": "Gap Cave",
+    "region": "Kentucky / Virginia",
+    "type": "Cave",
+    "existing_seed": false,
+    "source_ids": [
+      "gap-cave-history",
+      "gap-cave-maps",
+      "gap-cave-visitor",
+      "nps-map-75647270-67da-45a5-b231-dbba117599d5",
+      "nps-map-767bf6f5-ef6e-4aed-b04e-528c21082e16",
+      "nps-map-d728e9aa-5120-436d-b63e-336afb05903d"
+    ],
+    "document_count": 6,
+    "map_files": [
+      "nps-map-75647270-67da-45a5-b231-dbba117599d5",
+      "nps-map-767bf6f5-ef6e-4aed-b04e-528c21082e16",
+      "nps-map-d728e9aa-5120-436d-b63e-336afb05903d"
+    ],
+    "coordinate": null,
+    "geometry": null,
+    "position_role": null,
+    "uncertainty": {
+      "classification": "unknown",
+      "reported_accuracy_m": null,
+      "coordinate_rounding_accuracy_m": null,
+      "georeferencing_error_m": null,
+      "deliberately_obscured": null,
+      "method": "No source-supported coordinate selected; no point or search radius invented."
+    },
+    "field_observations": [],
+    "correction_policy": "Future observations are separate proposed corrections with source/date/method; source position remains retained.",
+    "access_review": "needs_current_restriction_review",
+    "reuse_review": "Each linked item has its own retained terms; candidate coordinates are not publication permission.",
+    "staging_only": true,
+    "publication_approved": false
+  },
+  {
+    "id": "round-spring-cave",
+    "name": "Round Spring Cave",
+    "region": "Missouri",
+    "type": "Cave",
+    "existing_seed": false,
+    "source_ids": [
+      "round-spring-cave-maps",
+      "round-spring-cave-visitor"
+    ],
+    "document_count": 2,
+    "map_files": [],
+    "coordinate": null,
+    "geometry": null,
+    "position_role": null,
+    "uncertainty": {
+      "classification": "unknown",
+      "reported_accuracy_m": null,
+      "coordinate_rounding_accuracy_m": null,
+      "georeferencing_error_m": null,
+      "deliberately_obscured": null,
+      "method": "No source-supported coordinate selected; no point or search radius invented."
+    },
+    "field_observations": [],
+    "correction_policy": "Future observations are separate proposed corrections with source/date/method; source position remains retained.",
+    "access_review": "needs_current_restriction_review",
+    "reuse_review": "Each linked item has its own retained terms; candidate coordinates are not publication permission.",
+    "staging_only": true,
+    "publication_approved": false
+  },
+  {
+    "id": "crystal-cave",
+    "name": "Crystal Cave",
+    "region": "California",
+    "type": "Cave",
+    "existing_seed": false,
+    "source_ids": [
+      "crystal-cave-maps",
+      "crystal-cave-visitor",
+      "nps-map-fc955bb1-f573-46a7-bc15-4d688a632cd3",
+      "nps-map-fcb7a726-1988-44ec-a6fd-501353814250"
+    ],
+    "document_count": 4,
+    "map_files": [
+      "nps-map-fc955bb1-f573-46a7-bc15-4d688a632cd3",
+      "nps-map-fcb7a726-1988-44ec-a6fd-501353814250"
+    ],
+    "coordinate": null,
+    "geometry": null,
+    "position_role": null,
+    "uncertainty": {
+      "classification": "unknown",
+      "reported_accuracy_m": null,
+      "coordinate_rounding_accuracy_m": null,
+      "georeferencing_error_m": null,
+      "deliberately_obscured": null,
+      "method": "No source-supported coordinate selected; no point or search radius invented."
+    },
+    "field_observations": [],
+    "correction_policy": "Future observations are separate proposed corrections with source/date/method; source position remains retained.",
+    "access_review": "needs_current_restriction_review",
+    "reuse_review": "Each linked item has its own retained terms; candidate coordinates are not publication permission.",
+    "staging_only": true,
+    "publication_approved": false
+  }
+]

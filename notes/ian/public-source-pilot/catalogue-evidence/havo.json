@@ -1,0 +1,695 @@
+{
+  "CacheResults": false,
+  "CacheFilterCounts": false,
+  "DisplayAttribute": "Related Collection matches 'HFC Cartography' and Park = 'Hawaii Volcanoes National Park'",
+  "Page": 1,
+  "PageSize": 24,
+  "SearchType": "MAIN",
+  "Branding": "HFC",
+  "Workflow": "DEFAULT",
+  "SearchID": "78d66ec5-5b51-41ab-92ad-e1221df9d957",
+  "IsUserQuery": false,
+  "Save": false,
+  "MergeGroups": false,
+  "Operand": {
+    "LeftOperand": {
+      "MatchType": "Exact",
+      "Term": "RelatedCollections",
+      "Attribute": "HFC Cartography"
+    },
+    "RightOperand": {
+      "MatchType": "ContainsText",
+      "Term": "UnitCode",
+      "Attribute": "HAVO"
+    },
+    "Operator": "AND"
+  },
+  "ActionFilter": "Search",
+  "StatusFilter": "Active",
+  "SortTerms": [
+    {
+      "Term": "SubmittedDateTime",
+      "Ascending": false
+    }
+  ],
+  "ResultTerms": [
+    "Title",
+    "NPSUnits",
+    "Description",
+    "AltText",
+    "ImageCreateDate",
+    "OriginalFileName",
+    "PrimaryType",
+    "SubType",
+    "ResourceType",
+    "Copyright",
+    "FileInfo",
+    "Downloads",
+    "Roles",
+    "Locked",
+    "Brandings"
+  ],
+  "UnfilteredCount": 5,
+  "ResultCount": 5,
+  "Results": [
+    {
+      "ItemNumber": 1,
+      "Asset": {
+        "AltText": "Map showing entire island of Hawaii. Boundary of Hawaii Volcanoes National Park spans the southern half of the island.",
+        "AssetBaseType": "File",
+        "AssetID": "927f3691-dd21-4abe-8726-07e1dfe46469",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form; Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 9354640,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/927f3691-dd21-4abe-8726-07e1dfe46469",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 15553724,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/927f3691-dd21-4abe-8726-07e1dfe46469/Compressed",
+            "Label": "Adobe print production ZIP file"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 9354640,
+            "OriginalFileName": "HAVOmap5.pdf",
+            "LastModifiedDate": "1/8/2026"
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 2754,
+            "Height": 2859
+          },
+          "ProxyMdRes": {
+            "Kind": "ProxyMdRes",
+            "FileType": "jpg",
+            "Size": 133133,
+            "Width": 963,
+            "Height": 1000
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 40914,
+            "Width": 481,
+            "Height": 500
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 12345,
+            "Width": 72,
+            "Height": 75
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 17190,
+            "Width": 96,
+            "Height": 100
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 25940,
+            "Width": 130,
+            "Height": 135
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 48025,
+            "Width": 192,
+            "Height": 200
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 15553724,
+            "OriginalFileName": "HAVOmap5.zip",
+            "LastModifiedDate": "1/8/2026"
+          }
+        },
+        "ImageCreateDate": {
+          "Date": "01/08/2026"
+        },
+        "ImageCreateDateTime": "01/08/2026 12:10:05 PM",
+        "NPSUnits": [
+          {
+            "Name": "Hawaii Volcanoes National Park",
+            "Type": "National Park",
+            "Code": "HAVO"
+          }
+        ],
+        "OriginalFileName": "HAVOmap5.pdf",
+        "PrimaryType": "application",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "HAVOmap5"
+      }
+    },
+    {
+      "ItemNumber": 2,
+      "Asset": {
+        "AltText": "Map of Hawaiʻi Volcanoes National Park in Hawaii. Parks, wildernesses, and reserve areas are outlined in green along the southern coastline of the Island of Hawaiʻi, and the surrounding terrain is shaded pale green and frosty gray to represent the island’s forests, deserts, and volcanic zones.",
+        "AssetBaseType": "File",
+        "AssetID": "910dd491-61ff-4b9a-90c5-76e96c7f0872",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 70091045,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/910dd491-61ff-4b9a-90c5-76e96c7f0872",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 178275405,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/910dd491-61ff-4b9a-90c5-76e96c7f0872/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 1309728,
+            "Width": 4432,
+            "Height": 1938,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/910dd491-61ff-4b9a-90c5-76e96c7f0872/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/910dd491-61ff-4b9a-90c5-76e96c7f0872/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 70091045
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 178275405
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 8865,
+            "Height": 3878
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 1309728,
+            "Width": 4432,
+            "Height": 1938
+          },
+          "ProxyMdRes": {
+            "Kind": "ProxyMdRes",
+            "FileType": "jpg",
+            "Size": 445458,
+            "Width": 2216,
+            "Height": 969
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 129449,
+            "Width": 1108,
+            "Height": 484
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 45481,
+            "Width": 200,
+            "Height": 87
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 25131,
+            "Width": 135,
+            "Height": 59
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 16269,
+            "Width": 100,
+            "Height": 43
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 11617,
+            "Width": 75,
+            "Height": 32
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 20934,
+            "OriginalFileName": "HAVOIslandmap.txt",
+            "LastModifiedDate": "6/24/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2023/11/01"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Hawaii Volcanoes National Park",
+            "Type": "National Park",
+            "Code": "HAVO"
+          }
+        ],
+        "OriginalFileName": "HAVOIslandmap.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Park Map  - Hawaii Volcanoes National Park"
+      }
+    },
+    {
+      "ItemNumber": 3,
+      "Asset": {
+        "AltText": "Map of the Kahuku Unit of Hawaiʻi Volcanoes National Park in Hawaii. The map is textured shades of green with the surrounding area a lighter shade of green. Biking and hiking trails are represented by black dashed lines, and roads and highways are represented by white lines.",
+        "AssetBaseType": "File",
+        "AssetID": "7c3b2378-0d18-4950-ab3b-9de0ff0c312f",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 3392598,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/7c3b2378-0d18-4950-ab3b-9de0ff0c312f",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 22671408,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/7c3b2378-0d18-4950-ab3b-9de0ff0c312f/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 120559,
+            "Width": 594,
+            "Height": 802,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/7c3b2378-0d18-4950-ab3b-9de0ff0c312f/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/7c3b2378-0d18-4950-ab3b-9de0ff0c312f/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 3392598
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 22671408
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Size": 120559,
+            "Width": 594,
+            "Height": 802
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 120559,
+            "Width": 594,
+            "Height": 802
+          },
+          "ProxyMdRes": {
+            "Kind": "ProxyMdRes",
+            "FileType": "jpg",
+            "Size": 223646,
+            "Width": 594,
+            "Height": 802
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 182608,
+            "Width": 500,
+            "Height": 675
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 143209,
+            "Width": 200,
+            "Height": 270
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 67516,
+            "Width": 135,
+            "Height": 182
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 38205,
+            "Width": 100,
+            "Height": 134
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 22912,
+            "Width": 75,
+            "Height": 100
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 5140,
+            "OriginalFileName": "HAVOmap3.txt",
+            "LastModifiedDate": "6/24/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2022/10/01"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Hawaii Volcanoes National Park",
+            "Type": "National Park",
+            "Code": "HAVO"
+          }
+        ],
+        "OriginalFileName": "HAVOmap3.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Kahuku Map  - Hawaii Volcanoes National Park"
+      }
+    },
+    {
+      "ItemNumber": 4,
+      "Asset": {
+        "AltText": "Map of the caldera (crater) of Kīlauea Volcano in Hawaiʻi Volcanoes National Park. The caldera is at the center of the map with the surrounding area in green and tan. The main road around the caldera is represented by a yellow line with trails represented by dashed black lines.",
+        "AssetBaseType": "File",
+        "AssetID": "056c1e01-5854-4c77-9b04-08afc1e0db09",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 3987499,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/056c1e01-5854-4c77-9b04-08afc1e0db09",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 20420931,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/056c1e01-5854-4c77-9b04-08afc1e0db09/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 228195,
+            "Width": 1683,
+            "Height": 821,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/056c1e01-5854-4c77-9b04-08afc1e0db09/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/056c1e01-5854-4c77-9b04-08afc1e0db09/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 3987499
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 20420931
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Size": 228195,
+            "Width": 1683,
+            "Height": 821
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 228195,
+            "Width": 1683,
+            "Height": 821
+          },
+          "ProxyMdRes": {
+            "Kind": "ProxyMdRes",
+            "FileType": "jpg",
+            "Size": 267792,
+            "Width": 1000,
+            "Height": 487
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 77197,
+            "Width": 500,
+            "Height": 243
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 53395,
+            "Width": 200,
+            "Height": 97
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 25853,
+            "Width": 135,
+            "Height": 65
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 15545,
+            "Width": 100,
+            "Height": 48
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 10133,
+            "Width": 75,
+            "Height": 36
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 7034,
+            "OriginalFileName": "HAVOKilaueamap.txt",
+            "LastModifiedDate": "6/24/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2022/10/01"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Hawaii Volcanoes National Park",
+            "Type": "National Park",
+            "Code": "HAVO"
+          }
+        ],
+        "OriginalFileName": "HAVOKilaueamap.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Kilauea Map  - Hawaii Volcanoes National Park"
+      }
+    },
+    {
+      "ItemNumber": 5,
+      "Asset": {
+        "AltText": "Panoramic view of Hawaiʻi Volcanoes National Park. The entire Big Island of Hawaiʻi is shown with the park outlined in green near the center of the island. Roads and highways are represented by white and yellow lines. Hiking trails are represented by dashed black lines.",
+        "AssetBaseType": "File",
+        "AssetID": "e6ee73e2-0fd3-4786-a2fd-e83bc1522881",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 7100949,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/e6ee73e2-0fd3-4786-a2fd-e83bc1522881",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 173806027,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/e6ee73e2-0fd3-4786-a2fd-e83bc1522881/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 10772606,
+            "Width": 10800,
+            "Height": 7107,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/e6ee73e2-0fd3-4786-a2fd-e83bc1522881/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/e6ee73e2-0fd3-4786-a2fd-e83bc1522881/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 7100949
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 173806027
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 21600,
+            "Height": 14215
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 10772606,
+            "Width": 10800,
+            "Height": 7107
+          },
+          "ProxyMdRes": {
+            "Kind": "ProxyMdRes",
+            "FileType": "jpg",
+            "Size": 3478823,
+            "Width": 5400,
+            "Height": 3553
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 1025251,
+            "Width": 2700,
+            "Height": 1776
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 62862,
+            "Width": 200,
+            "Height": 131
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 31376,
+            "Width": 135,
+            "Height": 88
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 19664,
+            "Width": 100,
+            "Height": 65
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 13668,
+            "Width": 75,
+            "Height": 49
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 8798,
+            "OriginalFileName": "HAVOmap4.txt",
+            "LastModifiedDate": "6/24/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2018-06-19"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Hawaii Volcanoes National Park",
+            "Type": "National Park",
+            "Code": "HAVO"
+          }
+        ],
+        "OriginalFileName": "HAVOmap4.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Kahuku Panorama  - Hawaii Volcanoes National Park"
+      }
+    }
+  ],
+  "UnfilteredPageCount": 1,
+  "PageCount": 1
+}

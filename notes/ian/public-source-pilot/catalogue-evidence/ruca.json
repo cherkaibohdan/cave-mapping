@@ -1,0 +1,444 @@
+{
+  "CacheResults": false,
+  "CacheFilterCounts": false,
+  "DisplayAttribute": "Related Collection matches 'HFC Cartography' and Park = 'Russell Cave National Monument'",
+  "Page": 1,
+  "PageSize": 24,
+  "SearchType": "MAIN",
+  "Branding": "HFC",
+  "Workflow": "DEFAULT",
+  "SearchID": "28588966-7dca-496c-a09b-cc59c9aa3fee",
+  "IsUserQuery": false,
+  "Save": false,
+  "MergeGroups": false,
+  "Operand": {
+    "LeftOperand": {
+      "MatchType": "Exact",
+      "Term": "RelatedCollections",
+      "Attribute": "HFC Cartography"
+    },
+    "RightOperand": {
+      "MatchType": "ContainsText",
+      "Term": "UnitCode",
+      "Attribute": "RUCA"
+    },
+    "Operator": "AND"
+  },
+  "ActionFilter": "Search",
+  "StatusFilter": "Active",
+  "SortTerms": [
+    {
+      "Term": "SubmittedDateTime",
+      "Ascending": false
+    }
+  ],
+  "ResultTerms": [
+    "Title",
+    "NPSUnits",
+    "Description",
+    "AltText",
+    "ImageCreateDate",
+    "OriginalFileName",
+    "PrimaryType",
+    "SubType",
+    "ResourceType",
+    "Copyright",
+    "FileInfo",
+    "Downloads",
+    "Roles",
+    "Locked",
+    "Brandings"
+  ],
+  "UnfilteredCount": 3,
+  "ResultCount": 3,
+  "Results": [
+    {
+      "ItemNumber": 1,
+      "Asset": {
+        "AltText": "3D park map of Russell Cave National Monument in Alabama. A diagonally oriented bowtie-shaped area outlined in green represents the boundaries of the site with trails and other landmarks marked throughout the lower half of the forested landscape.",
+        "AssetBaseType": "File",
+        "AssetID": "15bac7fb-89e1-4771-b898-5a33c3024ed7",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 17531337,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/15bac7fb-89e1-4771-b898-5a33c3024ed7",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 33762991,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/15bac7fb-89e1-4771-b898-5a33c3024ed7/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 297575,
+            "Width": 1190,
+            "Height": 859,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/15bac7fb-89e1-4771-b898-5a33c3024ed7/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/15bac7fb-89e1-4771-b898-5a33c3024ed7/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 17531337
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 33762991
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 3306,
+            "Height": 2387
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 297575,
+            "Width": 1190,
+            "Height": 859
+          },
+          "ProxyMdRes": {
+            "Kind": "ProxyMdRes",
+            "FileType": "jpg",
+            "Size": 223898,
+            "Width": 1000,
+            "Height": 722
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 60462,
+            "Width": 500,
+            "Height": 361
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 68365,
+            "Width": 200,
+            "Height": 144
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 34140,
+            "Width": 135,
+            "Height": 97
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 21484,
+            "Width": 100,
+            "Height": 72
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 14508,
+            "Width": 75,
+            "Height": 54
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 3706,
+            "OriginalFileName": "RUCAmap1.txt",
+            "LastModifiedDate": "1/16/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2018-06-14"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Russell Cave National Monument",
+            "Type": "National Monument",
+            "Code": "RUCA"
+          }
+        ],
+        "OriginalFileName": "RUCAmap1.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "3D Park Map  - Russell Cave National Monument"
+      }
+    },
+    {
+      "ItemNumber": 2,
+      "Asset": {
+        "AltText": "Area map of Russell Cave National Monument in Alabama. Alabama is sage green and Tennessee to the north is beige. Russell Cave National Monument is just south of the state line to the west.",
+        "AssetBaseType": "File",
+        "AssetID": "a1a8d725-37cf-4bba-8e9f-9feeab469227",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 244592,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/a1a8d725-37cf-4bba-8e9f-9feeab469227",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 1004289,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/a1a8d725-37cf-4bba-8e9f-9feeab469227/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 44825,
+            "Width": 250,
+            "Height": 310,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/a1a8d725-37cf-4bba-8e9f-9feeab469227/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/a1a8d725-37cf-4bba-8e9f-9feeab469227/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 244592
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 1004289
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 776,
+            "Height": 962
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 44825,
+            "Width": 250,
+            "Height": 310
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 41344,
+            "Width": 403,
+            "Height": 500
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 37331,
+            "Width": 161,
+            "Height": 200
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 21869,
+            "Width": 108,
+            "Height": 135
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 15534,
+            "Width": 80,
+            "Height": 100
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 11858,
+            "Width": 60,
+            "Height": 75
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 2186,
+            "OriginalFileName": "RUCAmap2.txt",
+            "LastModifiedDate": "1/16/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2018-06-14"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Russell Cave National Monument",
+            "Type": "National Monument",
+            "Code": "RUCA"
+          }
+        ],
+        "OriginalFileName": "RUCAmap2.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Area Map  - Russell Cave National Monument"
+      }
+    },
+    {
+      "ItemNumber": 3,
+      "Asset": {
+        "AltText": "Historical trade map for Russell Cave National Monument in Alabama. North and Central America are taupe masses against a white background.",
+        "AssetBaseType": "File",
+        "AssetID": "4627cd90-65b4-49b9-9e33-1d501a0b2b39",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 3158764,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/4627cd90-65b4-49b9-9e33-1d501a0b2b39",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 3125833,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/4627cd90-65b4-49b9-9e33-1d501a0b2b39/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 32433,
+            "Width": 616,
+            "Height": 591,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/4627cd90-65b4-49b9-9e33-1d501a0b2b39/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/4627cd90-65b4-49b9-9e33-1d501a0b2b39/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 3158764
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 3125833
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 1714,
+            "Height": 1643
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 32433,
+            "Width": 616,
+            "Height": 591
+          },
+          "ProxyMdRes": {
+            "Kind": "ProxyMdRes",
+            "FileType": "jpg",
+            "Size": 67871,
+            "Width": 1000,
+            "Height": 958
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 26379,
+            "Width": 500,
+            "Height": 479
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 26613,
+            "Width": 200,
+            "Height": 191
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 16822,
+            "Width": 135,
+            "Height": 129
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 12548,
+            "Width": 100,
+            "Height": 95
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 10008,
+            "Width": 75,
+            "Height": 71
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 1680,
+            "OriginalFileName": "RUCAmap3.txt",
+            "LastModifiedDate": "1/16/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2018-06-14"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Russell Cave National Monument",
+            "Type": "National Monument",
+            "Code": "RUCA"
+          }
+        ],
+        "OriginalFileName": "RUCAmap3.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Trade Map  - Russell Cave National Monument"
+      }
+    }
+  ],
+  "UnfilteredPageCount": 1,
+  "PageCount": 1
+}

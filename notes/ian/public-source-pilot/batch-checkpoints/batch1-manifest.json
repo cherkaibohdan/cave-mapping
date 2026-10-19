@@ -1,0 +1,1843 @@
+{
+  "collection_date": "2026-10-19",
+  "scope": "Staged public managed visitor-site references and geology. No automatic publication, private caves, inferred entrances or user data.",
+  "sources": [
+    {
+      "id": "mammoth-cave-directions",
+      "place_id": "mammoth-cave",
+      "kind": "visitor_information",
+      "url": "https://www.nps.gov/maca/planyourvisit/directions.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Public visitor facility; not a surveyed cave entrance or evidence of current admission."
+      },
+      "source_date": null,
+      "coordinate": {
+        "original": "+37.186976 | -86.101444",
+        "lat": 37.186976,
+        "lng": -86.101444,
+        "datum": null,
+        "role": "visitor center",
+        "accuracy_m": null,
+        "method": "Publisher-reported public visitor-access coordinate; DMS converted arithmetically where supplied.",
+        "assertion_text": "Decimal Degrees: +37.186976",
+        "classification": "reported_coordinate_unknown_accuracy"
+      }
+    },
+    {
+      "id": "carlsbad-caverns-directions",
+      "place_id": "carlsbad-caverns",
+      "kind": "visitor_information",
+      "url": "https://www.nps.gov/cave/planyourvisit/directions.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Public visitor facility; not a surveyed cave entrance or evidence of current admission."
+      },
+      "source_date": null,
+      "coordinate": {
+        "original": "32.174212 N; 104.445855 W",
+        "lat": 32.174212,
+        "lng": -104.445855,
+        "datum": "WGS 1984",
+        "role": "visitor-access reference",
+        "accuracy_m": null,
+        "method": "Publisher-reported public visitor-access coordinate; DMS converted arithmetically where supplied.",
+        "assertion_text": "32.174212",
+        "classification": "reported_coordinate_unknown_accuracy"
+      }
+    },
+    {
+      "id": "jewel-cave-directions",
+      "place_id": "jewel-cave",
+      "kind": "visitor_information",
+      "url": "https://www.nps.gov/jeca/planyourvisit/directions.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Public visitor facility; not a surveyed cave entrance or evidence of current admission."
+      },
+      "source_date": null,
+      "coordinate": {
+        "original": "43 43' 46.6153\" N; 103 49' 46.6522\" W",
+        "lat": 43.729615361111115,
+        "lng": -103.82962561111111,
+        "datum": null,
+        "role": "monument visitor-access reference",
+        "accuracy_m": null,
+        "method": "Publisher-reported public visitor-access coordinate; DMS converted arithmetically where supplied.",
+        "assertion_text": "46.6153",
+        "classification": "reported_coordinate_unknown_accuracy"
+      }
+    },
+    {
+      "id": "wind-cave-directions",
+      "place_id": "wind-cave",
+      "kind": "visitor_information",
+      "url": "https://www.nps.gov/wica/planyourvisit/directions.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Public visitor facility; not a surveyed cave entrance or evidence of current admission."
+      },
+      "source_date": null,
+      "coordinate": {
+        "original": "N43 33' 22\" W103 28' 38\"",
+        "lat": 43.55611111111111,
+        "lng": -103.47722222222222,
+        "datum": null,
+        "role": "visitor center",
+        "accuracy_m": null,
+        "method": "Publisher-reported public visitor-access coordinate; DMS converted arithmetically where supplied.",
+        "assertion_text": "N43 33",
+        "classification": "reported_coordinate_unknown_accuracy"
+      }
+    },
+    {
+      "id": "natural-tunnel-directions",
+      "place_id": "natural-tunnel",
+      "kind": "visitor_information",
+      "url": "https://www.dcr.virginia.gov/state-parks/natural-tunnel",
+      "publisher": "Virginia DCR",
+      "reuse": {
+        "status": "metadata_only",
+        "terms_url": null,
+        "note": "Factual coordinate/reference only; text and image republication not cleared."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Public visitor facility; not a surveyed cave entrance or evidence of current admission."
+      },
+      "source_date": null,
+      "coordinate": {
+        "original": "36.696984; -82.738577",
+        "lat": 36.696984,
+        "lng": -82.738577,
+        "datum": null,
+        "role": "park visitor-access reference",
+        "accuracy_m": null,
+        "method": "Publisher-reported public visitor-access coordinate; DMS converted arithmetically where supplied.",
+        "assertion_text": "36.696984",
+        "classification": "reported_coordinate_unknown_accuracy"
+      }
+    },
+    {
+      "id": "mammoth-cave-visitor",
+      "place_id": "mammoth-cave",
+      "kind": "visitor_information",
+      "url": "https://www.nps.gov/maca/planyourvisit/cave-tours.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "mammoth-cave-maps",
+      "place_id": "mammoth-cave",
+      "kind": "map",
+      "url": "https://www.nps.gov/maca/planyourvisit/maps.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "carlsbad-caverns-visitor",
+      "place_id": "carlsbad-caverns",
+      "kind": "visitor_information",
+      "url": "https://www.nps.gov/cave/planyourvisit/basicinfo.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "carlsbad-caverns-maps",
+      "place_id": "carlsbad-caverns",
+      "kind": "map",
+      "url": "https://www.nps.gov/cave/planyourvisit/maps.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "jewel-cave-visitor",
+      "place_id": "jewel-cave",
+      "kind": "visitor_information",
+      "url": "https://www.nps.gov/jeca/planyourvisit/index.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "jewel-cave-maps",
+      "place_id": "jewel-cave",
+      "kind": "map",
+      "url": "https://www.nps.gov/jeca/planyourvisit/maps.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "wind-cave-visitor",
+      "place_id": "wind-cave",
+      "kind": "visitor_information",
+      "url": "https://www.nps.gov/wica/planyourvisit/index.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "wind-cave-maps",
+      "place_id": "wind-cave",
+      "kind": "map",
+      "url": "https://www.nps.gov/wica/planyourvisit/maps.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "lehman-caves-visitor",
+      "place_id": "lehman-caves",
+      "kind": "visitor_information",
+      "url": "https://www.nps.gov/grba/planyourvisit/lehman-caves-tours.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "lehman-caves-maps",
+      "place_id": "lehman-caves",
+      "kind": "map",
+      "url": "https://www.nps.gov/grba/planyourvisit/maps.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "oregon-caves-visitor",
+      "place_id": "oregon-caves",
+      "kind": "visitor_information",
+      "url": "https://www.nps.gov/orca/planyourvisit/cave-tours.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "oregon-caves-maps",
+      "place_id": "oregon-caves",
+      "kind": "map",
+      "url": "https://www.nps.gov/orca/planyourvisit/maps.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "timpanogos-cave-visitor",
+      "place_id": "timpanogos-cave",
+      "kind": "visitor_information",
+      "url": "https://www.nps.gov/tica/planyourvisit/cavetours.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "timpanogos-cave-maps",
+      "place_id": "timpanogos-cave",
+      "kind": "map",
+      "url": "https://www.nps.gov/tica/planyourvisit/maps.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "lava-beds-visitor",
+      "place_id": "lava-beds",
+      "kind": "visitor_information",
+      "url": "https://www.nps.gov/labe/planyourvisit/caving.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "lava-beds-maps",
+      "place_id": "lava-beds",
+      "kind": "map",
+      "url": "https://www.nps.gov/labe/planyourvisit/maps.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "craters-of-the-moon-visitor",
+      "place_id": "craters-of-the-moon",
+      "kind": "visitor_information",
+      "url": "https://www.nps.gov/crmo/planyourvisit/caving.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "craters-of-the-moon-maps",
+      "place_id": "craters-of-the-moon",
+      "kind": "map",
+      "url": "https://www.nps.gov/crmo/planyourvisit/maps.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "el-malpais-visitor",
+      "place_id": "el-malpais",
+      "kind": "visitor_information",
+      "url": "https://www.nps.gov/elma/planyourvisit/caving.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "el-malpais-maps",
+      "place_id": "el-malpais",
+      "kind": "map",
+      "url": "https://www.nps.gov/elma/planyourvisit/maps.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "nahuku-visitor",
+      "place_id": "nahuku",
+      "kind": "visitor_information",
+      "url": "https://www.nps.gov/havo/planyourvisit/nahuku.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "nahuku-maps",
+      "place_id": "nahuku",
+      "kind": "map",
+      "url": "https://www.nps.gov/havo/planyourvisit/maps.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "pinnacles-talus-caves-visitor",
+      "place_id": "pinnacles-talus-caves",
+      "kind": "visitor_information",
+      "url": "https://www.nps.gov/pinn/planyourvisit/cave.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "pinnacles-talus-caves-maps",
+      "place_id": "pinnacles-talus-caves",
+      "kind": "map",
+      "url": "https://www.nps.gov/pinn/planyourvisit/maps.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "russell-cave-visitor",
+      "place_id": "russell-cave",
+      "kind": "visitor_information",
+      "url": "https://www.nps.gov/ruca/planyourvisit/index.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "russell-cave-maps",
+      "place_id": "russell-cave",
+      "kind": "map",
+      "url": "https://www.nps.gov/ruca/planyourvisit/maps.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "gap-cave-visitor",
+      "place_id": "gap-cave",
+      "kind": "visitor_information",
+      "url": "https://www.nps.gov/cuga/planyourvisit/cave-tours.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "gap-cave-maps",
+      "place_id": "gap-cave",
+      "kind": "map",
+      "url": "https://www.nps.gov/cuga/planyourvisit/maps.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "round-spring-cave-visitor",
+      "place_id": "round-spring-cave",
+      "kind": "visitor_information",
+      "url": "https://www.nps.gov/ozar/planyourvisit/cave-tours.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "round-spring-cave-maps",
+      "place_id": "round-spring-cave",
+      "kind": "map",
+      "url": "https://www.nps.gov/ozar/planyourvisit/maps.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "crystal-cave-visitor",
+      "place_id": "crystal-cave",
+      "kind": "visitor_information",
+      "url": "https://www.nps.gov/seki/planyourvisit/crystal-cave.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "crystal-cave-maps",
+      "place_id": "crystal-cave",
+      "kind": "map",
+      "url": "https://www.nps.gov/seki/planyourvisit/maps.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "staple-bend-access",
+      "place_id": "staple-bend",
+      "kind": "visitor_information",
+      "url": "https://www.nps.gov/alpo/learn/historyculture/staplebend.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "staple-bend-trailhead",
+      "place_id": "staple-bend",
+      "kind": "visitor_information",
+      "url": "https://www.nps.gov/places/staple-bend-tunnel-trailhead.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "staple-bend-maps",
+      "place_id": "staple-bend",
+      "kind": "map",
+      "url": "https://www.nps.gov/alpo/planyourvisit/maps.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "nps-terms",
+      "place_id": "reference:reuse",
+      "kind": "reuse_terms",
+      "url": "https://www.nps.gov/aboutus/disclaimer.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "nps-map-accuracy",
+      "place_id": "reference:reuse",
+      "kind": "reuse_terms",
+      "url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "usgs-terms",
+      "place_id": "reference:reuse",
+      "kind": "reuse_terms",
+      "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "publisher": "USGS",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "nps-cave-inventory",
+      "place_id": "reference:cave-types",
+      "kind": "visitor_information",
+      "url": "https://www.nps.gov/subjects/caves/park-resources.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "nps-solution-caves",
+      "place_id": "reference:cave-types",
+      "kind": "visitor_information",
+      "url": "https://www.nps.gov/subjects/caves/solution-caves.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "nps-lava-tubes",
+      "place_id": "reference:cave-types",
+      "kind": "visitor_information",
+      "url": "https://www.nps.gov/subjects/caves/lava-caves-or-tubes.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "nps-cave-catalogue",
+      "place_id": "reference:cave-types",
+      "kind": "visitor_information",
+      "url": "https://www.nps.gov/subjects/caves/index.htm",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "national-karst-2014",
+      "place_id": "reference:regional-geology",
+      "kind": "map",
+      "url": "https://www.usgs.gov/publications/karst-united-states-a-digital-map-compilation-and-database",
+      "publisher": "USGS",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null
+    },
+    {
+      "id": "national-karst-report",
+      "place_id": "reference:regional-geology",
+      "kind": "map",
+      "url": "https://pubs.usgs.gov/of/2014/1156/pdf/of2014-1156.pdf",
+      "publisher": "USGS",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+        "note": "Original NPS/USGS government publication retained for internal review; inspect any separately credited figures before republication. No agency insignia used in product."
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null,
+      "download": true
+    },
+    {
+      "id": "lehman-geologic-map",
+      "place_id": "lehman-caves",
+      "kind": "historical_map",
+      "url": "https://pubs.usgs.gov/publication/gq1758",
+      "publisher": "USGS",
+      "reuse": {
+        "status": "government_original",
+        "terms_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+        "note": "Government-authored text only; third-party photographs, maps and trademarks excluded pending item-level review."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null,
+      "uncertainty_method": "needs_georeferencing"
+    },
+    {
+      "id": "carlsbad-accessibility-map",
+      "place_id": "carlsbad-caverns",
+      "kind": "map",
+      "url": "https://www.nps.gov/cave/planyourvisit/upload/Accessibility.pdf",
+      "publisher": "National Park Service",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "note": "Original NPS/USGS government publication retained for internal review; inspect any separately credited figures before republication. No agency insignia used in product."
+      },
+      "access": {
+        "classification": "managed_visitor_site",
+        "note": "Official visitor information; current closures, permits and access require review. No entrance coordinate inferred."
+      },
+      "source_date": null,
+      "download": true
+    },
+    {
+      "id": "nps-map-b7b020c3-a5df-45b7-8943-bf16ddf3858f",
+      "place_id": "mammoth-cave",
+      "kind": "map",
+      "title": "Visitor Center Detail Map  - Mammoth Cave National Park",
+      "url": "https://www.nps.gov/npgallery/GetAsset/b7b020c3-a5df-45b7-8943-bf16ddf3858f",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\maca.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 4395671
+    },
+    {
+      "id": "nps-map-b04c5c0e-fe2e-4830-b99b-ef953e9796f0",
+      "place_id": "mammoth-cave",
+      "kind": "map",
+      "title": "Park Map  - Mammoth Cave National Park",
+      "url": "https://www.nps.gov/npgallery/GetAsset/b04c5c0e-fe2e-4830-b99b-ef953e9796f0",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\maca.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 1188208
+    },
+    {
+      "id": "nps-map-e6e19d73-fae6-4968-8c44-331dd9378ab2",
+      "place_id": "carlsbad-caverns",
+      "kind": "map",
+      "title": "Park Map  - Carlsbad Caverns National Park",
+      "url": "https://www.nps.gov/npgallery/GetAsset/e6e19d73-fae6-4968-8c44-331dd9378ab2",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\cave.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 207359
+    },
+    {
+      "id": "nps-map-12b41d3e-f951-4400-b970-9d562ef37b26",
+      "place_id": "carlsbad-caverns",
+      "kind": "map",
+      "title": "Cave Cutaway Map  - Carlsbad Caverns National Park",
+      "url": "https://www.nps.gov/npgallery/GetAsset/12b41d3e-f951-4400-b970-9d562ef37b26",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\cave.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 10306983
+    },
+    {
+      "id": "nps-map-367319d6-3a63-41a4-8118-20b2744decae",
+      "place_id": "jewel-cave",
+      "kind": "map",
+      "title": "Depth Map  - Jewel Cave National Monument",
+      "url": "https://www.nps.gov/npgallery/GetAsset/367319d6-3a63-41a4-8118-20b2744decae",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\jeca.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 7564559
+    },
+    {
+      "id": "nps-map-b36e6786-5888-4dbc-905a-5bc895d46346",
+      "place_id": "wind-cave",
+      "kind": "map",
+      "title": "Park Map  - Wind Cave National Park",
+      "url": "https://www.nps.gov/npgallery/GetAsset/b36e6786-5888-4dbc-905a-5bc895d46346",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\wica.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 12523697
+    },
+    {
+      "id": "nps-map-fda6b33b-cfa2-4973-841f-64d059e71cfc",
+      "place_id": "wind-cave",
+      "kind": "map",
+      "title": "Area Map  - Wind Cave National Park",
+      "url": "https://www.nps.gov/npgallery/GetAsset/fda6b33b-cfa2-4973-841f-64d059e71cfc",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\wica.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 151985
+    },
+    {
+      "id": "nps-map-d3ccd12a-ba24-42a9-966e-9a6cb45cb66b",
+      "place_id": "wind-cave",
+      "kind": "map",
+      "title": "Tour Map  - Wind Cave National Park",
+      "url": "https://www.nps.gov/npgallery/GetAsset/d3ccd12a-ba24-42a9-966e-9a6cb45cb66b",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\wica.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 4719271
+    },
+    {
+      "id": "nps-map-d6dfffa9-8fba-47cc-a708-2a10d3f81825",
+      "place_id": "lehman-caves",
+      "kind": "map",
+      "title": "Locator Map  - Great Basin National Park",
+      "url": "https://www.nps.gov/npgallery/GetAsset/d6dfffa9-8fba-47cc-a708-2a10d3f81825",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\grba.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 181922
+    },
+    {
+      "id": "nps-map-8ddb3e4b-467d-419f-859b-55cc5824fe80",
+      "place_id": "oregon-caves",
+      "kind": "map",
+      "title": "Park Map  - Oregon Caves National Monument and Preserve",
+      "url": "https://www.nps.gov/npgallery/GetAsset/8ddb3e4b-467d-419f-859b-55cc5824fe80",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\orca.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 5689937
+    },
+    {
+      "id": "nps-map-662ddee7-655c-4b89-843a-0b4fe00a417d",
+      "place_id": "oregon-caves",
+      "kind": "map",
+      "title": "Cave profile illustration  - Oregon Caves National Monument and Preserve",
+      "url": "https://www.nps.gov/npgallery/GetAsset/662ddee7-655c-4b89-843a-0b4fe00a417d",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\orca.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 312282
+    },
+    {
+      "id": "nps-map-dbd6c0a1-d11b-4fcc-9adb-ffece21f6a2d",
+      "place_id": "timpanogos-cave",
+      "kind": "map",
+      "title": "Park Map  - Timpanogos Cave National Monument",
+      "url": "https://www.nps.gov/npgallery/GetAsset/dbd6c0a1-d11b-4fcc-9adb-ffece21f6a2d",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\tica.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 997310
+    },
+    {
+      "id": "nps-map-93a01961-0d4e-47e3-80cc-2dbd798f0d98",
+      "place_id": "lava-beds",
+      "kind": "map",
+      "title": "Volcano Map  - Lava Beds National Monument",
+      "url": "https://www.nps.gov/npgallery/GetAsset/93a01961-0d4e-47e3-80cc-2dbd798f0d98",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\labe.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 13410674
+    },
+    {
+      "id": "nps-map-91097165-8374-4f02-8db8-b2a9d0ded4b0",
+      "place_id": "lava-beds",
+      "kind": "map",
+      "title": "Cave Loop Map  - Lava Beds National Monument",
+      "url": "https://www.nps.gov/npgallery/GetAsset/91097165-8374-4f02-8db8-b2a9d0ded4b0",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\labe.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 81034
+    },
+    {
+      "id": "nps-map-cb84baa5-9472-413d-90a3-aaa9384c1f40",
+      "place_id": "lava-beds",
+      "kind": "map",
+      "title": "Area Map  - Lava Beds National Monument",
+      "url": "https://www.nps.gov/npgallery/GetAsset/cb84baa5-9472-413d-90a3-aaa9384c1f40",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\labe.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 726476
+    },
+    {
+      "id": "nps-map-e67da17a-880a-446a-b9d2-9e516433be38",
+      "place_id": "lava-beds",
+      "kind": "map",
+      "title": "Park Map  - Lava Beds National Monument",
+      "url": "https://www.nps.gov/npgallery/GetAsset/e67da17a-880a-446a-b9d2-9e516433be38",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\labe.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 19968062
+    },
+    {
+      "id": "nps-map-d72c0aa4-b336-4526-b706-ec5b00d24a82",
+      "place_id": "craters-of-the-moon",
+      "kind": "map",
+      "title": "Area Map  - Craters of the Moon National Monument and Preserve",
+      "url": "https://www.nps.gov/npgallery/GetAsset/d72c0aa4-b336-4526-b706-ec5b00d24a82",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\crmo.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 769621
+    },
+    {
+      "id": "nps-map-2e4325a8-dd7a-4e2d-8606-da2e29641c94",
+      "place_id": "craters-of-the-moon",
+      "kind": "map",
+      "title": "Park Map featuring the 1920 Limbert Trek  - Craters of the Moon National Monument and Preserve",
+      "url": "https://www.nps.gov/npgallery/GetAsset/2e4325a8-dd7a-4e2d-8606-da2e29641c94",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\crmo.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 22959
+    },
+    {
+      "id": "nps-map-1bbf9e36-b5e7-4b5a-bdf6-60705d6d976e",
+      "place_id": "craters-of-the-moon",
+      "kind": "map",
+      "title": "Historic Map  - Craters of the Moon National Monument and Preserve",
+      "url": "https://www.nps.gov/npgallery/GetAsset/1bbf9e36-b5e7-4b5a-bdf6-60705d6d976e",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\crmo.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 593937
+    },
+    {
+      "id": "nps-map-c7decaa0-c24d-4d3e-8a27-14cef56d95b8",
+      "place_id": "craters-of-the-moon",
+      "kind": "map",
+      "title": "Deer Migration Map  - Craters of the Moon National Monument and Preserve",
+      "url": "https://www.nps.gov/npgallery/GetAsset/c7decaa0-c24d-4d3e-8a27-14cef56d95b8",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\crmo.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 20037
+    },
+    {
+      "id": "nps-map-991870ec-52d5-40f4-90bd-f311aa33bcf5",
+      "place_id": "craters-of-the-moon",
+      "kind": "map",
+      "title": "Snake River Plain Map  - Craters of the Moon National Monument and Preserve",
+      "url": "https://www.nps.gov/npgallery/GetAsset/991870ec-52d5-40f4-90bd-f311aa33bcf5",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\crmo.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 687224
+    },
+    {
+      "id": "nps-map-927f3691-dd21-4abe-8726-07e1dfe46469",
+      "place_id": "nahuku",
+      "kind": "map",
+      "title": "HAVOmap5",
+      "url": "https://www.nps.gov/npgallery/GetAsset/927f3691-dd21-4abe-8726-07e1dfe46469",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": "01/08/2026 12:10:05 PM",
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form; Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\havo.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 9354640
+    },
+    {
+      "id": "nps-map-7c3b2378-0d18-4950-ab3b-9de0ff0c312f",
+      "place_id": "nahuku",
+      "kind": "map",
+      "title": "Kahuku Map  - Hawaii Volcanoes National Park",
+      "url": "https://www.nps.gov/npgallery/GetAsset/7c3b2378-0d18-4950-ab3b-9de0ff0c312f",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\havo.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 3392598
+    },
+    {
+      "id": "nps-map-056c1e01-5854-4c77-9b04-08afc1e0db09",
+      "place_id": "nahuku",
+      "kind": "map",
+      "title": "Kilauea Map  - Hawaii Volcanoes National Park",
+      "url": "https://www.nps.gov/npgallery/GetAsset/056c1e01-5854-4c77-9b04-08afc1e0db09",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\havo.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 3987499
+    },
+    {
+      "id": "nps-map-e6ee73e2-0fd3-4786-a2fd-e83bc1522881",
+      "place_id": "nahuku",
+      "kind": "map",
+      "title": "Kahuku Panorama  - Hawaii Volcanoes National Park",
+      "url": "https://www.nps.gov/npgallery/GetAsset/e6ee73e2-0fd3-4786-a2fd-e83bc1522881",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\havo.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 7100949
+    },
+    {
+      "id": "nps-map-52a943fa-5031-4bbc-9536-38150e509db9",
+      "place_id": "pinnacles-talus-caves",
+      "kind": "map",
+      "title": "Wilderness Map - Pinnacles National Park",
+      "url": "https://www.nps.gov/npgallery/GetAsset/52a943fa-5031-4bbc-9536-38150e509db9",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\pinn.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 1545376
+    },
+    {
+      "id": "nps-map-245fbfaa-5bec-4d6e-a251-edac22cddb47",
+      "place_id": "pinnacles-talus-caves",
+      "kind": "map",
+      "title": "Park Map  - Pinnacles National Park",
+      "url": "https://www.nps.gov/npgallery/GetAsset/245fbfaa-5bec-4d6e-a251-edac22cddb47",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\pinn.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 13001257
+    },
+    {
+      "id": "nps-map-3877b20a-aa32-4e89-9917-800bdb5a2d4a",
+      "place_id": "pinnacles-talus-caves",
+      "kind": "map",
+      "title": "Area map  - Pinnacles National Park",
+      "url": "https://www.nps.gov/npgallery/GetAsset/3877b20a-aa32-4e89-9917-800bdb5a2d4a",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\pinn.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 897010
+    },
+    {
+      "id": "nps-map-4206e123-f7c3-4398-aac3-807e7e4949fe",
+      "place_id": "pinnacles-talus-caves",
+      "kind": "map",
+      "title": "Detail map  - Pinnacles National Park",
+      "url": "https://www.nps.gov/npgallery/GetAsset/4206e123-f7c3-4398-aac3-807e7e4949fe",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\pinn.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 14475258
+    },
+    {
+      "id": "nps-map-15bac7fb-89e1-4771-b898-5a33c3024ed7",
+      "place_id": "russell-cave",
+      "kind": "map",
+      "title": "3D Park Map  - Russell Cave National Monument",
+      "url": "https://www.nps.gov/npgallery/GetAsset/15bac7fb-89e1-4771-b898-5a33c3024ed7",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\ruca.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 17531337
+    },
+    {
+      "id": "nps-map-a1a8d725-37cf-4bba-8e9f-9feeab469227",
+      "place_id": "russell-cave",
+      "kind": "map",
+      "title": "Area Map  - Russell Cave National Monument",
+      "url": "https://www.nps.gov/npgallery/GetAsset/a1a8d725-37cf-4bba-8e9f-9feeab469227",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\ruca.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 244592
+    },
+    {
+      "id": "nps-map-4627cd90-65b4-49b9-9e33-1d501a0b2b39",
+      "place_id": "russell-cave",
+      "kind": "map",
+      "title": "Trade Map  - Russell Cave National Monument",
+      "url": "https://www.nps.gov/npgallery/GetAsset/4627cd90-65b4-49b9-9e33-1d501a0b2b39",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\ruca.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 3158764
+    },
+    {
+      "id": "nps-map-767bf6f5-ef6e-4aed-b04e-528c21082e16",
+      "place_id": "gap-cave",
+      "kind": "map",
+      "title": "Park Map  - Cumberland Gap National Historical Park",
+      "url": "https://www.nps.gov/npgallery/GetAsset/767bf6f5-ef6e-4aed-b04e-528c21082e16",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\cuga.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 2937145
+    },
+    {
+      "id": "nps-map-75647270-67da-45a5-b231-dbba117599d5",
+      "place_id": "gap-cave",
+      "kind": "map",
+      "title": "Area Map  - Cumberland Gap National Historical Park",
+      "url": "https://www.nps.gov/npgallery/GetAsset/75647270-67da-45a5-b231-dbba117599d5",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\cuga.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 4043065
+    },
+    {
+      "id": "nps-map-d728e9aa-5120-436d-b63e-336afb05903d",
+      "place_id": "gap-cave",
+      "kind": "map",
+      "title": "Wilderness Road  - Cumberland Gap National Historical Park",
+      "url": "https://www.nps.gov/npgallery/GetAsset/d728e9aa-5120-436d-b63e-336afb05903d",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\cuga.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 3032343
+    },
+    {
+      "id": "nps-map-fcb7a726-1988-44ec-a6fd-501353814250",
+      "place_id": "crystal-cave",
+      "kind": "map",
+      "title": "Area Map  - Sequoia and Kings Canyon National Parks",
+      "url": "https://www.nps.gov/npgallery/GetAsset/fcb7a726-1988-44ec-a6fd-501353814250",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\seki.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 766973
+    },
+    {
+      "id": "nps-map-fc955bb1-f573-46a7-bc15-4d688a632cd3",
+      "place_id": "crystal-cave",
+      "kind": "map",
+      "title": "Map Where Sequoia and Redwood Trees Are Found  - Sequoia and Kings Canyon National Parks",
+      "url": "https://www.nps.gov/npgallery/GetAsset/fc955bb1-f573-46a7-bc15-4d688a632cd3",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\seki.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 463959
+    },
+    {
+      "id": "nps-map-56c13b3e-7ee1-4bf0-9d67-c1b3ed4fa7b1",
+      "place_id": "staple-bend",
+      "kind": "map",
+      "title": "Park Map  - Allegheny Portage Railroad National Historic Site",
+      "url": "https://www.nps.gov/npgallery/GetAsset/56c13b3e-7ee1-4bf0-9d67-c1b3ed4fa7b1",
+      "publisher": "National Park Service / Harpers Ferry Center",
+      "source_date": null,
+      "source_date_semantics": "Publisher image/create metadata; not field observation or latest access verification.",
+      "reuse": {
+        "status": "public_domain",
+        "terms_url": "https://www.nps.gov/subjects/gisandmapping/data-sources-and-accuracy.htm",
+        "note": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "item_level_evidence": "catalogue-evidence\\alpo.json"
+      },
+      "access": {
+        "classification": "information_only",
+        "note": "Official visitor map; individual sites, closures, permissions and sensitive features require review. Not a publishable entrance inventory."
+      },
+      "download": true,
+      "coordinate": null,
+      "uncertainty_method": "needs_georeferencing",
+      "expected_bytes": 58514
+    }
+  ]
+}

@@ -1,0 +1,320 @@
+{
+  "CacheResults": false,
+  "CacheFilterCounts": false,
+  "DisplayAttribute": "Related Collection matches 'HFC Cartography' and Park = 'Mammoth Cave National Park'",
+  "Page": 1,
+  "PageSize": 24,
+  "SearchType": "MAIN",
+  "Branding": "HFC",
+  "Workflow": "DEFAULT",
+  "SearchID": "7e8f9f5b-fff6-491e-895e-f2766da9e204",
+  "IsUserQuery": false,
+  "Save": false,
+  "MergeGroups": false,
+  "Operand": {
+    "LeftOperand": {
+      "MatchType": "Exact",
+      "Term": "RelatedCollections",
+      "Attribute": "HFC Cartography"
+    },
+    "RightOperand": {
+      "MatchType": "ContainsText",
+      "Term": "UnitCode",
+      "Attribute": "MACA"
+    },
+    "Operator": "AND"
+  },
+  "ActionFilter": "Search",
+  "StatusFilter": "Active",
+  "SortTerms": [
+    {
+      "Term": "SubmittedDateTime",
+      "Ascending": false
+    }
+  ],
+  "ResultTerms": [
+    "Title",
+    "NPSUnits",
+    "Description",
+    "AltText",
+    "ImageCreateDate",
+    "OriginalFileName",
+    "PrimaryType",
+    "SubType",
+    "ResourceType",
+    "Copyright",
+    "FileInfo",
+    "Downloads",
+    "Roles",
+    "Locked",
+    "Brandings"
+  ],
+  "UnfilteredCount": 2,
+  "ResultCount": 2,
+  "Results": [
+    {
+      "ItemNumber": 1,
+      "Asset": {
+        "AltText": "Detail map of the visitor center at Mammoth Cave National Park in Kentucky. Roads are shown as black lines against the green background, and trails weave densely through the space.",
+        "AssetBaseType": "File",
+        "AssetID": "b7b020c3-a5df-45b7-8943-bf16ddf3858f",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 4395671,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/b7b020c3-a5df-45b7-8943-bf16ddf3858f",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 15270291,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/b7b020c3-a5df-45b7-8943-bf16ddf3858f/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 258263,
+            "Width": 1026,
+            "Height": 908,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/b7b020c3-a5df-45b7-8943-bf16ddf3858f/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/b7b020c3-a5df-45b7-8943-bf16ddf3858f/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 4395671
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 15270291
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 1539,
+            "Height": 1361
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 258263,
+            "Width": 1026,
+            "Height": 908
+          },
+          "ProxyMdRes": {
+            "Kind": "ProxyMdRes",
+            "FileType": "jpg",
+            "Size": 190876,
+            "Width": 1000,
+            "Height": 884
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 67789,
+            "Width": 500,
+            "Height": 442
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 63583,
+            "Width": 200,
+            "Height": 176
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 35251,
+            "Width": 135,
+            "Height": 119
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 22983,
+            "Width": 100,
+            "Height": 88
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 16018,
+            "Width": 75,
+            "Height": 66
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 5486,
+            "OriginalFileName": "MACADetailMap.txt",
+            "LastModifiedDate": "3/6/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2018-08-09"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Mammoth Cave National Park",
+            "Type": "National Park",
+            "Code": "MACA"
+          }
+        ],
+        "OriginalFileName": "MACADetailMap.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Visitor Center Detail Map  - Mammoth Cave National Park"
+      }
+    },
+    {
+      "ItemNumber": 2,
+      "Asset": {
+        "AltText": "Map of Mammoth Cave National Park in Kentucky. The park area is shown in green, surrounding terrain in ivory white, roads mostly in black, and a few towns in yellow.",
+        "AssetBaseType": "File",
+        "AssetID": "b04c5c0e-fe2e-4830-b99b-ef953e9796f0",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 1188208,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/b04c5c0e-fe2e-4830-b99b-ef953e9796f0",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 107681722,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/b04c5c0e-fe2e-4830-b99b-ef953e9796f0/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 636253,
+            "Width": 2000,
+            "Height": 1388,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/b04c5c0e-fe2e-4830-b99b-ef953e9796f0/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/b04c5c0e-fe2e-4830-b99b-ef953e9796f0/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 1188208
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 107681722
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 4971,
+            "Height": 3450
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 636253,
+            "Width": 2000,
+            "Height": 1388
+          },
+          "ProxyMdRes": {
+            "Kind": "ProxyMdRes",
+            "FileType": "jpg",
+            "Size": 215213,
+            "Width": 1000,
+            "Height": 694
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 68611,
+            "Width": 500,
+            "Height": 347
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 62096,
+            "Width": 200,
+            "Height": 138
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 32013,
+            "Width": 135,
+            "Height": 93
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 20348,
+            "Width": 100,
+            "Height": 69
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 14014,
+            "Width": 75,
+            "Height": 52
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 13522,
+            "OriginalFileName": "MACAmap1.txt",
+            "LastModifiedDate": "3/6/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2018-06-19"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Mammoth Cave National Park",
+            "Type": "National Park",
+            "Code": "MACA"
+          }
+        ],
+        "OriginalFileName": "MACAmap1.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Park Map  - Mammoth Cave National Park"
+      }
+    }
+  ],
+  "UnfilteredPageCount": 1,
+  "PageCount": 1
+}

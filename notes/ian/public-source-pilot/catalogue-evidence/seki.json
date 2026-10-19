@@ -1,0 +1,568 @@
+{
+  "CacheResults": false,
+  "CacheFilterCounts": false,
+  "DisplayAttribute": "Related Collection matches 'HFC Cartography' and Park = 'Sequoia and Kings Canyon National Parks'",
+  "Page": 1,
+  "PageSize": 24,
+  "SearchType": "MAIN",
+  "Branding": "HFC",
+  "Workflow": "DEFAULT",
+  "SearchID": "c37dc973-af1f-4dd3-bf58-3bac275fc440",
+  "IsUserQuery": false,
+  "Save": false,
+  "MergeGroups": false,
+  "Operand": {
+    "LeftOperand": {
+      "MatchType": "Exact",
+      "Term": "RelatedCollections",
+      "Attribute": "HFC Cartography"
+    },
+    "RightOperand": {
+      "MatchType": "ContainsText",
+      "Term": "UnitCode",
+      "Attribute": "SEKI"
+    },
+    "Operator": "AND"
+  },
+  "ActionFilter": "Search",
+  "StatusFilter": "Active",
+  "SortTerms": [
+    {
+      "Term": "SubmittedDateTime",
+      "Ascending": false
+    }
+  ],
+  "ResultTerms": [
+    "Title",
+    "NPSUnits",
+    "Description",
+    "AltText",
+    "ImageCreateDate",
+    "OriginalFileName",
+    "PrimaryType",
+    "SubType",
+    "ResourceType",
+    "Copyright",
+    "FileInfo",
+    "Downloads",
+    "Roles",
+    "Locked",
+    "Brandings"
+  ],
+  "UnfilteredCount": 4,
+  "ResultCount": 4,
+  "Results": [
+    {
+      "ItemNumber": 1,
+      "Asset": {
+        "AltText": "Ecosystem map of Kings Canyon National Park in California. The park grounds are the top half of a long-tapered shape that roughly resembles a bell. It’s colored green, white, and tan with topographic texture, in a sea of the pale blue-gray surrounding area.",
+        "AssetBaseType": "File",
+        "AssetID": "0bbb5b64-bd59-4ff5-ad2e-7d95ebc97426",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 26014179,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/0bbb5b64-bd59-4ff5-ad2e-7d95ebc97426",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 15634689,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/0bbb5b64-bd59-4ff5-ad2e-7d95ebc97426/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 665419,
+            "Width": 2000,
+            "Height": 1633,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/0bbb5b64-bd59-4ff5-ad2e-7d95ebc97426/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/0bbb5b64-bd59-4ff5-ad2e-7d95ebc97426/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 26014179
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 15634689
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 3266,
+            "Height": 2667
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 665419,
+            "Width": 2000,
+            "Height": 1633
+          },
+          "ProxyMdRes": {
+            "Kind": "ProxyMdRes",
+            "FileType": "jpg",
+            "Size": 210241,
+            "Width": 1000,
+            "Height": 816
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 61146,
+            "Width": 500,
+            "Height": 408
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 63295,
+            "Width": 200,
+            "Height": 163
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 32849,
+            "Width": 135,
+            "Height": 110
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 20768,
+            "Width": 100,
+            "Height": 81
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 14458,
+            "Width": 75,
+            "Height": 61
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 6366,
+            "OriginalFileName": "SEKImap1.txt",
+            "LastModifiedDate": "6/24/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2020-11-17"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Sequoia and Kings Canyon National Parks",
+            "Type": "National Parks",
+            "Code": "SEKI"
+          }
+        ],
+        "OriginalFileName": "SEKImap1.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Ecosystem Map  - Sequoia and Kings Canyon National Parks"
+      }
+    },
+    {
+      "ItemNumber": 2,
+      "Asset": {
+        "AltText": "Area map of Kings Canyon National Park in California. The park, shaded light green, is the top half of a long-tapered shape that resembles a bell, surrounded by the pale green National Forests, pale ochre lands all around.",
+        "AssetBaseType": "File",
+        "AssetID": "fcb7a726-1988-44ec-a6fd-501353814250",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 766973,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/fcb7a726-1988-44ec-a6fd-501353814250",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 2202546,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/fcb7a726-1988-44ec-a6fd-501353814250/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 53268,
+            "Width": 521,
+            "Height": 418,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/fcb7a726-1988-44ec-a6fd-501353814250/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/fcb7a726-1988-44ec-a6fd-501353814250/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 766973
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 2202546
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 1448,
+            "Height": 1162
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 53268,
+            "Width": 521,
+            "Height": 418
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 52197,
+            "Width": 500,
+            "Height": 401
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 48134,
+            "Width": 200,
+            "Height": 160
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 27663,
+            "Width": 135,
+            "Height": 108
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 18835,
+            "Width": 100,
+            "Height": 80
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 13638,
+            "Width": 75,
+            "Height": 60
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 5478,
+            "OriginalFileName": "SEKImap2.txt",
+            "LastModifiedDate": "6/24/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2020-11-17"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Sequoia and Kings Canyon National Parks",
+            "Type": "National Parks",
+            "Code": "SEKI"
+          }
+        ],
+        "OriginalFileName": "SEKImap2.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Area Map  - Sequoia and Kings Canyon National Parks"
+      }
+    },
+    {
+      "ItemNumber": 3,
+      "Asset": {
+        "AltText": "Park map of Sequoia National Park and Kings Canyon National Park in California. Kings Canyon National Park, highlighted olive green, is in two parts: a large, squarish unit at the top right corner of the map, and a small corkscrew shape at the left side of the map. These areas border the northern extent of Sequoia National Park, which extends in pale green across most of the bottom half of the map.",
+        "AssetBaseType": "File",
+        "AssetID": "dd2e2a37-1ec5-4f86-939c-4d37d9136657",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 56397098,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/dd2e2a37-1ec5-4f86-939c-4d37d9136657",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 30637803,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/dd2e2a37-1ec5-4f86-939c-4d37d9136657/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 904643,
+            "Width": 1815,
+            "Height": 2000,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/dd2e2a37-1ec5-4f86-939c-4d37d9136657/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/dd2e2a37-1ec5-4f86-939c-4d37d9136657/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 56397098
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 30637803
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 4468,
+            "Height": 4921
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 904643,
+            "Width": 1815,
+            "Height": 2000
+          },
+          "ProxyMdRes": {
+            "Kind": "ProxyMdRes",
+            "FileType": "jpg",
+            "Size": 282516,
+            "Width": 907,
+            "Height": 1000
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 82204,
+            "Width": 453,
+            "Height": 500
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 86806,
+            "Width": 181,
+            "Height": 200
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 42882,
+            "Width": 122,
+            "Height": 135
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 25937,
+            "Width": 90,
+            "Height": 100
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 17176,
+            "Width": 68,
+            "Height": 75
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 21300,
+            "OriginalFileName": "SEKImap3.txt",
+            "LastModifiedDate": "6/24/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2020-11-17"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Sequoia and Kings Canyon National Parks",
+            "Type": "National Parks",
+            "Code": "SEKI"
+          }
+        ],
+        "OriginalFileName": "SEKImap3.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Park Map (Driving Map)  - Sequoia and Kings Canyon National Parks"
+      }
+    },
+    {
+      "ItemNumber": 4,
+      "Asset": {
+        "AltText": "Map of Redwood ranges in California. Graphic of the state of California, white with a black outline. Pale green shading along the coast marks the Coast Redwood range, and pale green dots note the Giant Sequoia range near the eastern border.",
+        "AssetBaseType": "File",
+        "AssetID": "fc955bb1-f573-46a7-bc15-4d688a632cd3",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 463959,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/fc955bb1-f573-46a7-bc15-4d688a632cd3",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 441745,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/fc955bb1-f573-46a7-bc15-4d688a632cd3/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 45841,
+            "Width": 1200,
+            "Height": 1200,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/fc955bb1-f573-46a7-bc15-4d688a632cd3/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/fc955bb1-f573-46a7-bc15-4d688a632cd3/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 463959
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 441745
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 1200,
+            "Height": 1200
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 45841,
+            "Width": 1200,
+            "Height": 1200
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 12518,
+            "Width": 500,
+            "Height": 500
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 10706,
+            "Width": 200,
+            "Height": 200
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 8427,
+            "Width": 135,
+            "Height": 135
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 7082,
+            "Width": 100,
+            "Height": 100
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 6514,
+            "Width": 75,
+            "Height": 75
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 1210,
+            "OriginalFileName": "SEKImap5.txt",
+            "LastModifiedDate": "6/24/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2012-09-14"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Sequoia and Kings Canyon National Parks",
+            "Type": "National Parks",
+            "Code": "SEKI"
+          }
+        ],
+        "OriginalFileName": "SEKImap5.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Map Where Sequoia and Redwood Trees Are Found  - Sequoia and Kings Canyon National Parks"
+      }
+    }
+  ],
+  "UnfilteredPageCount": 1,
+  "PageCount": 1
+}

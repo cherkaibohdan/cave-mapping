@@ -1,0 +1,451 @@
+{
+  "CacheResults": false,
+  "CacheFilterCounts": false,
+  "DisplayAttribute": "Related Collection matches 'HFC Cartography' and Park = 'Cumberland Gap National Historical Park'",
+  "Page": 1,
+  "PageSize": 24,
+  "SearchType": "MAIN",
+  "Branding": "HFC",
+  "Workflow": "DEFAULT",
+  "SearchID": "d1e7684f-2dc3-4b86-a51a-2781a68cb360",
+  "IsUserQuery": false,
+  "Save": false,
+  "MergeGroups": false,
+  "Operand": {
+    "LeftOperand": {
+      "MatchType": "Exact",
+      "Term": "RelatedCollections",
+      "Attribute": "HFC Cartography"
+    },
+    "RightOperand": {
+      "MatchType": "ContainsText",
+      "Term": "UnitCode",
+      "Attribute": "CUGA"
+    },
+    "Operator": "AND"
+  },
+  "ActionFilter": "Search",
+  "StatusFilter": "Active",
+  "SortTerms": [
+    {
+      "Term": "SubmittedDateTime",
+      "Ascending": false
+    }
+  ],
+  "ResultTerms": [
+    "Title",
+    "NPSUnits",
+    "Description",
+    "AltText",
+    "ImageCreateDate",
+    "OriginalFileName",
+    "PrimaryType",
+    "SubType",
+    "ResourceType",
+    "Copyright",
+    "FileInfo",
+    "Downloads",
+    "Roles",
+    "Locked",
+    "Brandings"
+  ],
+  "UnfilteredCount": 3,
+  "ResultCount": 3,
+  "Results": [
+    {
+      "ItemNumber": 1,
+      "Asset": {
+        "AltText": "Map of the Cumberland Gap National Historical Park that encompasses portions of Kentucky, Tennessee, and Virginia. The park is shown in muted green, the surrounding terrain in shimmering tan, and roads as red or black lines.",
+        "AssetBaseType": "File",
+        "AssetID": "767bf6f5-ef6e-4aed-b04e-528c21082e16",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 2937145,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/767bf6f5-ef6e-4aed-b04e-528c21082e16",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 25443367,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/767bf6f5-ef6e-4aed-b04e-528c21082e16/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 3743522,
+            "Width": 5058,
+            "Height": 3713,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/767bf6f5-ef6e-4aed-b04e-528c21082e16/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/767bf6f5-ef6e-4aed-b04e-528c21082e16/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 2937145
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 25443367
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 5058,
+            "Height": 3713
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 3743522,
+            "Width": 5058,
+            "Height": 3713
+          },
+          "ProxyMdRes": {
+            "Kind": "ProxyMdRes",
+            "FileType": "jpg",
+            "Size": 370028,
+            "Width": 1264,
+            "Height": 927
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 112608,
+            "Width": 632,
+            "Height": 463
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 62236,
+            "Width": 200,
+            "Height": 146
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 32775,
+            "Width": 135,
+            "Height": 99
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 20685,
+            "Width": 100,
+            "Height": 73
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 14319,
+            "Width": 75,
+            "Height": 55
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 9926,
+            "OriginalFileName": "CUGAmap1.txt",
+            "LastModifiedDate": "3/6/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2012-04-09"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Cumberland Gap National Historical Park",
+            "Type": "National Historical Park",
+            "Code": "CUGA"
+          }
+        ],
+        "OriginalFileName": "CUGAmap1.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Park Map  - Cumberland Gap National Historical Park"
+      }
+    },
+    {
+      "ItemNumber": 2,
+      "Asset": {
+        "AltText": "Area map of the Cumberland Gap National Historical Park in Kentucky. Cumberland Mountain is rendered topographically in pale green. Surrounding terrain is white or yellow, and most of the roads are shown in red.",
+        "AssetBaseType": "File",
+        "AssetID": "75647270-67da-45a5-b231-dbba117599d5",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 4043065,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/75647270-67da-45a5-b231-dbba117599d5",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 12176205,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/75647270-67da-45a5-b231-dbba117599d5/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 1798243,
+            "Width": 2889,
+            "Height": 1878,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/75647270-67da-45a5-b231-dbba117599d5/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/75647270-67da-45a5-b231-dbba117599d5/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 4043065
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 12176205
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 2889,
+            "Height": 1878
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 1798243,
+            "Width": 2889,
+            "Height": 1878
+          },
+          "ProxyMdRes": {
+            "Kind": "ProxyMdRes",
+            "FileType": "jpg",
+            "Size": 212905,
+            "Width": 1000,
+            "Height": 650
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 68400,
+            "Width": 500,
+            "Height": 325
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 68936,
+            "Width": 200,
+            "Height": 130
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 34257,
+            "Width": 135,
+            "Height": 87
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 21505,
+            "Width": 100,
+            "Height": 65
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 14194,
+            "Width": 75,
+            "Height": 48
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 7756,
+            "OriginalFileName": "CUGAmap2.txt",
+            "LastModifiedDate": "3/6/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2011-10-28"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Cumberland Gap National Historical Park",
+            "Type": "National Historical Park",
+            "Code": "CUGA"
+          }
+        ],
+        "OriginalFileName": "CUGAmap2.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Area Map  - Cumberland Gap National Historical Park"
+      }
+    },
+    {
+      "ItemNumber": 3,
+      "Asset": {
+        "AltText": "Map of the Wilderness Road and Great Valley Road, which together connect Philadelphia, Pennsylvania and Cumberland Gap in Kentucky by crossing the Appalachian Mountains. The peaks are rendered in tan, and surrounding terrain is green.",
+        "AssetBaseType": "File",
+        "AssetID": "d728e9aa-5120-436d-b63e-336afb05903d",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 3032343,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/d728e9aa-5120-436d-b63e-336afb05903d",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 12711412,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/d728e9aa-5120-436d-b63e-336afb05903d/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 1785292,
+            "Width": 2711,
+            "Height": 2108,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/d728e9aa-5120-436d-b63e-336afb05903d/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/d728e9aa-5120-436d-b63e-336afb05903d/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 3032343
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 12711412
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 2711,
+            "Height": 2108
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 1785292,
+            "Width": 2711,
+            "Height": 2108
+          },
+          "ProxyMdRes": {
+            "Kind": "ProxyMdRes",
+            "FileType": "jpg",
+            "Size": 199245,
+            "Width": 1000,
+            "Height": 777
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 60175,
+            "Width": 500,
+            "Height": 388
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 62856,
+            "Width": 200,
+            "Height": 155
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 32201,
+            "Width": 135,
+            "Height": 104
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 20592,
+            "Width": 100,
+            "Height": 77
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 14355,
+            "Width": 75,
+            "Height": 58
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 2448,
+            "OriginalFileName": "CUGAmap3.txt",
+            "LastModifiedDate": "3/6/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2011-10-28"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Cumberland Gap National Historical Park",
+            "Type": "National Historical Park",
+            "Code": "CUGA"
+          }
+        ],
+        "OriginalFileName": "CUGAmap3.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Wilderness Road  - Cumberland Gap National Historical Park"
+      }
+    }
+  ],
+  "UnfilteredPageCount": 1,
+  "PageCount": 1
+}

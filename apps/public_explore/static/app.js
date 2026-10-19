@@ -13,7 +13,15 @@ let session = { user: null, csrf: null },
   editorHash = null,
   afterAuth = null;
 const W = TerraWaypoints,
-  ROLE_LABELS = { entrance: "Entrance", exit: "Exit", waypoint: "Waypoint" };
+  ROLE_LABELS = { entrance: "Entrance", exit: "Exit", waypoint: "Waypoint" },
+  // Marked points are user-placed, never surveyed or verified.
+  PRECISION_LABELS = {
+    regional: "Approximate area · not an entrance",
+    exact: "Marked point · accuracy unverified",
+  };
+function precisionLabel(p) {
+  return PRECISION_LABELS[p.precision === "regional" ? "regional" : "exact"];
+}
 const map = L.map("map").setView([38.7, -96], 4),
   pins = L.layerGroup().addTo(map),
   features = L.layerGroup().addTo(map),
@@ -305,7 +313,7 @@ function renderMap(list = places) {
   pins.clearLayers();
   for (const p of list) {
     L.marker([p.lat, p.lng], {
-      title: p.name,
+      title: p.name + " · " + precisionLabel(p),
       bubblingMouseEvents: true,
       icon: L.divIcon({
         className: "",
@@ -411,6 +419,7 @@ function input(name, value = "", type = "text") {
   i.value = value;
   return i;
 }
+const SHARE_HINT = "Shared items become public if this place is published.";
 function checkbox(name, label) {
   const i = input(name, "", "checkbox");
   const l = el("label");
@@ -435,7 +444,7 @@ function noteControls(n, reload, available = true) {
       body.rows = 4;
       share.querySelector("input").checked = Boolean(n.shared);
       form.append(formLabel("Note", body), formLabel("Visit date", date));
-      if (available) form.append(share);
+      if (available) form.append(share, el("p", SHARE_HINT, "muted"));
       const save = el("button", "Save note", "primary");
       form.append(
         save,
@@ -480,12 +489,11 @@ async function detail(id) {
   target.append(
     top,
     el("p", [p.type, p.region, p.access].filter(Boolean).join(" · "), "muted"),
+    el("p", precisionLabel(p), "muted"),
   );
   if (p.status !== "public") target.append(el("span", p.status, "status"));
   if (p.description) target.append(el("p", p.description));
   if (p.rules) target.append(el("p", p.rules));
-  if (p.precision === "regional")
-    target.append(el("p", "Approximate regional location", "muted"));
   if (p.type === "Storm drain")
     target.append(
       el(
@@ -582,7 +590,7 @@ async function detail(id) {
       btn("Download map", () => downloadJSON(p.geometry, p.id + ".geojson")),
     );
   }
-  target.append(el("h3", "Notes"));
+  target.append(el("h3", "Place notes"));
   for (const n of data.notes) {
     const note = el("article", undefined, "note");
     note.append(
@@ -617,6 +625,7 @@ async function detail(id) {
       formLabel("Add note", body),
       formLabel("Visit date (optional)", date),
       checkbox("shared", "Share with people who can view this place"),
+      el("p", SHARE_HINT, "muted"),
     );
     const submit = el("button", "Save note", "primary");
     form.append(submit);
@@ -667,6 +676,7 @@ async function detail(id) {
     upload.append(
       formLabel("Upload file (20 MB max)", file),
       checkbox("shared", "Share this file"),
+      el("p", SHARE_HINT, "muted"),
     );
     const b = el("button", "Upload");
     upload.append(b);
@@ -707,7 +717,10 @@ function downloadJSON(data, name) {
 async function renderJournal() {
   const stillCurrent = viewContext();
   const target = $("journal");
-  target.replaceChildren(el("h2", "Journal"));
+  target.replaceChildren(
+    el("h2", "My notes"),
+    el("p", "Notes linked to places.", "muted"),
+  );
   if (!requireUser()) {
     target.append(el("p", "Sign in to view your notes."));
     return;
@@ -913,8 +926,11 @@ async function edit(id, example = false) {
         "muted",
       ),
       formLabel(
-        "Location",
-        select("precision", ["exact", "regional"], draft.precision),
+        "Location precision",
+        select("precision", ["exact", "regional"], draft.precision, {
+          exact: "Marked point (unverified)",
+          regional: "Approximate area",
+        }),
       ),
       formLabel(
         "Publication permission",

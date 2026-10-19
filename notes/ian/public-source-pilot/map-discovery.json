@@ -1,0 +1,933 @@
+{
+  "endpoint": "https://www.nps.gov/npgallery/api/search/execute",
+  "method": "Official public gallery POST search, Save false; no publication or account mutation.",
+  "queries": [
+    {
+      "park": "MACA",
+      "catalogue_total": 2,
+      "response_sha256": "4b9c8fd08c32903c01612da7dcb3e78026b452aa4773126341d9f5b8bdf335f9",
+      "pdfs_selected": 2,
+      "deferred_or_rejected": [],
+      "query": {
+        "branding": "HFC",
+        "pageSize": 24,
+        "searchID": null,
+        "actionFilter": "Search",
+        "cacheResults": false,
+        "save": false,
+        "statusFilter": "Active",
+        "sortTerms": [
+          {
+            "term": "SubmittedDateTime",
+            "ascending": false
+          }
+        ],
+        "resultTerms": [
+          "Title",
+          "NPSUnits",
+          "Description",
+          "AltText",
+          "ImageCreateDate",
+          "OriginalFileName",
+          "PrimaryType",
+          "SubType",
+          "ResourceType",
+          "Copyright",
+          "FileInfo",
+          "Downloads"
+        ],
+        "page": 1,
+        "filters": null,
+        "Operand": {
+          "LeftOperand": {
+            "Term": "RelatedCollection",
+            "Attribute": "HFC Cartography",
+            "MatchType": "matchText"
+          },
+          "RightOperand": {
+            "Term": "unitcode",
+            "Attribute": "MACA",
+            "MatchType": "containsText"
+          },
+          "Operator": "AND"
+        }
+      },
+      "retrieved_at_utc": "2026-10-19T18:51:47.139407+00:00"
+    },
+    {
+      "park": "CAVE",
+      "catalogue_total": 2,
+      "response_sha256": "b6aa64be97fadcc5aab12d8be8ad738e884e41e12803821eb97c4c4c86b41d75",
+      "pdfs_selected": 2,
+      "deferred_or_rejected": [],
+      "query": {
+        "branding": "HFC",
+        "pageSize": 24,
+        "searchID": null,
+        "actionFilter": "Search",
+        "cacheResults": false,
+        "save": false,
+        "statusFilter": "Active",
+        "sortTerms": [
+          {
+            "term": "SubmittedDateTime",
+            "ascending": false
+          }
+        ],
+        "resultTerms": [
+          "Title",
+          "NPSUnits",
+          "Description",
+          "AltText",
+          "ImageCreateDate",
+          "OriginalFileName",
+          "PrimaryType",
+          "SubType",
+          "ResourceType",
+          "Copyright",
+          "FileInfo",
+          "Downloads"
+        ],
+        "page": 1,
+        "filters": null,
+        "Operand": {
+          "LeftOperand": {
+            "Term": "RelatedCollection",
+            "Attribute": "HFC Cartography",
+            "MatchType": "matchText"
+          },
+          "RightOperand": {
+            "Term": "unitcode",
+            "Attribute": "CAVE",
+            "MatchType": "containsText"
+          },
+          "Operator": "AND"
+        }
+      },
+      "retrieved_at_utc": "2026-10-19T18:51:48.439175+00:00"
+    },
+    {
+      "park": "JECA",
+      "catalogue_total": 2,
+      "response_sha256": "0a9104bead49a0ec53508280aa805cf51f2b488a11de7937493c05d2974603bc",
+      "pdfs_selected": 1,
+      "deferred_or_rejected": [
+        {
+          "id": "1309834b-05f6-499f-a564-a080727a97aa",
+          "reason": "file exceeds 20 MB collection limit"
+        }
+      ],
+      "query": {
+        "branding": "HFC",
+        "pageSize": 24,
+        "searchID": null,
+        "actionFilter": "Search",
+        "cacheResults": false,
+        "save": false,
+        "statusFilter": "Active",
+        "sortTerms": [
+          {
+            "term": "SubmittedDateTime",
+            "ascending": false
+          }
+        ],
+        "resultTerms": [
+          "Title",
+          "NPSUnits",
+          "Description",
+          "AltText",
+          "ImageCreateDate",
+          "OriginalFileName",
+          "PrimaryType",
+          "SubType",
+          "ResourceType",
+          "Copyright",
+          "FileInfo",
+          "Downloads"
+        ],
+        "page": 1,
+        "filters": null,
+        "Operand": {
+          "LeftOperand": {
+            "Term": "RelatedCollection",
+            "Attribute": "HFC Cartography",
+            "MatchType": "matchText"
+          },
+          "RightOperand": {
+            "Term": "unitcode",
+            "Attribute": "JECA",
+            "MatchType": "containsText"
+          },
+          "Operator": "AND"
+        }
+      },
+      "retrieved_at_utc": "2026-10-19T18:51:49.405622+00:00"
+    },
+    {
+      "park": "WICA",
+      "catalogue_total": 3,
+      "response_sha256": "c89652f64f616fa315bf9515cb7504169646c2846dafac1d97343aad5f549c67",
+      "pdfs_selected": 3,
+      "deferred_or_rejected": [],
+      "query": {
+        "branding": "HFC",
+        "pageSize": 24,
+        "searchID": null,
+        "actionFilter": "Search",
+        "cacheResults": false,
+        "save": false,
+        "statusFilter": "Active",
+        "sortTerms": [
+          {
+            "term": "SubmittedDateTime",
+            "ascending": false
+          }
+        ],
+        "resultTerms": [
+          "Title",
+          "NPSUnits",
+          "Description",
+          "AltText",
+          "ImageCreateDate",
+          "OriginalFileName",
+          "PrimaryType",
+          "SubType",
+          "ResourceType",
+          "Copyright",
+          "FileInfo",
+          "Downloads"
+        ],
+        "page": 1,
+        "filters": null,
+        "Operand": {
+          "LeftOperand": {
+            "Term": "RelatedCollection",
+            "Attribute": "HFC Cartography",
+            "MatchType": "matchText"
+          },
+          "RightOperand": {
+            "Term": "unitcode",
+            "Attribute": "WICA",
+            "MatchType": "containsText"
+          },
+          "Operator": "AND"
+        }
+      },
+      "retrieved_at_utc": "2026-10-19T18:51:50.363748+00:00"
+    },
+    {
+      "park": "GRBA",
+      "catalogue_total": 2,
+      "response_sha256": "6f1ca35ef6bb84ab3f76e40c1acd5f80b0f9ccd8375b1dd6b4f6926557bb162f",
+      "pdfs_selected": 1,
+      "deferred_or_rejected": [
+        {
+          "id": "007eacbe-782f-4e20-b8d0-0f68c8f8e307",
+          "reason": "file exceeds 20 MB collection limit"
+        }
+      ],
+      "query": {
+        "branding": "HFC",
+        "pageSize": 24,
+        "searchID": null,
+        "actionFilter": "Search",
+        "cacheResults": false,
+        "save": false,
+        "statusFilter": "Active",
+        "sortTerms": [
+          {
+            "term": "SubmittedDateTime",
+            "ascending": false
+          }
+        ],
+        "resultTerms": [
+          "Title",
+          "NPSUnits",
+          "Description",
+          "AltText",
+          "ImageCreateDate",
+          "OriginalFileName",
+          "PrimaryType",
+          "SubType",
+          "ResourceType",
+          "Copyright",
+          "FileInfo",
+          "Downloads"
+        ],
+        "page": 1,
+        "filters": null,
+        "Operand": {
+          "LeftOperand": {
+            "Term": "RelatedCollection",
+            "Attribute": "HFC Cartography",
+            "MatchType": "matchText"
+          },
+          "RightOperand": {
+            "Term": "unitcode",
+            "Attribute": "GRBA",
+            "MatchType": "containsText"
+          },
+          "Operator": "AND"
+        }
+      },
+      "retrieved_at_utc": "2026-10-19T18:51:51.533404+00:00"
+    },
+    {
+      "park": "ORCA",
+      "catalogue_total": 2,
+      "response_sha256": "2bda0a6ce5a7d9a5409ce760958bc741bcf646358d2ae24151042b778a5faac9",
+      "pdfs_selected": 2,
+      "deferred_or_rejected": [],
+      "query": {
+        "branding": "HFC",
+        "pageSize": 24,
+        "searchID": null,
+        "actionFilter": "Search",
+        "cacheResults": false,
+        "save": false,
+        "statusFilter": "Active",
+        "sortTerms": [
+          {
+            "term": "SubmittedDateTime",
+            "ascending": false
+          }
+        ],
+        "resultTerms": [
+          "Title",
+          "NPSUnits",
+          "Description",
+          "AltText",
+          "ImageCreateDate",
+          "OriginalFileName",
+          "PrimaryType",
+          "SubType",
+          "ResourceType",
+          "Copyright",
+          "FileInfo",
+          "Downloads"
+        ],
+        "page": 1,
+        "filters": null,
+        "Operand": {
+          "LeftOperand": {
+            "Term": "RelatedCollection",
+            "Attribute": "HFC Cartography",
+            "MatchType": "matchText"
+          },
+          "RightOperand": {
+            "Term": "unitcode",
+            "Attribute": "ORCA",
+            "MatchType": "containsText"
+          },
+          "Operator": "AND"
+        }
+      },
+      "retrieved_at_utc": "2026-10-19T18:51:52.493032+00:00"
+    },
+    {
+      "park": "TICA",
+      "catalogue_total": 1,
+      "response_sha256": "51eb6b3f8dd561873abcdcd80377beed93cd61c233864082675070d227cf4369",
+      "pdfs_selected": 1,
+      "deferred_or_rejected": [],
+      "query": {
+        "branding": "HFC",
+        "pageSize": 24,
+        "searchID": null,
+        "actionFilter": "Search",
+        "cacheResults": false,
+        "save": false,
+        "statusFilter": "Active",
+        "sortTerms": [
+          {
+            "term": "SubmittedDateTime",
+            "ascending": false
+          }
+        ],
+        "resultTerms": [
+          "Title",
+          "NPSUnits",
+          "Description",
+          "AltText",
+          "ImageCreateDate",
+          "OriginalFileName",
+          "PrimaryType",
+          "SubType",
+          "ResourceType",
+          "Copyright",
+          "FileInfo",
+          "Downloads"
+        ],
+        "page": 1,
+        "filters": null,
+        "Operand": {
+          "LeftOperand": {
+            "Term": "RelatedCollection",
+            "Attribute": "HFC Cartography",
+            "MatchType": "matchText"
+          },
+          "RightOperand": {
+            "Term": "unitcode",
+            "Attribute": "TICA",
+            "MatchType": "containsText"
+          },
+          "Operator": "AND"
+        }
+      },
+      "retrieved_at_utc": "2026-10-19T18:51:53.431125+00:00"
+    },
+    {
+      "park": "LABE",
+      "catalogue_total": 4,
+      "response_sha256": "4e3fa65f705f5758e64cd272eeae09991e96de65eb082898fa551740896f24a9",
+      "pdfs_selected": 4,
+      "deferred_or_rejected": [],
+      "query": {
+        "branding": "HFC",
+        "pageSize": 24,
+        "searchID": null,
+        "actionFilter": "Search",
+        "cacheResults": false,
+        "save": false,
+        "statusFilter": "Active",
+        "sortTerms": [
+          {
+            "term": "SubmittedDateTime",
+            "ascending": false
+          }
+        ],
+        "resultTerms": [
+          "Title",
+          "NPSUnits",
+          "Description",
+          "AltText",
+          "ImageCreateDate",
+          "OriginalFileName",
+          "PrimaryType",
+          "SubType",
+          "ResourceType",
+          "Copyright",
+          "FileInfo",
+          "Downloads"
+        ],
+        "page": 1,
+        "filters": null,
+        "Operand": {
+          "LeftOperand": {
+            "Term": "RelatedCollection",
+            "Attribute": "HFC Cartography",
+            "MatchType": "matchText"
+          },
+          "RightOperand": {
+            "Term": "unitcode",
+            "Attribute": "LABE",
+            "MatchType": "containsText"
+          },
+          "Operator": "AND"
+        }
+      },
+      "retrieved_at_utc": "2026-10-19T18:51:54.363061+00:00"
+    },
+    {
+      "park": "CRMO",
+      "catalogue_total": 7,
+      "response_sha256": "23408afda0fcfffce0c934291989629b01f98fb8ba51cf6ca710777fd2010653",
+      "pdfs_selected": 5,
+      "deferred_or_rejected": [
+        {
+          "id": "2fbeeb8a-bf2b-476a-9538-9b3c72e53367",
+          "reason": "file exceeds 20 MB collection limit"
+        },
+        {
+          "id": "3f577c4f-4156-4c99-96c4-3015d263f2e3",
+          "reason": "file exceeds 20 MB collection limit"
+        }
+      ],
+      "query": {
+        "branding": "HFC",
+        "pageSize": 24,
+        "searchID": null,
+        "actionFilter": "Search",
+        "cacheResults": false,
+        "save": false,
+        "statusFilter": "Active",
+        "sortTerms": [
+          {
+            "term": "SubmittedDateTime",
+            "ascending": false
+          }
+        ],
+        "resultTerms": [
+          "Title",
+          "NPSUnits",
+          "Description",
+          "AltText",
+          "ImageCreateDate",
+          "OriginalFileName",
+          "PrimaryType",
+          "SubType",
+          "ResourceType",
+          "Copyright",
+          "FileInfo",
+          "Downloads"
+        ],
+        "page": 1,
+        "filters": null,
+        "Operand": {
+          "LeftOperand": {
+            "Term": "RelatedCollection",
+            "Attribute": "HFC Cartography",
+            "MatchType": "matchText"
+          },
+          "RightOperand": {
+            "Term": "unitcode",
+            "Attribute": "CRMO",
+            "MatchType": "containsText"
+          },
+          "Operator": "AND"
+        }
+      },
+      "retrieved_at_utc": "2026-10-19T18:51:55.316744+00:00"
+    },
+    {
+      "park": "ELMA",
+      "catalogue_total": 1,
+      "response_sha256": "3c471d767d35d0648be04b167c663cc9ffcd130a50db1c2c2266e263855334fa",
+      "pdfs_selected": 0,
+      "deferred_or_rejected": [
+        {
+          "id": "2656f009-5dfe-4f14-bede-201fa463662d",
+          "reason": "file exceeds 20 MB collection limit"
+        }
+      ],
+      "query": {
+        "branding": "HFC",
+        "pageSize": 24,
+        "searchID": null,
+        "actionFilter": "Search",
+        "cacheResults": false,
+        "save": false,
+        "statusFilter": "Active",
+        "sortTerms": [
+          {
+            "term": "SubmittedDateTime",
+            "ascending": false
+          }
+        ],
+        "resultTerms": [
+          "Title",
+          "NPSUnits",
+          "Description",
+          "AltText",
+          "ImageCreateDate",
+          "OriginalFileName",
+          "PrimaryType",
+          "SubType",
+          "ResourceType",
+          "Copyright",
+          "FileInfo",
+          "Downloads"
+        ],
+        "page": 1,
+        "filters": null,
+        "Operand": {
+          "LeftOperand": {
+            "Term": "RelatedCollection",
+            "Attribute": "HFC Cartography",
+            "MatchType": "matchText"
+          },
+          "RightOperand": {
+            "Term": "unitcode",
+            "Attribute": "ELMA",
+            "MatchType": "containsText"
+          },
+          "Operator": "AND"
+        }
+      },
+      "retrieved_at_utc": "2026-10-19T18:51:56.293845+00:00"
+    },
+    {
+      "park": "HAVO",
+      "catalogue_total": 5,
+      "response_sha256": "dd3963ccfb2390af00cf7ee7cf3a224db62dca5e21cb99a13cea056748c5f533",
+      "pdfs_selected": 4,
+      "deferred_or_rejected": [
+        {
+          "id": "910dd491-61ff-4b9a-90c5-76e96c7f0872",
+          "reason": "file exceeds 20 MB collection limit"
+        }
+      ],
+      "query": {
+        "branding": "HFC",
+        "pageSize": 24,
+        "searchID": null,
+        "actionFilter": "Search",
+        "cacheResults": false,
+        "save": false,
+        "statusFilter": "Active",
+        "sortTerms": [
+          {
+            "term": "SubmittedDateTime",
+            "ascending": false
+          }
+        ],
+        "resultTerms": [
+          "Title",
+          "NPSUnits",
+          "Description",
+          "AltText",
+          "ImageCreateDate",
+          "OriginalFileName",
+          "PrimaryType",
+          "SubType",
+          "ResourceType",
+          "Copyright",
+          "FileInfo",
+          "Downloads"
+        ],
+        "page": 1,
+        "filters": null,
+        "Operand": {
+          "LeftOperand": {
+            "Term": "RelatedCollection",
+            "Attribute": "HFC Cartography",
+            "MatchType": "matchText"
+          },
+          "RightOperand": {
+            "Term": "unitcode",
+            "Attribute": "HAVO",
+            "MatchType": "containsText"
+          },
+          "Operator": "AND"
+        }
+      },
+      "retrieved_at_utc": "2026-10-19T18:51:57.266562+00:00"
+    },
+    {
+      "park": "PINN",
+      "catalogue_total": 4,
+      "response_sha256": "b59d1c7beee1e677ca4ec0865099d0204bfa5921950ebdfd461a8ec16bcb1246",
+      "pdfs_selected": 4,
+      "deferred_or_rejected": [],
+      "query": {
+        "branding": "HFC",
+        "pageSize": 24,
+        "searchID": null,
+        "actionFilter": "Search",
+        "cacheResults": false,
+        "save": false,
+        "statusFilter": "Active",
+        "sortTerms": [
+          {
+            "term": "SubmittedDateTime",
+            "ascending": false
+          }
+        ],
+        "resultTerms": [
+          "Title",
+          "NPSUnits",
+          "Description",
+          "AltText",
+          "ImageCreateDate",
+          "OriginalFileName",
+          "PrimaryType",
+          "SubType",
+          "ResourceType",
+          "Copyright",
+          "FileInfo",
+          "Downloads"
+        ],
+        "page": 1,
+        "filters": null,
+        "Operand": {
+          "LeftOperand": {
+            "Term": "RelatedCollection",
+            "Attribute": "HFC Cartography",
+            "MatchType": "matchText"
+          },
+          "RightOperand": {
+            "Term": "unitcode",
+            "Attribute": "PINN",
+            "MatchType": "containsText"
+          },
+          "Operator": "AND"
+        }
+      },
+      "retrieved_at_utc": "2026-10-19T18:51:58.248303+00:00"
+    },
+    {
+      "park": "RUCA",
+      "catalogue_total": 3,
+      "response_sha256": "6abc24ffaf1a73e8d48981c0dbc42d376458d2afe47d07f134d6579369eb012e",
+      "pdfs_selected": 3,
+      "deferred_or_rejected": [],
+      "query": {
+        "branding": "HFC",
+        "pageSize": 24,
+        "searchID": null,
+        "actionFilter": "Search",
+        "cacheResults": false,
+        "save": false,
+        "statusFilter": "Active",
+        "sortTerms": [
+          {
+            "term": "SubmittedDateTime",
+            "ascending": false
+          }
+        ],
+        "resultTerms": [
+          "Title",
+          "NPSUnits",
+          "Description",
+          "AltText",
+          "ImageCreateDate",
+          "OriginalFileName",
+          "PrimaryType",
+          "SubType",
+          "ResourceType",
+          "Copyright",
+          "FileInfo",
+          "Downloads"
+        ],
+        "page": 1,
+        "filters": null,
+        "Operand": {
+          "LeftOperand": {
+            "Term": "RelatedCollection",
+            "Attribute": "HFC Cartography",
+            "MatchType": "matchText"
+          },
+          "RightOperand": {
+            "Term": "unitcode",
+            "Attribute": "RUCA",
+            "MatchType": "containsText"
+          },
+          "Operator": "AND"
+        }
+      },
+      "retrieved_at_utc": "2026-10-19T18:51:59.252577+00:00"
+    },
+    {
+      "park": "CUGA",
+      "catalogue_total": 3,
+      "response_sha256": "74441ff34ad72316024394357ecd141805b731af6475bb8d30844467b2ecc2c7",
+      "pdfs_selected": 3,
+      "deferred_or_rejected": [],
+      "query": {
+        "branding": "HFC",
+        "pageSize": 24,
+        "searchID": null,
+        "actionFilter": "Search",
+        "cacheResults": false,
+        "save": false,
+        "statusFilter": "Active",
+        "sortTerms": [
+          {
+            "term": "SubmittedDateTime",
+            "ascending": false
+          }
+        ],
+        "resultTerms": [
+          "Title",
+          "NPSUnits",
+          "Description",
+          "AltText",
+          "ImageCreateDate",
+          "OriginalFileName",
+          "PrimaryType",
+          "SubType",
+          "ResourceType",
+          "Copyright",
+          "FileInfo",
+          "Downloads"
+        ],
+        "page": 1,
+        "filters": null,
+        "Operand": {
+          "LeftOperand": {
+            "Term": "RelatedCollection",
+            "Attribute": "HFC Cartography",
+            "MatchType": "matchText"
+          },
+          "RightOperand": {
+            "Term": "unitcode",
+            "Attribute": "CUGA",
+            "MatchType": "containsText"
+          },
+          "Operator": "AND"
+        }
+      },
+      "retrieved_at_utc": "2026-10-19T18:52:00.254086+00:00"
+    },
+    {
+      "park": "OZAR",
+      "catalogue_total": 1,
+      "response_sha256": "e4b6d02b5fbf8c5ec07f591d82536ed6d89c82f2689af0b73ab0c8001617349b",
+      "pdfs_selected": 0,
+      "deferred_or_rejected": [
+        {
+          "id": "0bc83b25-c1c5-4235-9cec-0b166ccbcb7d",
+          "reason": "file exceeds 20 MB collection limit"
+        }
+      ],
+      "query": {
+        "branding": "HFC",
+        "pageSize": 24,
+        "searchID": null,
+        "actionFilter": "Search",
+        "cacheResults": false,
+        "save": false,
+        "statusFilter": "Active",
+        "sortTerms": [
+          {
+            "term": "SubmittedDateTime",
+            "ascending": false
+          }
+        ],
+        "resultTerms": [
+          "Title",
+          "NPSUnits",
+          "Description",
+          "AltText",
+          "ImageCreateDate",
+          "OriginalFileName",
+          "PrimaryType",
+          "SubType",
+          "ResourceType",
+          "Copyright",
+          "FileInfo",
+          "Downloads"
+        ],
+        "page": 1,
+        "filters": null,
+        "Operand": {
+          "LeftOperand": {
+            "Term": "RelatedCollection",
+            "Attribute": "HFC Cartography",
+            "MatchType": "matchText"
+          },
+          "RightOperand": {
+            "Term": "unitcode",
+            "Attribute": "OZAR",
+            "MatchType": "containsText"
+          },
+          "Operator": "AND"
+        }
+      },
+      "retrieved_at_utc": "2026-10-19T18:52:01.228660+00:00"
+    },
+    {
+      "park": "SEKI",
+      "catalogue_total": 4,
+      "response_sha256": "b203c861f3ecec1618f14543cbdd746dd7fde80a4c9c43a4cebf28b616388624",
+      "pdfs_selected": 2,
+      "deferred_or_rejected": [
+        {
+          "id": "0bbb5b64-bd59-4ff5-ad2e-7d95ebc97426",
+          "reason": "file exceeds 20 MB collection limit"
+        },
+        {
+          "id": "dd2e2a37-1ec5-4f86-939c-4d37d9136657",
+          "reason": "file exceeds 20 MB collection limit"
+        }
+      ],
+      "query": {
+        "branding": "HFC",
+        "pageSize": 24,
+        "searchID": null,
+        "actionFilter": "Search",
+        "cacheResults": false,
+        "save": false,
+        "statusFilter": "Active",
+        "sortTerms": [
+          {
+            "term": "SubmittedDateTime",
+            "ascending": false
+          }
+        ],
+        "resultTerms": [
+          "Title",
+          "NPSUnits",
+          "Description",
+          "AltText",
+          "ImageCreateDate",
+          "OriginalFileName",
+          "PrimaryType",
+          "SubType",
+          "ResourceType",
+          "Copyright",
+          "FileInfo",
+          "Downloads"
+        ],
+        "page": 1,
+        "filters": null,
+        "Operand": {
+          "LeftOperand": {
+            "Term": "RelatedCollection",
+            "Attribute": "HFC Cartography",
+            "MatchType": "matchText"
+          },
+          "RightOperand": {
+            "Term": "unitcode",
+            "Attribute": "SEKI",
+            "MatchType": "containsText"
+          },
+          "Operator": "AND"
+        }
+      },
+      "retrieved_at_utc": "2026-10-19T18:52:02.175069+00:00"
+    },
+    {
+      "park": "ALPO",
+      "catalogue_total": 1,
+      "response_sha256": "a490a8665a58af2c8d803ffab780a15df094de237d259d98ec91f378e39a0517",
+      "pdfs_selected": 1,
+      "deferred_or_rejected": [],
+      "query": {
+        "branding": "HFC",
+        "pageSize": 24,
+        "searchID": null,
+        "actionFilter": "Search",
+        "cacheResults": false,
+        "save": false,
+        "statusFilter": "Active",
+        "sortTerms": [
+          {
+            "term": "SubmittedDateTime",
+            "ascending": false
+          }
+        ],
+        "resultTerms": [
+          "Title",
+          "NPSUnits",
+          "Description",
+          "AltText",
+          "ImageCreateDate",
+          "OriginalFileName",
+          "PrimaryType",
+          "SubType",
+          "ResourceType",
+          "Copyright",
+          "FileInfo",
+          "Downloads"
+        ],
+        "page": 1,
+        "filters": null,
+        "Operand": {
+          "LeftOperand": {
+            "Term": "RelatedCollection",
+            "Attribute": "HFC Cartography",
+            "MatchType": "matchText"
+          },
+          "RightOperand": {
+            "Term": "unitcode",
+            "Attribute": "ALPO",
+            "MatchType": "containsText"
+          },
+          "Operator": "AND"
+        }
+      },
+      "retrieved_at_utc": "2026-10-19T18:52:03.155958+00:00"
+    }
+  ]
+}

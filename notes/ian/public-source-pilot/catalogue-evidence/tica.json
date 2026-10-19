@@ -1,0 +1,182 @@
+{
+  "CacheResults": false,
+  "CacheFilterCounts": false,
+  "DisplayAttribute": "Related Collection matches 'HFC Cartography' and Park = 'Timpanogos Cave National Monument'",
+  "Page": 1,
+  "PageSize": 24,
+  "SearchType": "MAIN",
+  "Branding": "HFC",
+  "Workflow": "DEFAULT",
+  "SearchID": "e8711ca7-e2b8-453d-b392-d47caa99e4ea",
+  "IsUserQuery": false,
+  "Save": false,
+  "MergeGroups": false,
+  "Operand": {
+    "LeftOperand": {
+      "MatchType": "Exact",
+      "Term": "RelatedCollections",
+      "Attribute": "HFC Cartography"
+    },
+    "RightOperand": {
+      "MatchType": "ContainsText",
+      "Term": "UnitCode",
+      "Attribute": "TICA"
+    },
+    "Operator": "AND"
+  },
+  "ActionFilter": "Search",
+  "StatusFilter": "Active",
+  "SortTerms": [
+    {
+      "Term": "SubmittedDateTime",
+      "Ascending": false
+    }
+  ],
+  "ResultTerms": [
+    "Title",
+    "NPSUnits",
+    "Description",
+    "AltText",
+    "ImageCreateDate",
+    "OriginalFileName",
+    "PrimaryType",
+    "SubType",
+    "ResourceType",
+    "Copyright",
+    "FileInfo",
+    "Downloads",
+    "Roles",
+    "Locked",
+    "Brandings"
+  ],
+  "UnfilteredCount": 1,
+  "ResultCount": 1,
+  "Results": [
+    {
+      "ItemNumber": 1,
+      "Asset": {
+        "AltText": "Map of Timpanogos Cave National Monument Utah. The park is a darker green square in the much larger Uinta-Wasatch-Cache National Forest, which is shown in paler green on the right half of the map. Utah Valley is shown in tan to the left, and Utah Lake is represented in blue in the lower corner.",
+        "AssetBaseType": "File",
+        "AssetID": "dbd6c0a1-d11b-4fcc-9adb-ffece21f6a2d",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file",
+        "Downloads": [
+          {
+            "Size": 997310,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/dbd6c0a1-d11b-4fcc-9adb-ffece21f6a2d",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 2243974,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/dbd6c0a1-d11b-4fcc-9adb-ffece21f6a2d/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 318778,
+            "Width": 1192,
+            "Height": 938,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/dbd6c0a1-d11b-4fcc-9adb-ffece21f6a2d/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/dbd6c0a1-d11b-4fcc-9adb-ffece21f6a2d/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 997310
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 2243974
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 1192,
+            "Height": 938
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 318778,
+            "Width": 1192,
+            "Height": 938
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 76972,
+            "Width": 500,
+            "Height": 393
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 70553,
+            "Width": 200,
+            "Height": 157
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 37165,
+            "Width": 135,
+            "Height": 106
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 23500,
+            "Width": 100,
+            "Height": 78
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 16155,
+            "Width": 75,
+            "Height": 59
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 4304,
+            "OriginalFileName": "TICAmap1.txt",
+            "LastModifiedDate": "5/23/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2017-03-15"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Timpanogos Cave National Monument",
+            "Type": "National Monument",
+            "Code": "TICA"
+          }
+        ],
+        "OriginalFileName": "TICAmap1.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Park Map  - Timpanogos Cave National Monument"
+      }
+    }
+  ],
+  "UnfilteredPageCount": 1,
+  "PageCount": 1
+}

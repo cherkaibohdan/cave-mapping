@@ -1,0 +1,189 @@
+{
+  "CacheResults": false,
+  "CacheFilterCounts": false,
+  "DisplayAttribute": "Related Collection matches 'HFC Cartography' and Park = 'Ozark National Scenic Riverways'",
+  "Page": 1,
+  "PageSize": 24,
+  "SearchType": "MAIN",
+  "Branding": "HFC",
+  "Workflow": "DEFAULT",
+  "SearchID": "d51fae7a-a2d7-4078-95ff-16c774291d50",
+  "IsUserQuery": false,
+  "Save": false,
+  "MergeGroups": false,
+  "Operand": {
+    "LeftOperand": {
+      "MatchType": "Exact",
+      "Term": "RelatedCollections",
+      "Attribute": "HFC Cartography"
+    },
+    "RightOperand": {
+      "MatchType": "ContainsText",
+      "Term": "UnitCode",
+      "Attribute": "OZAR"
+    },
+    "Operator": "AND"
+  },
+  "ActionFilter": "Search",
+  "StatusFilter": "Active",
+  "SortTerms": [
+    {
+      "Term": "SubmittedDateTime",
+      "Ascending": false
+    }
+  ],
+  "ResultTerms": [
+    "Title",
+    "NPSUnits",
+    "Description",
+    "AltText",
+    "ImageCreateDate",
+    "OriginalFileName",
+    "PrimaryType",
+    "SubType",
+    "ResourceType",
+    "Copyright",
+    "FileInfo",
+    "Downloads",
+    "Roles",
+    "Locked",
+    "Brandings"
+  ],
+  "UnfilteredCount": 1,
+  "ResultCount": 1,
+  "Results": [
+    {
+      "ItemNumber": 1,
+      "Asset": {
+        "AltText": "Map of Ozark National Scenic Riverways in Missouri. The riverways are highlighted in green and form a sideways Y with the opening to the left. The rest of the map is tan or pale green, and major highways are represented by red lines.",
+        "AssetBaseType": "File",
+        "AssetID": "0bc83b25-c1c5-4235-9cec-0b166ccbcb7d",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 48431318,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/0bc83b25-c1c5-4235-9cec-0b166ccbcb7d",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 41221546,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/0bc83b25-c1c5-4235-9cec-0b166ccbcb7d/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 1803914,
+            "Width": 2539,
+            "Height": 2923,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/0bc83b25-c1c5-4235-9cec-0b166ccbcb7d/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/0bc83b25-c1c5-4235-9cec-0b166ccbcb7d/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 48431318
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 41221546
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 5079,
+            "Height": 5846
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 1803914,
+            "Width": 2539,
+            "Height": 2923
+          },
+          "ProxyMdRes": {
+            "Kind": "ProxyMdRes",
+            "FileType": "jpg",
+            "Size": 582241,
+            "Width": 1269,
+            "Height": 1461
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 166325,
+            "Width": 634,
+            "Height": 730
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 66052,
+            "Width": 173,
+            "Height": 200
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 34732,
+            "Width": 117,
+            "Height": 135
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 22006,
+            "Width": 86,
+            "Height": 100
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 15434,
+            "Width": 65,
+            "Height": 75
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 12908,
+            "OriginalFileName": "OZARmap1.txt",
+            "LastModifiedDate": "6/24/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2025/02/01"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Ozark National Scenic Riverways",
+            "Type": "National Scenic Riverways",
+            "Code": "OZAR"
+          }
+        ],
+        "OriginalFileName": "OZARmap1.pdf",
+        "PrimaryType": "application",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Park Map  - Ozark National Scenic Riverways"
+      }
+    }
+  ],
+  "UnfilteredPageCount": 1,
+  "PageCount": 1
+}

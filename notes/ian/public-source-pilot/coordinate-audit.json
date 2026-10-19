@@ -1,0 +1,145 @@
+{
+  "audited_at": "2026-10-19",
+  "anonymous_public_places": 6,
+  "all_original_regional": true,
+  "public_geometry_features": 0,
+  "official_numeric_references_found": 5,
+  "independent_field_verifications": 0,
+  "records": [
+    {
+      "place_id": "mammoth-cave",
+      "old_point": {
+        "lat": 37.2,
+        "lng": -86.1,
+        "precision": "manual regional estimate to 0.1 degree"
+      },
+      "official_reference": {
+        "original": "+37.186976 ¦ -86.101444",
+        "lat": 37.186976,
+        "lng": -86.101444,
+        "datum": null,
+        "role": "visitor center",
+        "accuracy_m": null,
+        "method": "Publisher-reported public visitor-access coordinate; DMS converted arithmetically where supplied.",
+        "assertion_text": "Decimal Degrees: +37.186976",
+        "classification": "reported_coordinate_unknown_accuracy"
+      },
+      "source_url": "https://www.nps.gov/maca/planyourvisit/directions.htm",
+      "offset_to_reference_m": 1454,
+      "interpretation": "Offset between old regional marker and published visitor reference, not independently measured GPS error.",
+      "field_verified": false,
+      "proposed_change": "Move catalogue reference point to official public facility; retain regional/not-an-entrance label."
+    },
+    {
+      "place_id": "carlsbad-caverns",
+      "old_point": {
+        "lat": 32.2,
+        "lng": -104.4,
+        "precision": "manual regional estimate to 0.1 degree"
+      },
+      "official_reference": {
+        "original": "Longitude: 104.445855° W Latitude: 32.174212° N",
+        "lat": 32.174212,
+        "lng": -104.445855,
+        "datum": "WGS 1984",
+        "role": "visitor-access reference",
+        "accuracy_m": null,
+        "method": "Publisher-reported public visitor-access coordinate; DMS converted arithmetically where supplied.",
+        "assertion_text": "32.174212",
+        "classification": "reported_coordinate_unknown_accuracy"
+      },
+      "source_url": "https://www.nps.gov/cave/planyourvisit/directions.htm",
+      "offset_to_reference_m": 5181,
+      "interpretation": "Offset between old regional marker and published visitor reference, not independently measured GPS error.",
+      "field_verified": false,
+      "proposed_change": "Move catalogue reference point to official public facility; retain regional/not-an-entrance label."
+    },
+    {
+      "place_id": "jewel-cave",
+      "old_point": {
+        "lat": 43.7,
+        "lng": -103.8,
+        "precision": "manual regional estimate to 0.1 degree"
+      },
+      "official_reference": {
+        "original": "43 43' 46.6153\" N 103 49' 46.6522\" W",
+        "lat": 43.729615361111115,
+        "lng": -103.82962561111111,
+        "datum": null,
+        "role": "monument visitor-access reference",
+        "accuracy_m": null,
+        "method": "Publisher-reported public visitor-access coordinate; DMS converted arithmetically where supplied.",
+        "assertion_text": "46.6153",
+        "classification": "reported_coordinate_unknown_accuracy"
+      },
+      "source_url": "https://www.nps.gov/jeca/planyourvisit/directions.htm",
+      "offset_to_reference_m": 4064,
+      "interpretation": "Offset between old regional marker and published visitor reference, not independently measured GPS error.",
+      "field_verified": false,
+      "proposed_change": "Move catalogue reference point to official public facility; retain regional/not-an-entrance label."
+    },
+    {
+      "place_id": "wind-cave",
+      "old_point": {
+        "lat": 43.6,
+        "lng": -103.5,
+        "precision": "manual regional estimate to 0.1 degree"
+      },
+      "official_reference": {
+        "original": "N43 33' 22\" W103 28' 38\"",
+        "lat": 43.55611111111111,
+        "lng": -103.47722222222222,
+        "datum": null,
+        "role": "visitor center",
+        "accuracy_m": null,
+        "method": "Publisher-reported public visitor-access coordinate; DMS converted arithmetically where supplied.",
+        "assertion_text": "N43 33",
+        "classification": "reported_coordinate_unknown_accuracy"
+      },
+      "source_url": "https://www.nps.gov/wica/planyourvisit/directions.htm",
+      "offset_to_reference_m": 5214,
+      "interpretation": "Offset between old regional marker and published visitor reference, not independently measured GPS error.",
+      "field_verified": false,
+      "proposed_change": "Move catalogue reference point to official public facility; retain regional/not-an-entrance label."
+    },
+    {
+      "place_id": "natural-tunnel",
+      "old_point": {
+        "lat": 36.7,
+        "lng": -82.7,
+        "precision": "manual regional estimate to 0.1 degree"
+      },
+      "official_reference": {
+        "original": "36.696984. Longitude, -82.738577",
+        "lat": 36.696984,
+        "lng": -82.738577,
+        "datum": null,
+        "role": "park visitor-access reference",
+        "accuracy_m": null,
+        "method": "Publisher-reported public visitor-access coordinate; DMS converted arithmetically where supplied.",
+        "assertion_text": "36.696984",
+        "classification": "reported_coordinate_unknown_accuracy"
+      },
+      "source_url": "https://www.dcr.virginia.gov/state-parks/natural-tunnel",
+      "offset_to_reference_m": 3456,
+      "interpretation": "Offset between old regional marker and published visitor reference, not independently measured GPS error.",
+      "field_verified": false,
+      "proposed_change": "Move catalogue reference point to official public facility; retain regional/not-an-entrance label."
+    },
+    {
+      "place_id": "staple-bend",
+      "old_point": {
+        "lat": 40.4,
+        "lng": -78.8,
+        "precision": "manual regional estimate to 0.1 degree"
+      },
+      "official_reference": null,
+      "source_url": "https://www.nps.gov/places/staple-bend-tunnel-trailhead.htm",
+      "offset_to_reference_m": null,
+      "field_verified": false,
+      "proposed_change": "Keep approximate marker. No authoritative numeric trailhead coordinate recovered.",
+      "access_correction": "NPS page updated October 12, 2026: tunnel interior closed due to rockfall; trail remains open with bypass.",
+      "access_source": "https://www.nps.gov/alpo/learn/historyculture/staplebend.htm"
+    }
+  ]
+}

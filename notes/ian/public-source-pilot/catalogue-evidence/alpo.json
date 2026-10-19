@@ -1,0 +1,182 @@
+{
+  "CacheResults": false,
+  "CacheFilterCounts": false,
+  "DisplayAttribute": "Related Collection matches 'HFC Cartography' and Park = 'Allegheny Portage Railroad National Historic Site'",
+  "Page": 1,
+  "PageSize": 24,
+  "SearchType": "MAIN",
+  "Branding": "HFC",
+  "Workflow": "DEFAULT",
+  "SearchID": "26206ede-071f-4361-aec1-9421f7459b77",
+  "IsUserQuery": false,
+  "Save": false,
+  "MergeGroups": false,
+  "Operand": {
+    "LeftOperand": {
+      "MatchType": "Exact",
+      "Term": "RelatedCollections",
+      "Attribute": "HFC Cartography"
+    },
+    "RightOperand": {
+      "MatchType": "ContainsText",
+      "Term": "UnitCode",
+      "Attribute": "ALPO"
+    },
+    "Operator": "AND"
+  },
+  "ActionFilter": "Search",
+  "StatusFilter": "Active",
+  "SortTerms": [
+    {
+      "Term": "SubmittedDateTime",
+      "Ascending": false
+    }
+  ],
+  "ResultTerms": [
+    "Title",
+    "NPSUnits",
+    "Description",
+    "AltText",
+    "ImageCreateDate",
+    "OriginalFileName",
+    "PrimaryType",
+    "SubType",
+    "ResourceType",
+    "Copyright",
+    "FileInfo",
+    "Downloads",
+    "Roles",
+    "Locked",
+    "Brandings"
+  ],
+  "UnfilteredCount": 1,
+  "ResultCount": 1,
+  "Results": [
+    {
+      "ItemNumber": 1,
+      "Asset": {
+        "AltText": "Map of Allegheny Portage Railroad National Historic Site in Pennsylvania. The long, narrow site stretches from the upper left corner of the map to the lower right corner through the Allegheny Mountains and is highlighted in green. The terrain around it is shaded in tan.",
+        "AssetBaseType": "File",
+        "AssetID": "56c13b3e-7ee1-4bf0-9d67-c1b3ed4fa7b1",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 58514,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/56c13b3e-7ee1-4bf0-9d67-c1b3ed4fa7b1",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 929184,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/56c13b3e-7ee1-4bf0-9d67-c1b3ed4fa7b1/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 132772,
+            "Width": 735,
+            "Height": 713,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/56c13b3e-7ee1-4bf0-9d67-c1b3ed4fa7b1/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/56c13b3e-7ee1-4bf0-9d67-c1b3ed4fa7b1/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 58514
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 929184
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 735,
+            "Height": 713
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 132772,
+            "Width": 735,
+            "Height": 713
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 72329,
+            "Width": 500,
+            "Height": 485
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 59324,
+            "Width": 200,
+            "Height": 194
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 32652,
+            "Width": 135,
+            "Height": 130
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 21972,
+            "Width": 100,
+            "Height": 97
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 15530,
+            "Width": 75,
+            "Height": 72
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 7100,
+            "OriginalFileName": "ALPOmap1.txt",
+            "LastModifiedDate": "5/23/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2018-06-14"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Allegheny Portage Railroad National Historic Site",
+            "Type": "National Historic Site",
+            "Code": "ALPO"
+          }
+        ],
+        "OriginalFileName": "ALPOmap1.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Park Map  - Allegheny Portage Railroad National Historic Site"
+      }
+    }
+  ],
+  "UnfilteredPageCount": 1,
+  "PageCount": 1
+}

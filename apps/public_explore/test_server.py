@@ -174,9 +174,65 @@ def test_two_entrances_and_passage_and_footprint():
 def test_source_links_and_seed_precision(setup):
     app,c=setup
     for p in c.get('/api/places').json()['places']:
-        assert p['precision']=='regional' and p['permission'] and p['source_url'].startswith('https://')
+        assert p['precision']=='regional' and p['source_url'].startswith('https://')
+    reviewer=TestClient(app,headers={'Origin':ORIGIN});promote(app,register(reviewer,'reviewer@example.com')['id'])
+    assert all(p['permission'] for p in reviewer.get('/api/places').json()['places'])
     with pytest.raises(ValueError): place_document(doc(source_url='javascript:alert(1)'))
     with pytest.raises(ValueError): place_document(doc(permit_url='https://user:secret@example.com'))
+
+
+def test_seed_pins_use_official_visitor_references_without_geometry(setup):
+    app,c=setup
+    here=Path(__file__).resolve().parent
+    audit_path=here.parents[1]/'notes'/'ian'/'public-source-pilot'/'coordinate-audit.json'
+    if not audit_path.is_file(): audit_path=here/'coordinate-audit.json'  # isolated build keeps it app-local
+    audit={r['place_id']:r for r in json.loads(audit_path.read_text())['records']}
+    places={p['id']:p for p in c.get('/api/places').json()['places']}
+    assert set(places)==set(audit)
+    for ident,p in places.items():
+        assert p['precision']=='regional' and p['geometry']['features']==[]
+        official=audit[ident]['official_reference']
+        if official:
+            assert (p['lat'],p['lng'])==(official['lat'],official['lng'])
+            assert p['rules'].endswith('reference, not a cave entrance.' if p['type']=='Cave' else 'reference, not a tunnel entrance.')
+    for ident in ['mammoth-cave','wind-cave']: assert 'official visitor center reference' in places[ident]['rules']
+    for ident in ['carlsbad-caverns','jewel-cave','natural-tunnel']: assert 'official visitor-access reference' in places[ident]['rules']
+    staple=places['staple-bend']
+    assert (staple['lat'],staple['lng'],staple['access'])==(40.4,-78.8,'Trail')
+    assert staple['rules'].startswith('Tunnel interior closed after rockfall; the public approach trail remains open with a bypass.')
+    assert staple['source_url']=='https://www.nps.gov/alpo/learn/historyculture/staplebend.htm'
+
+
+def test_permission_and_review_note_are_only_shown_to_owner_and_reviewers(setup):
+    app,owner=setup;register(owner)
+    permission='Landowner Jane Roe approved by phone on 2026-10-01; call 555-0100 first'
+    note='Checked permission letter; gate code kept off the listing'
+    p=create(owner,permission=permission)
+    reviewer=TestClient(app,headers={'Origin':ORIGIN});promote(app,register(reviewer,'reviewer@example.com')['id'])
+    assert owner.post('/api/places/'+p['id']+'/submit').status_code==200
+    version=reviewer.get('/api/places/'+p['id']).json()['place']['version']
+    assert reviewer.post('/api/places/'+p['id']+'/review',json={'publish':True,'confirmed':True,'version':version,'note':note}).status_code==200
+    stranger=TestClient(app,headers={'Origin':ORIGIN});register(stranger,'stranger@example.com')
+    for client in [TestClient(app),stranger]:
+        listed=next(r for r in client.get('/api/places').json()['places'] if r['id']==p['id'])
+        detail=client.get('/api/places/'+p['id']).json()['place']
+        for record in [listed,detail]:
+            assert 'permission' not in record and 'review_note' not in record
+            assert permission not in json.dumps(record) and note not in json.dumps(record)
+            assert record['source_url']=='https://example.com/public-source' and record['permit_url']=='https://example.com/permit'
+            assert record['access']=='Unknown' and record['status']=='public' and record['version']==version+1
+            assert record['geometry']==place_document(doc())['geometry']
+        assert all('permission' not in r and 'review_note' not in r for r in client.get('/api/places').json()['places'])
+    for client in [owner,reviewer]:
+        listed=next(r for r in client.get('/api/places').json()['places'] if r['id']==p['id'])
+        detail=client.get('/api/places/'+p['id']).json()['place']
+        assert listed['permission']==detail['permission']==permission
+        assert listed['review_note']==detail['review_note']==note
+    exported=owner.get('/api/export').json()['places'][0]
+    assert exported['permission']==permission and exported['review_note']==note
+    with app.state.store.connect() as db:
+        row=db.execute('SELECT document,review_note FROM places WHERE id=?',(p['id'],)).fetchone()
+    assert json.loads(row['document'])['permission']==permission and row['review_note']==note
 
 
 def test_password_recovery_single_use_and_revokes_sessions(tmp_path):

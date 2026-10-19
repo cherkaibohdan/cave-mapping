@@ -1,0 +1,313 @@
+{
+  "CacheResults": false,
+  "CacheFilterCounts": false,
+  "DisplayAttribute": "Related Collection matches 'HFC Cartography' and Park = 'Jewel Cave National Monument'",
+  "Page": 1,
+  "PageSize": 24,
+  "SearchType": "MAIN",
+  "Branding": "HFC",
+  "Workflow": "DEFAULT",
+  "SearchID": "22c93fee-3842-4587-8257-97757bfa257a",
+  "IsUserQuery": false,
+  "Save": false,
+  "MergeGroups": false,
+  "Operand": {
+    "LeftOperand": {
+      "MatchType": "Exact",
+      "Term": "RelatedCollections",
+      "Attribute": "HFC Cartography"
+    },
+    "RightOperand": {
+      "MatchType": "ContainsText",
+      "Term": "UnitCode",
+      "Attribute": "JECA"
+    },
+    "Operator": "AND"
+  },
+  "ActionFilter": "Search",
+  "StatusFilter": "Active",
+  "SortTerms": [
+    {
+      "Term": "SubmittedDateTime",
+      "Ascending": false
+    }
+  ],
+  "ResultTerms": [
+    "Title",
+    "NPSUnits",
+    "Description",
+    "AltText",
+    "ImageCreateDate",
+    "OriginalFileName",
+    "PrimaryType",
+    "SubType",
+    "ResourceType",
+    "Copyright",
+    "FileInfo",
+    "Downloads",
+    "Roles",
+    "Locked",
+    "Brandings"
+  ],
+  "UnfilteredCount": 2,
+  "ResultCount": 2,
+  "Results": [
+    {
+      "ItemNumber": 1,
+      "Asset": {
+        "AltText": "Map of Jewel Cave National Monument (NM) in South Dakota. The park is highlighted and outlined in green, and the surrounding terrain is tan speckled with green to represent forest cover. Black dashed lines represent trails, and white lines represent highways and roads.",
+        "AssetBaseType": "File",
+        "AssetID": "1309834b-05f6-499f-a564-a080727a97aa",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 25114831,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/1309834b-05f6-499f-a564-a080727a97aa",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 20186000,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/1309834b-05f6-499f-a564-a080727a97aa/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 524523,
+            "Width": 2000,
+            "Height": 1439,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/1309834b-05f6-499f-a564-a080727a97aa/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/1309834b-05f6-499f-a564-a080727a97aa/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 25114831
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 3229,
+            "Height": 2324
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 524523,
+            "Width": 2000,
+            "Height": 1439
+          },
+          "ProxyMdRes": {
+            "Kind": "ProxyMdRes",
+            "FileType": "jpg",
+            "Size": 164869,
+            "Width": 1000,
+            "Height": 719
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 48079,
+            "Width": 500,
+            "Height": 359
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 65849,
+            "Width": 200,
+            "Height": 143
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 34224,
+            "Width": 135,
+            "Height": 97
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 21136,
+            "Width": 100,
+            "Height": 71
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 14315,
+            "Width": 75,
+            "Height": 53
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 20186000
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 4170,
+            "OriginalFileName": "JECAmap1.txt",
+            "LastModifiedDate": "5/23/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2024/01/01"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Jewel Cave National Monument",
+            "Type": "National Monument",
+            "Code": "JECA"
+          }
+        ],
+        "OriginalFileName": "JECAmap1.pdf",
+        "PrimaryType": "application",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Park Map  - Jewel Cave National Monument"
+      }
+    },
+    {
+      "ItemNumber": 2,
+      "Asset": {
+        "AltText": "Map showing the depth of caves in the Jewel Cave National Monument (NM) in South Dakota. The park is outlined in light green, and cave depths are represented by jagged lines that vary in color from dark red for Deep to bright yellow for Shallow.",
+        "AssetBaseType": "File",
+        "AssetID": "367319d6-3a63-41a4-8118-20b2744decae",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 7564559,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/367319d6-3a63-41a4-8118-20b2744decae",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 23294009,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/367319d6-3a63-41a4-8118-20b2744decae/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 380260,
+            "Width": 1481,
+            "Height": 1322,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/367319d6-3a63-41a4-8118-20b2744decae/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/367319d6-3a63-41a4-8118-20b2744decae/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 7564559
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 23294009
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 1481,
+            "Height": 1322
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 380260,
+            "Width": 1481,
+            "Height": 1322
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 43031,
+            "Width": 500,
+            "Height": 446
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 30494,
+            "Width": 200,
+            "Height": 178
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 18023,
+            "Width": 135,
+            "Height": 120
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 13012,
+            "Width": 100,
+            "Height": 89
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 10060,
+            "Width": 75,
+            "Height": 66
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 1920,
+            "OriginalFileName": "JECAmap2.txt",
+            "LastModifiedDate": "5/23/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2016-03-04"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Jewel Cave National Monument",
+            "Type": "National Monument",
+            "Code": "JECA"
+          }
+        ],
+        "OriginalFileName": "JECAmap2.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Depth Map  - Jewel Cave National Monument"
+      }
+    }
+  ],
+  "UnfilteredPageCount": 1,
+  "PageCount": 1
+}

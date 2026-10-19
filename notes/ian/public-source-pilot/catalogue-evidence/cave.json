@@ -1,0 +1,313 @@
+{
+  "CacheResults": false,
+  "CacheFilterCounts": false,
+  "DisplayAttribute": "Related Collection matches 'HFC Cartography' and Park = 'Carlsbad Caverns National Park'",
+  "Page": 1,
+  "PageSize": 24,
+  "SearchType": "MAIN",
+  "Branding": "HFC",
+  "Workflow": "DEFAULT",
+  "SearchID": "213fe9f8-af79-44cb-98a4-2ee6bce769bd",
+  "IsUserQuery": false,
+  "Save": false,
+  "MergeGroups": false,
+  "Operand": {
+    "LeftOperand": {
+      "MatchType": "Exact",
+      "Term": "RelatedCollections",
+      "Attribute": "HFC Cartography"
+    },
+    "RightOperand": {
+      "MatchType": "ContainsText",
+      "Term": "UnitCode",
+      "Attribute": "CAVE"
+    },
+    "Operator": "AND"
+  },
+  "ActionFilter": "Search",
+  "StatusFilter": "Active",
+  "SortTerms": [
+    {
+      "Term": "SubmittedDateTime",
+      "Ascending": false
+    }
+  ],
+  "ResultTerms": [
+    "Title",
+    "NPSUnits",
+    "Description",
+    "AltText",
+    "ImageCreateDate",
+    "OriginalFileName",
+    "PrimaryType",
+    "SubType",
+    "ResourceType",
+    "Copyright",
+    "FileInfo",
+    "Downloads",
+    "Roles",
+    "Locked",
+    "Brandings"
+  ],
+  "UnfilteredCount": 2,
+  "ResultCount": 2,
+  "Results": [
+    {
+      "ItemNumber": 1,
+      "Asset": {
+        "AltText": "Map of Carlsbad Caverns National Park in New Mexico. The park is represented as an oblong green shape, stretching across in the west-to-east direction that tapers toward the top, with staircase-like staggered boundaries. A chunk of land shaded yellow that runs down most of the left edge from the top corner is labeled Lincoln National Forest. The Guadalupe Mountains run down the western edge of the map through both the national park and national forest.",
+        "AssetBaseType": "File",
+        "AssetID": "e6e19d73-fae6-4968-8c44-331dd9378ab2",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 207359,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/e6e19d73-fae6-4968-8c44-331dd9378ab2",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 1711866,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/e6e19d73-fae6-4968-8c44-331dd9378ab2/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 38734,
+            "Width": 421,
+            "Height": 358,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/e6e19d73-fae6-4968-8c44-331dd9378ab2/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/e6e19d73-fae6-4968-8c44-331dd9378ab2/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 207359
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 1711866
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 1171,
+            "Height": 996
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 38734,
+            "Width": 421,
+            "Height": 358
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 52822,
+            "Width": 500,
+            "Height": 425
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 43042,
+            "Width": 200,
+            "Height": 170
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 25751,
+            "Width": 135,
+            "Height": 114
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 18285,
+            "Width": 100,
+            "Height": 85
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 13384,
+            "Width": 75,
+            "Height": 63
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 4522,
+            "OriginalFileName": "CAVEmap1.txt",
+            "LastModifiedDate": "6/24/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2018-06-18"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Carlsbad Caverns National Park",
+            "Type": "National Park",
+            "Code": "CAVE"
+          }
+        ],
+        "OriginalFileName": "CAVEmap1.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Park Map  - Carlsbad Caverns National Park"
+      }
+    },
+    {
+      "ItemNumber": 2,
+      "Asset": {
+        "AltText": "Cave cutaway map for Carlsbad Caverns National Park in New Mexico. A narrow slice of the surface-level visitor center and sky in the distance gives way to a vast network of caves within the brown and beige rock layers below. The sky is reddish at the horizon, and a plume of bats billows up from the cave entrance.",
+        "AssetBaseType": "File",
+        "AssetID": "12b41d3e-f951-4400-b970-9d562ef37b26",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 10306983,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/12b41d3e-f951-4400-b970-9d562ef37b26",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 391449968,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/12b41d3e-f951-4400-b970-9d562ef37b26/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 1252322,
+            "Width": 2544,
+            "Height": 2404,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/12b41d3e-f951-4400-b970-9d562ef37b26/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/12b41d3e-f951-4400-b970-9d562ef37b26/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 10306983
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 391449968
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 5088,
+            "Height": 4808
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 1252322,
+            "Width": 2544,
+            "Height": 2404
+          },
+          "ProxyMdRes": {
+            "Kind": "ProxyMdRes",
+            "FileType": "jpg",
+            "Size": 371184,
+            "Width": 1272,
+            "Height": 1202
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 106851,
+            "Width": 636,
+            "Height": 601
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 104834,
+            "Width": 200,
+            "Height": 188
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 51041,
+            "Width": 135,
+            "Height": 127
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 30573,
+            "Width": 100,
+            "Height": 94
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 19512,
+            "Width": 75,
+            "Height": 70
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 9146,
+            "OriginalFileName": "CAVEmap2.txt",
+            "LastModifiedDate": "6/24/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2018-06-21"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Carlsbad Caverns National Park",
+            "Type": "National Park",
+            "Code": "CAVE"
+          }
+        ],
+        "OriginalFileName": "CAVEmap2.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Cave Cutaway Map  - Carlsbad Caverns National Park"
+      }
+    }
+  ],
+  "UnfilteredPageCount": 1,
+  "PageCount": 1
+}

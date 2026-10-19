@@ -21,7 +21,10 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Delete `_claude-test.txt` from the Box folder once you've confirmed it synced
 
 ## Public exploration app — 2026-10-09
-- [x] 2026-10-19 Final live core rehearsal (20 checks), private changed-offer/export recheck, current design previews and selected-point feedback repair. Keep the plain map/editor layout for class; owner setup still requires Ian, acquisition remains deferred.
+- [x] 2026-10-19 Confirmed privacy gap repaired: permission/reviewer text stays owner/reviewer-only; My notes keeps place linkage, private defaults preserved. Source pilot retained 93 documents/39 PDFs, 12 new groups staged; 157 Python/16 subtests/14 Node checks pass.
+- [ ] Review the 12 staged visitor-site groups for current access and item rights before any catalogue expansion; keep source/field-observation provenance distinct.
+- [x] 2026-10-19 Repository/admin handoff verified; Ian owner setup confirmed complete. Five privacy/publication/note checks pass; six public regional markers audited against official sources. Source expansion staged separately from the class demo.
+- [x] 2026-10-19 Final live core rehearsal (20 checks), private changed-offer/export recheck, current design previews and selected-point feedback repair. Keep the plain map/editor layout for class; owner setup is now complete, acquisition remains deferred.
 - [x] 2026-10-19 Updated October 7 syllabus preparation: matching image ads, private reviewed PNG/bundle exports, saved before/after versions and unsent acquisition plan with honest results records. 132 Python and 14 Node checks pass locally; real acquisition evidence remains uncollected.
 - [x] 2026-10-19 Simplified the place editor with Claude Code; optional entrance/exit/waypoint connections, retained notes/files/maps, fictional class starter and exact five-minute demo. Release 2487878 deployed; 85 Python tests pass locally/on VPS, 14 Node checks and GitHub CI pass, 18 live checks pass. Fixed response attribution when an offer changes while its form is open.
 - [x] 2026-10-19 Located actual BUS 3221 syllabus and prioritized October 20 marketing workflow; Claude Code implemented campaigns, Codex integrated and tested them.

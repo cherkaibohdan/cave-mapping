@@ -1,0 +1,29 @@
+{
+  "collection_date": "2026-10-19",
+  "manifest_sources": 94,
+  "retained_source_documents": 93,
+  "retained_pdfs": 39,
+  "pdf_bytes": 164418156,
+  "pdf_distinct_hashes": 39,
+  "managed_site_groups": 18,
+  "new_candidate_groups": 12,
+  "new_publications": 0,
+  "independently_field_verified_coordinates": 0,
+  "official_reported_facility_coordinates": 5,
+  "failed_sources": [
+    {
+      "index": 52,
+      "id": "nps-map-b04c5c0e-fe2e-4830-b99b-ef953e9796f0",
+      "place_id": "mammoth-cave",
+      "status": "failed",
+      "reason": "too_large"
+    }
+  ],
+  "excluded_scope": [
+    "private/sensitive cave inventories",
+    "deliberately obscured entrances",
+    "unclear-license third-party file downloads",
+    "bulk live publication"
+  ],
+  "notes": "Retained/staged is not approved for publication or independently confirmed current access. PDFs include regional park maps and illustrative cave profiles; they are not all surveyed cave plans."
+}

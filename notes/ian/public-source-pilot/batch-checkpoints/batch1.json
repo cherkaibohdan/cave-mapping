@@ -1,0 +1,685 @@
+{
+  "updated_utc": "2026-10-19T18:56:37+00:00",
+  "complete": true,
+  "counts": {
+    "requested": 89,
+    "fetched": 73,
+    "cached": 0,
+    "duplicates": 0,
+    "failed": 16,
+    "restricted": 0,
+    "metadata_only": 0,
+    "unknown_coordinate": 5,
+    "assets_retained": 37
+  },
+  "staging_only": true,
+  "publication_approved": false,
+  "sources": [
+    {
+      "index": 0,
+      "id": "mammoth-cave-directions",
+      "place_id": "mammoth-cave",
+      "status": "fetched",
+      "sha256": "8983206a7ffe6db39f731316b74f7174673042232deaa4f0c98cfe679e766bcf",
+      "coordinate": "reported_coordinate_unknown_accuracy",
+      "coordinate_review": "needs_review",
+      "unknown_accuracy": true
+    },
+    {
+      "index": 1,
+      "id": "carlsbad-caverns-directions",
+      "place_id": "carlsbad-caverns",
+      "status": "fetched",
+      "sha256": "5d33f457f96a1dcafadf670ecf04de8d0bdd8d2cb9b043c5c74d99989201d70d",
+      "coordinate": "reported_coordinate_unknown_accuracy",
+      "coordinate_review": "needs_review",
+      "unknown_accuracy": true
+    },
+    {
+      "index": 2,
+      "id": "jewel-cave-directions",
+      "place_id": "jewel-cave",
+      "status": "fetched",
+      "sha256": "11eaae3eee95c3a138eeb790d588229e4e481dcd42be5e9151cd2dc2a0d18ac0",
+      "coordinate": "reported_coordinate_unknown_accuracy",
+      "coordinate_review": "needs_review",
+      "unknown_accuracy": true
+    },
+    {
+      "index": 3,
+      "id": "wind-cave-directions",
+      "place_id": "wind-cave",
+      "status": "fetched",
+      "sha256": "542dc64929077cdba5dfce4602333be4506a77db1386ea699f81d695e95209b3",
+      "coordinate": "reported_coordinate_unknown_accuracy",
+      "coordinate_review": "assertion_matched",
+      "unknown_accuracy": true
+    },
+    {
+      "index": 4,
+      "id": "natural-tunnel-directions",
+      "place_id": "natural-tunnel",
+      "status": "fetched",
+      "sha256": "d038c5fc3eab02b0abb40533fc16fcb7608d7545f5b7d98f3838389afdfb47c3",
+      "coordinate": "reported_coordinate_unknown_accuracy",
+      "coordinate_review": "needs_review",
+      "unknown_accuracy": true
+    },
+    {
+      "index": 5,
+      "id": "mammoth-cave-visitor",
+      "place_id": "mammoth-cave",
+      "status": "fetched",
+      "sha256": "50220bb5002131c7f3276609dea6441237e7c3da8196390290c0b353cfc79e05"
+    },
+    {
+      "index": 6,
+      "id": "mammoth-cave-maps",
+      "place_id": "mammoth-cave",
+      "status": "fetched",
+      "sha256": "502e2d2125b9d8a5657c8aa744ef9d46ceaf091e7a920fe576d91b85df0ee4a5"
+    },
+    {
+      "index": 7,
+      "id": "carlsbad-caverns-visitor",
+      "place_id": "carlsbad-caverns",
+      "status": "fetched",
+      "sha256": "1a033bc622448d591bb3a514cbc44fcdc37e3d4c6d577f4be7fb3889a41bdd5a"
+    },
+    {
+      "index": 8,
+      "id": "carlsbad-caverns-maps",
+      "place_id": "carlsbad-caverns",
+      "status": "fetched",
+      "sha256": "2df471e624c6fb989668237bc893f6948be9d6b500fbdc7480bb4bae8a750da4"
+    },
+    {
+      "index": 9,
+      "id": "jewel-cave-visitor",
+      "place_id": "jewel-cave",
+      "status": "fetched",
+      "sha256": "193e35c7156c3f352cd00ab13e1ef3c56aa86560fdfa8b906367dbbfc4239837"
+    },
+    {
+      "index": 10,
+      "id": "jewel-cave-maps",
+      "place_id": "jewel-cave",
+      "status": "fetched",
+      "sha256": "d1a862c552265fc8d615d7e3c4ae204f3f23dcec066bef8b210de46f77a5bfb5"
+    },
+    {
+      "index": 11,
+      "id": "wind-cave-visitor",
+      "place_id": "wind-cave",
+      "status": "fetched",
+      "sha256": "572be81e21026a14957407a4243b76a23ac3f93c224b2849f657148427b3097b"
+    },
+    {
+      "index": 12,
+      "id": "wind-cave-maps",
+      "place_id": "wind-cave",
+      "status": "fetched",
+      "sha256": "b666150f9ffe04d726174c1f2fbf32d6841b68a8eb3cf5289d289e9bed27a315"
+    },
+    {
+      "index": 13,
+      "id": "lehman-caves-visitor",
+      "place_id": "lehman-caves",
+      "status": "fetched",
+      "sha256": "e5edbba7daeac1d368dea8863e655d50cf4cd8aa752335a9440cfe72eaf92db4"
+    },
+    {
+      "index": 14,
+      "id": "lehman-caves-maps",
+      "place_id": "lehman-caves",
+      "status": "fetched",
+      "sha256": "3ad165c9488dfd6b477ebc33f722cd028caf98513e61c46d5a2b6f721a0a9cc7"
+    },
+    {
+      "index": 15,
+      "id": "oregon-caves-visitor",
+      "place_id": "oregon-caves",
+      "status": "fetched",
+      "sha256": "dda44bb2954c6f9263b5a4865f2581276bc0742f10af8499ab659753da9f6441"
+    },
+    {
+      "index": 16,
+      "id": "oregon-caves-maps",
+      "place_id": "oregon-caves",
+      "status": "fetched",
+      "sha256": "30101bc83bec82800da929ed8f805eaf5e5c1a362927b14a968cad2de89db8b1"
+    },
+    {
+      "index": 17,
+      "id": "timpanogos-cave-visitor",
+      "place_id": "timpanogos-cave",
+      "status": "fetched",
+      "sha256": "295a231e59fe31769234d0c94aaaf21978514c44dd1493d648c06ca146902b83"
+    },
+    {
+      "index": 18,
+      "id": "timpanogos-cave-maps",
+      "place_id": "timpanogos-cave",
+      "status": "fetched",
+      "sha256": "b91f877fcafa673c242d72f49069a5138980d1c4073156ccbfb9c9c3328325b3"
+    },
+    {
+      "index": 19,
+      "id": "lava-beds-visitor",
+      "place_id": "lava-beds",
+      "status": "fetched",
+      "sha256": "1adb2c208e409fce4ed2dfe8f652a54eb4865af345203417ec7d561ce7f4a9c6"
+    },
+    {
+      "index": 20,
+      "id": "lava-beds-maps",
+      "place_id": "lava-beds",
+      "status": "fetched",
+      "sha256": "eea9f01a3d6aca31b01b49aa2dbd11829581165067d124bb391821d5a0834f9b"
+    },
+    {
+      "index": 21,
+      "id": "craters-of-the-moon-visitor",
+      "place_id": "craters-of-the-moon",
+      "status": "failed",
+      "reason": "http_404"
+    },
+    {
+      "index": 22,
+      "id": "craters-of-the-moon-maps",
+      "place_id": "craters-of-the-moon",
+      "status": "fetched",
+      "sha256": "7808c5dce847b8b8c9bf7f19ab469fdf74fef000894617b794fadc38f9aeade4"
+    },
+    {
+      "index": 23,
+      "id": "el-malpais-visitor",
+      "place_id": "el-malpais",
+      "status": "fetched",
+      "sha256": "12d67b1d41b0e944f7ba7dba354d3e09665b337d4fbad76e1ffa172e2d40effa"
+    },
+    {
+      "index": 24,
+      "id": "el-malpais-maps",
+      "place_id": "el-malpais",
+      "status": "fetched",
+      "sha256": "0e36ac9b1f18ff7e1c8f6e2bd4b5c4d97a4d7e6a6d7e509f404a784ec94e5836"
+    },
+    {
+      "index": 25,
+      "id": "nahuku-visitor",
+      "place_id": "nahuku",
+      "status": "failed",
+      "reason": "http_404"
+    },
+    {
+      "index": 26,
+      "id": "nahuku-maps",
+      "place_id": "nahuku",
+      "status": "fetched",
+      "sha256": "be06cf4dee0c5c9a6d68a2c675cc9619a994af0bded0619013f63e859fc2262f"
+    },
+    {
+      "index": 27,
+      "id": "pinnacles-talus-caves-visitor",
+      "place_id": "pinnacles-talus-caves",
+      "status": "failed",
+      "reason": "http_404"
+    },
+    {
+      "index": 28,
+      "id": "pinnacles-talus-caves-maps",
+      "place_id": "pinnacles-talus-caves",
+      "status": "fetched",
+      "sha256": "d45fef94a7a51f8c16009b1d8f3c7b866acf51b976523e320f1b78d9699c7b98"
+    },
+    {
+      "index": 29,
+      "id": "russell-cave-visitor",
+      "place_id": "russell-cave",
+      "status": "fetched",
+      "sha256": "d237020b4116bf06edc208ef145503c2bc86a7bab1067cf8d5cc83441f1ca9ad"
+    },
+    {
+      "index": 30,
+      "id": "russell-cave-maps",
+      "place_id": "russell-cave",
+      "status": "fetched",
+      "sha256": "30cb61c0c9338c3fa725143f87a58bd4744deebdd27e8fb291bf37d54f0e50e6"
+    },
+    {
+      "index": 31,
+      "id": "gap-cave-visitor",
+      "place_id": "gap-cave",
+      "status": "failed",
+      "reason": "http_404"
+    },
+    {
+      "index": 32,
+      "id": "gap-cave-maps",
+      "place_id": "gap-cave",
+      "status": "fetched",
+      "sha256": "3daf6a0ffe2e753fb527ae92c67e3201739ac285be6e3af113ffee5aac52dcfb"
+    },
+    {
+      "index": 33,
+      "id": "round-spring-cave-visitor",
+      "place_id": "round-spring-cave",
+      "status": "failed",
+      "reason": "http_404"
+    },
+    {
+      "index": 34,
+      "id": "round-spring-cave-maps",
+      "place_id": "round-spring-cave",
+      "status": "fetched",
+      "sha256": "14b3828fe21f3dd2b276c20868612e2c8beb7dd35273c71b159adb61845d7d0a"
+    },
+    {
+      "index": 35,
+      "id": "crystal-cave-visitor",
+      "place_id": "crystal-cave",
+      "status": "fetched",
+      "sha256": "e396172f7f69d73b20275a194929493e94a67b54bf84a3065ab7a55573b7ee51"
+    },
+    {
+      "index": 36,
+      "id": "crystal-cave-maps",
+      "place_id": "crystal-cave",
+      "status": "fetched",
+      "sha256": "fb3e8e14f07ce76f896e1ff3bd30c8ff9d74ac4e34c86cc7a10e4b0e3f38628b"
+    },
+    {
+      "index": 37,
+      "id": "staple-bend-access",
+      "place_id": "staple-bend",
+      "status": "fetched",
+      "sha256": "b697b05000e587e48d86400a5b464bfa6abd7b2f568165612fcaecc6d6e5f04b"
+    },
+    {
+      "index": 38,
+      "id": "staple-bend-trailhead",
+      "place_id": "staple-bend",
+      "status": "fetched",
+      "sha256": "8387c278f4c2cf03f1fed3322f51ba3b0250c04feb0b795daaa717f649cfa037"
+    },
+    {
+      "index": 39,
+      "id": "staple-bend-maps",
+      "place_id": "staple-bend",
+      "status": "fetched",
+      "sha256": "88d4378ed434e089586319b24f44acd90cb33649c4beb948eddea6c07e9e5475"
+    },
+    {
+      "index": 40,
+      "id": "nps-terms",
+      "status": "invalid",
+      "reason": "invalid_place_id"
+    },
+    {
+      "index": 41,
+      "id": "nps-map-accuracy",
+      "status": "invalid",
+      "reason": "invalid_place_id"
+    },
+    {
+      "index": 42,
+      "id": "usgs-terms",
+      "status": "invalid",
+      "reason": "invalid_place_id"
+    },
+    {
+      "index": 43,
+      "id": "nps-cave-inventory",
+      "status": "invalid",
+      "reason": "invalid_place_id"
+    },
+    {
+      "index": 44,
+      "id": "nps-solution-caves",
+      "status": "invalid",
+      "reason": "invalid_place_id"
+    },
+    {
+      "index": 45,
+      "id": "nps-lava-tubes",
+      "status": "invalid",
+      "reason": "invalid_place_id"
+    },
+    {
+      "index": 46,
+      "id": "nps-cave-catalogue",
+      "status": "invalid",
+      "reason": "invalid_place_id"
+    },
+    {
+      "index": 47,
+      "id": "national-karst-2014",
+      "status": "invalid",
+      "reason": "invalid_place_id"
+    },
+    {
+      "index": 48,
+      "id": "national-karst-report",
+      "status": "invalid",
+      "reason": "invalid_place_id"
+    },
+    {
+      "index": 49,
+      "id": "lehman-geologic-map",
+      "place_id": "lehman-caves",
+      "status": "fetched",
+      "sha256": "29d1e063cf25bd5e488432597ad57b0b552b322b0775169b64b2cb91bc7329a4"
+    },
+    {
+      "index": 50,
+      "id": "carlsbad-accessibility-map",
+      "place_id": "carlsbad-caverns",
+      "status": "failed",
+      "reason": "http_404"
+    },
+    {
+      "index": 51,
+      "id": "nps-map-b7b020c3-a5df-45b7-8943-bf16ddf3858f",
+      "place_id": "mammoth-cave",
+      "status": "fetched",
+      "sha256": "8d97d15fad08522701a7e414188ecd3057c1722a1ff70605923c46207fde7835",
+      "asset_retained": true
+    },
+    {
+      "index": 52,
+      "id": "nps-map-b04c5c0e-fe2e-4830-b99b-ef953e9796f0",
+      "place_id": "mammoth-cave",
+      "status": "failed",
+      "reason": "too_large"
+    },
+    {
+      "index": 53,
+      "id": "nps-map-e6e19d73-fae6-4968-8c44-331dd9378ab2",
+      "place_id": "carlsbad-caverns",
+      "status": "fetched",
+      "sha256": "41d081c5e76ce51b711329faa8bfb6d11863764e1a165f5e7f6e17945c392f37",
+      "asset_retained": true
+    },
+    {
+      "index": 54,
+      "id": "nps-map-12b41d3e-f951-4400-b970-9d562ef37b26",
+      "place_id": "carlsbad-caverns",
+      "status": "fetched",
+      "sha256": "d597880660723a9ddd1e2c5ae71aeacf3d22991aac2c08765d672c9b00cbbec2",
+      "asset_retained": true
+    },
+    {
+      "index": 55,
+      "id": "nps-map-367319d6-3a63-41a4-8118-20b2744decae",
+      "place_id": "jewel-cave",
+      "status": "fetched",
+      "sha256": "7de8cc28258b78cd116bfd726f492c43cf1a1a0550bbe7dd7ff522a34c20d062",
+      "asset_retained": true
+    },
+    {
+      "index": 56,
+      "id": "nps-map-b36e6786-5888-4dbc-905a-5bc895d46346",
+      "place_id": "wind-cave",
+      "status": "fetched",
+      "sha256": "228e1a73a3b2381add7f6ac44756b6682086c5efce7afbba08183773cbba589f",
+      "asset_retained": true
+    },
+    {
+      "index": 57,
+      "id": "nps-map-fda6b33b-cfa2-4973-841f-64d059e71cfc",
+      "place_id": "wind-cave",
+      "status": "fetched",
+      "sha256": "6cbec43c9c8bc864ec1a4c3399a57a81e14388468ee19115e6e95c952e43969b",
+      "asset_retained": true
+    },
+    {
+      "index": 58,
+      "id": "nps-map-d3ccd12a-ba24-42a9-966e-9a6cb45cb66b",
+      "place_id": "wind-cave",
+      "status": "fetched",
+      "sha256": "939d3d9eed812a58fd73dc30af466b7d8b96dcc1cd34bf44487a8d367af2c73e",
+      "asset_retained": true
+    },
+    {
+      "index": 59,
+      "id": "nps-map-d6dfffa9-8fba-47cc-a708-2a10d3f81825",
+      "place_id": "lehman-caves",
+      "status": "fetched",
+      "sha256": "80288dc4ce91ccd4e75c426fc0429d4623c702526e2bc8ab6443bbd20acb464d",
+      "asset_retained": true
+    },
+    {
+      "index": 60,
+      "id": "nps-map-8ddb3e4b-467d-419f-859b-55cc5824fe80",
+      "place_id": "oregon-caves",
+      "status": "fetched",
+      "sha256": "6ea786e63832b7ed87ead3f1b3aaff32037e2daa5ecd6b21405fbfa401ee83c4",
+      "asset_retained": true
+    },
+    {
+      "index": 61,
+      "id": "nps-map-662ddee7-655c-4b89-843a-0b4fe00a417d",
+      "place_id": "oregon-caves",
+      "status": "fetched",
+      "sha256": "0806ccc99a1e2b2e1b7ac7ca6f1395b9257d29ead1e201bafeb9dd7d37d7e9ba",
+      "asset_retained": true
+    },
+    {
+      "index": 62,
+      "id": "nps-map-dbd6c0a1-d11b-4fcc-9adb-ffece21f6a2d",
+      "place_id": "timpanogos-cave",
+      "status": "fetched",
+      "sha256": "5295be5ced4b49a9e5af8d6d6b1bc95e1cd0457f281d556828a093fc815655c2",
+      "asset_retained": true
+    },
+    {
+      "index": 63,
+      "id": "nps-map-93a01961-0d4e-47e3-80cc-2dbd798f0d98",
+      "place_id": "lava-beds",
+      "status": "fetched",
+      "sha256": "e015278a8fcb18da05a47bd81f0f4c7c23425b62274d33fe3ec5b780ae68b123",
+      "asset_retained": true
+    },
+    {
+      "index": 64,
+      "id": "nps-map-91097165-8374-4f02-8db8-b2a9d0ded4b0",
+      "place_id": "lava-beds",
+      "status": "fetched",
+      "sha256": "ccf2ddbacb2c7fc64c9703f9f6fde822f6a1024152297ba3285d449d6b9c5bac",
+      "asset_retained": true
+    },
+    {
+      "index": 65,
+      "id": "nps-map-cb84baa5-9472-413d-90a3-aaa9384c1f40",
+      "place_id": "lava-beds",
+      "status": "fetched",
+      "sha256": "f6d891fa2a738e26f19e92f4928b306fb46301e1648b46a807a41dffd00fd18c",
+      "asset_retained": true
+    },
+    {
+      "index": 66,
+      "id": "nps-map-e67da17a-880a-446a-b9d2-9e516433be38",
+      "place_id": "lava-beds",
+      "status": "fetched",
+      "sha256": "20cd593aa3705b62304c35703216974fd01754211fa3a2fd13e6d67a90cce279",
+      "asset_retained": true
+    },
+    {
+      "index": 67,
+      "id": "nps-map-d72c0aa4-b336-4526-b706-ec5b00d24a82",
+      "place_id": "craters-of-the-moon",
+      "status": "fetched",
+      "sha256": "7ae79d27162111806be853bf42f92d7a176153104edcf0237474f74e2c3a58e1",
+      "asset_retained": true
+    },
+    {
+      "index": 68,
+      "id": "nps-map-2e4325a8-dd7a-4e2d-8606-da2e29641c94",
+      "place_id": "craters-of-the-moon",
+      "status": "fetched",
+      "sha256": "9972b9bd9a2cb30159f4df3b822f5bfe7cefcf0a9c47fd712161bbf48f8b8d92",
+      "asset_retained": true
+    },
+    {
+      "index": 69,
+      "id": "nps-map-1bbf9e36-b5e7-4b5a-bdf6-60705d6d976e",
+      "place_id": "craters-of-the-moon",
+      "status": "fetched",
+      "sha256": "c305ea734fc65289672decee479089dd2ed766210a41433914eb7c26e56a2398",
+      "asset_retained": true
+    },
+    {
+      "index": 70,
+      "id": "nps-map-c7decaa0-c24d-4d3e-8a27-14cef56d95b8",
+      "place_id": "craters-of-the-moon",
+      "status": "fetched",
+      "sha256": "a5ed2762bbe2f1a3e607fa9fbbcb0dc71b327ebce2d72774a225e3ad3eee895d",
+      "asset_retained": true
+    },
+    {
+      "index": 71,
+      "id": "nps-map-991870ec-52d5-40f4-90bd-f311aa33bcf5",
+      "place_id": "craters-of-the-moon",
+      "status": "fetched",
+      "sha256": "1136c8aaa585917322e6d341ced423a9f6bbeaf52b5f88c66e8e15fa259d5629",
+      "asset_retained": true
+    },
+    {
+      "index": 72,
+      "id": "nps-map-927f3691-dd21-4abe-8726-07e1dfe46469",
+      "place_id": "nahuku",
+      "status": "fetched",
+      "sha256": "76c15a2c6e4234d8f9f71165714aa47bc6e97bf5064efe67b1acfaad12c2df5a",
+      "asset_retained": true
+    },
+    {
+      "index": 73,
+      "id": "nps-map-7c3b2378-0d18-4950-ab3b-9de0ff0c312f",
+      "place_id": "nahuku",
+      "status": "fetched",
+      "sha256": "71ff0fc6e67f6a6ac34f2c79752aa358fe97b1eebb03f5ea17b7ff0995a4b5ad",
+      "asset_retained": true
+    },
+    {
+      "index": 74,
+      "id": "nps-map-056c1e01-5854-4c77-9b04-08afc1e0db09",
+      "place_id": "nahuku",
+      "status": "fetched",
+      "sha256": "daf8c126954b83f2cca3c4ff1b981ae1a6000b9b75d8ee10762fc4e3f291c7d4",
+      "asset_retained": true
+    },
+    {
+      "index": 75,
+      "id": "nps-map-e6ee73e2-0fd3-4786-a2fd-e83bc1522881",
+      "place_id": "nahuku",
+      "status": "fetched",
+      "sha256": "4c11a757b658ece0a69349104cfc24f9dd72b68791acb0854c4b6d904b27d9cd",
+      "asset_retained": true
+    },
+    {
+      "index": 76,
+      "id": "nps-map-52a943fa-5031-4bbc-9536-38150e509db9",
+      "place_id": "pinnacles-talus-caves",
+      "status": "fetched",
+      "sha256": "1490f338a6073bfa5a7c1acffdfc8d7b96fd69664bb8373f35b36a72ae56e6c3",
+      "asset_retained": true
+    },
+    {
+      "index": 77,
+      "id": "nps-map-245fbfaa-5bec-4d6e-a251-edac22cddb47",
+      "place_id": "pinnacles-talus-caves",
+      "status": "fetched",
+      "sha256": "8c3026c43ab20514ea7055c9798b18a0bb3a494fefc2f48711bccb30c5b088f4",
+      "asset_retained": true
+    },
+    {
+      "index": 78,
+      "id": "nps-map-3877b20a-aa32-4e89-9917-800bdb5a2d4a",
+      "place_id": "pinnacles-talus-caves",
+      "status": "fetched",
+      "sha256": "c4aff2303bed12b04fdd89f8b55af08d1ae07dd8967f1f7b1e8c7bd81acee153",
+      "asset_retained": true
+    },
+    {
+      "index": 79,
+      "id": "nps-map-4206e123-f7c3-4398-aac3-807e7e4949fe",
+      "place_id": "pinnacles-talus-caves",
+      "status": "fetched",
+      "sha256": "f6c522277d55e81fc8470ebbe5607b1f715cf424c17242ec71624a864e7c3e13",
+      "asset_retained": true
+    },
+    {
+      "index": 80,
+      "id": "nps-map-15bac7fb-89e1-4771-b898-5a33c3024ed7",
+      "place_id": "russell-cave",
+      "status": "fetched",
+      "sha256": "a2ef189ad3a78824f5564991a8b28c51c28c705fd963223e073559b04089055c",
+      "asset_retained": true
+    },
+    {
+      "index": 81,
+      "id": "nps-map-a1a8d725-37cf-4bba-8e9f-9feeab469227",
+      "place_id": "russell-cave",
+      "status": "fetched",
+      "sha256": "0ad065992bb73113d0318fd3d4c2a7369352a3b720bf88518d4af0d27649cc2c",
+      "asset_retained": true
+    },
+    {
+      "index": 82,
+      "id": "nps-map-4627cd90-65b4-49b9-9e33-1d501a0b2b39",
+      "place_id": "russell-cave",
+      "status": "fetched",
+      "sha256": "f3f3ddd21a7dc1a4c90994be9d28d195256fc3c464671aca4088fe5e32e83593",
+      "asset_retained": true
+    },
+    {
+      "index": 83,
+      "id": "nps-map-767bf6f5-ef6e-4aed-b04e-528c21082e16",
+      "place_id": "gap-cave",
+      "status": "fetched",
+      "sha256": "f445c856dc53b944c853cbbd8c9b7dba3ef0ea727fd1b89933893a2cad016cdf",
+      "asset_retained": true
+    },
+    {
+      "index": 84,
+      "id": "nps-map-75647270-67da-45a5-b231-dbba117599d5",
+      "place_id": "gap-cave",
+      "status": "fetched",
+      "sha256": "240ebed774ba9547989b86598ecd5356374812ce3fe242fe68e36d1a1bf0ac0a",
+      "asset_retained": true
+    },
+    {
+      "index": 85,
+      "id": "nps-map-d728e9aa-5120-436d-b63e-336afb05903d",
+      "place_id": "gap-cave",
+      "status": "fetched",
+      "sha256": "67804ba4c02f10e03f0e4b39ca5425572f11b78ebfc8e4c2a4f8186572d01ebf",
+      "asset_retained": true
+    },
+    {
+      "index": 86,
+      "id": "nps-map-fcb7a726-1988-44ec-a6fd-501353814250",
+      "place_id": "crystal-cave",
+      "status": "fetched",
+      "sha256": "7c1d49b1f40aa770484386bf65281ad9bf41c893cf8a5ebf586e57a6a410667a",
+      "asset_retained": true
+    },
+    {
+      "index": 87,
+      "id": "nps-map-fc955bb1-f573-46a7-bc15-4d688a632cd3",
+      "place_id": "crystal-cave",
+      "status": "fetched",
+      "sha256": "c1f6d7bac2b34704ff09917cd9c8893667362d38f33796c8b96506f8883c0c6f",
+      "asset_retained": true
+    },
+    {
+      "index": 88,
+      "id": "nps-map-56c13b3e-7ee1-4bf0-9d67-c1b3ed4fa7b1",
+      "place_id": "staple-bend",
+      "status": "fetched",
+      "sha256": "1900051539d368bd5b0b5eac89c47d639f7cd30e94e9bc6107012b87d61b32a8",
+      "asset_retained": true
+    }
+  ]
+}

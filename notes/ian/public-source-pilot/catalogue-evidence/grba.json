@@ -1,0 +1,313 @@
+{
+  "CacheResults": false,
+  "CacheFilterCounts": false,
+  "DisplayAttribute": "Related Collection matches 'HFC Cartography' and Park = 'Great Basin National Park'",
+  "Page": 1,
+  "PageSize": 24,
+  "SearchType": "MAIN",
+  "Branding": "HFC",
+  "Workflow": "DEFAULT",
+  "SearchID": "8aec9024-80a7-4dc3-915e-b9e914604188",
+  "IsUserQuery": false,
+  "Save": false,
+  "MergeGroups": false,
+  "Operand": {
+    "LeftOperand": {
+      "MatchType": "Exact",
+      "Term": "RelatedCollections",
+      "Attribute": "HFC Cartography"
+    },
+    "RightOperand": {
+      "MatchType": "ContainsText",
+      "Term": "UnitCode",
+      "Attribute": "GRBA"
+    },
+    "Operator": "AND"
+  },
+  "ActionFilter": "Search",
+  "StatusFilter": "Active",
+  "SortTerms": [
+    {
+      "Term": "SubmittedDateTime",
+      "Ascending": false
+    }
+  ],
+  "ResultTerms": [
+    "Title",
+    "NPSUnits",
+    "Description",
+    "AltText",
+    "ImageCreateDate",
+    "OriginalFileName",
+    "PrimaryType",
+    "SubType",
+    "ResourceType",
+    "Copyright",
+    "FileInfo",
+    "Downloads",
+    "Roles",
+    "Locked",
+    "Brandings"
+  ],
+  "UnfilteredCount": 2,
+  "ResultCount": 2,
+  "Results": [
+    {
+      "ItemNumber": 1,
+      "Asset": {
+        "AltText": "Map of Great Basin National Park in Nevada. The park is shaded in light green with the surrounding terrain in beige. Highways are represented by red lines, and the Nevada-Utah border is denoted by a white line.",
+        "AssetBaseType": "File",
+        "AssetID": "007eacbe-782f-4e20-b8d0-0f68c8f8e307",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 82075000,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/007eacbe-782f-4e20-b8d0-0f68c8f8e307",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 91240000,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/007eacbe-782f-4e20-b8d0-0f68c8f8e307/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 1072448,
+            "Width": 2447,
+            "Height": 2766,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/007eacbe-782f-4e20-b8d0-0f68c8f8e307/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/007eacbe-782f-4e20-b8d0-0f68c8f8e307/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 82075000
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 4894,
+            "Height": 5532
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 1072448,
+            "Width": 2447,
+            "Height": 2766
+          },
+          "ProxyMdRes": {
+            "Kind": "ProxyMdRes",
+            "FileType": "jpg",
+            "Size": 345410,
+            "Width": 1223,
+            "Height": 1383
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 104501,
+            "Width": 611,
+            "Height": 691
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 64912,
+            "Width": 176,
+            "Height": 200
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 33551,
+            "Width": 119,
+            "Height": 135
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 21151,
+            "Width": 88,
+            "Height": 100
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 14522,
+            "Width": 66,
+            "Height": 75
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 91240000
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 9240,
+            "OriginalFileName": "GRBAmap1.txt",
+            "LastModifiedDate": "3/6/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2024/07/02"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Great Basin National Park",
+            "Type": "National Park",
+            "Code": "GRBA"
+          }
+        ],
+        "OriginalFileName": "GRBAmap1.pdf",
+        "PrimaryType": "application",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Park Map  - Great Basin National Park"
+      }
+    },
+    {
+      "ItemNumber": 2,
+      "Asset": {
+        "AltText": "Locator map of Great Basin National Park in Nevada. The western third of the United States is shown in beige with the states outlined in black. A rust-orange area covers most of Nevada and is labeled “Great Basin” with the Great Basin National Park denoted with a black dot on the eastern edge of the state.",
+        "AssetBaseType": "File",
+        "AssetID": "d6dfffa9-8fba-47cc-a708-2a10d3f81825",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 181922,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/d6dfffa9-8fba-47cc-a708-2a10d3f81825",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 985588,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/d6dfffa9-8fba-47cc-a708-2a10d3f81825/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 11401,
+            "Width": 324,
+            "Height": 270,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/d6dfffa9-8fba-47cc-a708-2a10d3f81825/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/d6dfffa9-8fba-47cc-a708-2a10d3f81825/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 181922
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 985588
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 900,
+            "Height": 750
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 11401,
+            "Width": 324,
+            "Height": 270
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 23555,
+            "Width": 500,
+            "Height": 416
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 23485,
+            "Width": 200,
+            "Height": 166
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 15240,
+            "Width": 135,
+            "Height": 112
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 11673,
+            "Width": 100,
+            "Height": 83
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 9370,
+            "Width": 75,
+            "Height": 62
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 1442,
+            "OriginalFileName": "GRBAmap2.txt",
+            "LastModifiedDate": "3/6/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2021-08-04"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Great Basin National Park",
+            "Type": "National Park",
+            "Code": "GRBA"
+          }
+        ],
+        "OriginalFileName": "GRBAmap2.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Locator Map  - Great Basin National Park"
+      }
+    }
+  ],
+  "UnfilteredPageCount": 1,
+  "PageCount": 1
+}

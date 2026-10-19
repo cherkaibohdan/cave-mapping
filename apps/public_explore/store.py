@@ -207,18 +207,23 @@ class Store:
         return row and row['status'] != 'archived' and (row['status']=='public' or (user and (row['owner']==user['id'] or user['role']=='admin')))
 
     @staticmethod
-    def serialize(row):
-        return {**json.loads(row['document']), 'id':row['id'], 'owner_id':row['owner'], 'status':row['status'], 'version':row['version'], 'updated':row['updated'], 'review_note':row['review_note']}
+    def serialize(row, user=None):
+        result = {**json.loads(row['document']), 'id':row['id'], 'owner_id':row['owner'], 'status':row['status'], 'version':row['version'], 'updated':row['updated'], 'review_note':row['review_note']}
+        # Free-text publication permission and reviewer notes are for the owner
+        # and reviewers only; other viewers get the rest of the public record.
+        if not (user and (row['owner']==user['id'] or user['role']=='admin')):
+            result.pop('permission', None); result.pop('review_note', None)
+        return result
 
     def get_place(self, place_id, user):
         with self.connect() as db: row=db.execute('SELECT * FROM places WHERE id=?',(place_id,)).fetchone()
-        return self.serialize(row) if self.visible(row,user) else None
+        return self.serialize(row,user) if self.visible(row,user) else None
 
     def list_places(self, user):
         with self.connect() as db:
             if user and user['role']=='admin': rows=db.execute("SELECT * FROM places WHERE status!='archived' ORDER BY updated DESC").fetchall()
             else: rows=db.execute("SELECT * FROM places WHERE status!='archived' AND (status='public' OR owner=?) ORDER BY updated DESC",(user['id'] if user else '',)).fetchall()
-        return [self.serialize(r) for r in rows]
+        return [self.serialize(r,user) for r in rows]
 
     def audit(self, db, user, action, place_id):
         db.execute('INSERT INTO audit(actor,action,place_id,created) VALUES(?,?,?,?)',(user['id'],action,place_id,time.time()))

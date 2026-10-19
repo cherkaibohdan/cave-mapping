@@ -1,0 +1,453 @@
+{
+  "CacheResults": false,
+  "CacheFilterCounts": false,
+  "DisplayAttribute": "Related Collection matches 'HFC Cartography' and Park = 'Wind Cave National Park'",
+  "Page": 1,
+  "PageSize": 24,
+  "SearchType": "MAIN",
+  "Branding": "HFC",
+  "Workflow": "DEFAULT",
+  "SearchID": "f08f0e2c-fa3a-44c2-8e5a-26ba9bce7f56",
+  "IsUserQuery": false,
+  "Save": false,
+  "MergeGroups": false,
+  "Operand": {
+    "LeftOperand": {
+      "MatchType": "Exact",
+      "Term": "RelatedCollections",
+      "Attribute": "HFC Cartography"
+    },
+    "RightOperand": {
+      "MatchType": "ContainsText",
+      "Term": "UnitCode",
+      "Attribute": "WICA"
+    },
+    "Operator": "AND"
+  },
+  "ActionFilter": "Search",
+  "StatusFilter": "Active",
+  "SortTerms": [
+    {
+      "Term": "SubmittedDateTime",
+      "Ascending": false
+    }
+  ],
+  "ResultTerms": [
+    "Title",
+    "NPSUnits",
+    "Description",
+    "AltText",
+    "ImageCreateDate",
+    "OriginalFileName",
+    "PrimaryType",
+    "SubType",
+    "ResourceType",
+    "Copyright",
+    "FileInfo",
+    "Downloads",
+    "Roles",
+    "Locked",
+    "Brandings"
+  ],
+  "UnfilteredCount": 3,
+  "ResultCount": 3,
+  "Results": [
+    {
+      "ItemNumber": 1,
+      "Asset": {
+        "AltText": "Map of Wind Cave National Park in South Dakota. The park is outlined in green and shaded a darker tan than the surrounding terrain. Paved roads and highways are represented by red lines, unpaved roads by white lines, and trails by dashed green lines.",
+        "AssetBaseType": "File",
+        "AssetID": "b36e6786-5888-4dbc-905a-5bc895d46346",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 12523697,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/b36e6786-5888-4dbc-905a-5bc895d46346",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 74483530,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/b36e6786-5888-4dbc-905a-5bc895d46346/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 519734,
+            "Width": 1867,
+            "Height": 1712,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/b36e6786-5888-4dbc-905a-5bc895d46346/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/b36e6786-5888-4dbc-905a-5bc895d46346/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 12523697
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 74483530
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Size": 519734,
+            "Width": 1867,
+            "Height": 1712
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 519734,
+            "Width": 1867,
+            "Height": 1712
+          },
+          "ProxyMdRes": {
+            "Kind": "ProxyMdRes",
+            "FileType": "jpg",
+            "Size": 290512,
+            "Width": 1000,
+            "Height": 916
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 96813,
+            "Width": 500,
+            "Height": 457
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 83458,
+            "Width": 200,
+            "Height": 183
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 41436,
+            "Width": 135,
+            "Height": 123
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 24521,
+            "Width": 100,
+            "Height": 91
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 15327,
+            "Width": 75,
+            "Height": 68
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 6570,
+            "OriginalFileName": "WICAmap1.txt",
+            "LastModifiedDate": "5/23/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2021/03/01"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Wind Cave National Park",
+            "Type": "National Park",
+            "Code": "WICA"
+          }
+        ],
+        "OriginalFileName": "WICAmap1.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Park Map  - Wind Cave National Park"
+      }
+    },
+    {
+      "ItemNumber": 2,
+      "Asset": {
+        "AltText": "Area map of Wind Cave National Park in South Dakota. The park is highlighted in green with surrounding areas in light yellow, tan, orange, or paler green. Highways are represented by red lines and towns and cities by black dots.",
+        "AssetBaseType": "File",
+        "AssetID": "fda6b33b-cfa2-4973-841f-64d059e71cfc",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 151985,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/fda6b33b-cfa2-4973-841f-64d059e71cfc",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 161081,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/fda6b33b-cfa2-4973-841f-64d059e71cfc/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 302050,
+            "Width": 3000,
+            "Height": 2700,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/fda6b33b-cfa2-4973-841f-64d059e71cfc/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/fda6b33b-cfa2-4973-841f-64d059e71cfc/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 151985
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 161081
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Width": 3000,
+            "Height": 2700
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 302050,
+            "Width": 3000,
+            "Height": 2700
+          },
+          "ProxyMdRes": {
+            "Kind": "ProxyMdRes",
+            "FileType": "jpg",
+            "Size": 52118,
+            "Width": 1000,
+            "Height": 900
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 18172,
+            "Width": 500,
+            "Height": 450
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 15762,
+            "Width": 200,
+            "Height": 180
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 10676,
+            "Width": 135,
+            "Height": 121
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 8649,
+            "Width": 100,
+            "Height": 90
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 7352,
+            "Width": 75,
+            "Height": 67
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 3678,
+            "OriginalFileName": "WICAmap2.txt",
+            "LastModifiedDate": "5/23/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2011-06-08"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Wind Cave National Park",
+            "Type": "National Park",
+            "Code": "WICA"
+          }
+        ],
+        "OriginalFileName": "WICAmap2.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Area Map  - Wind Cave National Park"
+      }
+    },
+    {
+      "ItemNumber": 3,
+      "Asset": {
+        "AltText": "Map of Wind Cave National Park in South Dakota. The map is tan with intricate cave systems and passages shown in white. Pink, blue, yellow, purple, or brown show five tour routes.",
+        "AssetBaseType": "File",
+        "AssetID": "d3ccd12a-ba24-42a9-966e-9a6cb45cb66b",
+        "AssetType": "HFC Carto File",
+        "Brandings": [
+          {
+            "Name": "HFC"
+          },
+          {
+            "Name": "MAIN"
+          }
+        ],
+        "Copyright": "The National Park Service maps are government produced and are in the public domain. Anyone may, without restriction under U.S. copyright laws: Reproduce the work in print or digital form;  Create derivative works; Perform the work publicly; Display the work; Distribute copies or digitally transfer the work to the public by sale or other transfer of ownership, or by rental, lease, or lending. Please note, a user who modifies and/or republishes National Park Service maps are responsible for any problems encountered with the maps, due to their change or modification.",
+        "Description": "Screen-viewable file; Adobe print production files can be downloaded from the Compressed zip Version link",
+        "Downloads": [
+          {
+            "Size": 4719271,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/d3ccd12a-ba24-42a9-966e-9a6cb45cb66b",
+            "Label": "PDF version"
+          },
+          {
+            "Size": 2235367,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/d3ccd12a-ba24-42a9-966e-9a6cb45cb66b/Compressed",
+            "Label": "Adobe print production ZIP file"
+          },
+          {
+            "Size": 307605,
+            "Width": 1652,
+            "Height": 1059,
+            "Url": "https://www.nps.gov/npgallery/GetAsset/d3ccd12a-ba24-42a9-966e-9a6cb45cb66b/ProxyHiRes",
+            "Label": "JPG version"
+          },
+          {
+            "Url": "https://www.nps.gov/npgallery/GetAsset/d3ccd12a-ba24-42a9-966e-9a6cb45cb66b/AltText",
+            "Label": "Extended Description"
+          }
+        ],
+        "FileInfo": {
+          "Original": {
+            "Kind": "Original",
+            "FileType": "pdf",
+            "Size": 4719271
+          },
+          "Compressed": {
+            "Kind": "Compressed",
+            "FileType": "zip",
+            "Size": 2235367
+          },
+          "Special": {
+            "Kind": "Special",
+            "FileType": "jpg",
+            "Size": 153144,
+            "Width": 1652,
+            "Height": 1059
+          },
+          "ProxyHiRes": {
+            "Kind": "ProxyHiRes",
+            "FileType": "jpg",
+            "Size": 307605,
+            "Width": 1652,
+            "Height": 1059
+          },
+          "ProxyMdRes": {
+            "Kind": "ProxyMdRes",
+            "FileType": "jpg",
+            "Size": 188813,
+            "Width": 1000,
+            "Height": 641
+          },
+          "ProxyLoRes": {
+            "Kind": "ProxyLoRes",
+            "FileType": "jpg",
+            "Size": 65702,
+            "Width": 500,
+            "Height": 320
+          },
+          "ThumbXLarge": {
+            "Kind": "ThumbXLarge",
+            "FileType": "png",
+            "Size": 42662,
+            "Width": 200,
+            "Height": 128
+          },
+          "ThumbLarge": {
+            "Kind": "ThumbLarge",
+            "FileType": "png",
+            "Size": 24226,
+            "Width": 135,
+            "Height": 86
+          },
+          "ThumbMedium": {
+            "Kind": "ThumbMedium",
+            "FileType": "png",
+            "Size": 15599,
+            "Width": 100,
+            "Height": 63
+          },
+          "ThumbSmall": {
+            "Kind": "ThumbSmall",
+            "FileType": "png",
+            "Size": 10455,
+            "Width": 75,
+            "Height": 47
+          },
+          "AltText": {
+            "Kind": "AltText",
+            "FileType": "txt",
+            "Size": 4726,
+            "OriginalFileName": "WICAmap3.txt",
+            "LastModifiedDate": "5/23/2025"
+          }
+        },
+        "ImageCreateDate": {
+          "Text": "2021/03/01"
+        },
+        "NPSUnits": [
+          {
+            "Name": "Wind Cave National Park",
+            "Type": "National Park",
+            "Code": "WICA"
+          }
+        ],
+        "OriginalFileName": "WICAmap3.pdf",
+        "PrimaryType": "image",
+        "ResourceType": "Document",
+        "SubType": "pdf",
+        "Title": "Tour Map  - Wind Cave National Park"
+      }
+    }
+  ],
+  "UnfilteredPageCount": 1,
+  "PageCount": 1
+}
