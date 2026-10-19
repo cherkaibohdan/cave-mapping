@@ -34,6 +34,11 @@ async function load() {
   campaignVersion = page.version;
   document.title = page.title + " · Terra";
   for (const key of ["title", "message", "cta", "note"]) $(key).textContent = page[key];
+  if (page.ad_url) {
+    $("campaign-ad").src = page.ad_url;
+    $("campaign-ad").alt = page.title + " — Terra free beta image ad";
+    $("ad-section").hidden = false;
+  }
   $("page").hidden = false;
   // Counts page requests in aggregate; it does not identify the visitor.
   post("/visit", {}).catch(() => {});

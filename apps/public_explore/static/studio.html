@@ -70,16 +70,20 @@
             output. Change the brief to change them. Copy buttons use the
             published version only.
           </p>
-          <table id="materials">
+          <div id="visuals" class="visual-grid"></div>
+          <details><summary>Text materials</summary><table id="materials">
             <thead>
               <tr><th>Material</th><th id="draft-head">Draft</th><th id="published-head">Published</th></tr>
             </thead>
             <tbody></tbody>
-          </table>
+          </table></details>
           <label class="check"><input type="checkbox" id="confirm" /><span id="confirm-label"></span></label>
           <button class="primary" id="publish">Publish</button>
+          <button id="export-png">Export reviewed PNG</button>
+          <button id="export-bundle">Export reviewed bundle</button>
           <button id="unpublish">Unpublish</button>
           <a class="button" id="export" download>Export published JSON</a>
+          <p class="hint">Exports do not publish or send anything. Publish makes the reviewed text and image ad public.</p>
           <h3>History</h3>
           <ol id="history" reversed></ol>
         </div>

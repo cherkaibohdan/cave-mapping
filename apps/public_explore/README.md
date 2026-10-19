@@ -32,6 +32,8 @@ Open http://127.0.0.1:8781/. Data is stored in the ignored `data/private/public-
 
 ## Class demo and owner setup
 
+October 20 marketing preparation now includes a matching 1200 × 1200 image ad, private before/after previews and reviewed PNG/bundle exports. The bundle preserves the exact brief/image/copy version and includes an acquisition plan plus observed counts, with unknown delivery/conversion values left null. Exporting does not publish or send. Existing published pages acquire no image until a new reviewed version is explicitly published. `prepare_oct20.py` stages the caver campaign privately without overwriting edits. Direct Studio links accept `?campaign=terra-cavers-oct20`. See docs/32 for the corrected October 7 syllabus and five-minute run-through; the investment presentation was cancelled.
+
 The current temporary HTTPS demo is [open here](https://runner-instrument-mean-reported.trycloudflare.com/). [Beta and feedback page](https://runner-instrument-mean-reported.trycloudflare.com/join.html?campaign=terra-beta). Once signed in as an owner, open `/studio.html` for campaigns and responses. The one-time owner link is kept privately and is not committed.
 
 The optional [practice starter](https://runner-instrument-mean-reported.trycloudflare.com/#/new/example) opens an unsaved draft with three explicitly fictional points near 0,0. Connect Entrance A to Bend and Bend to Exit B, then save privately. It describes no real site and has no source/publication permission. It is only opened by its direct link; normal beta users start with a blank place. The [five-minute class walkthrough](../../docs/32-class-launch-2026-10-19.md#five-minute-walkthrough) covers the product and required campaign demo. Real-user feedback is deferred at Ian's request, not fabricated.
@@ -97,7 +99,7 @@ node --check apps/public_explore/static/app.js
 node --test apps/public_explore/test_tiles.cjs apps/public_explore/test_waypoints.cjs
 ```
 
-85/85 focused Python tests and 14/14 Node checks pass locally for the simplified beta. Added coverage includes waypoint roles/IDs/connection integrity, legacy geometry, rejected updates preserving prior records and response attribution to the campaign version actually displayed. The earlier 67-test release also passed on the VPS and GitHub; the new release is verified separately below. The Starlette TestClient emits a deprecation warning for httpx; tests pass.
+132/132 focused Python tests and 14/14 Node checks pass locally including the image campaign. Coverage includes accounts, files, waypoint integrity, attribution, safe visual generation, private reviewed export, immutable assets/history and test/real counts. The previous release also passed on the VPS and GitHub; image-release deployment checks are recorded in docs/32. The Starlette TestClient emits a deprecation warning for httpx; tests pass.
 
 Four additional Node regression tests cover transient map retries, cancellation on tile/layer removal, recovery, and active-layer manual retry. A final real browser check found six failed dynamic USGS tiles; a subsequent direct request returned 200, indicating intermittent service failure. Wider views now use the official cached terrain service, with two delayed retries and a layer-specific Retry control. The repaired browser view loaded with zero failed or pending tiles. Detailed elevation still depends on upstream availability; missing tiles are shown explicitly rather than treated as data.
 

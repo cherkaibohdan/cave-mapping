@@ -130,6 +130,28 @@ function renderReview() {
   }
   $("draft-head").textContent = "Draft v" + c.version;
   $("published-head").textContent = p ? "Published v" + p.version : "Published";
+  const visuals = $("visuals");
+  visuals.replaceChildren();
+  const previous = c.history.find(h => h.version < c.version && h.snapshot?.materials?.visual_ad);
+  for (const [stateName, version, image, caption] of [
+    ["draft", c.version, c.draft_materials.visual_ad, "Draft image · v" + c.version],
+    p?.materials.visual_ad
+      ? ["published", p.version, p.materials.visual_ad, "Published image · v" + p.version]
+      : ["history", previous?.version, previous?.snapshot.materials.visual_ad, previous ? "Previous " + (previous.action === "review-export" ? "reviewed export" : "prepared image") + " · v" + previous.version + " (unpublished)" : "Previous image"],
+  ]) {
+    const figure = el("figure");
+    figure.append(el("figcaption", caption));
+    if (image) {
+      const img = el("img", undefined, {
+        src: "/api/studio/campaigns/" + c.id + "/visual?state=" + stateName + "&version=" + version,
+        alt: image.alt, width: image.width, height: image.height,
+      });
+      img.style.height = "auto";
+      img.onerror = () => status("Image preview unavailable. Reload the campaign before reviewing.");
+      figure.append(img);
+    } else figure.append(el("p", "No earlier image. Review and export a draft to keep a versioned copy.", {class:"hint"}));
+    visuals.append(figure);
+  }
   const draft = materialTexts(c.draft_materials),
     live = p ? materialTexts(p.materials) : [];
   const body = $("materials").tBodies[0];
@@ -149,7 +171,7 @@ function renderReview() {
   });
   $("confirm").checked = false;
   $("confirm-label").textContent =
-    "I reviewed draft v" + c.version + " above. It offers only the free beta and makes no unsupported claims.";
+    "I reviewed the text and image for draft v" + c.version + ". They offer only the free beta and make no unsupported claims.";
   $("publish").disabled = Boolean(p && !c.draft_changed);
   $("unpublish").hidden = !p;
   $("export").hidden = !p;
@@ -158,6 +180,57 @@ function renderReview() {
     ...c.history.map((h) => el("li", when(h.created) + " · v" + h.version + " · " + h.action + " · " + (h.actor || "unknown"))),
   );
   $("review").hidden = false;
+}
+
+function downloadBlob(blob, name) {
+  const url = URL.createObjectURL(blob), a = el("a", "", {href:url, download:name});
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function pngFromSVG(svg) {
+  const img = new Image();
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  await img.decode();
+  const canvas = document.createElement("canvas");
+  canvas.width = 1200;
+  canvas.height = 1200;
+  const context = canvas.getContext("2d");
+  context.fillStyle = "#fff";
+  context.fillRect(0, 0, 1200, 1200);
+  context.drawImage(img, 0, 0, 1200, 1200);
+  return await new Promise((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(Error("PNG export failed. Use the SVG in the bundle.")), "image/png"));
+}
+
+let exporting = false;
+async function exportReviewed(kind) {
+  if (exporting) return;
+  if (!$("confirm").checked) throw Error("Review the text and image, then tick the review box.");
+  const campaign = current;
+  exporting = true;
+  $("export-png").disabled = $("export-bundle").disabled = true;
+  try {
+    const response = await fetch("/api/studio/campaigns/" + campaign.id + "/review-export?format=" + (kind === "png" ? "svg" : "bundle"), {
+      method:"POST", credentials:"same-origin", headers:{"Content-Type":"application/json","X-CSRF-Token":csrf},
+      body:JSON.stringify({version:campaign.version,confirmed:true}),
+    });
+    if (!response.ok) {
+      const error = await response.json();
+      throw Error(typeof error.detail === "string" ? error.detail : "Export failed");
+    }
+    let blob = await response.blob();
+    if (kind === "png") blob = await pngFromSVG(await blob.text());
+    downloadBlob(blob, "terra-" + campaign.slug + "-v" + campaign.version + (kind === "png" ? "-ad.png" : "-reviewed.zip"));
+    if (current?.id === campaign.id && current.version === campaign.version) {
+      current = await api("/studio/campaigns/" + campaign.id);
+      renderReview();
+      $("confirm").checked = current.version === campaign.version;
+    }
+    status("Reviewed " + (kind === "png" ? "PNG" : "bundle") + " exported. Public page unchanged.");
+  } finally {
+    exporting = false;
+    $("export-png").disabled = $("export-bundle").disabled = false;
+  }
 }
 
 async function copy(text) {
@@ -271,6 +344,8 @@ $("brief").addEventListener("submit", (event) => {
 $("publish").addEventListener("click", () => run(publish));
 $("unpublish").addEventListener("click", () => run(unpublish));
 $("lead-filter").addEventListener("change", () => run(loadLeads));
+$("export-png").addEventListener("click", () => run(() => exportReviewed("png")));
+$("export-bundle").addEventListener("click", () => run(() => exportReviewed("bundle")));
 
 run(async () => {
   const session = await api("/session");
@@ -281,4 +356,7 @@ run(async () => {
   csrf = session.csrf;
   $("studio").hidden = false;
   await Promise.all([loadCampaigns(), loadSummary(), loadLeads()]);
+  const requested = new URLSearchParams(location.search).get("campaign");
+  const selected = campaigns.find(c => c.slug === requested);
+  if (selected) await openCampaign(selected.id);
 });

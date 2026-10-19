@@ -49,12 +49,18 @@ table { width: 100%; border-collapse: collapse; margin: 0.5rem 0; }
 th, td { text-align: left; vertical-align: top; padding: 0.35rem 0.5rem; border-bottom: 1px solid #ddd; }
 pre { white-space: pre-wrap; word-break: break-word; margin: 0; font: 0.9rem/1.4 ui-monospace, monospace; }
 .changed { background: #fff6d6; }
+.visual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+.visual-grid figure { margin: 0; min-width: 0; }
+.visual-grid figcaption { font-weight: 600; margin-bottom: 0.5rem; }
+.visual-grid img { display: block; width: 100%; border: 1px solid #ddd; }
+summary { cursor: pointer; padding: 0.5rem 0; font-weight: 600; }
 .lead { border-top: 1px solid #ccc; padding: 0.5rem 0; }
 .lead dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 0.75rem; margin: 0.5rem 0; }
 .lead dt { font-weight: 600; }
 .lead dd { margin: 0; white-space: pre-wrap; word-break: break-word; }
 .trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 @media (max-width: 40rem) {
+  .visual-grid { grid-template-columns: 1fr; }
   #materials thead { display: none; }
   #materials td { display: block; border: 0; }
   #materials td[data-label]::before { content: attr(data-label); display: block; font-weight: 600; margin-bottom: 0.25rem; }

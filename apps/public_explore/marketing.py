@@ -4,16 +4,20 @@ Materials are fixed text templates filled from the operator's brief, not AI outp
 Nothing here sends email, buys ads, sets trackers or stores visitor IP addresses.
 """
 import json
+import io
 import re
 import secrets
 import sqlite3
 import time
+import zipfile
 from datetime import datetime, timezone
 
 from fastapi import HTTPException, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 
 from store import text
+from creative import visual_ad
+from acquisition import experiment, results as acquisition_results
 
 SLUG = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
 EMAIL = re.compile(r'[^\s@]+@[^\s@]+\.[^\s@]+')
@@ -66,6 +70,7 @@ def materials(b, url):
         'social': f"{b['offer']}: {b['message']} {b['cta']}: {url}",
         'invitation': f"Subject: {b['offer']}\n\nHi [name],\n\n{b['message']}{extra}\n\n{b['cta']}: {url}\n\n{DISCLOSURE}",
         'follow_up': f"Subject: Re: {b['offer']}\n\nHi [name],\n\nThanks for trying Terra. What did you use it for, and what got in the way?\n\n{b['cta']}: {url}\n\n{DISCLOSURE}",
+        'visual_ad': visual_ad(b, url),
     }
 
 def expected_version(payload):
@@ -156,6 +161,10 @@ def register_marketing(app, store, user, body, rate, origin):
             db.execute('BEGIN IMMEDIATE')
             row = load(db, campaign_id)
             if row['version'] != version: raise HTTPException(409, 'Campaign changed since you reviewed it. Reload and review again.')
+            if row['published'] and json.loads(row['published'])['version'] == version:
+                # Never regenerate an already reviewed snapshot after a renderer
+                # update. A new public asset needs an explicit draft revision.
+                return detail(db, row)
             draft = json.loads(row['draft']); now = time.time()
             snapshot = {'version': version, 'brief': draft, 'materials': materials(draft, public_url(row['slug'])), 'published_at': now, 'reviewed_by': current['name']}
             db.execute('UPDATE campaigns SET published=?,updated=? WHERE id=?', (json.dumps(snapshot), now, campaign_id))
@@ -183,6 +192,66 @@ def register_marketing(app, store, user, body, rate, origin):
         data = {'campaign_id': row['id'], 'slug': row['slug'], 'public_url': public_url(row['slug']), **published,
                 'about': 'Editable text templates filled from the reviewed brief. Not AI output.'}
         return JSONResponse(data, headers={'Content-Disposition': f'attachment; filename="campaign-{row["slug"]}-v{published["version"]}.json"'})
+
+    @app.get('/api/studio/campaigns/{campaign_id}/visual')
+    def preview_visual(campaign_id: str, request: Request, version: int, state: str = 'draft'):
+        admin(request)
+        with store.connect() as db: row = load(db, campaign_id)
+        if state == 'draft':
+            if version != row['version']: raise HTTPException(409, 'Draft changed. Reload before reviewing.')
+            image = materials(json.loads(row['draft']), public_url(row['slug']))['visual_ad']
+        elif state == 'published':
+            snapshot = json.loads(row['published']) if row['published'] else None
+            if not snapshot or snapshot['version'] != version: raise HTTPException(409, 'Published version changed. Reload first.')
+            image = snapshot['materials'].get('visual_ad')
+            if not image: raise HTTPException(404, 'This published version has no visual ad')
+        elif state == 'history':
+            image = None
+            with store.connect() as db:
+                records = db.execute('SELECT snapshot FROM campaign_history WHERE campaign_id=? AND version=? ORDER BY id DESC', (campaign_id, version)).fetchall()
+            for record_row in records:
+                image = json.loads(record_row['snapshot']).get('materials', {}).get('visual_ad')
+                if image: break
+            if not image: raise HTTPException(404, 'No saved visual for this version')
+        else:
+            raise HTTPException(422, 'Choose draft, published or history')
+        return Response(image['svg'], media_type='image/svg+xml')
+
+    @app.post('/api/studio/campaigns/{campaign_id}/review-export')
+    async def review_export(campaign_id: str, request: Request, format: str = 'bundle'):
+        """Freeze/export the reviewed draft without changing its public page."""
+        current = admin(request); payload = await body(request); version = expected_version(payload)
+        if payload.get('confirmed') is not True: raise HTTPException(422, 'Confirm that you reviewed the text and visual ad')
+        if format not in {'bundle', 'svg'}: raise HTTPException(422, 'Choose bundle or svg')
+        with store.connect() as db:
+            db.execute('BEGIN IMMEDIATE')
+            row = load(db, campaign_id)
+            if row['version'] != version: raise HTTPException(409, 'Campaign changed since review. Reload and review again.')
+            draft = json.loads(row['draft'])
+            snapshot = {'campaign_id': campaign_id, 'slug': row['slug'], 'version': version,
+                        'public_url': public_url(row['slug']), 'brief': draft,
+                        'materials': materials(draft, public_url(row['slug'])),
+                        'reviewed_at': time.time(), 'reviewed_by': current['name'],
+                        'publication_action': 'none; export does not publish', 'format': format}
+            plan = experiment(draft, row['slug'], public_url(row['slug']), version)
+            observed = acquisition_results(db, campaign_id, row['slug'], version)
+            snapshot['experiment'] = plan
+            snapshot['results'] = observed
+            record(db, campaign_id, version, 'review-export', current, snapshot)
+        name = f'campaign-{row["slug"]}-v{version}'
+        if format == 'svg':
+            return Response(snapshot['materials']['visual_ad']['svg'], media_type='image/svg+xml',
+                            headers={'Content-Disposition': f'attachment; filename="{name}-ad.svg"'})
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as bundle:
+            bundle.writestr('campaign.json', json.dumps(snapshot, ensure_ascii=False, indent=2))
+            bundle.writestr('ad.svg', snapshot['materials']['visual_ad']['svg'])
+            bundle.writestr('copy.txt', '\n\n'.join([snapshot['materials']['social'], snapshot['materials']['invitation'], snapshot['materials']['follow_up']]))
+            bundle.writestr('experiment.json', json.dumps(plan, ensure_ascii=False, indent=2))
+            bundle.writestr('results.json', json.dumps(observed, ensure_ascii=False, indent=2))
+            bundle.writestr('README.txt', f'Terra reviewed campaign v{version}.\nExporting does not publish or send anything.\nThe SVG and text come from the same reviewed brief.\nThe visual is an illustration, not a cave survey.\nPNG export is available in Studio.\n')
+        return Response(buffer.getvalue(), media_type='application/zip',
+                        headers={'Content-Disposition': f'attachment; filename="{name}-reviewed.zip"'})
 
     def lead_rows(db, where='', args=()):
         rows = db.execute('SELECT leads.*,campaigns.slug FROM leads JOIN campaigns ON campaigns.id=leads.campaign_id ' + where + ' ORDER BY leads.created DESC', args).fetchall()
@@ -263,7 +332,16 @@ def register_marketing(app, store, user, body, rate, origin):
     def acquire(slug: str):
         with store.connect() as db: _, snapshot = published(db, slug)
         landing = snapshot['materials']['landing']
-        return {'slug': slug, 'version': snapshot['version'], **{k: landing[k] for k in ('title', 'message', 'cta', 'note')}}
+        return {'slug': slug, 'version': snapshot['version'],
+                'ad_url': f'/api/acquire/{slug}/ad.svg' if snapshot['materials'].get('visual_ad') else None,
+                **{k: landing[k] for k in ('title', 'message', 'cta', 'note')}}
+
+    @app.get('/api/acquire/{slug}/ad.svg')
+    def published_visual(slug: str):
+        with store.connect() as db: _, snapshot = published(db, slug)
+        image = snapshot['materials'].get('visual_ad')
+        if not image: raise HTTPException(404, 'No reviewed visual in this published version')
+        return Response(image['svg'], media_type='image/svg+xml')
 
     @app.post('/api/acquire/{slug}/visit')
     def visit(slug: str, request: Request):

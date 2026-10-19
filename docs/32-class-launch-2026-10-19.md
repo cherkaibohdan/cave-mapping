@@ -4,19 +4,19 @@ The public explorer app is in `apps/public_explore/`. The private LiDAR, scan an
 
 ## Course requirements
 
-Source: the final BUS 3221 Managing AI syllabus supplied in Ian's school workspace, extracted at `C:/Users/Admin/Documents/Codex/2026-10-18/can-you-give-me-a-prompt/work/syllabi/BUS_3221_Managing_AI_Fall_2026_Final.txt`, lines 58–109 and 230–245. Canvas announcements have not been checked for changes.
+Current source: the October 7 BUS 3221 Managing AI syllabus supplied from Box, verified directly from `C:/Users/Admin/Documents/Codex/2026-10-18/can-you-give-me-a-prompt/outputs/Current-Course-Syllabi/BUS3221-Managing-AI-Syllabus-Box-Oct7.docx` on October 19. SHA-256: `28907e0fa9a4768c83f007f1b5c4e56375749f598c9079739e4336382946a73d`. Extracted text is `work/BUS3221-Verified-Syllabus.txt` in that school workspace. This supersedes the older source previously used here; later Canvas announcements have not been checked.
 
 | Date | Requirement | Evidence now |
 |---|---|---|
 | October 15 | Complete working task, three intended users outside the team, revision, verified failure/repair, repeatable test, initial frontier results | Working software and reproduced repairs; no three outside-user tests found in the reviewed records. Automated tests are not customer tests. |
-| October 20 | Repeatable marketing/advertising workflow; review, changed offer, publish/export, tracking, acquisition experiment and qualified responses | Campaign system implemented and tested; actual outreach and qualified customer responses remain unverified. |
+| October 20 | Segment, offer and brand connected to landing pages, ads, images/video, sales materials and follow-up; review, changed offer, publish/export, tracking; report an acquisition experiment and qualified responses | Text campaign workflow exists. This pass adds a matching image ad and private reviewed exports, stages an acquisition plan and keeps real results distinct from tests. No real delivery or qualified-response evidence established. |
 | October 29 | Peer-tested sales/onboarding, customer/operator journeys, support, failure recovery, test payment | Accounts and free-beta intake implemented; peer test and payment workflow remain outstanding. |
 | November 5 | Public offer, acquisition, sales, delivery, support and measurement | Temporary HTTPS class demo deployed and tested; stable production domain and mail configuration remain outstanding. |
 | November 10 | Connected operations/support reporting and recovery | Basic campaign, inquiry and feedback records exist. No revenue or fulfilled sales claimed. |
 | November 17 | Management reporting, consequential change, frontier results | Outstanding. Existing LiDAR ranking experiments are recorded separately in docs/31; these are not confirmed-cave accuracy. |
 | December 1 / 3 | Complete draft / final package and live defense | Each student must personally use Claude Code and explain their contribution; delegated development alone does not establish this. |
 
-The Roose investment presentation is separately due October 20. The company project is 40% of the course; milestones remain required demonstrations, with the final package due before class December 3.
+The investment presentation was cancelled in the updated course context; the prior claim that it was due October 20 was stale and has been removed. The company project is 40% of the course; milestones remain required demonstrations, with the final package due before class December 3.
 
 ## What changed
 
@@ -57,16 +57,22 @@ Ian explicitly deferred real-user feedback on October 19 and prioritized a clean
 
 ### Five-minute walkthrough
 
-Before class, complete the already-open owner setup using the invited email and a password Ian chooses. This is the only required account setup; the agent does not choose or enter Ian's password. Keep the map, beta page and `/studio.html` open in separate tabs.
+Complete the already-open owner setup **on October 19**, using the invited email and a password Ian chooses. The existing invitation is valid today; its expiry was not extended. This is the only account setup needed. Direct campaign link: [October 20 caver beta](https://runner-instrument-mean-reported.trycloudflare.com/studio.html?campaign=terra-cavers-oct20). The campaign is staged privately, not published.
 
-1. **0:00–0:30 — Offer:** open the published beta page. Say: “Terra is a free beta for finding public underground places and keeping private exploration records.” Use **Try Terra** to open the app.
-2. **0:30–1:20 — Working product:** open Mammoth Cave, show source/access information, save it and add a short private note. Refresh to show persistence. Show the LiDAR/elevation and Karst controls briefly; the first is surface terrain and the latter is regional geology.
-3. **1:20–1:55 — Optional sketch:** open `/#/new/example`, connect the fictional practice points, and save privately. Say: “This is a sketch connecting entrances, exits and waypoints. These practice points do not describe a real route.” Skip this section if time is tight.
-4. **1:55–3:35 — Required marketing workflow:** in **Campaigns and inquiries**, open the prepared campaign. Change **Offer** to “Private trip notebook — free beta” and **Message** to “Save public cave sites and keep private notes, files and entrance sketches in one place.” Save the draft, compare draft and published materials, review and publish. Show that the live page changes only after publishing; export the published materials.
-5. **3:35–4:35 — Tracking:** while still signed in as owner, submit the anonymous response “Class demo test: private trip notes.” Show it in the operator page and point out **test** versus **real** counts. No name/email is necessary. Do not describe this response as customer feedback or demand evidence.
-6. **4:35–5:00 — Honest status:** “The beta and campaign workflow work. We have no real acquisition or customer-response results to report yet.” Leave the summary visible.
+1. **0:00–0:40 — Audience and offer:** show the prepared brief. Say: “The audience is adult cavers planning permitted trips and keeping private trip records. Terra's free beta brings saved places, notes, files and entrance sketches together.” Show the existing public beta/map briefly if asked for product context.
+2. **0:40–1:30 — Connected materials:** show the draft image and expand **Text materials** for the matching landing headline, social post, invitation and follow-up. The Terra name, colors and typography match the app; the diagram is original and labelled illustrative.
+3. **1:30–2:30 — Changed offer:** change only **Offer** to “Private trip notebook — free beta”, then **Save draft**. Show the new image alongside the previous prepared version and the changed text. No public page changes.
+4. **2:30–3:30 — Review and export:** review the image/text and tick the review box. Click **Export reviewed PNG** and **Export reviewed bundle**. The bundle contains the same version's SVG, brief/copy, experiment plan and results record. Export does not publish or send. Publishing is available as a separate explicit owner action; the agent has not posted this campaign.
+5. **3:30–4:30 — Acquisition and tracking:** show `experiment.json` and `results.json` from the bundle. Explain the proposed 10 invitations, 3-qualified-response target and evidence-based qualification rule. Those are planning targets. Current real response and qualified counts are zero; delivered invitations and conversion are unknown, not fabricated zeros. If demonstrating the intake, submit “Class demo test” to the existing `terra-beta` page while signed in as owner and reload Studio; it is automatically marked Test.
+6. **4:30–5:00 — State the gap:** “The image and text campaign workflow works, with versioned review and export. The acquisition experiment is prepared but has not been run, so there are no real qualified responses to report.”
 
-The October 20 syllabus emphasizes changed offer, review, publish/export and tracking, so spend most of the demonstration on steps 4–5. The materials use templates; Claude Code helped build the software. There is no runtime AI-generated copy claim.
+The October 7 syllabus explicitly includes images/video; this pass supplies an original image ad, not a video. Materials are programmed templates built with Claude Code and reviewed by the operator, not runtime model output. The before/after PNGs and reviewed bundles provide an offline backup to the live walkthrough. Do not describe a local rehearsal or test response as an acquisition experiment.
+
+### Image campaign verification
+
+Claude Code implemented the dependency-free SVG renderer in an isolated source copy. Codex reviewed it, corrected a reproduced trailing-control-character validation defect, and integrated private image previews, versioned history and reviewed PNG/bundle export. Existing published snapshots are not regenerated; installing the code does not add an unreviewed public image. The prepared acquisition campaign remains unpublished and existing operator edits are preserved by the staging command.
+
+132 Python tests, 14 Node checks and JavaScript syntax checks pass locally. Tests cover matching visual/copy versions, stale review rejection, frozen public assets, legacy snapshots, private preview/history access, export without publishing, idempotent private staging and real/test/version count separation. The actual localhost browser saved a revised offer, showed both image versions, and exported a 1200 × 1200 PNG without publishing. Independent raster exports of both SVG versions were also inspected visually.
 
 ## Deferred evidence and launch limits
 
