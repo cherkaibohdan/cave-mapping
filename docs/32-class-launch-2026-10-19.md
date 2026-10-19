@@ -82,4 +82,14 @@ Automatic approval review rejected an attempted extension of the existing owner-
 
 ## Deferred evidence and launch limits
 
+### Final live rehearsal and design review — October 19 afternoon
+
+The current live core passed 20 targeted HTTPS checks: ordinary signup/sign-in/out, saves, connected private geometry, invalid-link rejection, private note create/edit, CSV attachment upload/download and anonymous isolation, account export, persistence through a new sign-in, and removal of all disposable fixtures. No server restart or deployed test administrator was needed. A separate localhost marketing rehearsal verified that the stored before/after image versions differ, the reviewed bundle matches the selected image/copy version, and export leaves the campaign unpublished. No new customer response was added.
+
+Actual UI inspection found and reproduced one missing interaction: choosing a place point updated coordinates but showed no selected point, and existing markers could swallow the map click. The repair shows a labelled draft place point, updates it with typed/picked coordinates, hides it for blank/invalid inputs and clears it on navigation/save. Existing-marker picks now reach the drawing control. Browser verification covered selection on an existing marker, manual coordinates, save/clear, and normal marker navigation. Fourteen existing Node checks and JavaScript syntax checks pass; Python behavior is unchanged.
+
+Design assessment from current screenshots: the public map is clean and familiar but visually generic; its six-source catalogue makes the first view feel sparse. The place editor exposes name/type/location and collapses optional fields. Studio is denser and utilitarian, with the image comparison and text materials separated. No visual redesign is recommended before the October 20 demo. Keep the map as the product's opening; the notebook headline is an alternate-offer demonstration, not a required product pivot. Use the place list when opening close-together sites at country zoom, where pins can overlap.
+
+The owner setup still requires Ian's own password. At the rehearsal check, there were no owner accounts and the unused invitation was valid; it expires at **00:22 EDT on October 20**, so complete it on October 19. The staged live campaign and all response counts remain unchanged. Real acquisition evidence is still missing by Ian's explicit choice to defer outreach.
+
 Outside-user trials, an actual acquisition experiment, pricing and paid demand remain unvalidated. Ian has deferred collecting real feedback for this pass; no outreach or simulated customer results are substituted. This demo demonstrates software behavior and does not satisfy the missing customer-evidence requirement by itself. The class-demo hostname remains temporary; stable hosting and verified recovery email are still required for public launch.

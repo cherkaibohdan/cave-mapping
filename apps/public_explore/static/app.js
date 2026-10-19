@@ -17,6 +17,7 @@ const W = TerraWaypoints,
 const map = L.map("map").setView([38.7, -96], 4),
   pins = L.layerGroup().addTo(map),
   features = L.layerGroup().addTo(map),
+  draftPin = L.layerGroup().addTo(map),
   sketch = L.layerGroup().addTo(map);
 const street = L.tileLayer(
   "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
@@ -305,6 +306,7 @@ function renderMap(list = places) {
   for (const p of list) {
     L.marker([p.lat, p.lng], {
       title: p.name,
+      bubblingMouseEvents: true,
       icon: L.divIcon({
         className: "",
         html: `<div class="marker ${p.status}"></div>`,
@@ -336,6 +338,7 @@ function showGeometry(geometry, target = features) {
       const role = pointRole(f);
       return L.marker(latlng, {
         title: [f.properties?.name, ROLE_LABELS[role]].filter(Boolean).join(" · "),
+        bubblingMouseEvents: true,
         icon: L.divIcon({
           className: "",
           html: `<div class="entrance ${role}">${{ entrance: "E", exit: "X", waypoint: "W" }[role]}</div>`,
@@ -859,6 +862,7 @@ async function edit(id, example = false) {
     }),
   );
   form.append(coords, locate);
+  coords.addEventListener("input", updateDraftPoint);
 
   const details = [
     formLabel("Region", input("region", draft.region)),
@@ -1091,7 +1095,19 @@ async function edit(id, example = false) {
     );
   editorHash = location.hash;
   renderDraftGeometry();
+  updateDraftPoint();
   if (p || example) jump(draft);
+}
+function updateDraftPoint() {
+  draftPin.clearLayers();
+  const form = $("editor").querySelector("form");
+  if (!draft || !form || !form.elements.lat.value || !form.elements.lng.value) return;
+  const lat = Number(form.elements.lat.value), lng = Number(form.elements.lng.value);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return;
+  L.circleMarker([lat, lng], {
+    radius: 8, color: "#245d91", weight: 3,
+    fillColor: "#fff", fillOpacity: 0.8, interactive: false,
+  }).bindTooltip("Place point", { permanent: true, direction: "bottom", offset: [0, 10] }).addTo(draftPin);
 }
 function setGeometry(geometry) {
   draft.geometry = geometry;
@@ -1262,6 +1278,7 @@ map.on("click", (e) => {
     form.elements.lng.value = c[0].toFixed(6);
     dirty = true;
     cancelDrawing();
+    updateDraftPoint();
   } else if (drawMode === "point") {
     cancelDrawing();
     const added = editGeometry(
@@ -1303,6 +1320,7 @@ async function route() {
   const generation = ++routeGeneration;
   cancelDrawing();
   features.clearLayers();
+  draftPin.clearLayers();
   selected = null;
   draft = null;
   dirty = false;
