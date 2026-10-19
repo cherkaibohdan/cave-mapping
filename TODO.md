@@ -21,6 +21,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Delete `_claude-test.txt` from the Box folder once you've confirmed it synced
 
 ## Public exploration app — 2026-10-09
+- [x] 2026-10-19 Added Lava tube/Catacomb across app types, preserved legacy records and independent access rules; focused type and marketing checks plus private export rehearsal pass. No new collection or publication in this pass.
 - [x] 2026-10-19 Confirmed privacy gap repaired: permission/reviewer text stays owner/reviewer-only; My notes keeps place linkage, private defaults preserved. Source pilot retained 93 documents/39 PDFs, 12 new groups staged; 157 Python/16 subtests/14 Node checks pass.
 - [ ] Review the 12 staged visitor-site groups for current access and item rights before any catalogue expansion; keep source/field-observation provenance distinct.
 - [x] 2026-10-19 Repository/admin handoff verified; Ian owner setup confirmed complete. Five privacy/publication/note checks pass; six public regional markers audited against official sources. Source expansion staged separately from the class demo.

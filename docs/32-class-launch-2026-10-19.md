@@ -57,6 +57,8 @@ Ian explicitly deferred real-user feedback on October 19 and prioritized a clean
 
 ### Five-minute walkthrough
 
+This is a suggested rehearsal route, not a syllabus speaking allotment. The verified October 7 syllabus requires a live marketing/advertising-system demonstration on October 20; it does not specify a fixed duration or a slide-deck submission for this checkpoint. Later instructor announcements remain unverified.
+
 Owner setup is complete. Use the existing signed-in session or normal **Sign in** with the password Ian chose. The one-use invitation has been consumed and should not be reused. Direct campaign link: [October 20 caver beta](https://runner-instrument-mean-reported.trycloudflare.com/studio.html?campaign=terra-cavers-oct20). The campaign is staged privately, not published.
 
 1. **0:00–0:40 — Audience and offer:** show the prepared brief. Say: “The audience is adult cavers planning permitted trips and keeping private trip records. Terra's free beta brings saved places, notes, files and entrance sketches together.” Show the existing public beta/map briefly if asked for product context.
@@ -118,3 +120,12 @@ The guarded repair updated exactly the six unchanged owner-less seed records: fi
 The separate [source pilot](../notes/ian/public-source-pilot/REPORT.md) retained **93 of 94 source documents, including 39 distinct PDFs**, linked to 18 managed visitor-site groups. Twelve new groups remain candidates; zero new locations were published. One oversized map is still deferred, nine other catalogue files were deferred by the size cap, and historical/cartographic uncertainty remains recorded rather than invented. Three representative PDFs were inspected: a scaled cave-loop plan, a geographically referenced visitor detail and a cave-profile illustration. The local source library and portable manifests retain the work without exposing it through the app.
 
 Ian's sole owner account still exists and its invitation remains consumed; ordinary sign-in is the correct route. The prepared caver campaign remains private v1, existing beta v1 remains published, and no outreach, new campaign publication, ad spend or fabricated responses occurred. PR #7 remains draft and unmerged. The five-minute walkthrough above is still the class sequence; no setup action is required from Ian.
+
+
+### Taxonomy and demo focus — October 19 afternoon
+
+Ian requested primary types Storm drain, Tunnel, Catacomb, Cave and Lava tube. Claude Code added the two missing values consistently to backend validation, the creation/edit selector and browse filter. Mine, Heritage site and Other remain accepted/readable/editable. No migration, relabeling, coordinate or publication change is made. Access, permit requirements, sensitivity and review remain separate from type. Existing GeoJSON import edits geometry on the currently selected place; there is no new full-place bulk importer.
+
+Independent verification passed 38 focused type/visual-workflow tests and JavaScript syntax checks. The actual browser shows both new filter/editor choices in the existing plain controls. An isolated localhost rehearsal confirmed that the stored changed-offer image differs from v1 and the reviewed bundle matches its image/copy/version, while staying unpublished. No feedback, outreach or live campaign edit was added.
+
+Catalogue gathering did not expand during this pass. Actual prior yield is **12 new unpublished candidate groups: eight specific visitor destinations and four broader park caving areas**, supported by the existing 93 documents/39 PDFs. Zero new public locations were added and no source-supported coordinates have yet been selected for those new groups. This does not represent 93 new caves or verified entrances. Review/provenance and useful new records matter more than file counts; tomorrow's marketing demonstration remains the priority.

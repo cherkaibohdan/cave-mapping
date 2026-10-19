@@ -16,6 +16,8 @@ Open http://127.0.0.1:8781/. Data is stored in the ignored `data/private/public-
 
 ## Built
 
+Place types: Cave, Lava tube, Tunnel, Storm drain, Catacomb, Mine, Heritage site and Other. Type is separate from access/permission. Existing records are not reclassified. GeoJSON import edits a place's geometry; full-place/account bulk import is not implemented.
+
 - Map, search, type/access filters, saved places, My places and My notes; no hero section or marketing panels.
 - Account creation, sign-in/out, password changes, hashed passwords, expiring server sessions, HttpOnly/SameSite cookies, Origin and CSRF checks, and basic rate limits.
 - Password recovery with expiring, hashed, single-use tokens and session revocation. Email delivery requires SMTP configuration. No email sent during development. Recovery token, expiry and mail-failure behavior tested with a fake mailer; real deliverability remains unverified.

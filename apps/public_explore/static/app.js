@@ -842,7 +842,16 @@ async function edit(id, example = false) {
       "Type",
       select(
         "type",
-        ["Cave", "Tunnel", "Storm drain", "Mine", "Heritage site", "Other"],
+        [
+          "Cave",
+          "Lava tube",
+          "Tunnel",
+          "Storm drain",
+          "Catacomb",
+          "Mine",
+          "Heritage site",
+          "Other",
+        ],
         draft.type,
       ),
     ),

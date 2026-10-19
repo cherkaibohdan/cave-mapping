@@ -11,7 +11,8 @@ from contextlib import contextmanager
 from pathlib import Path
 from urllib.parse import urlparse
 
-TYPES = {'Cave', 'Tunnel', 'Storm drain', 'Mine', 'Heritage site', 'Other'}
+# Type describes what a place is. It never implies access, publication or sensitivity.
+TYPES = {'Cave', 'Lava tube', 'Tunnel', 'Storm drain', 'Catacomb', 'Mine', 'Heritage site', 'Other'}
 ACCESS = {'Unknown', 'Tour', 'Trail', 'Viewpoint', 'Permit', 'Permission', 'Closed'}
 
 def text(value, limit=2000, required=False):
