@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
     <link rel="stylesheet" href="style.css" />
     <script src="vendor/leaflet/leaflet.js" defer></script>
+    <script src="tile_recovery.js" defer></script>
     <script src="app.js" defer></script>
   </head>
   <body>
@@ -78,7 +79,7 @@
           ><button id="finish-drawing">Finish</button
           ><button id="cancel-drawing">Cancel</button>
         </div>
-        <span id="map-error" role="status" hidden>Map layer unavailable</span>
+        <span id="map-error" role="status" hidden><span id="map-error-text"></span> <button id="retry-map" type="button">Retry</button></span>
       </section>
     </main>
     <dialog id="auth">
@@ -166,6 +167,7 @@
           >USGS 3DEP</a
         >: bare-earth hillshade. Resolution and LiDAR coverage vary.
       </p>
+      <p><a href="https://basemap.nationalmap.gov/arcgis/rest/services/USGSShadedReliefOnly/MapServer" target="_blank" rel="noopener">USGS cached relief</a>: used at wider zooms; detailed views use 3DEP. Coverage and resolution vary.</p>
       <p>
         <a
           href="https://tiles.arcgis.com/tiles/hoKRg7d6zCP8hwp2/arcgis/rest/services/uskarst/MapServer"

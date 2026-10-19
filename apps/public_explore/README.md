@@ -43,7 +43,7 @@ The official Cloudflare binary was checksum-verified. [Quick Tunnels are tempora
 ## Map layers and source limits
 
 - Street: [OpenStreetMap](https://www.openstreetmap.org/copyright). Keep attribution; do not bulk-download tiles. Review provider limits before significant traffic.
-- LiDAR / elevation: [USGS 3DEP ImageServer](https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer), multidirectional bare-earth hillshade. Resolution varies by location and zoom; this is not uniformly 1 m LiDAR, cave detection or underground geometry. No raw LiDAR processing is performed here; the existing advanced tools remain available separately.
+- LiDAR / elevation: [USGS cached relief](https://basemap.nationalmap.gov/arcgis/rest/services/USGSShadedReliefOnly/MapServer) through zoom 16; [USGS 3DEP ImageServer](https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer) for closer views. Cached relief uses 3DEP at large/medium scales and GMTED2010 at small scales. Resolution varies by location and zoom; this is not uniformly 1 m LiDAR, cave detection or underground geometry. No raw LiDAR processing is performed here; the existing advanced tools remain available separately.
 - Karst: [US karst tile service](https://tiles.arcgis.com/tiles/hoKRg7d6zCP8hwp2/arcgis/rest/services/uskarst/MapServer), USGS OFR 2004-1352 with NPS/AGI classifications, compiled by Esri. Based on the 1984 national map at 1:7,500,000, for broad regional use only. Attribution retained; no tile export or scraping. High zooms enlarge the regional layer rather than increasing geological accuracy.
 - Imagery: [USGS imagery service](https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer).
 
@@ -92,9 +92,12 @@ Account JSON export contains owned places, notes, save IDs and file metadata. Fi
 pip install -r apps/public_explore/requirements.txt -r apps/public_explore/requirements-test.txt
 python -m pytest apps/public_explore -q
 node --check apps/public_explore/static/app.js
+node --test apps/public_explore/test_tiles.cjs
 ```
 
 67/67 focused tests pass on Windows Python 3.12 and Linux Python 3.14 on the VPS. GitHub's Linux test job also passes. Coverage includes accounts/passwords, CSRF/Origin checks, private records/files, reviewed versions, archive/migration/retention, editable notes, recovery, owner invitation replay/expiry/concurrency, the full campaign-to-inquiry workflow, snapshots/history and test/real count separation. The Starlette TestClient emits a deprecation warning for httpx; tests pass.
+
+Four additional Node regression tests cover transient map retries, cancellation on tile/layer removal, recovery, and active-layer manual retry. A final real browser check found six failed dynamic USGS tiles; a subsequent direct request returned 200, indicating intermittent service failure. Wider views now use the official cached terrain service, with two delayed retries and a layer-specific Retry control. The repaired browser view loaded with zero failed or pending tiles. Detailed elevation still depends on upstream availability; missing tiles are shown explicitly rather than treated as data.
 
 Browser verification: account creation, private storm-drain record, two separately placed entrances and a drawn passage, permit link display, literal-text note storage, file upload, layer selection and overlay display. These UI fixtures are synthetic and private; they establish functionality, not real passage accuracy or safe traversal. Desktop/mobile layouts and restart persistence were inspected. Disposable deployed records were removed. Backup/restore tests include an account, geometry, note and attachment. The actual VPS snapshot was also restored into an isolated directory: integrity passed, with six public sites, one campaign and zero users/responses/files; restored health and published campaign passed. No real-customer attachment restore is claimed. Existing scientific tools were not edited or retested.
 

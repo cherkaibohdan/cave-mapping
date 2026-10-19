@@ -27,6 +27,8 @@ const satellite = L.tileLayer(
 );
 const Elevation = L.TileLayer.extend({
   getTileUrl(c) {
+    if (c.z <= 16)
+      return `https://basemap.nationalmap.gov/arcgis/rest/services/USGSShadedReliefOnly/MapServer/tile/${c.z}/${c.y}/${c.x}`;
     const span = 40075016.68557849 / 2 ** c.z,
       west = -20037508.342789244 + c.x * span,
       north = 20037508.342789244 - c.y * span;
@@ -49,7 +51,7 @@ const Elevation = L.TileLayer.extend({
 });
 const elevation = new Elevation("", {
   maxZoom: 18,
-  attribution: "USGS 3DEP — elevation; resolution varies",
+  attribution: "USGS 3DEP / GMTED2010 — elevation; resolution varies",
 });
 const karst = L.tileLayer(
   "https://tiles.arcgis.com/tiles/hoKRg7d6zCP8hwp2/arcgis/rest/services/uskarst/MapServer/tile/{z}/{y}/{x}",
@@ -62,12 +64,13 @@ const karst = L.tileLayer(
 );
 const bases = { street, satellite, elevation };
 let base = street.addTo(map);
-for (const layer of [...Object.values(bases), karst]) {
-  let failures = 0;
-  layer.on("tileerror", () => {
-    if (map.hasLayer(layer) && ++failures >= 3) $("map-error").hidden = false;
-  });
-}
+const tileRecovery = TerraTiles.watch(map, [
+  { layer: street, name: "Street" }, { layer: satellite, name: "Imagery" },
+  { layer: elevation, name: "Elevation" }, { layer: karst, name: "Karst" },
+], (names) => {
+  $("map-error-text").textContent = names.join(" / ") + " tiles unavailable.";
+  $("map-error").hidden = names.length === 0;
+});
 function el(tag, text, cls) {
   const e = document.createElement(tag);
   if (text !== undefined) e.textContent = text;
@@ -1048,12 +1051,11 @@ $("basemap").onchange = () => {
   map.removeLayer(base);
   base = bases[$("basemap").value].addTo(map);
   base.bringToBack();
-  $("map-error").hidden = true;
 };
+$("retry-map").onclick = () => tileRecovery.retry();
 $("karst").onchange = () => {
   if ($("karst").checked) karst.addTo(map);
   else map.removeLayer(karst);
-  $("map-error").hidden = true;
 };
 $("layer-info").onclick = () => $("source-dialog").showModal();
 $("close-sources").onclick = () => $("source-dialog").close();
