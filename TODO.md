@@ -21,7 +21,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Delete `_claude-test.txt` from the Box folder once you've confirmed it synced
 
 ## Public exploration app — 2026-10-09
-- [x] 2026-10-19 Simplified the place editor with Claude Code; optional entrance/exit/waypoint connections, retained notes/files/maps, fictional class starter and exact five-minute demo. 85 Python and 14 Node checks pass locally. Fixed response attribution when an offer changes while its form is open.
+- [x] 2026-10-19 Simplified the place editor with Claude Code; optional entrance/exit/waypoint connections, retained notes/files/maps, fictional class starter and exact five-minute demo. Release 2487878 deployed; 85 Python tests pass locally/on VPS, 14 Node checks and GitHub CI pass, 18 live checks pass. Fixed response attribution when an offer changes while its form is open.
 - [x] 2026-10-19 Located actual BUS 3221 syllabus and prioritized October 20 marketing workflow; Claude Code implemented campaigns, Codex integrated and tested them.
 - [x] 2026-10-19 One-time owner setup; publication version guard; safe public removal; editable personal notes; recovery-token revocation. 67 integrated tests pass.
 - [ ] October 20: demonstrate changed offer -> reviewed publishing/export -> inquiry -> qualified/test separation; report actual acquisition evidence, including zero results if none.

@@ -49,6 +49,10 @@ Actual Claude Code on the authorized VPS implemented the optional waypoint helpe
 
 85 Python tests and 14 Node checks pass locally. The browser verified two connected segments saved/reloaded with entrance/waypoint/exit roles, private note creation and actual file-picker upload, and sign-in returning to the requested practice draft. The mobile layout was inspected at 390 × 844 with no page overflow. A campaign attribution bug was reproduced and repaired: responses now retain the published offer version the visitor actually saw, including when a newer offer goes live while the form is open.
 
+Release `2487878` is deployed at the same HTTPS hostname. All 47 deployed public-app files match their Git SHA-256 hashes. The 85 Python tests also passed on the Linux VPS (22.23 seconds); both GitHub test jobs passed. A real HTTPS rehearsal passed 18 checks: ordinary signup without reviewer access, connected private geometry, invalid-link rejection, private notes/editing, upload/download and anonymous isolation, saves/export, persistence across a service restart, and complete disposable-fixture cleanup. No test administrator or real customer record was created. All six pre-existing VPS services and both Terra services remained active.
+
+The final live terrain-plus-karst browser view had zero failed or pending tiles. A full database/files backup was taken at `/home/tradingbot/terra/backups/20261019-062537` before replacing the release; the preceding release is available for rollback. The temporary tunnel was not restarted, preserving the class link.
+
 Ian explicitly deferred real-user feedback on October 19 and prioritized a clean class presentation and a reliable free beta. Keep the main flow to browse, source/access information, saves, private places, notes and files. Underground mapping is an optional entrance/exit/waypoint sketch. Advanced underground LiDAR, 3D, route finding, bulk scraping, SCCI integration and paid checkout are outside this pass. Existing private mapping tools remain intact.
 
 ### Five-minute walkthrough
