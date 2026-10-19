@@ -2,6 +2,7 @@
 // Public campaign page. Renders only the reviewed snapshot, always via textContent.
 const $ = (id) => document.getElementById(id);
 const slug = new URLSearchParams(location.search).get("campaign") || "";
+let campaignVersion = null;
 
 async function post(path, payload) {
   const response = await fetch("/api/acquire/" + slug + path, {
@@ -30,6 +31,7 @@ async function load() {
     return;
   }
   const page = await response.json();
+  campaignVersion = page.version;
   document.title = page.title + " · Terra";
   for (const key of ["title", "message", "cta", "note"]) $(key).textContent = page[key];
   $("page").hidden = false;
@@ -52,6 +54,7 @@ $("interest").addEventListener("submit", async (event) => {
   $("send").disabled = true;
   try {
     await post("/interest", {
+      campaign_version: campaignVersion,
       use_case: value("use_case"),
       feedback: value("feedback"),
       name: value("name"),

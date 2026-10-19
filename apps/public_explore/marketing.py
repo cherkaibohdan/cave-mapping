@@ -27,7 +27,7 @@ BRIEF = {
     'channel': ('Channel', 80, True, False),
     'details': ('Extra text', 1000, False, True),
 }
-INTEREST_FIELDS = {'name', 'email', 'consent', 'use_case', 'feedback', 'website'}
+INTEREST_FIELDS = {'name', 'email', 'consent', 'use_case', 'feedback', 'website', 'campaign_version'}
 TEMPLATE_VERSION = 1
 DISCLOSURE = 'Terra is a free beta. There is no payment or order.'
 MAX_CAMPAIGNS = 200
@@ -283,6 +283,9 @@ def register_marketing(app, store, user, body, rate, origin):
         with store.connect() as db: published(db, slug)
         if set(payload) - INTEREST_FIELDS: raise ValueError('Unexpected field')
         if payload.get('website'): return {'ok': True}  # Honeypot: pretend success, store nothing.
+        shown_version = payload.get('campaign_version')
+        if type(shown_version) is not int or shown_version < 1:
+            raise HTTPException(409, 'Reload this page before sending your response.')
         consent = payload.get('consent') is True
         name = clean(payload.get('name'), 'Name', 80)
         email = clean(payload.get('email'), 'Email', 254).lower()
@@ -298,8 +301,15 @@ def register_marketing(app, store, user, body, rate, origin):
         with store.connect() as db:
             db.execute('BEGIN IMMEDIATE')
             campaign_id, snapshot = published(db, slug)
+            # A visitor may still be responding to the previous live page.
+            # Retain the version they saw, but never attribute an unpublished draft.
+            if shown_version != snapshot['version'] and not db.execute(
+                "SELECT 1 FROM campaign_history WHERE campaign_id=? AND version=? AND action='publish' LIMIT 1",
+                (campaign_id, shown_version),
+            ).fetchone():
+                raise HTTPException(409, 'This page changed. Reload before sending your response.')
             if db.execute('SELECT COUNT(*) FROM leads').fetchone()[0] >= MAX_LEADS: raise HTTPException(503, 'Not accepting responses right now')
             db.execute('INSERT INTO leads(id,campaign_id,campaign_version,name,email,contact_consent,use_case,feedback,is_test,created,updated) VALUES(?,?,?,?,?,?,?,?,?,?,?)',
-                       (ident, campaign_id, snapshot['version'], name, email, int(consent and bool(name or email)), use_case, feedback, int(is_test), now, now))
+                       (ident, campaign_id, shown_version, name, email, int(consent and bool(name or email)), use_case, feedback, int(is_test), now, now))
             lead_event(db, ident, 'create-test' if is_test else 'create', current if is_test else None, db.execute('SELECT * FROM leads WHERE id=?', (ident,)).fetchone())
         return {'ok': True}

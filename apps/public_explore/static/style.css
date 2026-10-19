@@ -9,6 +9,10 @@
 }
 body {
   margin: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 button,
 input,
@@ -56,6 +60,7 @@ a:hover {
   outline-offset: 2px;
 }
 header {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -75,11 +80,18 @@ nav {
 }
 nav a {
   color: #333;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+nav a[aria-current="page"] {
+  font-weight: bold;
+  border-bottom-color: #245d91;
 }
 main {
   display: grid;
   grid-template-columns: 340px 1fr;
-  height: calc(100dvh - 55px);
+  flex: 1;
+  min-height: 0;
 }
 #sidebar {
   overflow: auto;
@@ -249,12 +261,59 @@ p {
   font-size: 11px;
 }
 .geometry-item {
-  padding: 8px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
   border-bottom: 1px solid #eee;
+}
+.geometry-item > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .geometry-item button {
   font-size: 11px;
-  float: right;
+  padding: 5px 7px;
+}
+.point-item input {
+  flex: 1 1 120px;
+  padding: 5px;
+}
+.point-item select {
+  padding: 5px;
+}
+.connect-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.connect-row select {
+  flex: 1 1 110px;
+  padding: 5px;
+}
+.form-section {
+  border-top: 1px solid #ddd;
+  padding: 8px 0;
+}
+.form-section > summary {
+  cursor: pointer;
+  padding: 4px 0;
+  font-weight: bold;
+}
+.form-section .form-section {
+  margin-top: 10px;
+}
+.form-section .form-section > summary {
+  font-weight: normal;
+}
+#editor h4 {
+  font-size: 13px;
+  margin: 14px 0 6px;
+}
+#editor .actions {
+  margin: 6px 0 10px;
 }
 .actions {
   display: flex;
@@ -354,6 +413,24 @@ dialog h2 {
   border: 1px solid white;
   border-radius: 3px;
 }
+.entrance.exit {
+  background: #2e7d4f;
+}
+.entrance.waypoint {
+  background: #6b6b6b;
+  border-radius: 50%;
+}
+.leaflet-tooltip.point-label {
+  padding: 1px 4px;
+  font-size: 11px;
+  max-width: 160px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.labels-off .point-label {
+  display: none;
+}
 [hidden] {
   display: none !important;
 }
@@ -370,14 +447,17 @@ dialog h2 {
   }
   nav {
     gap: 10px;
+    flex-wrap: wrap;
     font-size: 12px;
+  }
+  #sidebar {
+    overflow-x: hidden;
   }
   header button {
     font-size: 12px;
     padding: 5px;
   }
   main {
-    height: calc(100dvh - 65px);
     grid-template-columns: 1fr;
     grid-template-rows: 45% 55%;
   }

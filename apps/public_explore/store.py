@@ -69,14 +69,52 @@ def geometry(value):
             if any(c[0] != c[-1] for c in coords): raise ValueError('Close polygon rings')
         else:
             raise ValueError('Supported geometry: Point, LineString, MultiLineString, Polygon')
-        result.append({'type':'Feature', 'geometry':{'type':kind, 'coordinates':coords}, 'properties':{
+        clean_props = {
             'kind':'entrance' if kind == 'Point' else 'passage',
             'name':text(props.get('name', ''), 120),
             'access':text(props.get('access', 'Unknown'), 120),
             'confidence':text(props.get('confidence', 'unverified'), 120),
             'source_url':url(props.get('source_url', '')),
-        }})
+        }
+        if kind == 'Point':
+            role = props.get('role', 'entrance')
+            if not isinstance(role, str) or role not in {'entrance', 'exit', 'waypoint'}:
+                raise ValueError('Choose an entrance, exit or waypoint')
+            clean_props['role'] = role
+            if 'id' in props:
+                clean_props['id'] = waypoint_id(props['id'])
+        if 'from' in props or 'to' in props:
+            if kind != 'LineString' or 'from' not in props or 'to' not in props:
+                raise ValueError('Connections need two waypoint references and a LineString')
+            clean_props['from'] = waypoint_id(props['from'])
+            clean_props['to'] = waypoint_id(props['to'])
+        result.append({'type':'Feature', 'geometry':{'type':kind, 'coordinates':coords}, 'properties':clean_props})
+    # Resolve references after reading every feature, so imported feature order is
+    # irrelevant. Legacy points/passages without references remain valid GeoJSON.
+    waypoints = {}
+    for f in result:
+        props = f['properties']
+        if f['geometry']['type'] == 'Point' and 'id' in props:
+            if props['id'] in waypoints:
+                raise ValueError('Waypoint IDs must be unique')
+            waypoints[props['id']] = f['geometry']['coordinates']
+    for f in result:
+        props = f['properties']
+        if 'from' not in props:
+            continue
+        start, end = props['from'], props['to']
+        if start == end or start not in waypoints or end not in waypoints:
+            raise ValueError('Connect two different existing waypoints')
+        coords = f['geometry']['coordinates']
+        if coords[0] != waypoints[start] or coords[-1] != waypoints[end]:
+            raise ValueError('Connection endpoints must match their waypoints')
     return {'type':'FeatureCollection', 'features':result}
+
+
+def waypoint_id(value):
+    if not isinstance(value, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,64}', value):
+        raise ValueError('Invalid waypoint ID')
+    return value
 
 def place_document(value):
     if not isinstance(value, dict): raise ValueError('Invalid place')

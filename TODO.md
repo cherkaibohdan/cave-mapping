@@ -21,17 +21,19 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Delete `_claude-test.txt` from the Box folder once you've confirmed it synced
 
 ## Public exploration app — 2026-10-09
+- [x] 2026-10-19 Simplified the place editor with Claude Code; optional entrance/exit/waypoint connections, retained notes/files/maps, fictional class starter and exact five-minute demo. 85 Python and 14 Node checks pass locally. Fixed response attribution when an offer changes while its form is open.
 - [x] 2026-10-19 Located actual BUS 3221 syllabus and prioritized October 20 marketing workflow; Claude Code implemented campaigns, Codex integrated and tested them.
 - [x] 2026-10-19 One-time owner setup; publication version guard; safe public removal; editable personal notes; recovery-token revocation. 67 integrated tests pass.
 - [ ] October 20: demonstrate changed offer -> reviewed publishing/export -> inquiry -> qualified/test separation; report actual acquisition evidence, including zero results if none.
-- [ ] Complete three outside intended-user trials and record substantive repair/retest; automated tests do not replace these.
+- [ ] Deferred by Ian on 2026-10-19: three outside intended-user trials and actual acquisition evidence. Do not replace with automated tests or fictional feedback; this pass prioritizes the class demo and reliable core beta.
 - [ ] October 29: peer-test onboarding/sales/support and a sandbox payment workflow after deciding the actual offer.
 - [ ] November 5: stable launch domain, recovery-email delivery, permission/payment/refund responsibilities and acquisition/support process.
 - [x] Built browse map, filters, source/access details, saved places and device-local journal/export on a separate branch; private mapping tools preserved.
 - [x] 2026-10-19 Recovered authorized VPS connection and deployed/tested an isolated temporary HTTPS class demo; existing services preserved.
 - [ ] Connect a stable public domain for the November launch; the class-demo hostname is temporary.
 - [x] 2026-10-09 Replaced the decorative MVP with a plain map app and server accounts, private/reviewed places, notes/files, multi-entrance/passage mapping, elevation/karst/imagery layers and recovery/deployment infrastructure. 26 focused tests pass.
-- [ ] Configure HTTPS VPS and SMTP; verify deployed flows, backups/restore and real mail delivery before public launch.
+- [x] Temporary HTTPS VPS, deployed core flows and isolated backup/restore verified on 2026-10-19.
+- [ ] Configure stable public hosting and SMTP; verify real recovery-mail delivery before public launch.
 - [ ] Unfamiliar-user trial and permitted source expansion; broad scraping/imports and SCCI integrations remain future work.
 
 ## Ian

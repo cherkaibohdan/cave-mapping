@@ -1,6 +1,6 @@
 # Terra (working name)
 
-A platform for underground explorers. The private mapping prototype produces editable passage outlines, centerlines, dimensions and cross-sections. The separate public app in `apps/public_explore/` provides places, map layers, accounts, notes and files; it has been tested locally and is awaiting public deployment.
+A platform for underground explorers. The private mapping prototype produces editable passage outlines, centerlines, dimensions and cross-sections. The separate public app in `apps/public_explore/` provides places, map layers, accounts, notes and files, with a [temporary HTTPS class demo](https://runner-instrument-mean-reported.trycloudflare.com/) and [October 20 walkthrough](docs/32-class-launch-2026-10-19.md#five-minute-walkthrough).
 
 **Open the current files:** [Start Here](START_HERE.md) or the grouped [Open Project](<Open Project>) folder. The index points to the presentation, reviewed financial model, live website, private maps and project tasks.
 
@@ -25,6 +25,7 @@ Raw scans and live pilot records remain in Box; the old Box `Shared/` mirror is 
 - `data/processed`                Outputs (gitignored)
 
 ## Status log
+- 2026-10-19: Ian prioritized the October 20 demo and reliable simple beta, deferring real-user feedback and advanced underground LiDAR. Actual Claude Code simplified the place editor and added optional named-point connections; Codex validated storage, integrated a fictional rehearsal starter and fixed responsive sizing, map focus and stale import handling. 85 Python and 14 Node checks pass locally; customer evidence remains uncollected.
 - 2026-10-19: Found the final BUS 3221 syllabus: marketing demo October 20, onboarding peer test October 29, public launch November 5. Actual Claude Code campaign implementation integrated by Codex; publication/retention/note/recovery fixes and one-time owner setup. 67 tests pass on Windows, the Linux VPS and GitHub CI. HTTPS class demo deployed; ordinary-user persistence/isolation and local operator browser flow verified. Draft PR #7; no outside-user validation or acquisition results invented. See docs/32-class-launch-2026-10-19.md.
 - 2026-10-09: Public app now uses a plain map workspace with server accounts, private/reviewed places, notes/files, saved records, multiple entrances and GeoJSON passage overlays. Added USGS elevation/imagery and regional karst layers, recovery infrastructure and deploy configuration. 26 focused tests pass; local browser workflows verified. VPS/SMTP deployment not yet available. See apps/public_explore/README.md.
 - 2026-10-08: Added a separate public discovery MVP on codex/public-exploration-mvp: map/search/access filters, six officially sourced visitor sites, regional markers, saved places and device-local journal/export. Existing mapping tools unchanged. 7 model tests and 2 HTTP isolation tests pass; desktop/mobile browser reviewed. VPS deployment pending access. See apps/public_explore/README.md.

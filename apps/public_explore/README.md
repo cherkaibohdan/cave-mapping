@@ -21,7 +21,7 @@ Open http://127.0.0.1:8781/. Data is stored in the ignored `data/private/public-
 - Password recovery with expiring, hashed, single-use tokens and session revocation. Email delivery requires SMTP configuration. No email sent during development. Recovery token, expiry and mail-failure behavior tested with a fake mailer; real deliverability remains unverified.
 - Server-backed places, dated/private or shared notes, file attachments, per-account saves and JSON export.
 - Uploads capped at 20 MB/file and 100 MB/account. Allowed documents, images, GPX/KML/GeoJSON and text files are downloaded as attachments, never executed or rendered inline. Access checks apply to every file request. Public file sharing is opt-in. No malware scanning is provided; files remain untrusted downloads.
-- Multiple named entrances with independent access labels; passage lines and footprints stored as validated GeoJSON. Draw entrances and lines on the map, pick the place point, or import a FeatureCollection. Export place geometry. Supports Point, LineString, MultiLineString and Polygon; no underground route solver or validated exit/access claims.
+- Optional named entrance, exit and waypoint markers with straight-line connections; point names/roles can be changed, and removing a point removes its linked segments. Legacy entrances/freehand passages and GeoJSON imports remain supported. The overlay is a sketch, not a measured underground route. New places show only the essential fields; mapping, description/access, source/permit and publication details use collapsible sections.
 - Public source and permit/booking links. Permit URLs can be added now; no SCCI permit integration or imported SCCI records yet.
 - Private-by-default locations; a public submission requires a source and publication permission, then reviewer approval. Sensitive records cannot be submitted. Editing a public place hides it until reviewed again. Optimistic versions protect edits and review from stale overwrites.
 - Reviewer controls to approve/return places and remove shared notes/files. Account promotion is a local operator command; signing up never grants reviewer powers. Place authors and reviewers can view private/pending place records; personal unshared notes/files stay scoped to their author in the app.
@@ -33,6 +33,8 @@ Open http://127.0.0.1:8781/. Data is stored in the ignored `data/private/public-
 ## Class demo and owner setup
 
 The current temporary HTTPS demo is [open here](https://runner-instrument-mean-reported.trycloudflare.com/). [Beta and feedback page](https://runner-instrument-mean-reported.trycloudflare.com/join.html?campaign=terra-beta). Once signed in as an owner, open `/studio.html` for campaigns and responses. The one-time owner link is kept privately and is not committed.
+
+The optional [practice starter](https://runner-instrument-mean-reported.trycloudflare.com/#/new/example) opens an unsaved draft with three explicitly fictional points near 0,0. Connect Entrance A to Bend and Bend to Exit B, then save privately. It describes no real site and has no source/publication permission. It is only opened by its direct link; normal beta users start with a blank place. The [five-minute class walkthrough](../../docs/32-class-launch-2026-10-19.md#five-minute-walkthrough) covers the product and required campaign demo. Real-user feedback is deferred at Ian's request, not fabricated.
 
 Local operator: `python apps/public_explore/server.py --owner-invite EMAIL` prints an email-bound owner setup link for the configured `TERRA_ORIGIN`. `seed_beta.py` explicitly prepares the factual free-beta campaign without overwriting existing operator edits or inventing traffic/contacts. Neither command is exposed through an HTTP route.
 
@@ -92,10 +94,10 @@ Account JSON export contains owned places, notes, save IDs and file metadata. Fi
 pip install -r apps/public_explore/requirements.txt -r apps/public_explore/requirements-test.txt
 python -m pytest apps/public_explore -q
 node --check apps/public_explore/static/app.js
-node --test apps/public_explore/test_tiles.cjs
+node --test apps/public_explore/test_tiles.cjs apps/public_explore/test_waypoints.cjs
 ```
 
-67/67 focused tests pass on Windows Python 3.12 and Linux Python 3.14 on the VPS. GitHub's Linux test job also passes. Coverage includes accounts/passwords, CSRF/Origin checks, private records/files, reviewed versions, archive/migration/retention, editable notes, recovery, owner invitation replay/expiry/concurrency, the full campaign-to-inquiry workflow, snapshots/history and test/real count separation. The Starlette TestClient emits a deprecation warning for httpx; tests pass.
+85/85 focused Python tests and 14/14 Node checks pass locally for the simplified beta. Added coverage includes waypoint roles/IDs/connection integrity, legacy geometry, rejected updates preserving prior records and response attribution to the campaign version actually displayed. The earlier 67-test release also passed on the VPS and GitHub; the new release is verified separately below. The Starlette TestClient emits a deprecation warning for httpx; tests pass.
 
 Four additional Node regression tests cover transient map retries, cancellation on tile/layer removal, recovery, and active-layer manual retry. A final real browser check found six failed dynamic USGS tiles; a subsequent direct request returned 200, indicating intermittent service failure. Wider views now use the official cached terrain service, with two delayed retries and a layer-specific Retry control. The repaired browser view loaded with zero failed or pending tiles. Detailed elevation still depends on upstream availability; missing tiles are shown explicitly rather than treated as data.
 

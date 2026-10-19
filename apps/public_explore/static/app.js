@@ -8,7 +8,12 @@ let session = { user: null, csrf: null },
   drawMode = null,
   drawPoints = [],
   authMode = "login",
-  routeGeneration = 0;
+  routeGeneration = 0,
+  dirty = false,
+  editorHash = null,
+  afterAuth = null;
+const W = TerraWaypoints,
+  ROLE_LABELS = { entrance: "Entrance", exit: "Exit", waypoint: "Waypoint" };
 const map = L.map("map").setView([38.7, -96], 4),
   pins = L.layerGroup().addTo(map),
   features = L.layerGroup().addTo(map),
@@ -127,8 +132,11 @@ async function api(path, method = "GET", payload, headers = {}) {
     throw Error("Server unavailable");
   }
   if (!response.ok)
-    throw Error(
-      typeof result.detail === "string" ? result.detail : "Request failed",
+    throw Object.assign(
+      Error(
+        typeof result.detail === "string" ? result.detail : "Request failed",
+      ),
+      { status: response.status },
     );
   return result;
 }
@@ -143,12 +151,16 @@ async function refresh() {
   places = result.places;
   saved = session.user ? (await api("/saves")).saved : [];
 }
-function requireUser() {
+// `next` runs after a successful sign-in so the intended action is not lost.
+// With keepView it runs without re-rendering the current view (open editor).
+function requireUser(next) {
   if (session.user) return true;
   openAuth();
+  afterAuth = next || null;
   return false;
 }
 function openAuth() {
+  afterAuth = null;
   authMode = "login";
   authState();
   $("auth").showModal();
@@ -198,9 +210,23 @@ function canEdit(p) {
 }
 function saveButton(p) {
   const b = btn(saved.includes(p.id) ? "Saved" : "Save", async () => {
-    if (!requireUser()) return;
-    await api("/saves/" + p.id, "PUT", { saved: !saved.includes(p.id) });
-    saved = (await api("/saves")).saved;
+    if (
+      !requireUser({
+        run: async () => {
+          await api("/saves/" + p.id, "PUT", { saved: true });
+          saved = (await api("/saves")).saved;
+          await route();
+        },
+      })
+    )
+      return;
+    b.disabled = true;
+    try {
+      await api("/saves/" + p.id, "PUT", { saved: !saved.includes(p.id) });
+      saved = (await api("/saves")).saved;
+    } finally {
+      b.disabled = false;
+    }
     b.textContent = saved.includes(p.id) ? "Saved" : "Save";
     if (view() === "saved") renderBrowse();
   });
@@ -226,7 +252,16 @@ function renderBrowse() {
   const target = $("results");
   target.replaceChildren();
   if (["mine", "saved"].includes(view()) && !session.user) {
-    target.append(btn("Sign in", openAuth));
+    target.append(
+      el(
+        "p",
+        view() === "mine"
+          ? "Sign in to see places you have added."
+          : "Sign in to see places you have saved.",
+        "muted",
+      ),
+      btn("Sign in", openAuth),
+    );
     return;
   }
   for (const p of list) {
@@ -244,7 +279,25 @@ function renderBrowse() {
     if (p.status !== "public") card.append(el("span", p.status, "status"));
     target.append(card);
   }
-  if (!list.length) target.append(el("p", "No places found.", "muted"));
+  if (!list.length) {
+    const filtered =
+      $("search").value.trim() || $("type").value || $("access").value;
+    target.append(
+      el(
+        "p",
+        filtered
+          ? "No places match these filters."
+          : view() === "mine"
+            ? "You have not added any places yet."
+            : view() === "saved"
+              ? "No saved places yet. Use Save on a place to keep it here."
+              : "No places found.",
+        "muted",
+      ),
+    );
+    if (view() === "mine" && !filtered)
+      target.append(btn("Add place", () => (location.hash = "/new")));
+  }
   renderMap(list);
 }
 function renderMap(list = places) {
@@ -264,25 +317,52 @@ function renderMap(list = places) {
       });
   }
 }
+function pointRole(f) {
+  return W.ROLES.includes(f.properties?.role) ? f.properties.role : "entrance";
+}
+function isLink(f) {
+  return Boolean(f.properties?.from && f.properties?.to);
+}
+// Point names are permanent labels (hidden when zoomed out, see .labels-off);
+// sketch connections draw as thin straight blue lines, other passages dashed.
 function showGeometry(geometry, target = features) {
   target.clearLayers();
-  let entrance = 0;
   L.geoJSON(geometry, {
-    style: { color: "#b33c32", weight: 3, fillOpacity: 0.15, dashArray: "6 4" },
-    pointToLayer: (f, latlng) =>
-      L.marker(latlng, {
+    style: (f) =>
+      isLink(f)
+        ? { color: "#245d91", weight: 3, dashArray: "2 6" }
+        : { color: "#b33c32", weight: 3, fillOpacity: 0.15, dashArray: "6 4" },
+    pointToLayer: (f, latlng) => {
+      const role = pointRole(f);
+      return L.marker(latlng, {
+        title: [f.properties?.name, ROLE_LABELS[role]].filter(Boolean).join(" · "),
         icon: L.divIcon({
           className: "",
-          html: `<div class="entrance">${++entrance}</div>`,
+          html: `<div class="entrance ${role}">${{ entrance: "E", exit: "X", waypoint: "W" }[role]}</div>`,
           iconSize: [16, 16],
         }),
-      }),
+      });
+    },
     onEachFeature: (f, layer) => {
       const p = f.properties || {};
+      if (f.geometry.type === "Point") {
+        if (p.name)
+          layer.bindTooltip(el("span", p.name), {
+            permanent: true,
+            direction: "right",
+            offset: [8, 0],
+            className: "point-label",
+          });
+        return;
+      }
       layer.bindTooltip(
         el(
           "span",
-          [p.name || p.kind || "Passage", p.access, p.confidence]
+          [
+            p.name || "Passage",
+            isLink(f) ? "straight-line sketch" : p.access,
+            p.confidence,
+          ]
             .filter(Boolean)
             .join(" · "),
         ),
@@ -290,6 +370,10 @@ function showGeometry(geometry, target = features) {
     },
   }).addTo(target);
 }
+map.on("zoomend", () =>
+  map.getContainer().classList.toggle("labels-off", map.getZoom() < 14),
+);
+map.getContainer().classList.toggle("labels-off", map.getZoom() < 14);
 function jump(p) {
   showGeometry(p.geometry);
   const geo = L.geoJSON(p.geometry);
@@ -459,23 +543,39 @@ async function detail(id) {
     (f) => f.geometry.type === "Point",
   );
   if (entrances.length) {
-    target.append(el("h3", "Entrances"));
-    entrances.forEach((f, index) =>
-      target.append(
+    target.append(el("h3", "Entrances & points"));
+    const list = el("div", undefined, "actions");
+    for (const f of entrances)
+      list.append(
         btn(
-          `${index + 1}. ${f.properties.name || "Entrance"} · ${f.properties.access}`,
+          [
+            ROLE_LABELS[pointRole(f)],
+            f.properties.name,
+            f.properties.access,
+          ]
+            .filter(Boolean)
+            .join(" · "),
           () =>
             map.setView(
               [f.geometry.coordinates[1], f.geometry.coordinates[0]],
               17,
             ),
         ),
-      ),
-    );
+      );
+    target.append(list);
   }
   if (p.geometry.features.some((f) => f.geometry.type !== "Point")) {
+    if (p.geometry.features.some(isLink))
+      target.append(
+        el(
+          "p",
+          "Blue dotted lines are straight-line sketches between points, not measured routes.",
+          "muted",
+        ),
+      );
+    if (p.geometry.features.some((f) => f.geometry.type !== "Point" && !isLink(f)))
+      target.append(el("p", "Passages shown as dashed overlays", "muted"));
     target.append(
-      el("p", "Passages shown as dashed overlays", "muted"),
       btn("Download map", () => downloadJSON(p.geometry, p.id + ".geojson")),
     );
   }
@@ -521,11 +621,16 @@ async function detail(id) {
       e.preventDefault();
       guard(async () => {
         const values = new FormData(form);
-        await api("/places/" + p.id + "/notes", "POST", {
-          body: values.get("body"),
-          date: values.get("date"),
-          shared: values.has("shared"),
-        });
+        submit.disabled = true;
+        try {
+          await api("/places/" + p.id + "/notes", "POST", {
+            body: values.get("body"),
+            date: values.get("date"),
+            shared: values.has("shared"),
+          });
+        } finally {
+          submit.disabled = false;
+        }
         await detail(p.id);
       });
     };
@@ -637,29 +742,52 @@ async function renderJournal() {
     }
   }
 }
-function select(name, values, value) {
+function select(name, values, value, labels = {}) {
   const s = el("select");
   s.name = name;
   for (const v of values) {
-    const o = el("option", v);
+    const o = el("option", labels[v] ?? v);
     o.value = v;
     s.append(o);
   }
   s.value = value;
   return s;
 }
-async function edit(id) {
-  if (!requireUser()) {
+function section(title, open, ...children) {
+  const d = el("details", undefined, "form-section");
+  d.open = open;
+  d.append(el("summary", title), ...children);
+  return d;
+}
+// Enter in a helper field must not submit the whole place form.
+function onEnter(field, action) {
+  field.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    if (action) action();
+  });
+}
+let linkChoice = { from: "", to: "" };
+async function edit(id, example = false) {
+  const intended = location.hash;
+  if (!requireUser({ run: () => (location.hash = intended) })) {
     location.hash = "/";
     return;
   }
   const stillCurrent = viewContext();
   const p = id ? (await api("/places/" + id)).place : null;
+  let sample = null;
+  if (example && !p) {
+    const response = await fetch("/example-place.json");
+    if (!response.ok) throw Error("Example unavailable. Add a place from the map instead.");
+    sample = await response.json();
+  }
   if (!stillCurrent()) return;
   if (p && !canEdit(p)) throw Error("Only the owner can edit this place");
+  linkChoice = { from: "", to: "" };
   draft = p
     ? structuredClone(p)
-    : {
+    : sample || {
         name: "",
         region: "",
         type: "Cave",
@@ -675,6 +803,11 @@ async function edit(id) {
         precision: "exact",
         geometry: { type: "FeatureCollection", features: [] },
       };
+  try {
+    draft.geometry = W.normalize(draft.geometry).geometry;
+  } catch (e) {
+    message("Map could not be prepared for editing: " + e.message);
+  }
   const target = $("editor"),
     form = el("form");
   target.replaceChildren();
@@ -687,9 +820,8 @@ async function edit(id) {
   const name = input("name", draft.name);
   name.required = true;
   name.maxLength = 160;
-  form.append(formLabel("Name", name));
-  const grid = el("div", undefined, "form-grid");
-  grid.append(
+  form.append(
+    formLabel("Name", name),
     formLabel(
       "Type",
       select(
@@ -698,6 +830,38 @@ async function edit(id) {
         draft.type,
       ),
     ),
+  );
+  const coords = el("div", undefined, "form-grid");
+  for (const [label, key, min, max] of [
+    ["Latitude", "lat", -90, 90],
+    ["Longitude", "lng", -180, 180],
+  ]) {
+    const i = input(key, draft[key], "number");
+    i.required = true;
+    i.step = "any";
+    i.min = min;
+    i.max = max;
+    coords.append(formLabel(label, i));
+  }
+  const locate = el("div", undefined, "actions");
+  locate.append(
+    btn("Pick point on map", () => beginDraw("centre")),
+    btn("View point", () => {
+      const lat = Number(form.elements.lat.value),
+        lng = Number(form.elements.lng.value);
+      if (
+        Number.isFinite(lat) &&
+        Number.isFinite(lng) &&
+        Math.abs(lat) <= 90 &&
+        Math.abs(lng) <= 180
+      )
+        map.setView([lat, lng], 16);
+    }),
+  );
+  form.append(coords, locate);
+
+  const details = [
+    formLabel("Region", input("region", draft.region)),
     formLabel(
       "Access",
       select(
@@ -714,35 +878,7 @@ async function edit(id) {
         draft.access,
       ),
     ),
-  );
-  form.append(grid, formLabel("Region", input("region", draft.region)));
-  const coords = el("div", undefined, "form-grid");
-  for (const [label, key, min, max] of [
-    ["Latitude", "lat", -90, 90],
-    ["Longitude", "lng", -180, 180],
-  ]) {
-    const i = input(key, draft[key], "number");
-    i.required = true;
-    i.step = "any";
-    i.min = min;
-    i.max = max;
-    coords.append(formLabel(label, i));
-  }
-  form.append(
-    coords,
-    btn("Pick place point on map", () => beginDraw("centre")),
-    btn("View point", () => {
-      const lat = Number(form.elements.lat.value),
-        lng = Number(form.elements.lng.value);
-      if (
-        Number.isFinite(lat) &&
-        Number.isFinite(lng) &&
-        Math.abs(lat) <= 90 &&
-        Math.abs(lng) <= 180
-      )
-        map.setView([lat, lng], 16);
-    }),
-  );
+  ];
   for (const [label, key, rows] of [
     ["Description", "description", 3],
     ["Access rules", "rules", 2],
@@ -751,60 +887,150 @@ async function edit(id) {
     area.name = key;
     area.rows = rows;
     area.value = draft[key];
-    form.append(formLabel(label, area));
+    details.push(formLabel(label, area));
   }
   form.append(
-    formLabel("Source link", input("source_url", draft.source_url, "url")),
-    formLabel(
-      "Permit / booking link",
-      input("permit_url", draft.permit_url, "url"),
+    section("Description and access", false, ...details),
+    section(
+      "Source and permit links",
+      false,
+      formLabel("Source link", input("source_url", draft.source_url, "url")),
+      formLabel(
+        "Permit / booking link",
+        input("permit_url", draft.permit_url, "url"),
+      ),
     ),
-    formLabel(
-      "Location",
-      select("precision", ["exact", "regional"], draft.precision),
+    section(
+      "Privacy and publication",
+      false,
+      el(
+        "p",
+        "Places are saved as private. Submit for public review from the place page when ready.",
+        "muted",
+      ),
+      formLabel(
+        "Location",
+        select("precision", ["exact", "regional"], draft.precision),
+      ),
+      formLabel(
+        "Publication permission",
+        input("permission", draft.permission),
+      ),
+      checkbox("sensitive", "Sensitive location — keep private"),
     ),
-    formLabel("Publication permission", input("permission", draft.permission)),
-    checkbox("sensitive", "Sensitive location — keep private"),
   );
   form.elements.sensitive.checked = draft.sensitive;
-  form.append(el("h3", "Entrances & passages"));
-  const geoName = input("geometry-name", "");
-  geoName.placeholder = "Entrance or passage name";
-  form.append(formLabel("Name for next map feature", geoName));
-  const mode = select(
-    "geometry-access",
-    ["Unknown", "Open", "Locked", "Closed", "Permission"],
-    "Unknown",
+
+  const pointName = input("point-name", "");
+  pointName.maxLength = 120;
+  pointName.placeholder = "e.g. Upper entrance";
+  const addPoint = () => {
+    if (!pointName.value.trim()) {
+      message("Name the point first");
+      pointName.focus();
+      return;
+    }
+    beginDraw("point");
+  };
+  onEnter(pointName, addPoint);
+  const pointGrid = el("div", undefined, "form-grid");
+  pointGrid.append(
+    formLabel("Point name", pointName),
+    formLabel(
+      "Role",
+      select("point-role", W.ROLES, "entrance", ROLE_LABELS),
+    ),
   );
-  form.append(formLabel("Entrance access", mode));
-  const geometryActions = el("div", undefined, "actions");
-  geometryActions.append(
-    btn("Add entrance", () => beginDraw("entrance")),
-    btn("Draw passage", () => beginDraw("passage")),
-  );
-  form.append(geometryActions);
+  const pointActions = el("div", undefined, "actions");
+  pointActions.append(btn("Add point on map", addPoint));
+  const passageName = input("passage-name", "");
+  passageName.maxLength = 120;
+  onEnter(passageName);
+  const passageActions = el("div", undefined, "actions");
+  passageActions.append(btn("Draw passage", () => beginDraw("passage")));
   const imported = input("geometry-import", "", "file");
   imported.accept = ".geojson,.json";
   imported.onchange = () =>
     guard(async () => {
       const f = imported.files[0];
+      const importingDraft = draft, stillHere = viewContext();
+      imported.value = "";
       if (!f) return;
-      if (f.size > 512 * 1024) throw Error("Map file is too large");
-      const geo = JSON.parse(await f.text());
-      if (geo.type !== "FeatureCollection" || !Array.isArray(geo.features))
-        throw Error("Use a GeoJSON FeatureCollection");
-      draft.geometry = geo;
-      renderDraftGeometry();
+      if (f.size > 512 * 1024) throw Error("Map file is too large (512 KB max)");
+      let result;
+      try {
+        result = W.normalize(JSON.parse(await f.text()));
+      } catch (e) {
+        throw Error(
+          "Import failed, current map kept: " +
+            (e instanceof SyntaxError ? "the file is not valid JSON" : e.message),
+        );
+      }
+      if (!stillHere() || draft !== importingDraft) return;
+      const count = result.geometry.features.length,
+        current = draft.geometry.features.length;
+      if (
+        current &&
+        !confirm(`Replace the ${current} current map features with ${count} from ${f.name}?`)
+      )
+        return;
+      setGeometry(result.geometry);
+      message(
+        `Imported ${count} map features.` +
+          (result.warnings.length
+            ? ` ${result.warnings.length} adjusted: ${result.warnings[0]}`
+            : ""),
+      );
     });
-  form.append(formLabel("Import GeoJSON", imported));
-  const listing = el("div");
-  listing.id = "geometry-list";
-  form.append(listing);
+  const lists = el("div");
+  lists.id = "geometry-list";
+  const mapping = section(
+    "Map: entrances, exits and connections",
+    draft.geometry.features.length > 0,
+    el(
+      "p",
+      "Connections are straight lines between two points: a sketch, not a measured underground route.",
+      "muted",
+    ),
+    pointGrid,
+    formLabel(
+      "Point access",
+      select(
+        "point-access",
+        ["Unknown", "Open", "Locked", "Closed", "Permission"],
+        "Unknown",
+      ),
+    ),
+    pointActions,
+    lists,
+    section(
+      "Advanced: draw passage or import GeoJSON",
+      false,
+      formLabel("Passage name", passageName),
+      passageActions,
+      formLabel("Import GeoJSON (replaces current map)", imported),
+    ),
+  );
+  mapping.id = "mapping";
+  form.append(mapping);
   const submit = el("button", "Save private place", "primary");
+  submit.type = "submit";
   form.append(submit);
+  form.addEventListener("input", () => (dirty = true));
+  form.addEventListener("change", () => (dirty = true));
+  // Fields in a closed section cannot show their validation message.
+  form.addEventListener(
+    "invalid",
+    (e) => {
+      for (let d = e.target.closest("details"); d; d = d.parentElement.closest("details"))
+        d.open = true;
+    },
+    true,
+  );
   form.onsubmit = (e) => {
     e.preventDefault();
     guard(async () => {
+      if (submit.disabled) return;
       if (drawMode) throw Error("Finish or cancel map drawing first");
       const values = new FormData(form),
         payload = {};
@@ -827,48 +1053,185 @@ async function edit(id) {
       payload.geometry = draft.geometry;
       if (p) payload.version = p.version;
       submit.disabled = true;
+      submit.textContent = "Saving…";
       try {
         const saved = await api(
           p ? "/places/" + p.id : "/places",
           p ? "PUT" : "POST",
           payload,
         );
+        dirty = false;
         await refresh();
         location.hash = "/place/" + saved.id;
+      } catch (e) {
+        if (e.status !== 401) throw e;
+        // Session expired: keep the draft and retry the save after sign-in.
+        openAuth();
+        afterAuth = { keepView: true, run: () => form.requestSubmit() };
+        message("Sign in again to save. Your changes are kept.");
       } finally {
         submit.disabled = false;
+        submit.textContent = "Save private place";
       }
     });
   };
   target.append(form);
+  if (example) {
+    const notice = el("p", "Fictional practice points. This draft stays private when saved.", "muted");
+    top.after(notice);
+  }
   if (p)
     target.append(
       deleteButton("Delete place", async () => {
         await api("/places/" + p.id, "DELETE");
+        dirty = false;
         await refresh();
         location.hash = "/";
       }),
     );
+  editorHash = location.hash;
   renderDraftGeometry();
+  if (p || example) jump(draft);
+}
+function setGeometry(geometry) {
+  draft.geometry = geometry;
+  dirty = true;
+  renderDraftGeometry();
+}
+// Applies a TerraWaypoints edit; a rejected edit leaves the draft unchanged.
+function editGeometry(change) {
+  try {
+    setGeometry(change(draft.geometry));
+    return true;
+  } catch (e) {
+    message(e.message);
+    renderDraftGeometry();
+    return false;
+  }
+}
+function showPoint(f) {
+  map.setView([f.geometry.coordinates[1], f.geometry.coordinates[0]], Math.max(map.getZoom(), 16));
+}
+function pointRow(f, index) {
+  const id = f.properties.id,
+    row = el("div", undefined, "geometry-item point-item"),
+    name = input("", f.properties.name),
+    role = select("", W.ROLES, pointRole(f), ROLE_LABELS),
+    links = W.linksTo(draft.geometry, id);
+  name.maxLength = 120;
+  name.placeholder = "Unnamed " + pointRole(f);
+  name.setAttribute("aria-label", "Point name");
+  name.onchange = () => editGeometry((g) => W.renamePoint(g, id, name.value));
+  onEnter(name, () => name.blur());
+  role.setAttribute("aria-label", "Role");
+  role.onchange = () => editGeometry((g) => W.setRole(g, id, role.value));
+  let pending = false;
+  const remove = btn("Remove", () => {
+    if (links && !pending) {
+      pending = true;
+      remove.textContent = `Remove with ${links} connection${links > 1 ? "s" : ""}`;
+      return;
+    }
+    editGeometry((g) => W.removeFeature(g, index));
+  });
+  row.append(name, role, btn("Show", () => showPoint(f)), remove);
+  return row;
 }
 function renderDraftGeometry() {
   const target = $("geometry-list");
-  if (!target) return;
+  if (!target || !draft) return;
   target.replaceChildren();
-  draft.geometry.features.forEach((f, index) => {
-    const row = el("div", undefined, "geometry-item");
+  const geo = draft.geometry,
+    points = W.points(geo),
+    byId = new Map(points.map((f) => [f.properties.id, f]));
+  target.append(el("h4", "Points"));
+  if (!points.length)
+    target.append(
+      el("p", "No points yet. Name a point, choose its role, then Add point on map.", "muted"),
+    );
+  geo.features.forEach((f, index) => {
+    if (f.geometry.type === "Point") target.append(pointRow(f, index));
+  });
+
+  target.append(el("h4", "Connect two points"));
+  if (points.length < 2)
+    target.append(el("p", "Add at least two points to connect them.", "muted"));
+  else {
+    const choose = (key, label) => {
+      const s = el("select");
+      s.setAttribute("aria-label", label);
+      const blank = el("option", label + "…");
+      blank.value = "";
+      s.append(blank);
+      for (const f of points) {
+        const o = el("option", `${W.label(f)} (${ROLE_LABELS[pointRole(f)]})`);
+        o.value = f.properties.id;
+        s.append(o);
+      }
+      s.value = byId.has(linkChoice[key]) ? linkChoice[key] : "";
+      s.onchange = () => (linkChoice[key] = s.value);
+      return s;
+    };
+    const row = el("div", undefined, "connect-row"),
+      from = choose("from", "From"),
+      to = choose("to", "To");
     row.append(
-      document.createTextNode(
-        `${f.properties?.name || f.geometry.type} · ${f.properties?.confidence || "unverified"}`,
-      ),
-      btn("Remove", () => {
-        draft.geometry.features.splice(index, 1);
-        renderDraftGeometry();
+      from,
+      to,
+      btn("Connect", () => {
+        const form = $("editor").querySelector("form");
+        if (
+          editGeometry((g) =>
+            W.connect(g, from.value, to.value, {
+              source_url: form.elements.source_url.value,
+            }),
+          )
+        ) {
+          // Ready to chain the next segment from the point just reached.
+          linkChoice = { from: to.value, to: "" };
+          renderDraftGeometry();
+        }
       }),
     );
     target.append(row);
-  });
-  showGeometry(draft.geometry);
+  }
+
+  const links = geo.features
+    .map((f, index) => [f, index])
+    .filter(([f]) => isLink(f));
+  if (links.length) {
+    target.append(el("h4", "Connections"));
+    for (const [f, index] of links) {
+      const row = el("div", undefined, "geometry-item");
+      row.append(
+        el(
+          "span",
+          `${W.label(byId.get(f.properties.from))} → ${W.label(byId.get(f.properties.to))}`,
+        ),
+        btn("Remove", () => editGeometry((g) => W.removeFeature(g, index))),
+      );
+      target.append(row);
+    }
+  }
+
+  const shapes = geo.features
+    .map((f, index) => [f, index])
+    .filter(([f]) => f.geometry.type !== "Point" && !isLink(f));
+  if (shapes.length) {
+    target.append(el("h4", "Drawn and imported passages"));
+    for (const [f, index] of shapes) {
+      const row = el("div", undefined, "geometry-item");
+      row.append(
+        el(
+          "span",
+          `${f.properties?.name || f.geometry.type} · ${f.properties?.confidence || "unverified"}`,
+        ),
+        btn("Remove", () => editGeometry((g) => W.removeFeature(g, index))),
+      );
+      target.append(row);
+    }
+  }
+  showGeometry(geo);
 }
 function beginDraw(mode) {
   drawMode = mode;
@@ -878,8 +1241,8 @@ function beginDraw(mode) {
   $("drawing-status").textContent =
     mode === "centre"
       ? "Click the place point"
-      : mode === "entrance"
-        ? "Click an entrance"
+      : mode === "point"
+        ? "Click the map to place the point"
         : "Click passage points, then Finish";
   $("finish-drawing").hidden = mode !== "passage";
 }
@@ -889,33 +1252,30 @@ function cancelDrawing() {
   sketch.clearLayers();
   $("drawing").hidden = true;
 }
-function addFeature(type, coordinates) {
-  const form = $("editor").querySelector("form");
-  draft.geometry.features.push({
-    type: "Feature",
-    geometry: { type, coordinates },
-    properties: {
-      kind: type === "Point" ? "entrance" : "passage",
-      name: form.elements["geometry-name"].value,
-      access:
-        type === "Point" ? form.elements["geometry-access"].value : "Unknown",
-      confidence: "unverified",
-      source_url: form.elements.source_url.value,
-    },
-  });
-  cancelDrawing();
-  renderDraftGeometry();
-}
 map.on("click", (e) => {
   if (!drawMode) return;
-  const c = [e.latlng.lng, e.latlng.lat];
+  const c = [e.latlng.lng, e.latlng.lat],
+    form = $("editor").querySelector("form");
+  if (!form || !draft) return cancelDrawing();
   if (drawMode === "centre") {
-    const form = $("editor").querySelector("form");
     form.elements.lat.value = c[1].toFixed(6);
     form.elements.lng.value = c[0].toFixed(6);
+    dirty = true;
     cancelDrawing();
-  } else if (drawMode === "entrance") addFeature("Point", c);
-  else {
+  } else if (drawMode === "point") {
+    cancelDrawing();
+    const added = editGeometry(
+      (g) =>
+        W.addPoint(g, {
+          name: form.elements["point-name"].value,
+          role: form.elements["point-role"].value,
+          access: form.elements["point-access"].value,
+          coordinates: c,
+          source_url: form.elements.source_url.value,
+        }).geometry,
+    );
+    if (added) form.elements["point-name"].value = "";
+  } else {
     drawPoints.push(c);
     sketch.clearLayers();
     L.polyline(
@@ -927,7 +1287,16 @@ map.on("click", (e) => {
 });
 $("finish-drawing").onclick = () => {
   if (drawPoints.length < 2) return message("Add at least two points");
-  addFeature("LineString", drawPoints);
+  const form = $("editor").querySelector("form"),
+    coordinates = drawPoints;
+  cancelDrawing();
+  if (!form || !draft) return;
+  editGeometry((g) =>
+    W.addLine(g, coordinates, {
+      name: form.elements["passage-name"].value,
+      source_url: form.elements.source_url.value,
+    }),
+  );
 };
 $("cancel-drawing").onclick = cancelDrawing;
 async function route() {
@@ -936,8 +1305,14 @@ async function route() {
   features.clearLayers();
   selected = null;
   draft = null;
+  dirty = false;
+  editorHash = null;
   for (const id of ["detail", "editor", "journal"]) $(id).replaceChildren();
   const v = view();
+  for (const a of document.querySelectorAll("nav a"))
+    if (a.getAttribute("href").slice(2) === v)
+      a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
   for (const id of ["browse", "detail", "editor", "journal"])
     $(id).hidden = true;
   const id = location.hash.split("/")[2];
@@ -955,7 +1330,7 @@ async function route() {
     if (selected) jump(selected);
   } else if (v === "new" || v === "edit") {
     $("editor").hidden = false;
-    await edit(v === "edit" ? id : null);
+    await edit(v === "edit" ? id : null, v === "new" && id === "example");
   } else if (v === "journal") {
     $("journal").hidden = false;
     await renderJournal();
@@ -965,6 +1340,7 @@ async function route() {
   }
   if (generation !== routeGeneration) return;
   document.title = selected ? selected.name + " — Terra" : "Terra";
+  $("sidebar").scrollTop = 0;
   requestAnimationFrame(() => map.invalidateSize());
 }
 $("auth-form").onsubmit = (e) => {
@@ -986,11 +1362,13 @@ $("auth-form").onsubmit = (e) => {
           password: $("auth-password").value,
         },
       );
+      const next = authMode === "reset" ? null : afterAuth;
       form.reset();
       $("auth").close();
       await refresh();
       if (authMode === "reset") location.hash = "/";
-      await route();
+      if (!next?.keepView) await route();
+      if (next) await next.run();
     } catch (e) {
       $("auth-error").textContent = e.message;
     }
@@ -1008,8 +1386,10 @@ $("auth-toggle").onclick = () => {
   authState();
 };
 $("close-auth").onclick = () => $("auth").close();
+$("auth").addEventListener("close", () => (afterAuth = null));
 $("add-place").onclick = () => {
-  if (requireUser()) location.hash = "/new";
+  if (requireUser({ run: () => (location.hash = "/new") }))
+    location.hash = "/new";
 };
 $("account").onclick = () => {
   if (!session.user) return openAuth();
@@ -1020,6 +1400,8 @@ $("account").onclick = () => {
 $("close-account").onclick = () => $("account-dialog").close();
 $("logout").onclick = () =>
   guard(async () => {
+    if (dirty && !confirm("Discard unsaved changes to this place?")) return;
+    dirty = false;
     await api("/logout", "POST");
     $("account-dialog").close();
     session = { user: null, csrf: null };
@@ -1069,7 +1451,23 @@ $("fit").onclick = () => {
       { padding: [30, 30], maxZoom: 15 },
     );
 };
-window.addEventListener("hashchange", () => guard(route));
+// Unsaved-changes guard for the place editor. Declining restores the editor
+// URL without re-routing, so the open draft is kept.
+window.addEventListener("hashchange", () => {
+  if (dirty && editorHash && location.hash !== editorHash) {
+    if (!confirm("Discard unsaved changes to this place?")) {
+      history.replaceState(null, "", editorHash);
+      return;
+    }
+    dirty = false;
+  }
+  guard(route);
+});
+window.addEventListener("beforeunload", (e) => {
+  if (!dirty) return;
+  e.preventDefault();
+  e.returnValue = "";
+});
 guard(async () => {
   await refresh();
   await route();

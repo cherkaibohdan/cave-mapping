@@ -41,6 +41,29 @@ Current [HTTPS map](https://runner-instrument-mean-reported.trycloudflare.com/) 
 
 The VPS is reachable and has an active Claude Code subscription. The SSH user has no unattended root access, so this class-demo setup uses a loopback backend and a separate Cloudflare Quick Tunnel process. No existing trading/JARVIS service is modified. The official Cloudflare binary's published SHA-256 was verified. A temporary tunnel is for testing, has no uptime guarantee and changes hostname on restart: [provider limits](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/). A stable hostname is still needed for launch.
 
-## Human evidence still needed
+## October 20 demo scope
 
-Share the reviewed beta link with three intended users outside the team, have them complete the actual account/save/private-place/note/file workflow, and record what failed. The form records responses; it does not prove a user finished every step or that any customer will pay. Use actual feedback for a substantive revision. Pricing, paid checkout and demand remain unvalidated.
+### Simplified beta verification
+
+Actual Claude Code on the authorized VPS implemented the optional waypoint helper and simplified editor. Codex independently reviewed it, added server-side connection validation, a fictional rehearsal starter, distinct exit symbols, stale-import guards, correct edit-map focus and mobile viewport sizing. The editor keeps the essential fields visible and collapses optional mapping/access/source/publication fields. Existing freehand/imported maps and private scientific tools remain available.
+
+85 Python tests and 14 Node checks pass locally. The browser verified two connected segments saved/reloaded with entrance/waypoint/exit roles, private note creation and actual file-picker upload, and sign-in returning to the requested practice draft. The mobile layout was inspected at 390 × 844 with no page overflow. A campaign attribution bug was reproduced and repaired: responses now retain the published offer version the visitor actually saw, including when a newer offer goes live while the form is open.
+
+Ian explicitly deferred real-user feedback on October 19 and prioritized a clean class presentation and a reliable free beta. Keep the main flow to browse, source/access information, saves, private places, notes and files. Underground mapping is an optional entrance/exit/waypoint sketch. Advanced underground LiDAR, 3D, route finding, bulk scraping, SCCI integration and paid checkout are outside this pass. Existing private mapping tools remain intact.
+
+### Five-minute walkthrough
+
+Before class, complete the already-open owner setup using the invited email and a password Ian chooses. This is the only required account setup; the agent does not choose or enter Ian's password. Keep the map, beta page and `/studio.html` open in separate tabs.
+
+1. **0:00–0:30 — Offer:** open the published beta page. Say: “Terra is a free beta for finding public underground places and keeping private exploration records.” Use **Try Terra** to open the app.
+2. **0:30–1:20 — Working product:** open Mammoth Cave, show source/access information, save it and add a short private note. Refresh to show persistence. Show the LiDAR/elevation and Karst controls briefly; the first is surface terrain and the latter is regional geology.
+3. **1:20–1:55 — Optional sketch:** open `/#/new/example`, connect the fictional practice points, and save privately. Say: “This is a sketch connecting entrances, exits and waypoints. These practice points do not describe a real route.” Skip this section if time is tight.
+4. **1:55–3:35 — Required marketing workflow:** in **Campaigns and inquiries**, open the prepared campaign. Change **Offer** to “Private trip notebook — free beta” and **Message** to “Save public cave sites and keep private notes, files and entrance sketches in one place.” Save the draft, compare draft and published materials, review and publish. Show that the live page changes only after publishing; export the published materials.
+5. **3:35–4:35 — Tracking:** while still signed in as owner, submit the anonymous response “Class demo test: private trip notes.” Show it in the operator page and point out **test** versus **real** counts. No name/email is necessary. Do not describe this response as customer feedback or demand evidence.
+6. **4:35–5:00 — Honest status:** “The beta and campaign workflow work. We have no real acquisition or customer-response results to report yet.” Leave the summary visible.
+
+The October 20 syllabus emphasizes changed offer, review, publish/export and tracking, so spend most of the demonstration on steps 4–5. The materials use templates; Claude Code helped build the software. There is no runtime AI-generated copy claim.
+
+## Deferred evidence and launch limits
+
+Outside-user trials, an actual acquisition experiment, pricing and paid demand remain unvalidated. Ian has deferred collecting real feedback for this pass; no outreach or simulated customer results are substituted. This demo demonstrates software behavior and does not satisfy the missing customer-evidence requirement by itself. The class-demo hostname remains temporary; stable hosting and verified recovery email are still required for public launch.

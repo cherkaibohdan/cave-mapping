@@ -43,7 +43,9 @@ def publish(admin,campaign):
     return result.json()
 
 def interest(c,slug='club-beta',**fields):
-    return c.post(f'/api/acquire/{slug}/interest',json={'use_case':'Plan a weekend trip','consent':False,**fields})
+    page=c.get('/api/acquire/'+slug)
+    version=page.json().get('version') if page.status_code==200 else None
+    return c.post(f'/api/acquire/{slug}/interest',json={'use_case':'Plan a weekend trip','consent':False,'campaign_version':version,**fields})
 
 def leads(admin): return admin.get('/api/studio/leads').json()['leads']
 
@@ -179,3 +181,31 @@ def test_materials_are_deterministic_templates():
     for key in ['social','invitation','follow_up']:
         assert brief['cta'] in first[key] and url in first[key]
     assert materials({**brief,'offer':'New offer'},url)['invitation'].startswith('Subject: New offer')
+
+
+def test_response_retains_the_published_version_the_visitor_saw(setup):
+    app,admin=setup;campaign=publish(admin,new(admin));visitor=client(app)
+    displayed=visitor.get('/api/acquire/club-beta').json()
+    changed=publish(admin,edit(admin,campaign,offer='A different offer'))
+    assert displayed['version']==1 and changed['published']['version']==2
+    assert interest(visitor,campaign_version=displayed['version'],use_case='Responding to the first offer').status_code==200
+    assert interest(visitor,use_case='Responding to the second offer').status_code==200
+    versions={r['use_case']:r['campaign_version'] for r in leads(admin)}
+    assert versions=={'Responding to the first offer':1,'Responding to the second offer':2}
+
+
+def test_interest_cannot_claim_an_unpublished_or_missing_version(setup):
+    app,admin=setup;campaign=publish(admin,new(admin));visitor=client(app)
+    draft=edit(admin,campaign,message='Unpublished second version')
+    assert draft['version']==2
+    for version in [None,True,'1',0,-1,2,999]:
+        assert interest(visitor,campaign_version=version).status_code==409
+    assert leads(admin)==[]
+    assert interest(visitor,campaign_version=1).status_code==200
+
+
+def test_past_version_does_not_reopen_an_unpublished_campaign(setup):
+    app,admin=setup;campaign=publish(admin,new(admin));visitor=client(app)
+    assert admin.post(f"/api/studio/campaigns/{campaign['id']}/unpublish",json={'version':campaign['version']}).status_code==200
+    assert interest(visitor,campaign_version=1).status_code==404
+    assert leads(admin)==[]
