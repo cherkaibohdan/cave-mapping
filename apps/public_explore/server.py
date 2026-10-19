@@ -12,9 +12,15 @@ if __name__ == '__main__':
     parser.add_argument('--port',type=int,default=8781)
     parser.add_argument('--make-admin',metavar='EMAIL')
     parser.add_argument('--backup',metavar='PATH')
+    parser.add_argument('--owner-invite',metavar='EMAIL')
     args=parser.parse_args()
-    if args.make_admin or args.backup:
+    if args.make_admin or args.backup or args.owner_invite:
         store=Store(os.environ.get('TERRA_DATA',str(Path(__file__).resolve().parents[2]/'data/private/public-explore')))
+        if args.owner_invite:
+            from bootstrap import create_owner_invite
+            token=create_owner_invite(store,args.owner_invite)
+            origin=os.environ.get('TERRA_ORIGIN',f'http://127.0.0.1:{args.port}').rstrip('/')
+            print(f'{origin}/owner.html#token={token}')
         with store.connect() as db:
             if args.make_admin:
                 cursor=db.execute("UPDATE users SET role='admin' WHERE email=?",(args.make_admin.lower(),))
@@ -28,4 +34,4 @@ if __name__ == '__main__':
         origin=os.environ.get('TERRA_ORIGIN',f'http://127.0.0.1:{args.port}')
         if args.host not in {'127.0.0.1','localhost','::1'} and not origin.startswith('https://'):
             raise SystemExit('Set TERRA_ORIGIN to the HTTPS public origin before binding externally')
-        uvicorn.run(create_app(origin=origin),host=args.host,port=args.port,proxy_headers=bool(os.environ.get('TERRA_PROXY_IPS')),forwarded_allow_ips=os.environ.get('TERRA_PROXY_IPS',''))
+        uvicorn.run(create_app(origin=origin),host=args.host,port=args.port,proxy_headers=bool(os.environ.get('TERRA_PROXY_IPS')),forwarded_allow_ips=os.environ.get('TERRA_PROXY_IPS',''),access_log=False)

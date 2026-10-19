@@ -132,6 +132,7 @@ async function api(path, method = "GET", payload, headers = {}) {
 async function refreshSession() {
   session = await api("/session");
   $("account").textContent = session.user ? session.user.name : "Sign in";
+  $("studio-link").hidden = session.user?.role !== "admin";
 }
 async function refresh() {
   await refreshSession();
@@ -327,6 +328,53 @@ function checkbox(name, label) {
   l.append(i, document.createTextNode(label));
   return l;
 }
+function noteControls(n, reload, available = true) {
+  const controls = el("div", undefined, "actions"),
+    remove = deleteButton("Delete note", async () => {
+      await api("/notes/" + n.id, "DELETE");
+      await reload();
+    }),
+    edit = btn("Edit note", () => {
+      const form = el("form"),
+        body = el("textarea"),
+        date = input("date", n.date, "date"),
+        share = checkbox("shared", "Share this note");
+      body.name = "body";
+      body.value = n.body;
+      body.required = true;
+      body.maxLength = 5000;
+      body.rows = 4;
+      share.querySelector("input").checked = Boolean(n.shared);
+      form.append(formLabel("Note", body), formLabel("Visit date", date));
+      if (available) form.append(share);
+      const save = el("button", "Save note", "primary");
+      form.append(
+        save,
+        btn("Cancel", () => controls.replaceChildren(edit, remove)),
+      );
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        guard(async () => {
+          save.disabled = true;
+          try {
+            await api("/notes/" + n.id, "PUT", {
+              body: body.value,
+              date: date.value,
+              shared: available && share.querySelector("input").checked,
+              version: n.version,
+            });
+            await reload();
+          } finally {
+            save.disabled = false;
+          }
+        });
+      };
+      controls.replaceChildren(form);
+      body.focus();
+    });
+  controls.append(edit, remove);
+  return controls;
+}
 async function detail(id) {
   const stillCurrent = viewContext();
   const data = await api("/places/" + id),
@@ -388,6 +436,7 @@ async function detail(id) {
           await api("/places/" + p.id + "/review", "POST", {
             publish: true,
             confirmed: confirm.querySelector("input").checked,
+            version: p.version,
           });
           await refresh();
           await detail(p.id);
@@ -395,7 +444,10 @@ async function detail(id) {
         "primary",
       ),
       btn("Return to private", async () => {
-        await api("/places/" + p.id + "/review", "POST", { publish: false });
+        await api("/places/" + p.id + "/review", "POST", {
+          publish: false,
+          version: p.version,
+        });
         await refresh();
         await detail(p.id);
       }),
@@ -437,10 +489,9 @@ async function detail(id) {
       ),
       el("p", n.body),
     );
-    if (
-      n.owner === session.user?.id ||
-      (session.user?.role === "admin" && n.shared)
-    )
+    if (n.owner === session.user?.id)
+      note.append(noteControls(n, () => detail(p.id)));
+    else if (session.user?.role === "admin" && n.shared)
       note.append(
         deleteButton("Delete note", async () => {
           await api("/notes/" + n.id, "DELETE");
@@ -555,20 +606,34 @@ async function renderJournal() {
   if (!stillCurrent() || view() !== "journal") return;
   for (const n of data.notes) {
     const entry = el("article", undefined, "note"),
-      a = el("a", n.place_name);
-    a.href = "#/place/" + n.place_id;
+      a = el(n.place_available ? "a" : "span", n.place_name);
+    if (n.place_available) a.href = "#/place/" + n.place_id;
     entry.append(
       a,
       el("p", n.date, "muted"),
       el("p", n.body),
-      deleteButton("Delete", async () => {
-        await api("/notes/" + n.id, "DELETE");
-        await renderJournal();
-      }),
+      noteControls(n, renderJournal, n.place_available),
     );
     target.append(entry);
   }
   if (!data.notes.length) target.append(el("p", "No notes yet.", "muted"));
+  if (data.files?.length) {
+    target.append(el("h3", "Files from unavailable places"));
+    for (const f of data.files) {
+      const row = el("div", undefined, "file"),
+        a = el("a", f.name);
+      a.href = "/api/files/" + f.id;
+      a.download = f.name;
+      row.append(
+        a,
+        deleteButton("Delete", async () => {
+          await api("/files/" + f.id, "DELETE");
+          await renderJournal();
+        }),
+      );
+      target.append(row);
+    }
+  }
 }
 function select(name, values, value) {
   const s = el("select");
@@ -1007,4 +1072,14 @@ window.addEventListener("hashchange", () => guard(route));
 guard(async () => {
   await refresh();
   await route();
+  const url = new URL(location.href);
+  if (url.searchParams.has("register")) {
+    url.searchParams.delete("register");
+    history.replaceState(null, "", url);
+    if (!session.user) {
+      authMode = "register";
+      authState();
+      $("auth").showModal();
+    }
+  }
 });

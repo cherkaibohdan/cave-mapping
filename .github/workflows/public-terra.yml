@@ -16,5 +16,6 @@ jobs:
         with:
           node-version: '22'
       - run: pip install -r apps/public_explore/requirements.txt -r apps/public_explore/requirements-test.txt
-      - run: python -m pytest apps/public_explore/test_server.py -q
-      - run: node --check apps/public_explore/static/app.js
+      - run: python -m pytest apps/public_explore -q
+      - run: |
+          for file in apps/public_explore/static/*.js; do node --check "$file"; done

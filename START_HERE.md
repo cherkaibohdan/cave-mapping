@@ -1,5 +1,7 @@
 # Open the Cave Mapping project
 
+**2026-10-19 class-launch work:** the working public app is `apps/public_explore/`, on `codex/class-launch-20261019`. See [the verified deadlines, tested changes and remaining evidence](docs/32-class-launch-2026-10-19.md). The static website linked below is the older project page, not the account-based explorer app. Private mapping tools remain separate.
+
 Current entrypoints, organized on 2026-09-28. For the **2026-09-29 class presentation**, start with the PowerPoint and its matching speaker notes below.
 
 In Finder, open **[Open Project](<Open Project/>)**. Its five numbered folders contain shortcuts to the current files. The original files stay in their existing locations, so edits through a shortcut update the same file.

@@ -1,0 +1,60 @@
+/* Plain document layout for the join page and the operator studio. */
+body {
+  margin: 0 auto;
+  padding: 1rem;
+  max-width: 60rem;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #1a1a1a;
+  background: #fff;
+}
+[hidden] { display: none !important; }
+.narrow { max-width: 36rem; margin: 0 auto; }
+header { display: flex; gap: 1rem; align-items: baseline; border-bottom: 1px solid #ccc; padding-bottom: 0.5rem; }
+h1 { font-size: 1.6rem; margin: 1rem 0 0.5rem; }
+h2 { font-size: 1.2rem; margin: 2rem 0 0.5rem; }
+h3 { font-size: 1rem; margin: 1.5rem 0 0.5rem; }
+label { display: block; margin: 0.75rem 0; font-weight: 600; }
+label.check { font-weight: normal; }
+input:not([type="checkbox"]), textarea, select {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 0.25rem;
+  padding: 0.4rem;
+  font: inherit;
+  border: 1px solid #888;
+  border-radius: 3px;
+}
+label.check input { margin-right: 0.4rem; }
+button, .button {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  margin: 0.25rem 0.25rem 0.25rem 0;
+  font: inherit;
+  color: #1a1a1a;
+  background: #eee;
+  border: 1px solid #888;
+  border-radius: 3px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.primary { color: #fff; background: #1d4f91; border-color: #1d4f91; }
+button:disabled { opacity: 0.5; cursor: default; }
+:focus-visible { outline: 2px solid #1d4f91; outline-offset: 2px; }
+.hint { color: #555; font-size: 0.9rem; }
+#status:empty { display: none; }
+#status { padding: 0.5rem; background: #fff6d6; border: 1px solid #d9c27a; }
+table { width: 100%; border-collapse: collapse; margin: 0.5rem 0; }
+th, td { text-align: left; vertical-align: top; padding: 0.35rem 0.5rem; border-bottom: 1px solid #ddd; }
+pre { white-space: pre-wrap; word-break: break-word; margin: 0; font: 0.9rem/1.4 ui-monospace, monospace; }
+.changed { background: #fff6d6; }
+.lead { border-top: 1px solid #ccc; padding: 0.5rem 0; }
+.lead dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 0.75rem; margin: 0.5rem 0; }
+.lead dt { font-weight: 600; }
+.lead dd { margin: 0; white-space: pre-wrap; word-break: break-word; }
+.trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 40rem) {
+  #materials thead { display: none; }
+  #materials td { display: block; border: 0; }
+  #materials tr { display: block; border-bottom: 1px solid #ddd; }
+}

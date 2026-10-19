@@ -82,7 +82,8 @@ def create_app(directory=None, origin=None, mailer=None):
             if request.method not in {'GET','HEAD','OPTIONS'}:
                 if request.headers.get('origin')!=allowed_origin: raise HTTPException(403,'Origin rejected')
                 rate.check(('write',request.client.host if request.client else ''),120)
-                if request.url.path not in {'/api/register','/api/login','/api/forgot-password','/api/reset-password'}:
+                public_write=request.url.path in {'/api/register','/api/login','/api/forgot-password','/api/reset-password','/api/setup-owner'} or bool(re.fullmatch(r'/api/acquire/[^/]+/(visit|interest)',request.url.path))
+                if not public_write:
                     user=store.session(request.cookies.get('terra_session'))
                     if not user: raise HTTPException(401,'Sign in first')
                     if not secrets.compare_digest(request.headers.get('x-csrf-token',''),user['csrf']): raise HTTPException(403,'Session check failed; reload the page')
@@ -204,6 +205,7 @@ def create_app(directory=None, origin=None, mailer=None):
         with store.connect() as db:
             db.execute('UPDATE users SET password=? WHERE id=?',(hashed,current['id']))
             db.execute('DELETE FROM sessions WHERE user_id=?',(current['id'],))
+            db.execute('DELETE FROM reset_tokens WHERE user_id=?',(current['id'],))
         return session_response(current['id'])
 
     @app.get('/api/places')
@@ -243,7 +245,8 @@ def create_app(directory=None, origin=None, mailer=None):
         if record['sensitive']: raise HTTPException(422,'Sensitive places must stay private')
         if not record['source_url'] or not record['permission']: raise HTTPException(422,'Add a source and publication permission before submitting')
         with store.connect() as db:
-            db.execute("UPDATE places SET status='pending',review_note='',version=version+1,updated=? WHERE id=?",(time.time(),place_id))
+            cursor=db.execute("UPDATE places SET status='pending',review_note='',version=version+1,updated=? WHERE id=? AND version=? AND status!='archived'",(time.time(),place_id,record['version']))
+            if cursor.rowcount!=1: raise HTTPException(409,'Place changed. Reload before submitting.')
             store.audit(db,current,'submit',place_id)
         return {'ok':True}
 
@@ -254,6 +257,8 @@ def create_app(directory=None, origin=None, mailer=None):
         if record['status']!='pending': raise HTTPException(409,'Place is not awaiting review')
         publish=payload.get('publish') is True
         if publish and (record['sensitive'] or not record['source_url'] or not record['permission'] or payload.get('confirmed') is not True): raise HTTPException(422,'Confirm public permission and location sensitivity before publishing')
+        if type(payload.get('version')) is not int or payload['version']!=record['version']:
+            raise HTTPException(409,'Place changed since you opened it. Reload and review the current version.')
         with store.connect() as db:
             cursor=db.execute('UPDATE places SET status=?,review_note=?,version=version+1,updated=? WHERE id=? AND version=? AND status=?',('public' if publish else 'private',text(payload.get('note',''),1000),time.time(),place_id,record['version'],'pending'))
             if cursor.rowcount!=1: raise HTTPException(409,'Place changed during review. Reload before publishing.')
@@ -264,6 +269,17 @@ def create_app(directory=None, origin=None, mailer=None):
     def delete_place(place_id:str, request:Request):
         record,current=place(place_id,request,True)
         with store.connect() as db:
+            db.execute('BEGIN IMMEDIATE')
+            latest=db.execute('SELECT version FROM places WHERE id=?',(place_id,)).fetchone()
+            if not latest or latest['version']!=record['version']:
+                raise HTTPException(409,'Place changed. Reload before deleting.')
+            others=db.execute('SELECT 1 FROM notes WHERE place_id=? AND owner!=? UNION ALL SELECT 1 FROM files WHERE place_id=? AND owner!=? LIMIT 1',(place_id,record['owner_id'] or '',place_id,record['owner_id'] or '')).fetchone()
+            if record['owner_id'] is None or record['status']=='public' or others:
+                # Remove the place from every catalogue without destroying other
+                # people's own journal entries or attachments.
+                db.execute("UPDATE places SET status='archived',version=version+1,updated=? WHERE id=?",(time.time(),place_id))
+                store.audit(db,current,'archive',place_id)
+                return {'ok':True,'archived':True}
             files=db.execute('SELECT id FROM files WHERE place_id=?',(place_id,)).fetchall()
             db.execute('DELETE FROM places WHERE id=?',(place_id,));store.audit(db,current,'delete',place_id)
         for f in files: (store.files/f['id']).unlink(missing_ok=True)
@@ -286,24 +302,51 @@ def create_app(directory=None, origin=None, mailer=None):
     @app.get('/api/journal')
     def journal(request:Request):
         current=user(request,True)
-        with store.connect() as db: rows=db.execute('SELECT notes.*,places.document FROM notes JOIN places ON places.id=notes.place_id WHERE notes.owner=? ORDER BY date DESC,created DESC',(current['id'],)).fetchall()
-        return {'notes':[{**{k:r[k] for k in r.keys() if k!='document'},'place_name':json.loads(r['document'])['name']} for r in rows if store.get_place(r['place_id'],current)]}
+        with store.connect() as db:
+            rows=db.execute('SELECT * FROM notes WHERE owner=? ORDER BY date DESC,created DESC',(current['id'],)).fetchall()
+            files=db.execute('SELECT * FROM files WHERE owner=? ORDER BY created DESC',(current['id'],)).fetchall()
+        visibility={}
+        def label(row):
+            if row['place_id'] not in visibility:
+                visibility[row['place_id']]=store.get_place(row['place_id'],current)
+            parent=visibility[row['place_id']]
+            return {**dict(row),'place_name':parent['name'] if parent else 'Unavailable place','place_available':bool(parent)}
+        notes=[label(r) for r in rows]
+        detached_files=[label(r) for r in files if not store.get_place(r['place_id'],current)]
+        return {'notes':notes,'files':detached_files}
 
-    @app.post('/api/places/{place_id}/notes')
-    async def create_note(place_id:str, request:Request):
-        record,current=place(place_id,request);current=user(request,True);payload=await body(request)
+    def note_document(payload):
         note=text(payload.get('body'),5000,True);date=text(payload.get('date',''),10)
         if date:
             from datetime import date as Date
             try: parsed=Date.fromisoformat(date)
             except ValueError: raise ValueError('Invalid visit date')
             if parsed>Date.today(): raise ValueError('Visit date cannot be in the future')
+        return note,date,int(payload.get('shared') is True)
+
+    @app.post('/api/places/{place_id}/notes')
+    async def create_note(place_id:str, request:Request):
+        record,current=place(place_id,request);current=user(request,True);payload=await body(request)
+        note,date,shared=note_document(payload)
         ident=secrets.token_hex(12)
         with store.connect() as db:
             count=db.execute('SELECT COUNT(*) FROM notes WHERE owner=?',(current['id'],)).fetchone()[0]
             if count>=10000: raise HTTPException(409,'Maximum 10,000 notes per account')
-            db.execute('INSERT INTO notes VALUES(?,?,?,?,?,?,?)',(ident,place_id,current['id'],note,date,int(payload.get('shared') is True),time.time()))
-        return {'id':ident}
+            db.execute('INSERT INTO notes(id,place_id,owner,body,date,shared,created) VALUES(?,?,?,?,?,?,?)',(ident,place_id,current['id'],note,date,shared,time.time()))
+        return {'id':ident,'version':1}
+
+    @app.put('/api/notes/{note_id}')
+    async def update_note(note_id:str, request:Request):
+        current=user(request,True);payload=await body(request)
+        note,date,shared=note_document(payload)
+        if type(payload.get('version')) is not int: raise HTTPException(409,'Note changed. Reload before editing.')
+        with store.connect() as db:
+            row=db.execute('SELECT * FROM notes WHERE id=? AND owner=?',(note_id,current['id'])).fetchone()
+            if not row: raise HTTPException(404,'Note not found')
+            if shared and not store.get_place(row['place_id'],current): raise HTTPException(422,'This place is unavailable. Save the note privately.')
+            cursor=db.execute('UPDATE notes SET body=?,date=?,shared=?,version=version+1 WHERE id=? AND owner=? AND version=?',(note,date,shared,note_id,current['id'],payload['version']))
+            if cursor.rowcount!=1: raise HTTPException(409,'Note changed. Reload before editing.')
+        return {'id':note_id,'version':payload['version']+1}
 
     @app.delete('/api/notes/{note_id}')
     def delete_note(note_id:str, request:Request):
@@ -343,7 +386,8 @@ def create_app(directory=None, origin=None, mailer=None):
     def download(file_id:str, request:Request):
         current=user(request)
         with store.connect() as db: row=db.execute('SELECT * FROM files WHERE id=?',(file_id,)).fetchone()
-        if not row or not store.get_place(row['place_id'],current) or (not row['shared'] and (not current or row['owner']!=current['id'])): raise HTTPException(404,'File not found')
+        owner=bool(row and current and row['owner']==current['id'])
+        if not row or (not owner and (not row['shared'] or not store.get_place(row['place_id'],current))): raise HTTPException(404,'File not found')
         path=store.files/row['id']
         if not path.is_file(): raise HTTPException(404,'File not found')
         return FileResponse(path,media_type='application/octet-stream',headers={'Content-Disposition':"attachment; filename*=UTF-8''"+quote(row['name'])})
@@ -367,6 +411,10 @@ def create_app(directory=None, origin=None, mailer=None):
             saves=[r[0] for r in db.execute('SELECT place_id FROM saves WHERE user_id=?',(current['id'],))]
         return JSONResponse({'version':2,'places':[p for p in store.list_places(current) if p['owner_id']==current['id']],'notes':notes,'files':files,'saved':saves},headers={'Content-Disposition':'attachment; filename="terra-export.json"'})
 
+    from bootstrap import register_bootstrap
+    register_bootstrap(app,store,body,rate,allowed_origin,session_response)
+    from marketing import register_marketing
+    register_marketing(app,store,user,body,rate,allowed_origin)
     app.mount('/',StaticFiles(directory=STATIC,html=True),name='static')
     return app
 

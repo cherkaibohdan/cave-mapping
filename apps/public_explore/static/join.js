@@ -1,0 +1,70 @@
+"use strict";
+// Public campaign page. Renders only the reviewed snapshot, always via textContent.
+const $ = (id) => document.getElementById(id);
+const slug = new URLSearchParams(location.search).get("campaign") || "";
+
+async function post(path, payload) {
+  const response = await fetch("/api/acquire/" + slug + path, {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  let result = {};
+  try {
+    result = await response.json();
+  } catch {}
+  if (!response.ok)
+    throw Error(typeof result.detail === "string" ? result.detail : "Could not send. Try again later.");
+  return result;
+}
+
+async function load() {
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || slug.length > 60) {
+    $("status").textContent = "This page is not available.";
+    return;
+  }
+  const response = await fetch("/api/acquire/" + slug, { credentials: "same-origin" });
+  if (!response.ok) {
+    $("status").textContent = "This page is not available.";
+    return;
+  }
+  const page = await response.json();
+  document.title = page.title + " · Terra";
+  for (const key of ["title", "message", "cta", "note"]) $(key).textContent = page[key];
+  $("page").hidden = false;
+  // Counts page requests in aggregate; it does not identify the visitor.
+  post("/visit", {}).catch(() => {});
+}
+
+$("interest").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = event.target;
+  const value = (name) => form.elements[name].value.trim();
+  if (!value("use_case")) {
+    $("status").textContent = "Tell us what you would use Terra for.";
+    return;
+  }
+  if ((value("name") || value("email")) && !form.elements.consent.checked) {
+    $("status").textContent = "Tick the consent box to leave your name or email, or clear those fields.";
+    return;
+  }
+  $("send").disabled = true;
+  try {
+    await post("/interest", {
+      use_case: value("use_case"),
+      feedback: value("feedback"),
+      name: value("name"),
+      email: value("email"),
+      consent: form.elements.consent.checked,
+      website: form.elements.website.value,
+    });
+    form.hidden = true;
+    $("status").textContent = "Thanks. Your response was recorded.";
+  } catch (error) {
+    $("status").textContent = error.message;
+    $("send").disabled = false;
+  }
+});
+
+load().catch(() => ($("status").textContent = "This page is not available."));

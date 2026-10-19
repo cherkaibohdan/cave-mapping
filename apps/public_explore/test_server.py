@@ -37,7 +37,8 @@ def promote(app,ident):
 def publish(app,client,ident):
     assert client.post('/api/places/'+ident+'/submit').status_code==200
     promote(app,client.get('/api/session').json()['user']['id'])
-    result=client.post('/api/places/'+ident+'/review',json={'publish':True,'confirmed':True})
+    version=client.get('/api/places/'+ident).json()['place']['version']
+    result=client.post('/api/places/'+ident+'/review',json={'publish':True,'confirmed':True,'version':version})
     assert result.status_code==200,result.text
 
 def test_register_login_logout_password_storage(setup):
@@ -278,3 +279,133 @@ def test_database_and_attachment_backup_restore(setup,tmp_path):
     assert details['notes'][0]['id']==note['id']
     assert reader.get('/api/files/'+attachment['id']).content==b'restored bytes'
     assert TestClient(recovered).get('/api/places/'+p['id']).status_code==404
+
+
+def test_review_requires_the_version_actually_opened_by_reviewer(setup):
+    app,author=setup;register(author);p=create(author)
+    reviewer=TestClient(app,headers={'Origin':ORIGIN})
+    promote(app,register(reviewer,'reviewer@example.com')['id'])
+    author.post('/api/places/'+p['id']+'/submit')
+    opened=reviewer.get('/api/places/'+p['id']).json()['place']
+    edited=author.put('/api/places/'+p['id'],json=doc(version=opened['version'],description='Changed after the reviewer opened it')).json()
+    assert edited['version']>opened['version']
+    assert author.post('/api/places/'+p['id']+'/submit').status_code==200
+    stale=reviewer.post('/api/places/'+p['id']+'/review',json={'publish':True,'confirmed':True,'version':opened['version']})
+    assert stale.status_code==409
+    assert TestClient(app).get('/api/places/'+p['id']).status_code==404
+    current=reviewer.get('/api/places/'+p['id']).json()['place']
+    assert reviewer.post('/api/places/'+p['id']+'/review',json={'publish':True,'confirmed':True,'version':current['version']}).status_code==200
+    assert TestClient(app).get('/api/places/'+p['id']).json()['place']['description']==current['description']
+
+
+@pytest.mark.parametrize('version',[None,True,'2'])
+def test_review_rejects_missing_or_invalid_displayed_version(setup,version):
+    app,c=setup;promote(app,register(c)['id']);p=create(c)
+    c.post('/api/places/'+p['id']+'/submit')
+    payload={'publish':True,'confirmed':True}
+    if version is not None: payload['version']=version
+    assert c.post('/api/places/'+p['id']+'/review',json=payload).status_code==409
+
+
+def test_place_removal_preserves_other_users_personal_records(setup,tmp_path):
+    app,author=setup;register(author);p=create(author);publish(app,author,p['id'])
+    visitor=TestClient(app,headers={'Origin':ORIGIN});register(visitor,'visitor@example.com')
+    note=visitor.post('/api/places/'+p['id']+'/notes',json={'body':'My own visit','shared':False}).json()
+    attachment=visitor.post('/api/places/'+p['id']+'/files',content=b'personal bytes',headers={'X-File-Name':'my-map.txt','X-File-Shared':'true'}).json()
+    visitor.put('/api/saves/'+p['id'],json={'saved':True})
+    assert author.delete('/api/places/'+p['id']).json()['archived']
+    for reader in [visitor,author,TestClient(app)]:
+        assert reader.get('/api/places/'+p['id']).status_code==404
+        assert not any(r['id']==p['id'] for r in reader.get('/api/places').json()['places'])
+    journal=visitor.get('/api/journal').json()
+    assert journal['notes'][0]['id']==note['id']
+    assert journal['notes'][0]['place_name']=='Unavailable place'
+    assert journal['notes'][0]['place_available'] is False
+    assert journal['files'][0]['id']==attachment['id']
+    assert journal['files'][0]['place_name']=='Unavailable place'
+    assert visitor.get('/api/files/'+attachment['id']).content==b'personal bytes'
+    assert author.get('/api/files/'+attachment['id']).status_code==404
+    assert TestClient(app).get('/api/files/'+attachment['id']).status_code==404
+    assert visitor.get('/api/saves').json()['saved']==[]
+    assert visitor.put('/api/notes/'+note['id'],json={'body':'Corrected personal visit','version':note['version']}).status_code==200
+    assert len(visitor.get('/api/export').json()['notes'])==1
+    restarted=create_app(tmp_path,ORIGIN)
+    reader=TestClient(restarted,headers={'Origin':ORIGIN});reader.cookies.set('terra_session',visitor.cookies.get('terra_session'))
+    assert reader.get('/api/files/'+attachment['id']).content==b'personal bytes'
+    assert reader.get('/api/journal').json()['notes'][0]['body']=='Corrected personal visit'
+
+
+def test_private_withdrawal_keeps_personal_notes_files_and_hides_new_place_data(setup):
+    app,author=setup;register(author);p=create(author);publish(app,author,p['id'])
+    visitor=TestClient(app,headers={'Origin':ORIGIN});register(visitor,'visitor@example.com')
+    note=visitor.post('/api/places/'+p['id']+'/notes',json={'body':'My visit','shared':True}).json()
+    attachment=visitor.post('/api/places/'+p['id']+'/files',content=b'own map',headers={'X-File-Name':'mine.txt'}).json()
+    current=author.get('/api/places/'+p['id']).json()['place']
+    assert author.put('/api/places/'+p['id'],json=doc(version=current['version'],name='New private cave name',lat=1,lng=2)).status_code==200
+    journal=visitor.get('/api/journal').json()
+    assert journal['notes'][0]['place_name']=='Unavailable place'
+    assert 'New private cave name' not in json.dumps(journal)
+    assert visitor.get('/api/files/'+attachment['id']).content==b'own map'
+    assert visitor.put('/api/notes/'+note['id'],json={'body':'Do not share','shared':True,'version':1}).status_code==422
+    assert author.delete('/api/places/'+p['id']).json()['archived']
+    assert visitor.get('/api/files/'+attachment['id']).content==b'own map'
+
+
+def test_removed_seed_is_archived_and_not_restored_after_restart(setup,tmp_path):
+    app,c=setup;promote(app,register(c)['id'])
+    assert c.delete('/api/places/mammoth-cave').json()['archived']
+    assert c.get('/api/places/mammoth-cave').status_code==404
+    restarted=create_app(tmp_path,ORIGIN)
+    assert restarted.state.store.get_place('mammoth-cave',{'id':'','role':'admin'}) is None
+    with restarted.state.store.connect() as db:
+        assert db.execute("SELECT status FROM places WHERE id='mammoth-cave'").fetchone()['status']=='archived'
+    assert len(TestClient(restarted).get('/api/places').json()['places'])==5
+
+
+def test_legacy_note_migration_preserves_notes_and_seed_removals(setup,tmp_path):
+    app,c=setup;register(c)
+    n=c.post('/api/places/mammoth-cave/notes',json={'body':'Existing note'}).json()
+    with app.state.store.connect() as db:
+        db.execute('ALTER TABLE notes DROP COLUMN version')
+        db.execute('DELETE FROM app_meta')
+        db.execute("DELETE FROM places WHERE id='carlsbad-caverns'")
+    migrated=create_app(tmp_path,ORIGIN)
+    reader=TestClient(migrated);reader.cookies.set('terra_session',c.cookies.get('terra_session'))
+    note=reader.get('/api/journal').json()['notes'][0]
+    assert note['id']==n['id'] and note['version']==1
+    assert reader.get('/api/places/carlsbad-caverns').status_code==404
+
+
+def test_empty_existing_store_does_not_get_deleted_seeds_back(setup,tmp_path):
+    app,c=setup
+    with app.state.store.connect() as db:
+        db.execute('DELETE FROM places')
+        db.execute('DELETE FROM app_meta')
+    migrated=create_app(tmp_path,ORIGIN)
+    assert TestClient(migrated).get('/api/places').json()['places']==[]
+
+
+def test_note_editing_is_owned_validated_and_protected_from_stale_overwrites(setup):
+    app,c=setup;register(c)
+    n=c.post('/api/places/mammoth-cave/notes',json={'body':'Original','shared':True}).json()
+    stranger=TestClient(app,headers={'Origin':ORIGIN});promote(app,register(stranger,'reviewer@example.com')['id'])
+    payload={'body':'Updated <b>literal</b>','date':'2026-10-08','shared':False,'version':1}
+    assert stranger.put('/api/notes/'+n['id'],json=payload).status_code==404
+    updated=c.put('/api/notes/'+n['id'],json=payload)
+    assert updated.status_code==200 and updated.json()['version']==2
+    assert c.put('/api/notes/'+n['id'],json=payload).status_code==409
+    for changes in [{'body':''},{'date':'2039-01-01'},{'version':True}]:
+        assert c.put('/api/notes/'+n['id'],json={**payload,'version':2,**changes}).status_code in {409,422}
+    own=c.get('/api/journal').json()['notes'][0]
+    assert own['body']==payload['body'] and own['version']==2 and own['shared']==0
+    assert stranger.get('/api/places/mammoth-cave').json()['notes']==[]
+
+
+def test_password_change_invalidates_previous_recovery_link(tmp_path):
+    sent=[];app=create_app(tmp_path,ORIGIN,mailer=lambda email,token:sent.append(token))
+    c=TestClient(app,headers={'Origin':ORIGIN});register(c)
+    assert c.post('/api/forgot-password',json={'email':'alice@example.com'}).status_code==200
+    assert c.post('/api/password',json={'current':'long-test-password','password':'changed-password-123'}).status_code==200
+    visitor=TestClient(app,headers={'Origin':ORIGIN})
+    assert visitor.post('/api/reset-password',json={'token':sent[0],'password':'unexpected-password-123'}).status_code==400
+    assert visitor.post('/api/login',json={'email':'alice@example.com','password':'changed-password-123'}).status_code==200

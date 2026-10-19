@@ -112,6 +112,7 @@ class Store:
         self.files = self.directory / 'files'
         self.files.mkdir(exist_ok=True)
         self.path = self.directory / 'terra.sqlite3'
+        new_store = not self.path.exists()
         with self.connect() as db:
             db.executescript('''
             PRAGMA journal_mode=WAL;
@@ -121,17 +122,25 @@ class Store:
             CREATE TABLE IF NOT EXISTS sessions(hash TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, csrf TEXT NOT NULL, expires REAL NOT NULL);
             CREATE TABLE IF NOT EXISTS reset_tokens(hash TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, expires REAL NOT NULL);
             CREATE TABLE IF NOT EXISTS places(id TEXT PRIMARY KEY, owner TEXT REFERENCES users(id) ON DELETE CASCADE, status TEXT NOT NULL, document TEXT NOT NULL, version INTEGER NOT NULL DEFAULT 1, updated REAL NOT NULL, review_note TEXT NOT NULL DEFAULT '');
-            CREATE TABLE IF NOT EXISTS notes(id TEXT PRIMARY KEY, place_id TEXT NOT NULL REFERENCES places(id) ON DELETE CASCADE, owner TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, body TEXT NOT NULL, date TEXT NOT NULL DEFAULT '', shared INTEGER NOT NULL DEFAULT 0, created REAL NOT NULL);
+            CREATE TABLE IF NOT EXISTS notes(id TEXT PRIMARY KEY, place_id TEXT NOT NULL REFERENCES places(id) ON DELETE CASCADE, owner TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, body TEXT NOT NULL, date TEXT NOT NULL DEFAULT '', shared INTEGER NOT NULL DEFAULT 0, created REAL NOT NULL, version INTEGER NOT NULL DEFAULT 1);
             CREATE TABLE IF NOT EXISTS files(id TEXT PRIMARY KEY, place_id TEXT NOT NULL REFERENCES places(id) ON DELETE CASCADE, owner TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, name TEXT NOT NULL, size INTEGER NOT NULL, shared INTEGER NOT NULL DEFAULT 0, created REAL NOT NULL);
             CREATE TABLE IF NOT EXISTS saves(user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, place_id TEXT NOT NULL REFERENCES places(id) ON DELETE CASCADE, PRIMARY KEY(user_id,place_id));
             CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY, actor TEXT, action TEXT NOT NULL, place_id TEXT, created REAL NOT NULL);
+            CREATE TABLE IF NOT EXISTS app_meta(key TEXT PRIMARY KEY, value TEXT NOT NULL);
             CREATE INDEX IF NOT EXISTS note_places ON notes(place_id);
             CREATE INDEX IF NOT EXISTS file_places ON files(place_id);
             CREATE INDEX IF NOT EXISTS session_user ON sessions(user_id);
             ''')
-            if seed:
-                for p in json.loads((Path(__file__).parent / 'seed.json').read_text(encoding='utf-8')):
-                    db.execute('INSERT OR IGNORE INTO places(id,owner,status,document,updated) VALUES(?,NULL,?,?,?)', (p['id'], 'public', json.dumps(place_document(p)), time.time()))
+            if 'version' not in {r['name'] for r in db.execute('PRAGMA table_info(notes)')}:
+                db.execute('ALTER TABLE notes ADD COLUMN version INTEGER NOT NULL DEFAULT 1')
+            db.execute('INSERT OR IGNORE INTO schema_version VALUES(2)')
+            if seed and not db.execute("SELECT 1 FROM app_meta WHERE key='seed_v1'").fetchone():
+                # Existing stores already received the original seeds. Respect any
+                # removals made there instead of silently restoring them on restart.
+                if new_store:
+                    for p in json.loads((Path(__file__).parent / 'seed.json').read_text(encoding='utf-8')):
+                        db.execute('INSERT INTO places(id,owner,status,document,updated) VALUES(?,NULL,?,?,?)', (p['id'], 'public', json.dumps(place_document(p)), time.time()))
+                db.execute("INSERT INTO app_meta VALUES('seed_v1','loaded')")
 
     @contextmanager
     def connect(self):
@@ -157,7 +166,7 @@ class Store:
 
     @staticmethod
     def visible(row, user):
-        return row and (row['status']=='public' or (user and (row['owner']==user['id'] or user['role']=='admin')))
+        return row and row['status'] != 'archived' and (row['status']=='public' or (user and (row['owner']==user['id'] or user['role']=='admin')))
 
     @staticmethod
     def serialize(row):
@@ -169,8 +178,8 @@ class Store:
 
     def list_places(self, user):
         with self.connect() as db:
-            if user and user['role']=='admin': rows=db.execute('SELECT * FROM places ORDER BY updated DESC').fetchall()
-            else: rows=db.execute("SELECT * FROM places WHERE status='public' OR owner=? ORDER BY updated DESC",(user['id'] if user else '',)).fetchall()
+            if user and user['role']=='admin': rows=db.execute("SELECT * FROM places WHERE status!='archived' ORDER BY updated DESC").fetchall()
+            else: rows=db.execute("SELECT * FROM places WHERE status!='archived' AND (status='public' OR owner=?) ORDER BY updated DESC",(user['id'] if user else '',)).fetchall()
         return [self.serialize(r) for r in rows]
 
     def audit(self, db, user, action, place_id):
