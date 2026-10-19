@@ -21,6 +21,8 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Delete `_claude-test.txt` from the Box folder once you've confirmed it synced
 
 ## Public exploration app — 2026-10-09
+- [x] 2026-10-19 Empirical Lava Beds / Medicine Lake / Klamath data-yield pilot: 64 named candidates plus one unverified lead, source-linked private map/dataset, 26 review points and explicit uncertainty. Preserved stable app. See notes/ian/data-yield-20261019/REPORT.md.
+- [ ] Locate and verify the remaining 15 current NPS visitor-listed caves; keep historical/infrastructure research records searchable without inventing pins. Complete public-display review before any publication.
 - [x] 2026-10-19 Added Lava tube/Catacomb across app types, preserved legacy records and independent access rules; focused type and marketing checks plus private export rehearsal pass. No new collection or publication in this pass.
 - [x] 2026-10-19 Confirmed privacy gap repaired: permission/reviewer text stays owner/reviewer-only; My notes keeps place linkage, private defaults preserved. Source pilot retained 93 documents/39 PDFs, 12 new groups staged; 157 Python/16 subtests/14 Node checks pass.
 - [ ] Review the 12 staged visitor-site groups for current access and item rights before any catalogue expansion; keep source/field-observation provenance distinct.
@@ -30,8 +32,8 @@ Check a box and add the date when done; move finished items to the bottom.
 - [x] 2026-10-19 Simplified the place editor with Claude Code; optional entrance/exit/waypoint connections, retained notes/files/maps, fictional class starter and exact five-minute demo. Release 2487878 deployed; 85 Python tests pass locally/on VPS, 14 Node checks and GitHub CI pass, 18 live checks pass. Fixed response attribution when an offer changes while its form is open.
 - [x] 2026-10-19 Located actual BUS 3221 syllabus and prioritized October 20 marketing workflow; Claude Code implemented campaigns, Codex integrated and tested them.
 - [x] 2026-10-19 One-time owner setup; publication version guard; safe public removal; editable personal notes; recovery-token revocation. 67 integrated tests pass.
-- [ ] October 20: demonstrate changed offer -> reviewed publishing/export -> inquiry -> qualified/test separation; report actual acquisition evidence, including zero results if none.
-- [ ] Deferred by Ian on 2026-10-19: three outside intended-user trials and actual acquisition evidence. Do not replace with automated tests or fictional feedback; this pass prioritizes the class demo and reliable core beta.
+- [ ] Optional if asked in class: demonstrate changed offer -> reviewed publishing/export -> inquiry -> qualified/test separation. October 20 is a syllabus milestone, not a confirmed presentation slot; further rehearsal/slide work deferred by Ian.
+- [ ] Deferred by Ian on 2026-10-19: three outside intended-user trials and actual acquisition evidence. Do not replace with automated tests or fictional feedback. Current priority is measured source yield while preserving the stable beta.
 - [ ] October 29: peer-test onboarding/sales/support and a sandbox payment workflow after deciding the actual offer.
 - [ ] November 5: stable launch domain, recovery-email delivery, permission/payment/refund responsibilities and acquisition/support process.
 - [x] Built browse map, filters, source/access details, saved places and device-local journal/export on a separate branch; private mapping tools preserved.

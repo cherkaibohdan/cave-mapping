@@ -1,0 +1,80 @@
+{
+  "date": "2026-10-19",
+  "region": "Lava Beds / Medicine Lake / connected Klamath Basin",
+  "bbox_wsen": [
+    -122.5,
+    41,
+    -121,
+    42.5
+  ],
+  "source_screening": {
+    "source_urls_logged": 96,
+    "available_or_read": 87,
+    "reused_previous_map_assets": 4,
+    "unavailable_or_preflight_not_queried": 9,
+    "contributing_source_urls": 71,
+    "contributing_document_or_dataset_groups": 32
+  },
+  "yield": {
+    "candidate_site_names": 64,
+    "site_or_system_groups_after_explicit_connections": 61,
+    "independently_verified_unique_physical_systems": null,
+    "unverified_forum_leads": 1,
+    "raw_source_mentions": 101,
+    "additional_mentions_linked_to_existing_candidate": 36,
+    "named_records_with_private_review_point": 26,
+    "source_digitized_approximate_NPS_map_points": 8,
+    "unverified_contributor_points": 18,
+    "source_supported_areas": 0,
+    "unlocated_named_candidates": 34,
+    "withheld_named_candidates": 4,
+    "identity_uncertain_candidates": 2,
+    "visitor_metadata_eligible_candidates": 23,
+    "possible_duplicate_pairs": 3,
+    "category_counts": {
+      "Lava tube": 43,
+      "Cave": 18,
+      "Tunnel": 3
+    },
+    "publications": 0,
+    "ground_accuracy_verified_points": 0,
+    "actual_user_demand_tested": false
+  },
+  "batches": [
+    {
+      "batch": "current visitor list",
+      "new_named_candidates": 23,
+      "cumulative_named_candidates": 23,
+      "limitation": "Dated visitor facts; 23 names extracted despite page saying 24"
+    },
+    {
+      "batch": "1990 USGS section bodies",
+      "new_named_candidates": 20,
+      "cumulative_named_candidates": 43,
+      "limitation": "New names do not establish current condition/access or numeric position"
+    },
+    {
+      "batch": "anonymous GrottoCenter regional responses",
+      "new_named_candidates": 18,
+      "cumulative_named_candidates": 61,
+      "limitation": "21 entrance rows; 3 reviewed name overlaps. 2 of 18 new names have unresolved identity and are withheld"
+    },
+    {
+      "batch": "three institutional/historical tunnel records",
+      "new_named_candidates": 3,
+      "cumulative_named_candidates": 64,
+      "limitation": "No permitted entry or route established; no numeric points assigned"
+    },
+    {
+      "batch": "personal map archive / older duplicate maps / Peck survey",
+      "new_named_candidates": 0,
+      "cumulative_named_candidates": 64,
+      "limitation": "Corroboration, survey history and relationships; no new accepted points. 1 separate forum lead remains unverified"
+    }
+  ],
+  "sensitive_coordinates_in_git": false,
+  "raw_evidence_in_git": false,
+  "claude_summary_samples_counted_as_raw_data": false,
+  "app_changed": false,
+  "user_demand": "not_tested"
+}

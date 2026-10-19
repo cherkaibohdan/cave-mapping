@@ -1,0 +1,580 @@
+{
+  "sources": [
+    {
+      "id": "nps-caving",
+      "url": "https://www.nps.gov/labe/planyourvisit/caving.htm",
+      "status": "fetched",
+      "sha256": "1adb2c208e409fce4ed2dfe8f652a54eb4865af345203417ec7d561ce7f4a9c6"
+    },
+    {
+      "id": "nps-mushpot-cave",
+      "url": "https://www.nps.gov/places/mushpot-cave.htm",
+      "status": "fetched",
+      "sha256": "223ebc1367e47f7f69f04b2f423e172b358202f1a6e4aec0bad342b9f923e051"
+    },
+    {
+      "id": "nps-valentine-cave",
+      "url": "https://www.nps.gov/places/valentine-cave.htm",
+      "status": "fetched",
+      "sha256": "631f2b3d2029a80489e0e22a5945e2e83cb0e9d22bba5bdccce3ca2df8ec1ac0"
+    },
+    {
+      "id": "nps-skull-cave",
+      "url": "https://www.nps.gov/places/skull-cave.htm",
+      "status": "fetched",
+      "sha256": "7e64fac9e1fd8834b44a6ade49e45627a1f1edd5f26db5a03f3217222457321d"
+    },
+    {
+      "id": "nps-sentinel-cave",
+      "url": "https://www.nps.gov/places/sentinel-cave.htm",
+      "status": "fetched",
+      "sha256": "32423140ad0651a2a46250a3ee7442933ec58260fd7afa0f5091e865b250147f"
+    },
+    {
+      "id": "nps-merrill-cave",
+      "url": "https://www.nps.gov/places/merrill-cave.htm",
+      "status": "fetched",
+      "sha256": "0016aae01e1c1414ad287eca0e36b1693a5869e3e6714481fcc427e76837310e"
+    },
+    {
+      "id": "nps-heppe-cave",
+      "url": "https://www.nps.gov/places/heppe-cave.htm",
+      "status": "fetched",
+      "sha256": "2fa5e9997de88bf9883ba9d94efc9cc360a2fc82c356a938d3e4c37856ffda8d"
+    },
+    {
+      "id": "nps-big-painted-cave",
+      "url": "https://www.nps.gov/places/big-painted-cave.htm",
+      "status": "fetched",
+      "sha256": "be290a8bbba704dd61ece6df7be80ba1ff5b433404658faafeaca1fe25d8522c"
+    },
+    {
+      "id": "nps-symbol-bridge-cave",
+      "url": "https://www.nps.gov/places/symbol-bridge-cave.htm",
+      "status": "fetched",
+      "sha256": "0996cd648707cdc2d454dc18d2064078b1c201a48eeee10e073542c4ebc55737"
+    },
+    {
+      "id": "nps-ovis-cave",
+      "url": "https://www.nps.gov/places/ovis-cave.htm",
+      "status": "fetched",
+      "sha256": "ceb85ebabb9ae659b123cafa7748050973f0100f120209c7211ac93f1c7aa645"
+    },
+    {
+      "id": "nps-paradise-alleys-cave",
+      "url": "https://www.nps.gov/places/paradise-alleys-cave.htm",
+      "status": "fetched",
+      "sha256": "1e81de420e1af89a4cedf56acc7b2bfadaac746f86435a7e672ecff23bcc6a72"
+    },
+    {
+      "id": "nps-golden-dome-cave",
+      "url": "https://www.nps.gov/places/golden-dome-cave.htm",
+      "status": "fetched",
+      "sha256": "2367270d4907b83e6af066b8227409326e576dec57eb0446a695680cc952a815"
+    },
+    {
+      "id": "nps-sunshine-cave",
+      "url": "https://www.nps.gov/places/sunshine-cave.htm",
+      "status": "fetched",
+      "sha256": "b790a7d4631c7e4f83eddf9f65d16a4c3d5158482d33c98fbf052635bf59f741"
+    },
+    {
+      "id": "nps-indian-well-cave",
+      "url": "https://www.nps.gov/places/indian-well-cave.htm",
+      "status": "fetched",
+      "sha256": "8c651e5b8c82132a491b116a87e92f0474111503dfc28417e579244d1cd2d9f2"
+    },
+    {
+      "id": "nps-balcony-cave",
+      "url": "https://www.nps.gov/places/balcony-cave.htm",
+      "status": "fetched",
+      "sha256": "a25238592a57ca84d60212ab8706a7508e2901f93254df3f08d7b60d53855a3e"
+    },
+    {
+      "id": "nps-boulevard-cave",
+      "url": "https://www.nps.gov/places/boulevard-cave.htm",
+      "status": "fetched",
+      "sha256": "79a1fb766238b2e9cb871144cc54a27add4fbe711acfec9d5bdcd38220054f56"
+    },
+    {
+      "id": "nps-blue-grotto-cave",
+      "url": "https://www.nps.gov/places/blue-grotto-cave.htm",
+      "status": "fetched",
+      "sha256": "f5055a44c31b5f396233ed379c2497819ad0309666d006b4ced671c3b17beb9a"
+    },
+    {
+      "id": "nps-labyrinth-cave",
+      "url": "https://www.nps.gov/places/labyrinth-cave.htm",
+      "status": "fetched",
+      "sha256": "750d19b74a4310b8574f964e222021581a17796cd035c1752b1e70fb82ba5047"
+    },
+    {
+      "id": "nps-lava-brook-cave",
+      "url": "https://www.nps.gov/places/lava-brook-cave.htm",
+      "status": "fetched",
+      "sha256": "c5d130abed665e1a382cc1ee6fd1551f560164ab9cb14813482fceeceebe26d8"
+    },
+    {
+      "id": "nps-hopkins-chocolate-cave",
+      "url": "https://www.nps.gov/places/hopkins-chocolate-cave.htm",
+      "status": "fetched",
+      "sha256": "a91e61645cd895596ac08045e6663939e1a55bd7348f01e9b1f15a21acca9e3e"
+    },
+    {
+      "id": "nps-hercules-leg-cave",
+      "url": "https://www.nps.gov/places/hercules-leg-cave.htm",
+      "status": "fetched",
+      "sha256": "950b125ff7ca08ddaf593ae177a4c62fac86251ca0a8d43f1c916f8d9af9a151"
+    },
+    {
+      "id": "nps-juniper-cave",
+      "url": "https://www.nps.gov/places/juniper-cave.htm",
+      "status": "fetched",
+      "sha256": "2ef13f66cd9e550453cec442f94f3d35aa76fd6a259283c2bcd73e3c6b197a2d"
+    },
+    {
+      "id": "nps-catacombs-cave",
+      "url": "https://www.nps.gov/places/catacombs-cave.htm",
+      "status": "fetched",
+      "sha256": "ae4ff99c621bcd01d8843cd8dbae353128fb41b359a34504008a49e7268b02f1"
+    },
+    {
+      "id": "nps-thunderbolt-cave",
+      "url": "https://www.nps.gov/places/thunderbolt-cave.htm",
+      "status": "fetched",
+      "sha256": "6c493e67dd0ed62c006861f7332db2a73814c0922700c291c3b676bfd7fc9369"
+    },
+    {
+      "id": "usgs1673-contents",
+      "url": "https://npshistory.com/publications/geology/bul/1673/contents.htm",
+      "status": "fetched",
+      "sha256": "92d38e7664f1557633df75786e8bfc5870f520919b1807627f8dab1451cb01e2"
+    },
+    {
+      "id": "usgs1673-sec2",
+      "url": "https://npshistory.com/publications/geology/bul/1673/sec2.htm",
+      "status": "fetched",
+      "sha256": "00c9ad82436fe9ea47d28d53624d60b43035400bc615199f3921138029245e95"
+    },
+    {
+      "id": "usgs1673-sec3",
+      "url": "https://npshistory.com/publications/geology/bul/1673/sec3.htm",
+      "status": "fetched",
+      "sha256": "da6355fdbdd61f73641ba9f46a322e82d5111f39d9d3309c15013008ab0bb4ec"
+    },
+    {
+      "id": "beej-maps",
+      "url": "https://beej.us/labe/cavemaps.html",
+      "status": "fetched",
+      "sha256": "1361816b00519c28146559baa455f8bbcfe91aa38a1b8af3f6ea474133972043"
+    },
+    {
+      "id": "beej-publications",
+      "url": "https://beej.us/labe/publications.html",
+      "status": "fetched",
+      "sha256": "42e0362b97674b5daf615d8bb91ec2fb41a7e281d0b3e7163bc2acad14863c8b"
+    },
+    {
+      "id": "ohs-a-canal",
+      "url": "https://www.oregonhistoryproject.org/articles/historical-records/klamath-project-canal-amp-tunnel/",
+      "status": "fetched",
+      "sha256": "dbdd0fbc7ed853a5c7035f02dc92b409c8ca9bc961de92b308975e430f956f2a"
+    },
+    {
+      "id": "oit-tunnel-tour",
+      "url": "https://www.oit.edu/news/oregon-tech-family-weekend-may-21-22",
+      "status": "fetched",
+      "sha256": "09ca2cc8c2ef1504eba0c59b6c4dbf46863b480fa9b1f09086a4a9235e574332"
+    },
+    {
+      "id": "nss1973",
+      "url": "https://caves.org/wp-content/uploads/2023/11/Vol-35-num-1.pdf",
+      "status": "unavailable",
+      "reason": "size limit"
+    },
+    {
+      "id": "tulelake-order2013",
+      "url": "https://www.waterboards.ca.gov/northcoast/board_decisions/adopted_orders/pdf/2013/130613_13_0029_Tulelake_NPDES.pdf",
+      "status": "fetched",
+      "sha256": "bdea7fc8ff70daae5df6ed7e4f25dfeb30431666edf026837c3ba91dab1855fa"
+    },
+    {
+      "id": "labe-map1963",
+      "url": "https://npshistory.com/publications/labe/gen-base-map-1963.pdf",
+      "status": "fetched",
+      "sha256": "16c3e3df3f57dd91fcaea06c11ed7f61d5f60d840a6134c946bef1bda812a7da"
+    },
+    {
+      "id": "grotto-92527",
+      "url": "https://api.grottocenter.org/api/v1/entrances/92527",
+      "status": "fetched",
+      "sha256": "778f2fbeb73ab6d97b3531e908df75eab5dc74dd0faceb424919d48cc6cc517a"
+    },
+    {
+      "id": "grotto-92447",
+      "url": "https://api.grottocenter.org/api/v1/entrances/92447",
+      "status": "fetched",
+      "sha256": "681b4f5dceb92d1a3e1225408f11f4d94c2ce1bab6da91aaf16e8bc04df32c2a"
+    },
+    {
+      "id": "grotto-92505",
+      "url": "https://api.grottocenter.org/api/v1/entrances/92505",
+      "status": "fetched",
+      "sha256": "e0fbd037d7dd81b1eeddec3646797bd2d73271bfd980e9dbf0044568ea966f6c"
+    },
+    {
+      "id": "grotto-92480",
+      "url": "https://api.grottocenter.org/api/v1/entrances/92480",
+      "status": "fetched",
+      "sha256": "5b7d0268eec4f9d9bd42fb4a06d61034d7d9ea19db1b3f73b4f91b0315dcfc05"
+    },
+    {
+      "id": "usgs1673-sec2a",
+      "url": "https://npshistory.com/publications/geology/bul/1673/sec2a.htm",
+      "status": "fetched",
+      "sha256": "8ec6bd5bb768f6bd6cbecbfa6481061eeca4e8f8c74574152ed9f1a55e3221e9"
+    },
+    {
+      "id": "usgs1673-sec2g",
+      "url": "https://npshistory.com/publications/geology/bul/1673/sec2g.htm",
+      "status": "fetched",
+      "sha256": "45f783a562f72c07ff26e986ad66c9e130488dbaddfc056f752520f2050155b6"
+    },
+    {
+      "id": "usgs1673-sec3a",
+      "url": "https://npshistory.com/publications/geology/bul/1673/sec3a.htm",
+      "status": "fetched",
+      "sha256": "3ed750fdc5876130df2eb7632cd70cb7589f1adb0043c8c2b7efd451bd4722fb"
+    },
+    {
+      "id": "usgs1673-sec2b",
+      "url": "https://npshistory.com/publications/geology/bul/1673/sec2b.htm",
+      "status": "fetched",
+      "sha256": "3c07c483cd494711b04ce3c60fcb44d73ec4d02f729f4b564b6327495d1dbd30"
+    },
+    {
+      "id": "usgs1673-sec2f",
+      "url": "https://npshistory.com/publications/geology/bul/1673/sec2f.htm",
+      "status": "fetched",
+      "sha256": "326136dfbc1193e2ab5a01a0c7a1ce178d5c8c82b8bde3bcaed56bbcaf177a20"
+    },
+    {
+      "id": "usgs1673-sec3b",
+      "url": "https://npshistory.com/publications/geology/bul/1673/sec3b.htm",
+      "status": "fetched",
+      "sha256": "b6efb61a2f5f911c2a0ce7756d14c94e7c70aa55afa7081d616a2ed5472724cf"
+    },
+    {
+      "id": "usgs1673-sec2c",
+      "url": "https://npshistory.com/publications/geology/bul/1673/sec2c.htm",
+      "status": "fetched",
+      "sha256": "ed25955e02c02700c1617571624627ed3993fda0b240a1dac2c5e6ae2026bebc"
+    },
+    {
+      "id": "usgs1673-sec2e",
+      "url": "https://npshistory.com/publications/geology/bul/1673/sec2e.htm",
+      "status": "fetched",
+      "sha256": "4e7cd2f32bcceb1fee26696cd0d62383d7b790b135f964f97a70f84c13fe0522"
+    },
+    {
+      "id": "usgs1673-sec3c",
+      "url": "https://npshistory.com/publications/geology/bul/1673/sec3c.htm",
+      "status": "fetched",
+      "sha256": "6b9f273c1c4c5feb6b931bc36b2e2016701c3dec08e6daac7962e35eaf815d5d"
+    },
+    {
+      "id": "usgs1673-sec2d",
+      "url": "https://npshistory.com/publications/geology/bul/1673/sec2d.htm",
+      "status": "fetched",
+      "sha256": "e270c0e0b0b32b9f257781416932df7bbec3592977ce6f76ced7016acc78c075"
+    },
+    {
+      "id": "usgs1673-sec3d",
+      "url": "https://npshistory.com/publications/geology/bul/1673/sec3d.htm",
+      "status": "fetched",
+      "sha256": "964f17b384ed05cb09735f1633e96dca49caa9ccd15e992a843a492b64efea8f"
+    },
+    {
+      "id": "usgs1673-sec3e",
+      "url": "https://npshistory.com/publications/geology/bul/1673/sec3e.htm",
+      "status": "fetched",
+      "sha256": "38827a323b561af1a305820c70173a7dfb12124c22d604795af2f788c60a7ebe"
+    },
+    {
+      "id": "usgs1673-sec3f",
+      "url": "https://npshistory.com/publications/geology/bul/1673/sec3f.htm",
+      "status": "fetched",
+      "sha256": "56f6d9072c35cdf4b184c58a889ff9d8baf89b557b01bc825d83d313f6f59a5b"
+    },
+    {
+      "id": "usgs1673-sec3g",
+      "url": "https://npshistory.com/publications/geology/bul/1673/sec3g.htm",
+      "status": "fetched",
+      "sha256": "38872a3339ff9eea23a5761a13c55f1b2bc9cd23ce24e4be793c98b95646e150"
+    },
+    {
+      "id": "usgs1673-sec3h",
+      "url": "https://npshistory.com/publications/geology/bul/1673/sec3h.htm",
+      "status": "fetched",
+      "sha256": "404c75943889d34b2d8750a3526f4c134827ef7df17914e501812b9f3fbec1ba"
+    },
+    {
+      "id": "usgs1673-sec3i",
+      "url": "https://npshistory.com/publications/geology/bul/1673/sec3i.htm",
+      "status": "fetched",
+      "sha256": "0b8b3a1c9e0dbaee545f66fc6905c24ca97f3c9a8dc30dcd0bb460cf8dbf2545"
+    },
+    {
+      "id": "usgs1673-sec3j",
+      "url": "https://npshistory.com/publications/geology/bul/1673/sec3j.htm",
+      "status": "fetched",
+      "sha256": "f7efd8c3ad172800533f0bf0eb7c0be5444c627af91512ecc2c2470b5bfcc4f7"
+    },
+    {
+      "id": "usgs1673-sec3k",
+      "url": "https://npshistory.com/publications/geology/bul/1673/sec3k.htm",
+      "status": "fetched",
+      "sha256": "2251254a59f6cbdc68a0efd6d2a7a84d20830b230267c784acb538a34d917e9d"
+    },
+    {
+      "id": "usgs1673-sec3l",
+      "url": "https://npshistory.com/publications/geology/bul/1673/sec3l.htm",
+      "status": "fetched",
+      "sha256": "559de7b1dc3847d000ff8aa1cf6a2605e5fecf695fa537348c90797e3b69446b"
+    },
+    {
+      "id": "storm-drain-service",
+      "url": "https://services.arcgis.com/H6Mh1bySxR4oHx6x/ArcGIS/rest/services/Storm_Drain_Structures/FeatureServer?f=pjson",
+      "status": "unavailable",
+      "reason": "robots_denied_or_unavailable"
+    },
+    {
+      "id": "usfs-pluto",
+      "url": "https://www.fs.usda.gov/visit/destinations?field_fs_states_tid_selective=24&field_rec_activities_target_id=All&field_rec_activities_tid_selective=11906&field_rec_forest_target_id=All&page=408",
+      "status": "fetched",
+      "sha256": "9ee9d0ca97f63432fec212e003942e756a38f39d82a7432f232138680d5de29a"
+    },
+    {
+      "id": "wikidata-Q67166156",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q67166156.json",
+      "status": "unavailable",
+      "reason": "robots_denied_or_unavailable"
+    },
+    {
+      "id": "wikidata-Q124613125",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q124613125.json",
+      "status": "unavailable",
+      "reason": "robots_denied_or_unavailable"
+    },
+    {
+      "id": "wikidata-Q124735386",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q124735386.json",
+      "status": "unavailable",
+      "reason": "robots_denied_or_unavailable"
+    },
+    {
+      "id": "peck1976",
+      "url": "https://vulcanospeleology.org/sym01/ISV1x07.pdf",
+      "status": "fetched",
+      "sha256": "bad8df1a040360560e8d708d9301f7f7ad3aea78d2d8e54607d021b15ff534b4"
+    },
+    {
+      "id": "indian-well1936",
+      "url": "https://npshistory.com/publications/labe/map-indian-well-area-1936.pdf",
+      "status": "unavailable",
+      "reason": "size limit"
+    },
+    {
+      "id": "skull1937",
+      "url": "https://npshistory.com/publications/labe/map-skull-cave-1937.pdf",
+      "status": "fetched",
+      "sha256": "dc46c1939ba959314931d2aa13a28279c1f76eab3dca01595f5e058ff71c275e"
+    },
+    {
+      "id": "fern-redacted",
+      "url": "https://npshistory.com/publications/labe/nr-fern-cave.pdf",
+      "status": "fetched",
+      "sha256": "2ae15e67d6e1f72599c09957e356607586598f3881cc5eb370cdad6f7dd6cf15"
+    },
+    {
+      "id": "grotto-api-terms",
+      "url": "https://wiki.grottocenter.org/wiki/GrottoCenter:En/API",
+      "status": "fetched",
+      "sha256": "a2987e41f57c12de19b9cc07b56b38beac8874a4006ed0edf6d7feced282834c"
+    },
+    {
+      "id": "grotto-licenses",
+      "url": "https://api.grottocenter.org/api/v1/licenses",
+      "status": "fetched",
+      "sha256": "52fafc9599de77f73c90b17b59cca24e9516f900ad174553ad3c07cc756d61d2"
+    },
+    {
+      "id": "grotto-92509",
+      "url": "https://api.grottocenter.org/api/v1/entrances/92509",
+      "status": "fetched",
+      "sha256": "ddf97434bedc2e06956c2e54f4343d4b2126895a861e346589017c33d6fb8f2a"
+    },
+    {
+      "id": "grotto-92492",
+      "url": "https://api.grottocenter.org/api/v1/entrances/92492",
+      "status": "fetched",
+      "sha256": "20e5bf674d632b63ef09ff10e9ce7f798baef4d42a71dea6552ca77594ad81ea"
+    },
+    {
+      "id": "grotto-92470",
+      "url": "https://api.grottocenter.org/api/v1/entrances/92470",
+      "status": "fetched",
+      "sha256": "7cd76782396007741cc07b39f80a5a4387fcff5691709c574f609c69e99a58ef"
+    },
+    {
+      "id": "grotto-92528",
+      "url": "https://api.grottocenter.org/api/v1/entrances/92528",
+      "status": "fetched",
+      "sha256": "86284140096f63715368c66285f181bafebe28276071340f5ef77aab7a19aa57"
+    },
+    {
+      "id": "grotto-92523",
+      "url": "https://api.grottocenter.org/api/v1/entrances/92523",
+      "status": "fetched",
+      "sha256": "a0037e03b4662daa7943708c24fdc607ad3cf90c3ef4c7519f64635eeb420937"
+    },
+    {
+      "id": "grotto-92442",
+      "url": "https://api.grottocenter.org/api/v1/entrances/92442",
+      "status": "fetched",
+      "sha256": "cb365e7288e9ed93354648fb3a5c23c590e4a57bac327408cfd2e0ef7f3dea92"
+    },
+    {
+      "id": "grotto-92374",
+      "url": "https://api.grottocenter.org/api/v1/entrances/92374",
+      "status": "fetched",
+      "sha256": "4fefc44cd1a00daa0c24ed757c3b66c4a96eb81bde25f5da6151f2ce282d9936"
+    },
+    {
+      "id": "grotto-92376",
+      "url": "https://api.grottocenter.org/api/v1/entrances/92376",
+      "status": "fetched",
+      "sha256": "009ec5f2043afc737c155f643508537a9c9fa595885bac8e9050d094263d4ceb"
+    },
+    {
+      "id": "grotto-92375",
+      "url": "https://api.grottocenter.org/api/v1/entrances/92375",
+      "status": "fetched",
+      "sha256": "3659860fb88c9b58208f32341f3f55e75e3310b6d8326ebcdf07aae91489527b"
+    },
+    {
+      "id": "grotto-92501",
+      "url": "https://api.grottocenter.org/api/v1/entrances/92501",
+      "status": "fetched",
+      "sha256": "ebab8df75f8a72e00060e63ad4248f67554837d814874e485a901102b3bfa87a"
+    },
+    {
+      "id": "grotto-92510",
+      "url": "https://api.grottocenter.org/api/v1/entrances/92510",
+      "status": "fetched",
+      "sha256": "02f9494cedebcaaf1ca25d36f7148905eec55270c3e5cebdd64079c1792dd08a"
+    },
+    {
+      "id": "grotto-92491",
+      "url": "https://api.grottocenter.org/api/v1/entrances/92491",
+      "status": "fetched",
+      "sha256": "19e8364ebc0f4cc85cabdf23e0360eef37c8bf9ed8493858e1eae3ca82b8e05e"
+    },
+    {
+      "id": "grotto-92479",
+      "url": "https://api.grottocenter.org/api/v1/entrances/92479",
+      "status": "fetched",
+      "sha256": "3dac95c7620b5dce95e91cdd3bcdc37607ae536830ccb211852f3baae3ddf6c2"
+    },
+    {
+      "id": "grotto-92497",
+      "url": "https://api.grottocenter.org/api/v1/entrances/92497",
+      "status": "fetched",
+      "sha256": "03c800f7667453ac930432b84d42c83cbff7d2409937e811295f6d2ef0751446"
+    },
+    {
+      "id": "grotto-92496",
+      "url": "https://api.grottocenter.org/api/v1/entrances/92496",
+      "status": "fetched",
+      "sha256": "496a844ea8ac991a5dc43919e42d7320d87899688804f98c3c9b22f11190bafb"
+    },
+    {
+      "id": "grotto-92439",
+      "url": "https://api.grottocenter.org/api/v1/entrances/92439",
+      "status": "fetched",
+      "sha256": "dd9a0d08aa9fe6e61510b5982b4970c32a3ca47e73f0420257396f751360a024"
+    },
+    {
+      "id": "grotto-92525",
+      "url": "https://api.grottocenter.org/api/v1/entrances/92525",
+      "status": "fetched",
+      "sha256": "32eafd03b8ab99c37324e326f2f4a5da747057986b69779dfbf71a52bcb07ee8"
+    },
+    {
+      "id": "grottocenter-region",
+      "url": "https://api.grottocenter.org/api/v1/geoloc/entrances?sw_lat=41.0&sw_lng=-122.5&ne_lat=42.5&ne_lng=-121.0",
+      "status": "fetched",
+      "sha256": "19ee6b4a11a55f9b110bd5f6a1860ac689e701280ab3099876fca8b6f7377115"
+    },
+    {
+      "id": "grottocenter-schema",
+      "url": "https://api.grottocenter.org/api/v1/swagger.yaml",
+      "status": "fetched",
+      "sha256": "2aa5f0f66ff7069f98155a247012465a9e9762579b68a87b3f6e41ab4f7c8c50"
+    },
+    {
+      "id": "nps-map-91097165-8374-4f02-8db8-b2a9d0ded4b0",
+      "url": "https://www.nps.gov/npgallery/GetAsset/91097165-8374-4f02-8db8-b2a9d0ded4b0",
+      "status": "reused_prior_map",
+      "sha256": "ccf2ddbacb2c7fc64c9703f9f6fde822f6a1024152297ba3285d449d6b9c5bac"
+    },
+    {
+      "id": "nps-map-93a01961-0d4e-47e3-80cc-2dbd798f0d98",
+      "url": "https://www.nps.gov/npgallery/GetAsset/93a01961-0d4e-47e3-80cc-2dbd798f0d98",
+      "status": "reused_prior_map",
+      "sha256": "e015278a8fcb18da05a47bd81f0f4c7c23425b62274d33fe3ec5b780ae68b123"
+    },
+    {
+      "id": "nps-map-cb84baa5-9472-413d-90a3-aaa9384c1f40",
+      "url": "https://www.nps.gov/npgallery/GetAsset/cb84baa5-9472-413d-90a3-aaa9384c1f40",
+      "status": "reused_prior_map",
+      "sha256": "f6d891fa2a738e26f19e92f4928b306fb46301e1648b46a807a41dffd00fd18c"
+    },
+    {
+      "id": "nps-map-e67da17a-880a-446a-b9d2-9e516433be38",
+      "url": "https://www.nps.gov/npgallery/GetAsset/e67da17a-880a-446a-b9d2-9e516433be38",
+      "status": "reused_prior_map",
+      "sha256": "20cd593aa3705b62304c35703216974fd01754211fa3a2fd13e6d67a90cce279"
+    },
+    {
+      "id": "forum-klamath",
+      "url": "https://www.reddit.com/r/KlamathFalls/comments/12r3f3t/famous_klamath/",
+      "status": "read_via_web",
+      "reason": "Broad claim read; business entry directions not retained"
+    },
+    {
+      "id": "gnis-faq",
+      "url": "https://www.usgs.gov/faqs/why-are-there-no-entries-caves-geographic-names-information-system-database",
+      "status": "read_via_web",
+      "reason": "Official FAQ: cave entries unavailable in public GNIS"
+    },
+    {
+      "id": "usgs1673-original",
+      "url": "https://pubs.usgs.gov/bul/1673/report.pdf",
+      "status": "unavailable",
+      "reason": "Web retrieval returned 403; no repeated or bypassed request"
+    },
+    {
+      "id": "usgs2017",
+      "url": "https://pubs.usgs.gov/sir/2017/5022/k1/sir20175022k1.pdf",
+      "status": "unavailable",
+      "reason": "Web retrieval returned 403"
+    },
+    {
+      "id": "overpass-preflight",
+      "url": "https://overpass-api.de/api/interpreter",
+      "status": "not_queried",
+      "reason": "Robots preflight failed; no direct raw data query by root. Claude summarizer sample excluded from counts"
+    }
+  ]
+}

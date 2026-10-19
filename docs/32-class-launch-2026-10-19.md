@@ -1,5 +1,7 @@
 # Class launch checkpoint — 2026-10-19
 
+**2026-10-19 clarification from Ian:** syllabus milestone/demo wording does not confirm a scheduled team presentation. Ian reports that the October 15 demo wording did not lead to in-class presentations. Further slides/rehearsal polishing is deferred; the walkthrough below is optional backup. The active task is the [regional data-yield test](../notes/ian/data-yield-20261019/REPORT.md), with the stable app preserved. No specific instructor announcement confirming October 20 presentations has been verified.
+
 The public explorer app is in `apps/public_explore/`. The private LiDAR, scan and survey tools remain separate. Current work is on `codex/class-launch-20261019`, based on the October 9 public app; `main` and Bohdan's most recent GitHub changes are October 5. No later pushed work was found after fetching every remote branch. Unpushed work on another computer is unknown.
 
 ## Course requirements
@@ -16,7 +18,7 @@ Current source: the October 7 BUS 3221 Managing AI syllabus supplied from Box, v
 | November 17 | Management reporting, consequential change, frontier results | Outstanding. Existing LiDAR ranking experiments are recorded separately in docs/31; these are not confirmed-cave accuracy. |
 | December 1 / 3 | Complete draft / final package and live defense | Each student must personally use Claude Code and explain their contribution; delegated development alone does not establish this. |
 
-The investment presentation was cancelled in the updated course context; the prior claim that it was due October 20 was stale and has been removed. The company project is 40% of the course; milestones remain required demonstrations, with the final package due before class December 3.
+The investment presentation was cancelled in the updated course context; the prior claim that it was due October 20 was stale and has been removed. The company project is 40% of the course; the syllabus lists company milestones and a final package due before class December 3. These milestones alone do not confirm scheduled presentations by every team.
 
 ## What changed
 

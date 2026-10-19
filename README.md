@@ -1,6 +1,6 @@
 # Terra (working name)
 
-A platform for underground explorers. The private mapping prototype produces editable passage outlines, centerlines, dimensions and cross-sections. The separate public app in `apps/public_explore/` provides places, map layers, accounts, notes and files, with a [temporary HTTPS class demo](https://runner-instrument-mean-reported.trycloudflare.com/) and [October 20 walkthrough](docs/32-class-launch-2026-10-19.md#five-minute-walkthrough).
+A platform for underground explorers. The private mapping prototype produces editable passage outlines, centerlines, dimensions and cross-sections. The separate public app in `apps/public_explore/` provides places, map layers, accounts, notes and files, with a [temporary HTTPS beta](https://runner-instrument-mean-reported.trycloudflare.com/). The latest work is a [measured regional data-yield test](notes/ian/data-yield-20261019/REPORT.md); the [optional class walkthrough](docs/32-class-launch-2026-10-19.md#five-minute-walkthrough) remains available.
 
 **Open the current files:** [Start Here](START_HERE.md) or the grouped [Open Project](<Open Project>) folder. The index points to the presentation, reviewed financial model, live website, private maps and project tasks.
 
@@ -25,6 +25,7 @@ Raw scans and live pilot records remain in Box; the old Box `Shared/` mirror is 
 - `data/processed`                Outputs (gitignored)
 
 ## Status log
+- 2026-10-19: Ian deferred further presentation polishing and redirected work to empirical location-data yield. Claude Code draft plus independent original-source review produced 64 named regional candidates and one separate forum lead; 26 private review points (8 approximate NPS map points, 18 unverified contributor points), 34 unlocated and 4 withheld. No public records or app code changed. Syllabus milestone wording does not confirm a scheduled team presentation.
 - 2026-10-19: Added Lava tube and Catacomb consistently in create/edit/filter/validation, retaining all legacy types and independent access/privacy. Actual Claude Code patch passes 38 focused type/visual-workflow checks; private changed-offer/export rehearsal still passes. No existing location relabeled or new catalogue entry published.
 - 2026-10-19: Claude Code repaired private permission/reviewer-field exposure, clarified place-linked notes and precision, and supplied guarded visitor-reference updates. Independent integration passes 157 Python tests (including collector/repair), 16 subtests and 14 Node checks. Two source batches retained 93 government documents including 39 distinct PDFs across 18 visitor-site groups; all 12 new candidate groups remain unpublished.
 - 2026-10-19: Verified Bohdan repository admin access, successful branch/deployed-code checks and completed Ian owner setup; documented independent local run and existing private/public/photo behavior. Six regional public pins audited against official references; new permitted-source collection remains staged outside the stable demo.
