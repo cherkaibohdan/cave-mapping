@@ -1,9 +1,9 @@
 name: Public Terra
 on:
   push:
-    paths: ['apps/public_explore/**', 'notes/ian/public-source-pilot/**', '.github/workflows/public-terra.yml']
+    paths: ['apps/public_explore/**', 'src/cavemap/leads/**', 'notes/ian/public-source-pilot/**', '.github/workflows/public-terra.yml']
   pull_request:
-    paths: ['apps/public_explore/**', 'notes/ian/public-source-pilot/**', '.github/workflows/public-terra.yml']
+    paths: ['apps/public_explore/**', 'src/cavemap/leads/**', 'notes/ian/public-source-pilot/**', '.github/workflows/public-terra.yml']
 jobs:
   test:
     runs-on: ubuntu-latest

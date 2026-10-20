@@ -420,6 +420,8 @@ def create_app(directory=None, origin=None, mailer=None):
     register_bootstrap(app,store,body,rate,allowed_origin,session_response)
     from marketing import register_marketing
     register_marketing(app,store,user,body,rate,allowed_origin)
+    from leads import register_leads
+    register_leads(app,store,user,body,rate)
     app.mount('/',StaticFiles(directory=STATIC,html=True),name='static')
     return app
 

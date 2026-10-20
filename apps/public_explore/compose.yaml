@@ -1,6 +1,8 @@
 services:
   app:
-    build: .
+    build:
+      context: ../..
+      dockerfile: apps/public_explore/Dockerfile
     restart: unless-stopped
     environment:
       TERRA_ORIGIN: https://${TERRA_DOMAIN:?Set TERRA_DOMAIN}
