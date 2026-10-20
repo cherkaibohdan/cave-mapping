@@ -48,7 +48,10 @@ async def body(request):
         value=json.loads(b''.join(chunks))
         if not isinstance(value,dict): raise ValueError()
         return value
-    except (ValueError, UnicodeError): raise HTTPException(400,'Invalid JSON')
+    except (ValueError, UnicodeError, RecursionError): raise HTTPException(400,'Invalid JSON')
+
+def valid_version(value):
+    return type(value) is int and 0 < value < 2**62
 
 def smtp_mailer(origin):
     host=os.environ.get('TERRA_SMTP_HOST')
@@ -150,7 +153,8 @@ def create_app(directory=None, origin=None, mailer=None):
         payload=await body(request)
         email=text(payload.get('email'),254,True).lower()
         rate.check(('auth-ip',request.client.host),10,300)
-        rate.check(('login-email',email),10,300)
+        # Per email and address, so strangers cannot lock an account out.
+        rate.check(('login-email',email,request.client.host),10,300)
         with store.connect() as db: row=db.execute('SELECT * FROM users WHERE email=?',(email,)).fetchone()
         # Do comparable password work for a missing account.
         hashed=row['password'] if row else password_hash('not-a-real-password', '0'*32)
@@ -232,6 +236,7 @@ def create_app(directory=None, origin=None, mailer=None):
     @app.put('/api/places/{place_id}')
     async def update_place(place_id:str, request:Request):
         record,current=place(place_id,request,True);payload=await body(request);doc=place_document(payload)
+        if not valid_version(payload.get('version')): raise HTTPException(409,'Place changed. Reload before editing.')
         with store.connect() as db:
             # Editing published content hides it until reviewed again.
             cursor=db.execute("UPDATE places SET document=?,status='private',version=version+1,updated=?,review_note='' WHERE id=? AND version=?",(json.dumps(doc),time.time(),place_id,payload.get('version')))
@@ -257,7 +262,7 @@ def create_app(directory=None, origin=None, mailer=None):
         if record['status']!='pending': raise HTTPException(409,'Place is not awaiting review')
         publish=payload.get('publish') is True
         if publish and (record['sensitive'] or not record['source_url'] or not record['permission'] or payload.get('confirmed') is not True): raise HTTPException(422,'Confirm public permission and location sensitivity before publishing')
-        if type(payload.get('version')) is not int or payload['version']!=record['version']:
+        if not valid_version(payload.get('version')) or payload['version']!=record['version']:
             raise HTTPException(409,'Place changed since you opened it. Reload and review the current version.')
         with store.connect() as db:
             cursor=db.execute('UPDATE places SET status=?,review_note=?,version=version+1,updated=? WHERE id=? AND version=? AND status=?',('public' if publish else 'private',text(payload.get('note',''),1000),time.time(),place_id,record['version'],'pending'))
@@ -339,7 +344,7 @@ def create_app(directory=None, origin=None, mailer=None):
     async def update_note(note_id:str, request:Request):
         current=user(request,True);payload=await body(request)
         note,date,shared=note_document(payload)
-        if type(payload.get('version')) is not int: raise HTTPException(409,'Note changed. Reload before editing.')
+        if not valid_version(payload.get('version')): raise HTTPException(409,'Note changed. Reload before editing.')
         with store.connect() as db:
             row=db.execute('SELECT * FROM notes WHERE id=? AND owner=?',(note_id,current['id'])).fetchone()
             if not row: raise HTTPException(404,'Note not found')

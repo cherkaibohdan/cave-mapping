@@ -18,6 +18,9 @@ ACCESS = {'Unknown', 'Tour', 'Trail', 'Viewpoint', 'Permit', 'Permission', 'Clos
 def text(value, limit=2000, required=False):
     if not isinstance(value, str) or len(value) > limit or (required and not value.strip()):
         raise ValueError('Missing or invalid text')
+    # Lone surrogates store fine but break every later JSON response containing them.
+    if any(0xD800 <= ord(c) <= 0xDFFF or (ord(c) < 32 and c not in '\n\r\t') for c in value):
+        raise ValueError('Text contains unsupported characters')
     return value.strip()
 
 def url(value):
@@ -29,7 +32,7 @@ def url(value):
     return value
 
 def coordinate(value, limit):
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or abs(value) > limit:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or abs(value) > limit or not math.isfinite(value):
         raise ValueError('Invalid map coordinates')
     return value
 
@@ -119,8 +122,8 @@ def waypoint_id(value):
 
 def place_document(value):
     if not isinstance(value, dict): raise ValueError('Invalid place')
-    if value.get('type') not in TYPES or value.get('access') not in ACCESS: raise ValueError('Invalid type or access')
-    if value.get('precision', 'exact') not in {'regional', 'exact'}: raise ValueError('Invalid location precision')
+    if not isinstance(value.get('type'), str) or not isinstance(value.get('access'), str) or value['type'] not in TYPES or value['access'] not in ACCESS: raise ValueError('Invalid type or access')
+    if not isinstance(value.get('precision', 'exact'), str) or value.get('precision', 'exact') not in {'regional', 'exact'}: raise ValueError('Invalid location precision')
     if not isinstance(value.get('sensitive', False), bool): raise ValueError('Invalid sensitivity')
     return {
         'name':text(value.get('name'), 160, True), 'region':text(value.get('region', ''), 160),

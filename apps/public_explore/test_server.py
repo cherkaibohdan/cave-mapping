@@ -465,3 +465,27 @@ def test_password_change_invalidates_previous_recovery_link(tmp_path):
     visitor=TestClient(app,headers={'Origin':ORIGIN})
     assert visitor.post('/api/reset-password',json={'token':sent[0],'password':'unexpected-password-123'}).status_code==400
     assert visitor.post('/api/login',json={'email':'alice@example.com','password':'changed-password-123'}).status_code==200
+
+def test_malformed_input_is_rejected_without_server_errors(setup):
+    app,c=setup;register(c)
+    c2=TestClient(app,headers={'Origin':ORIGIN},raise_server_exceptions=False)
+    c2.cookies=c.cookies;c2.headers['X-CSRF-Token']=c.headers['X-CSRF-Token']
+    raw=lambda path,data,method='post':getattr(c2,method)(path,content=data,headers={'Content-Type':'application/json'})
+    # A lone surrogate would be stored and then break every later listing.
+    assert raw('/api/places','{"name":"\\ud800","type":"Cave","access":"Unknown","lat":1,"lng":1}').status_code==422
+    assert c2.get('/api/places').status_code==200
+    assert c2.post('/api/places',json=doc(type=[])).status_code==422
+    assert c2.post('/api/places',json=doc(precision={})).status_code==422
+    assert raw('/api/places','{"name":"x","type":"Cave","access":"Unknown","lat":'+'9'*400+',"lng":1}').status_code==422
+    place=create(c)
+    assert c2.put('/api/places/'+place['id'],json=doc(version=[1])).status_code==409
+    note=c2.post('/api/places/'+place['id']+'/notes',json={'body':'n'}).json()
+    assert c2.put('/api/notes/'+note['id'],json={'body':'m','version':2**70}).status_code==409
+    assert raw('/api/login','['*100000+']'*100000).status_code==400
+
+def test_failed_logins_from_elsewhere_do_not_lock_out_the_owner(setup):
+    app,c=setup;register(c);c.post('/api/logout')
+    for i in range(10):
+        stranger=TestClient(app,headers={'Origin':ORIGIN},client=('10.0.0.%d'%i,1))
+        assert stranger.post('/api/login',json={'email':'alice@example.com','password':'wrong-password-x'}).status_code==401
+    assert c.post('/api/login',json={'email':'alice@example.com','password':'long-test-password'}).status_code==200
