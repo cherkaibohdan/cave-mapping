@@ -344,7 +344,9 @@ function renderBrowse() {
       el(
         "p",
         filtered
-          ? "No places match these filters."
+          ? view() === ""
+            ? "No Terra places match these filters."
+            : "No places match these filters."
           : view() === "mine"
             ? "You have not added any places yet."
             : view() === "saved"
@@ -1500,6 +1502,7 @@ async function route() {
     lastListHash = location.hash.slice(1) || "/";
   backHash = lastListHash;
   window.TerraDiscover?.hide();
+  window.TerraCatalog?.route(v);
   for (const a of document.querySelectorAll("nav a"))
     if (a.getAttribute("href").slice(2) === v)
       a.setAttribute("aria-current", "page");
@@ -1525,12 +1528,20 @@ async function route() {
   } else if (v === "journal") {
     $("journal").hidden = false;
     await renderJournal();
+  } else if (v === "catalog" && window.TerraCatalog) {
+    $("detail").hidden = false;
+    await window.TerraCatalog.showDetail(id);
+    if (generation !== routeGeneration) return;
+    $("sidebar").scrollTop = 0;
+    requestAnimationFrame(() => map.invalidateSize());
+    return;
   } else if (v === "discover" && window.TerraDiscover) {
     $("discover").hidden = false;
     await window.TerraDiscover.show(id);
   } else {
     $("browse").hidden = false;
     renderBrowse();
+    window.TerraCatalog?.renderList();
   }
   if (generation !== routeGeneration) return;
   document.title = selected ? selected.name + " — Terra" : "Terra";
@@ -1547,6 +1558,10 @@ window.TerraApp = {
   message,
   deleteButton,
   openAuth,
+  requireUser,
+  link,
+  places: () => places,
+  backHash: () => backHash,
   viewContext,
   view,
   user: () => session.user,

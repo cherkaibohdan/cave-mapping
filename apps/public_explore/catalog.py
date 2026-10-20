@@ -22,7 +22,7 @@ from store import ACCESS, TYPES, place_document
 
 MAX_ITEMS = 1500
 SEARCH_LIMIT = 50
-GRID_ZOOMS = range(0, 8)          # precomputed cluster grids for zoom 0..7
+GRID_ZOOMS = range(0, 10)         # precomputed cluster grids for zoom 0..9
 CELLS_PER_TILE = 4                # cluster cell = 1/4 of a 256 px tile (64 px)
 MAX_CELLS_ACROSS = 64
 DEDUPE_M = 100.0
@@ -240,7 +240,8 @@ def parse_types(value):
 
 def item(row):
     return {'id': row['id'], 'name': row['name'] or (row['kind'] or row['type']).capitalize(), 'type': row['type'], 'kind': row['kind'],
-            'lat': row['lat'], 'lng': row['lng'], 'access': row['access'], 'source': row['source'], 'place_id': row['place_id']}
+            'lat': row['lat'], 'lng': row['lng'], 'access': row['access'], 'source': row['source'], 'place_id': row['place_id'],
+            'region': ', '.join(x for x in (row['region'], row['country']) if x)}
 
 
 def adopted_place_id(catalog_id):
@@ -251,7 +252,7 @@ def register_catalog(app, store, user, body, rate):
     path = catalog_path(store.directory)
     init(path)
     app.state.catalog_path = path
-    item_cols = 'c.id, c.name, c.type, c.kind, c.lat, c.lng, c.access, c.source, c.place_id'
+    item_cols = 'c.id, c.name, c.type, c.kind, c.lat, c.lng, c.access, c.source, c.place_id, c.region, c.country'
 
     def client(request):
         return request.client.host if request.client else ''
@@ -262,9 +263,15 @@ def register_catalog(app, store, user, body, rate):
         tq = ','.join('?' * len(types))
         match = ' '.join('"' + w.replace('"', '') + '"*' for w in words)
         try:
-            return db.execute(f'''SELECT {item_cols} FROM catalog_fts f JOIN catalog c ON c.rid=f.rowid
+            rows = db.execute(f'''SELECT {item_cols} FROM catalog_fts f JOIN catalog c ON c.rid=f.rowid
                 WHERE catalog_fts MATCH ? AND c.dup_of IS NULL AND c.type IN ({tq}) ORDER BY bm25(catalog_fts) LIMIT ?''',
-                (match, *types, SEARCH_LIMIT)).fetchall()
+                (match, *types, SEARCH_LIMIT * 6)).fetchall()
+            # Names that start with the query first, then better-described sources
+            # (Wikidata, NPS) ahead of bulk mine inventories, then text relevance.
+            lead = q.lower()
+            ranked = sorted(enumerate(rows), key=lambda ir: (not (ir[1]['name'] or '').lower().startswith(lead),
+                            SOURCES.get(ir[1]['source'], {}).get('priority', 99), ir[0]))
+            return [r for _, r in ranked][:SEARCH_LIMIT]
         except sqlite3.OperationalError:
             return db.execute(f"SELECT {item_cols} FROM catalog c WHERE c.name LIKE ? AND c.dup_of IS NULL AND c.type IN ({tq}) LIMIT ?",
                               ('%' + q + '%', *types, SEARCH_LIMIT)).fetchall()

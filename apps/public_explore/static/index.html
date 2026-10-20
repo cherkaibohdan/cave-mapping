@@ -12,6 +12,7 @@
     <script src="waypoints.js" defer></script>
     <script src="app.js" defer></script>
     <script src="discover.js" defer></script>
+    <script src="catalog.js" defer></script>
   </head>
   <body>
     <header>
@@ -63,6 +64,7 @@
             <span id="count"></span><button id="fit">Fit map</button>
           </div>
           <div id="results"></div>
+          <div id="catalog-list" aria-live="polite"></div>
         </section>
         <section id="detail" hidden></section>
         <section id="editor" hidden></section>
@@ -74,12 +76,13 @@
         <div id="hud" aria-live="off"><span id="hud-coord"></span><span id="hud-zoom"></span></div>
         <div id="layers">
           <label
-            >Map
-            <select id="basemap">
+            ><span class="layers-label">Map</span>
+            <select id="basemap" aria-label="Base map">
               <option value="street">Street</option>
               <option value="satellite">Satellite</option>
               <option value="elevation">LiDAR / elevation</option>
             </select></label
+          ><label title="Open-data catalog of caves, mines and tunnels"><input type="checkbox" id="catalog-toggle" checked /> Catalog</label
           ><label><input type="checkbox" id="karst" /> Karst</label
           ><button id="layer-info">Sources</button>
         </div>
@@ -193,6 +196,12 @@
           rel="noopener"
           >USGS imagery</a
         >: satellite / aerial map.
+      </p>
+      <div id="catalog-sources"></div>
+      <p class="muted">
+        Catalog data includes &copy;
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>,
+        available under the Open Database License (ODbL).
       </p>
       <p>
         Map providers receive your IP and map area. Private records stay on

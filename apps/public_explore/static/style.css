@@ -1214,6 +1214,86 @@ kbd {
   cursor: crosshair !important;
 }
 
+/* ---- open-data catalog ---- */
+#catalog-list {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+}
+#catalog-list:empty {
+  display: none;
+}
+.catalog-head h3 {
+  color: var(--slate);
+  margin: 14px 0 6px;
+  padding-top: 0;
+  border-top: 0;
+}
+.pill {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  background: var(--panel-2);
+  border-radius: 999px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+.catalog-card h2 {
+  font-size: 14px;
+  font-weight: 500;
+}
+.catalog-card h2 a::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 7px 1px 1px;
+  border: 1.5px solid #b8c9d4;
+  border-radius: 50%;
+}
+.status.catalog {
+  color: var(--slate);
+  background: #8fb4cf1f;
+}
+.coords {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+.coords code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  overflow-wrap: anywhere;
+}
+.coords button {
+  padding: 3px 9px;
+  font-size: 12px;
+}
+.source-line {
+  margin: 4px 0;
+}
+#detail .actions > .meta {
+  overflow-wrap: anywhere;
+}
+#catalog-sources h3 {
+  margin: 16px 0 4px;
+  font-size: 14px;
+}
+.catalog-source {
+  margin: 8px 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.catalog-source small {
+  display: block;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .progress::after {
     animation: none;
@@ -1276,6 +1356,20 @@ kbd {
   #layers button {
     padding: 3px 7px;
     font-size: 11.5px;
+  }
+  #layers {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: calc(100% - 52px);
+  }
+  #layers label {
+    gap: 4px;
+  }
+  #layers .layers-label {
+    display: none;
+  }
+  #layers select {
+    max-width: 92px;
   }
   #hud {
     left: 6px;
