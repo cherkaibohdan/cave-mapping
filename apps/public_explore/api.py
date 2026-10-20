@@ -422,6 +422,8 @@ def create_app(directory=None, origin=None, mailer=None):
     register_marketing(app,store,user,body,rate,allowed_origin)
     from leads import register_leads
     register_leads(app,store,user,body,rate)
+    from catalog import register_catalog
+    register_catalog(app,store,user,body,rate)
     app.mount('/',StaticFiles(directory=STATIC,html=True),name='static')
     return app
 
