@@ -31,6 +31,7 @@ const street = L.tileLayer(
   "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
   {
     maxZoom: 19,
+    className: "street-tiles",
     attribution:
       '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   },
@@ -85,6 +86,54 @@ const tileRecovery = TerraTiles.watch(map, [
   $("map-error-text").textContent = names.join(" / ") + " tiles unavailable.";
   $("map-error").hidden = names.length === 0;
 });
+// HUD: cursor position (or map centre when the pointer is off the map), zoom
+// and Leaflet's own scale bar. Values come straight from the map.
+const scaleControl = L.control.scale({ position: "bottomleft", maxWidth: 90 }).addTo(map);
+$("hud").append(scaleControl.getContainer());
+let hudCursor = null;
+function hudLine(label, value) {
+  const s = document.createElement("span"), b = document.createElement("b");
+  b.textContent = label;
+  s.append(b, value);
+  return s;
+}
+function updateHud() {
+  const c = hudCursor || map.getCenter();
+  $("hud-coord").replaceChildren(
+    hudLine(hudCursor ? "CUR" : "CTR", `${c.lat.toFixed(5)}, ${c.lng.toFixed(5)}`),
+  );
+  $("hud-zoom").replaceChildren(hudLine("Z", String(Math.round(map.getZoom() * 10) / 10)));
+}
+map.on("mousemove", (e) => {
+  hudCursor = e.latlng;
+  updateHud();
+});
+map.on("mouseout", () => {
+  hudCursor = null;
+  updateHud();
+});
+map.on("move zoomend", updateHud);
+updateHud();
+const STATUS_LABELS = { public: "Public", pending: "Pending review", private: "Private" };
+function statusTag(status) {
+  const known = Object.hasOwn(STATUS_LABELS, status) ? status : "";
+  return el("span", STATUS_LABELS[known] || String(status), "status " + known);
+}
+// Symbol shape by place type (fixed list, so no user text reaches the HTML).
+const TYPE_SHAPES = {
+  Cave: "diamond", "Lava tube": "diamond",
+  Tunnel: "square", "Storm drain": "square", Mine: "square",
+  Catacomb: "triangle", "Heritage site": "triangle",
+};
+function placeIcon(p) {
+  const shape = TYPE_SHAPES[p.type] || "circle",
+    status = Object.hasOwn(STATUS_LABELS, p.status) ? p.status : "private";
+  return L.divIcon({
+    className: "place-pin",
+    html: `<div class="sym ${shape} ${status}"></div>`,
+    iconSize: [16, 16],
+  });
+}
 function el(tag, text, cls) {
   const e = document.createElement(tag);
   if (text !== undefined) e.textContent = text;
@@ -285,7 +334,7 @@ function renderBrowse() {
       row,
       el("p", [p.type, p.region, p.access].filter(Boolean).join(" · ")),
     );
-    if (p.status !== "public") card.append(el("span", p.status, "status"));
+    if (p.status !== "public") card.append(statusTag(p.status));
     target.append(card);
   }
   if (!list.length) {
@@ -315,11 +364,7 @@ function renderMap(list = places) {
     L.marker([p.lat, p.lng], {
       title: p.name + " · " + precisionLabel(p),
       bubblingMouseEvents: true,
-      icon: L.divIcon({
-        className: "",
-        html: `<div class="marker ${p.status}"></div>`,
-        iconSize: [16, 16],
-      }),
+      icon: placeIcon(p),
     })
       .addTo(pins)
       .on("click", () => {
@@ -340,8 +385,8 @@ function showGeometry(geometry, target = features) {
   L.geoJSON(geometry, {
     style: (f) =>
       isLink(f)
-        ? { color: "#245d91", weight: 3, dashArray: "2 6" }
-        : { color: "#b33c32", weight: 3, fillOpacity: 0.15, dashArray: "6 4" },
+        ? { color: "#7fb3d5", weight: 2, dashArray: "2 6" }
+        : { color: "#e6aa3c", weight: 2, fillOpacity: 0.12, dashArray: "6 4" },
     pointToLayer: (f, latlng) => {
       const role = pointRole(f);
       return L.marker(latlng, {
@@ -396,16 +441,32 @@ function jump(p) {
   } else map.setView([p.lat, p.lng], p.precision === "regional" ? 9 : 16);
 }
 function deleteButton(label, action) {
-  let pending = false;
+  let pending = false,
+    timer;
+  const reset = () => {
+    pending = false;
+    clearTimeout(timer);
+    b.textContent = label;
+    b.classList.remove("confirming");
+  };
   const b = btn(label, async () => {
     if (!pending) {
       pending = true;
       b.textContent = "Confirm delete";
+      b.classList.add("confirming");
+      timer = setTimeout(reset, 4000);
       return;
     }
+    reset();
     await action();
-  });
+  }, "danger");
+  b.addEventListener("blur", () => pending && setTimeout(() => document.activeElement !== b && reset(), 150));
   return b;
+}
+function requiredToPublish(label, field) {
+  const wrapper = el("label", label);
+  wrapper.append(el("span", "Required to publish", "req"), field);
+  return wrapper;
 }
 function formLabel(label, input) {
   const wrapper = el("label", label);
@@ -475,8 +536,16 @@ function noteControls(n, reload, available = true) {
 }
 async function detail(id) {
   const stillCurrent = viewContext();
-  const data = await api("/places/" + id),
-    p = data.place;
+  let data;
+  try {
+    data = await api("/places/" + id);
+  } catch (e) {
+    if (!stillCurrent() || view() !== "place") return;
+    if (![401, 403, 404, 422].includes(e.status)) throw e;
+    placeMissing($("detail"));
+    return;
+  }
+  const p = data.place;
   if (!stillCurrent() || view() !== "place") return;
   selected = p;
   const target = $("detail");
@@ -484,14 +553,14 @@ async function detail(id) {
   const top = el("div", undefined, "row");
   top.append(
     el("h2", p.name),
-    btn("Back", () => (location.hash = "/")),
+    btn("Back", () => (location.hash = backHash)),
   );
   target.append(
     top,
     el("p", [p.type, p.region, p.access].filter(Boolean).join(" · "), "muted"),
     el("p", precisionLabel(p), "muted"),
   );
-  if (p.status !== "public") target.append(el("span", p.status, "status"));
+  if (p.status !== "public") target.append(statusTag(p.status));
   if (p.description) target.append(el("p", p.description));
   if (p.rules) target.append(el("p", p.rules));
   if (p.type === "Storm drain")
@@ -512,14 +581,28 @@ async function detail(id) {
     );
   target.append(actions);
   if (p.review_note) target.append(el("p", p.review_note, "muted"));
-  if (canEdit(p) && p.status === "private")
-    target.append(
-      btn("Submit for public review", async () => {
-        await api("/places/" + p.id + "/submit", "POST");
-        await refresh();
-        await detail(p.id);
-      }),
-    );
+  if (canEdit(p) && p.status === "private") {
+    const missing = [
+      !p.source_url && "a public source link",
+      !p.permission && "publication permission",
+    ].filter(Boolean);
+    const submit = btn("Submit for public review", async () => {
+      await api("/places/" + p.id + "/submit", "POST");
+      await refresh();
+      await detail(p.id);
+    });
+    target.append(submit);
+    if (missing.length) {
+      submit.disabled = true;
+      const box = el("div", undefined, "callout"),
+        line = el("p", "To submit for public review, add " + missing.join(" and ") + ". ");
+      const fix = el("a", "Edit place");
+      fix.href = "#/edit/" + p.id;
+      line.append(fix);
+      box.append(line);
+      target.append(box);
+    }
+  }
   if (session.user?.role === "admin" && p.status === "pending") {
     const confirm = checkbox(
       "publish-confirm",
@@ -704,6 +787,24 @@ async function detail(id) {
   }
   showGeometry(p.geometry);
 }
+function placeMissing(target) {
+  const box = el("div", undefined, "missing"),
+    actions = el("div", undefined, "actions");
+  actions.append(btn("Back to map", () => (location.hash = "/")));
+  if (!session.user) actions.append(btn("Sign in", openAuth, "primary"));
+  box.append(
+    el("h2", "This place doesn't exist or is private"),
+    el(
+      "p",
+      session.user
+        ? "It may have been deleted, or it belongs to someone else."
+        : "If it is one of your private places, sign in to see it.",
+      "muted",
+    ),
+    actions,
+  );
+  target.replaceChildren(box);
+}
 function downloadJSON(data, name) {
   const url = URL.createObjectURL(
       new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
@@ -721,8 +822,8 @@ async function renderJournal() {
     el("h2", "My notes"),
     el("p", "Notes linked to places.", "muted"),
   );
-  if (!requireUser()) {
-    target.append(el("p", "Sign in to view your notes."));
+  if (!session.user) {
+    target.append(el("p", "Sign in to view your notes."), btn("Sign in", openAuth, "primary"));
     return;
   }
   const data = await api("/journal");
@@ -733,7 +834,7 @@ async function renderJournal() {
     if (n.place_available) a.href = "#/place/" + n.place_id;
     entry.append(
       a,
-      el("p", n.date, "muted"),
+      ...(n.date ? [el("p", n.date, "muted")] : []),
       el("p", n.body),
       noteControls(n, renderJournal, n.place_available),
     );
@@ -783,7 +884,9 @@ function onEnter(field, action) {
     if (action) action();
   });
 }
-let linkChoice = { from: "", to: "" };
+let linkChoice = { from: "", to: "" },
+  backHash = "/",
+  lastListHash = "/";
 async function edit(id, example = false) {
   const intended = location.hash;
   if (!requireUser({ run: () => (location.hash = intended) })) {
@@ -791,7 +894,17 @@ async function edit(id, example = false) {
     return;
   }
   const stillCurrent = viewContext();
-  const p = id ? (await api("/places/" + id)).place : null;
+  let p = null;
+  if (id) {
+    try {
+      p = (await api("/places/" + id)).place;
+    } catch (e) {
+      if (!stillCurrent()) return;
+      if (![401, 403, 404, 422].includes(e.status)) throw e;
+      placeMissing($("editor"));
+      return;
+    }
+  }
   let sample = null;
   if (example && !p) {
     const response = await fetch("/example-place.json");
@@ -799,7 +912,11 @@ async function edit(id, example = false) {
     sample = await response.json();
   }
   if (!stillCurrent()) return;
-  if (p && !canEdit(p)) throw Error("Only the owner can edit this place");
+  if (p && !canEdit(p)) {
+    placeMissing($("editor"));
+    message("Only the owner can edit this place");
+    return;
+  }
   linkChoice = { from: "", to: "" };
   draft = p
     ? structuredClone(p)
@@ -808,8 +925,8 @@ async function edit(id, example = false) {
         region: "",
         type: "Cave",
         access: "Unknown",
-        lat: map.getCenter().lat,
-        lng: map.getCenter().lng,
+        lat: "",
+        lng: "",
         description: "",
         rules: "",
         source_url: "",
@@ -866,7 +983,11 @@ async function edit(id, example = false) {
     i.step = "any";
     i.min = min;
     i.max = max;
-    coords.append(formLabel(label, i));
+    i.addEventListener("invalid", () =>
+      i.setCustomValidity(i.validity.valueMissing ? "Pick the place point on the map first" : ""),
+    );
+    i.addEventListener("input", () => i.setCustomValidity(""));
+    coords.append(formLabel("Map pin " + label.toLowerCase(), i));
   }
   const locate = el("div", undefined, "actions");
   locate.append(
@@ -883,7 +1004,15 @@ async function edit(id, example = false) {
         map.setView([lat, lng], 16);
     }),
   );
-  form.append(coords, locate);
+  form.append(
+    el(
+      "p",
+      "Map pin: the one point shown in lists and on the main map. Entrances, exits and connections go in the map section below.",
+      "muted",
+    ),
+    coords,
+    locate,
+  );
   coords.addEventListener("input", updateDraftPoint);
 
   const details = [
@@ -920,7 +1049,7 @@ async function edit(id, example = false) {
     section(
       "Source and permit links",
       false,
-      formLabel("Source link", input("source_url", draft.source_url, "url")),
+      requiredToPublish("Source link", input("source_url", draft.source_url, "url")),
       formLabel(
         "Permit / booking link",
         input("permit_url", draft.permit_url, "url"),
@@ -941,9 +1070,11 @@ async function edit(id, example = false) {
           regional: "Approximate area",
         }),
       ),
-      formLabel(
-        "Publication permission",
-        input("permission", draft.permission),
+      requiredToPublish("Publication permission", input("permission", draft.permission)),
+      el(
+        "p",
+        "Publication permission: who agreed this place may be shown publicly, and how (for example \u201cOwner, by email 2026-10-01\u201d or \u201cPublic park page\u201d). Reviewers read it before publishing.",
+        "muted",
       ),
       checkbox("sensitive", "Sensitive location — keep private"),
     ),
@@ -1041,7 +1172,7 @@ async function edit(id, example = false) {
     ),
   );
   mapping.id = "mapping";
-  form.append(mapping);
+  locate.after(mapping);
   const submit = el("button", "Save private place", "primary");
   submit.type = "submit";
   form.append(submit);
@@ -1096,7 +1227,13 @@ async function edit(id, example = false) {
         if (e.status !== 401) throw e;
         // Session expired: keep the draft and retry the save after sign-in.
         openAuth();
-        afterAuth = { keepView: true, run: () => form.requestSubmit() };
+        afterAuth = {
+          keepView: true,
+          run: () => {
+            message("");
+            form.requestSubmit();
+          },
+        };
         message("Sign in again to save. Your changes are kept.");
       } finally {
         submit.disabled = false;
@@ -1130,9 +1267,9 @@ function updateDraftPoint() {
   const lat = Number(form.elements.lat.value), lng = Number(form.elements.lng.value);
   if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return;
   L.circleMarker([lat, lng], {
-    radius: 8, color: "#245d91", weight: 3,
-    fillColor: "#fff", fillOpacity: 0.8, interactive: false,
-  }).bindTooltip("Place point", { permanent: true, direction: "bottom", offset: [0, 10] }).addTo(draftPin);
+    radius: 8, color: "#5cc4a6", weight: 3,
+    fillColor: "#ffffff", fillOpacity: 0.8, interactive: false,
+  }).bindTooltip("Map pin (shown in lists)", { permanent: true, direction: "bottom", offset: [0, 10] }).addTo(draftPin);
 }
 function setGeometry(geometry) {
   draft.geometry = geometry;
@@ -1275,13 +1412,18 @@ function renderDraftGeometry() {
   showGeometry(geo);
 }
 function beginDraw(mode) {
+  const regional = $("editor").querySelector("form")?.elements.precision?.value === "regional";
+  if (map.getZoom() < 13 && !(mode === "centre" && regional)) {
+    message("Zoom in to at least level 13 (street level) before placing points, so they land where you mean.");
+    return;
+  }
   drawMode = mode;
   drawPoints = [];
   sketch.clearLayers();
   $("drawing").hidden = false;
   $("drawing-status").textContent =
     mode === "centre"
-      ? "Click the place point"
+      ? "Click the map pin location"
       : mode === "point"
         ? "Click the map to place the point"
         : "Click passage points, then Finish";
@@ -1301,6 +1443,8 @@ map.on("click", (e) => {
   if (drawMode === "centre") {
     form.elements.lat.value = c[1].toFixed(6);
     form.elements.lng.value = c[0].toFixed(6);
+    form.elements.lat.setCustomValidity("");
+    form.elements.lng.setCustomValidity("");
     dirty = true;
     cancelDrawing();
     updateDraftPoint();
@@ -1322,7 +1466,7 @@ map.on("click", (e) => {
     sketch.clearLayers();
     L.polyline(
       drawPoints.map((p) => [p[1], p[0]]),
-      { color: "#dc6a22" },
+      { color: "#e6aa3c", weight: 2 },
     ).addTo(sketch);
     $("drawing-status").textContent = `${drawPoints.length} points`;
   }
@@ -1352,11 +1496,15 @@ async function route() {
   editorHash = null;
   for (const id of ["detail", "editor", "journal"]) $(id).replaceChildren();
   const v = view();
+  if (["", "saved", "mine", "journal", "discover"].includes(v))
+    lastListHash = location.hash.slice(1) || "/";
+  backHash = lastListHash;
+  window.TerraDiscover?.hide();
   for (const a of document.querySelectorAll("nav a"))
     if (a.getAttribute("href").slice(2) === v)
       a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
-  for (const id of ["browse", "detail", "editor", "journal"])
+  for (const id of ["browse", "detail", "editor", "journal", "discover"])
     $(id).hidden = true;
   const id = location.hash.split("/")[2];
   renderMap();
@@ -1377,6 +1525,9 @@ async function route() {
   } else if (v === "journal") {
     $("journal").hidden = false;
     await renderJournal();
+  } else if (v === "discover" && window.TerraDiscover) {
+    $("discover").hidden = false;
+    await window.TerraDiscover.show(id);
   } else {
     $("browse").hidden = false;
     renderBrowse();
@@ -1386,6 +1537,27 @@ async function route() {
   $("sidebar").scrollTop = 0;
   requestAnimationFrame(() => map.invalidateSize());
 }
+// Narrow surface for discover.js (LiDAR lead finder).
+window.TerraApp = {
+  map,
+  api,
+  el,
+  btn,
+  guard,
+  message,
+  deleteButton,
+  openAuth,
+  viewContext,
+  view,
+  user: () => session.user,
+  refresh,
+  baseName: () => $("basemap").value,
+  setBase(name) {
+    if (!bases[name] || $("basemap").value === name) return;
+    $("basemap").value = name;
+    $("basemap").onchange();
+  },
+};
 $("auth-form").onsubmit = (e) => {
   e.preventDefault();
   guard(async () => {

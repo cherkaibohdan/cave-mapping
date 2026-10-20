@@ -20,16 +20,23 @@ async function post(path, payload) {
   return result;
 }
 
+// Missing or unpublished campaign: say so plainly and offer the map.
+function unavailable() {
+  const back = document.createElement("a");
+  back.href = "/";
+  back.className = "button primary";
+  back.textContent = "Open the map";
+  const text = document.createElement("p");
+  text.textContent = "This invitation page is not published right now. The map works without it.";
+  $("status").replaceChildren(text, back);
+  $("status").className = "fallback";
+  document.title = "Terra";
+}
+
 async function load() {
-  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || slug.length > 60) {
-    $("status").textContent = "This page is not available.";
-    return;
-  }
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || slug.length > 60) return unavailable();
   const response = await fetch("/api/acquire/" + slug, { credentials: "same-origin" });
-  if (!response.ok) {
-    $("status").textContent = "This page is not available.";
-    return;
-  }
+  if (!response.ok) return unavailable();
   const page = await response.json();
   campaignVersion = page.version;
   document.title = page.title + " · Terra";
@@ -75,4 +82,4 @@ $("interest").addEventListener("submit", async (event) => {
   }
 });
 
-load().catch(() => ($("status").textContent = "This page is not available."));
+load().catch(unavailable);

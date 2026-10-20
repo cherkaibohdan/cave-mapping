@@ -11,13 +11,17 @@
     <script src="tile_recovery.js" defer></script>
     <script src="waypoints.js" defer></script>
     <script src="app.js" defer></script>
+    <script src="discover.js" defer></script>
   </head>
   <body>
     <header>
-      <a class="brand" href="#/">Terra</a>
+      <a class="brand" href="#/" aria-label="Terra home"
+        ><svg class="glyph" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 15 8 8 15 1 8Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 5 11 8 8 11 5 8Z" fill="currentColor"/></svg
+        ><span>Terra</span></a>
       <nav>
-        <a href="#/">Map</a><a href="#/saved">Saved</a
-        ><a href="#/mine">My places</a><a href="#/journal">My notes</a>
+        <a href="#/">Map</a><a href="#/discover">Discover</a
+        ><a href="#/saved">Saved</a><a href="#/mine">My places</a
+        ><a href="#/journal">Notes</a>
       </nav>
       <button id="add-place">Add place</button
       ><button id="account">Sign in</button>
@@ -63,9 +67,11 @@
         <section id="detail" hidden></section>
         <section id="editor" hidden></section>
         <section id="journal" hidden></section>
+        <section id="discover" hidden></section>
       </aside>
       <section id="map-area">
         <div id="map" aria-label="Map"></div>
+        <div id="hud" aria-live="off"><span id="hud-coord"></span><span id="hud-zoom"></span></div>
         <div id="layers">
           <label
             >Map
