@@ -97,7 +97,7 @@ def create_app(directory=None, origin=None, mailer=None):
             response=JSONResponse({'detail':exc.detail},status_code=exc.status_code)
         response.headers['X-Content-Type-Options']='nosniff'
         response.headers['Referrer-Policy']='strict-origin-when-cross-origin'
-        response.headers['Content-Security-Policy']="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.tile.openstreetmap.org https://*.nationalmap.gov https://tiles.arcgis.com; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+        response.headers['Content-Security-Policy']="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.tile.openstreetmap.org https://*.nationalmap.gov https://tiles.arcgis.com https://commons.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://*.wikipedia.org; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
         response.headers['Cache-Control']='no-store' if request.url.path.startswith('/api/') else 'no-cache'
         if secure: response.headers['Strict-Transport-Security']='max-age=31536000'
         return response

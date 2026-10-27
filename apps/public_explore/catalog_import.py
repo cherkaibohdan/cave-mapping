@@ -123,19 +123,24 @@ WD_GROUPS = {
     'shelter': ('VALUES ?root { wd:Q27678942 wd:Q389959 wd:Q1686959 } ?class wdt:P279* ?root .', 'Other', 'underground shelter'),
     'cistern': ('?class wdt:P279* wd:Q838858 .', 'Other', 'cistern'),
     'qanat': ('?class wdt:P279* wd:Q459297 .', 'Tunnel', 'qanat'),
+    'karst_water': ('VALUES ?root { wd:Q334743 wd:Q7180402 wd:Q1048337 } ?class wdt:P279* ?root .', 'Cave', 'cenote'),
+    'sinkhole': ('?class wdt:P279* wd:Q12807180 .', 'Other', 'sinkhole'),
+    'ghost_station': ('?class wdt:P279* wd:Q168565 .', 'Tunnel', 'ghost station'),
     'disused_tunnel': ('?class wdt:P279* wd:Q44377 . ?item wdt:P5817 ?state . VALUES ?state { wd:Q11639308 wd:Q63065035 wd:Q104664889 wd:Q56651571 wd:Q357685 wd:Q55570340 }', 'Tunnel', 'disused tunnel'),
 }
 # Subclasses that are not underground places (shrines, replicas, quarries, surface mines). An item is
 # skipped when every matching class is excluded. (Filtered here: QLever mishandles FILTER NOT IN.)
 WD_EXCLUDE = {'Q1433032', 'Q13093353', 'Q112911410', 'Q605981', 'Q124623833',
-              'Q188040', 'Q113594123', 'Q113681824', 'Q504874', 'Q15115254', 'Q16764598', 'Q1697420', 'Q901497', 'Q2073304', 'Q1068379'}
+              'Q188040', 'Q113594123', 'Q113681824', 'Q504874', 'Q15115254', 'Q16764598', 'Q1697420', 'Q901497', 'Q2073304', 'Q1068379',
+              'Q12029081', 'Q208820'}   # fountain basins and baptismal fonts were arriving as cisterns
 WD_TOUR = {'Q2232001', 'Q1506469', 'Q106678683', 'Q28555351'}   # show cave, show mine, exhibition mine, adventure mine
 WD_LAVA = {'Q27919', 'Q58214675'}
 WD_KIND = {'Q2232001': 'show cave', 'Q27919': 'lava tube', 'Q1317637': 'ice cave', 'Q1149405': 'rock shelter', 'Q9334324': 'rock shelter',
            'Q1435994': 'pit cave', 'Q1052919': 'sea cave', 'Q11269813': 'cave with prehistoric art', 'Q1506469': 'show mine',
            'Q42412840': 'abandoned mine', 'Q4232315': 'underground mine', 'Q140463560': 'underground quarry', 'Q58917': 'adit',
            'Q556186': 'mine shaft', 'Q27891167': 'adit', 'Q172896': 'catacombs', 'Q137937': 'souterrain', 'Q1348073': 'underground city',
-           'Q27678942': 'deep bunker', 'Q665247': 'hypogeum', 'Q389959': 'air-raid shelter', 'Q959309': 'coal mine', 'Q40551': 'salt mine', 'Q459297': 'qanat'}
+           'Q27678942': 'deep bunker', 'Q665247': 'hypogeum', 'Q389959': 'air-raid shelter', 'Q959309': 'coal mine', 'Q40551': 'salt mine', 'Q459297': 'qanat',
+           'Q334743': 'cenote', 'Q7180402': 'blue hole', 'Q1048337': 'underground lake', 'Q12807180': 'sinkhole', 'Q168565': 'ghost station'}
 
 
 WD_LANGS = ('en', 'mul', 'fr', 'de', 'es', 'it', 'pt', 'pl', 'cs', 'ru', 'ja', 'zh')
@@ -221,7 +226,7 @@ QLEVER_OSM = 'https://qlever.dev/api/osm-planet'
 OVERPASS = 'https://overpass-api.de/api/interpreter'
 OSM_TAGS = ['name', 'name:en', 'access', 'description', 'wikidata', 'wikipedia', 'image', 'wikimedia_commons', 'tourism', 'fee',
             'natural', 'man_made', 'historic', 'resource', 'ele', 'website', 'military', 'location', 'bunker_type', 'railway',
-            'disused:man_made', 'abandoned:man_made', 'tunnel', 'start_date', 'end_date', 'operator', 'cave:ref']
+            'disused:man_made', 'abandoned:man_made', 'tunnel', 'waterway', 'leisure', 'ruins', 'start_date', 'end_date', 'operator', 'cave:ref']
 # name -> (list of (key, value) tags that must all match, way-only?)
 OSM_SELECTORS = {
     'cave_entrance': ([('natural', 'cave_entrance')], False),
@@ -237,7 +242,20 @@ OSM_SELECTORS = {
     'underground_bunker': ([('military', 'bunker'), ('location', 'underground')], False),
     'abandoned_rail_tunnel': ([('railway', 'abandoned'), ('tunnel', 'yes')], True),
     'disused_rail_tunnel': ([('railway', 'disused'), ('tunnel', 'yes')], True),
+    # Surface spots explorers look for alongside the underground: hideouts, ruins, karst and water features.
+    'bunker': ([('military', 'bunker')], False),
+    'sinkhole': ([('natural', 'sinkhole')], False),
+    'natural_arch': ([('natural', 'arch')], False),
+    'waterfall': ([('waterway', 'waterfall')], False),
+    'swimming_hole': ([('leisure', 'swimming_area')], False),
+    'ruins': ([('historic', 'ruins')], False),
+    'kiln': ([('man_made', 'kiln')], False),
 }
+# Common, mostly unremarkable features: only named ones make the catalog.
+OSM_NAMED_ONLY = {'sinkhole', 'natural_arch', 'waterfall', 'swimming_hole', 'ruins', 'kiln'}
+OSM_SURFACE = {'bunker': ('Other', 'bunker'), 'sinkhole': ('Other', 'sinkhole'), 'natural_arch': ('Other', 'natural arch'),
+               'waterfall': ('Other', 'waterfall'), 'swimming_hole': ('Other', 'swimming hole'),
+               'ruins': ('Heritage site', 'ruins'), 'kiln': ('Heritage site', 'historic kiln')}
 
 
 def osm_qlever_query(selector):
@@ -245,6 +263,7 @@ def osm_qlever_query(selector):
     key = lambda k: f'<https://www.openstreetmap.org/wiki/Key:{k}>'
     var = lambda k: '?t_' + re.sub(r'\W', '_', k)
     where = ' '.join(f'?o {key(k)} "{v}" .' for k, v in tags)
+    if selector in OSM_NAMED_ONLY: where += f' ?o {key("name")} {var("name")} .'
     opts = ' '.join(f'OPTIONAL {{ ?o {key(k)} {var(k)} }}' for k in OSM_TAGS)
     way = '?o a <https://www.openstreetmap.org/way> .' if ways else ''
     # Raw WKT, not geof:centroid: server-side centroids made the query ~100x slower.
@@ -285,7 +304,11 @@ def osm_record(osm_type, osm_id, lat, lng, tags, selector, retrieved):
     access_tag = (tags.get('access') or '').lower()
     access = {'no': 'Closed', 'private': 'Permission', 'customers': 'Permission', 'permit': 'Permit', 'destination': 'Permission'}.get(access_tag, 'Unknown')
     disused = tags.get('disused:man_made') or tags.get('abandoned:man_made')
-    if selector.endswith('rail_tunnel'):
+    if selector in OSM_SURFACE:
+        if selector in OSM_NAMED_ONLY and not (tags.get('name') or tags.get('name:en')): return None
+        typ, kind = OSM_SURFACE[selector]
+        if selector == 'bunker' and tags.get('bunker_type'): kind += f" ({tags['bunker_type'].replace('_', ' ')})"
+    elif selector.endswith('rail_tunnel'):
         typ, kind = 'Tunnel', ('abandoned' if tags.get('railway') == 'abandoned' else 'disused') + ' railway tunnel'
     elif selector == 'underground_bunker':
         typ, kind = 'Other', 'underground bunker' + (f" ({tags['bunker_type'].replace('_', ' ')})" if tags.get('bunker_type') else '')

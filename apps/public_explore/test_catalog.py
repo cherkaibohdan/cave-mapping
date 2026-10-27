@@ -202,3 +202,42 @@ def test_osm_ids_with_slash_route(app):
     a = TestClient(app, headers={'Origin': ORIGIN}); register(a)
     assert a.get('/api/catalog/osm:node%2F42').json()['record']['name'] == 'Slash'
     assert a.post('/api/catalog/osm:node/42/adopt').status_code == 200
+
+
+# ------------------------------------------------------------ highlights
+
+def test_media_normalization():
+    assert catalog.media({'wikipedia': 'https://en.wikipedia.org/wiki/Mammoth_Cave'}) == ('', 'https://en.wikipedia.org/wiki/Mammoth_Cave')
+    assert catalog.media({'osm_tags': {'wikimedia_commons': 'File:Big_Room.jpg'}, 'wikipedia': 'en:Natural Bridge'}) == \
+        ('Big Room.jpg', 'https://en.wikipedia.org/wiki/Natural_Bridge')
+    assert catalog.media({'osm_tags': {'image': 'https://example.com/x.jpg'}, 'wikipedia': 'not a link'}) == ('', '')
+
+
+def test_osm_surface_spots_need_names():
+    assert ci.osm_record('node', 1, 37.7, -79.4, {'waterway': 'waterfall'}, 'waterfall', DAY) is None
+    fall = ci.osm_record('node', 2, 37.7, -79.4, {'waterway': 'waterfall', 'name': 'Panther Falls'}, 'waterfall', DAY)
+    assert (fall['type'], fall['kind']) == ('Other', 'waterfall')
+    bunker = ci.osm_record('way', 3, 50.0, 4.0, {'military': 'bunker', 'bunker_type': 'pillbox'}, 'bunker', DAY)
+    assert (bunker['type'], bunker['kind']) == ('Other', 'bunker (pillbox)')
+    assert ci.osm_selector_for('node', {'military': 'bunker', 'location': 'underground'}) == 'underground_bunker'
+
+
+def test_featured_ranks_documented_places_and_spreads(app):
+    load(app, [
+        rec(1, 37.18, -86.1, 'Mammoth Cave', 'Cave', 'wikidata', kind='show cave', access='Tour',
+            extra={'commons_image': 'Mammoth Cave.jpg', 'wikipedia': 'https://en.wikipedia.org/wiki/Mammoth_Cave'}),
+        rec(2, 37.185, -86.105, 'Nearby Pit', 'Cave', 'wikidata', kind='cave', extra={'commons_image': 'Pit.jpg'}),
+        rec(3, 37.5, -86.5, 'Old Adit', 'Mine', 'mrds'),                       # nothing to show: not featured
+        rec(4, 37.9, -85.5, '', 'Cave', 'wikidata', extra={'commons_image': 'Unnamed.jpg'}),  # unnamed: not featured
+    ])
+    with TestClient(app) as c:
+        r = c.get('/api/catalog/featured', params={'bbox': '-87,37,-85,38', 'zoom': '6'})
+        assert r.status_code == 200, r.text
+        items = r.json()['items']
+        assert [i['name'] for i in items] == ['Mammoth Cave']   # the pit shares its map cell
+        assert items[0]['image'] == 'Mammoth Cave.jpg' and items[0]['wiki'].startswith('https://en.wikipedia.org/')
+        r = c.get('/api/catalog/featured', params={'bbox': '-86.2,37.1,-86.0,37.3', 'zoom': '16'})
+        assert {i['name'] for i in r.json()['items']} == {'Mammoth Cave', 'Nearby Pit'}
+        assert c.get('/api/catalog/featured', params={'bbox': 'x'}).status_code == 422
+        detail = c.get('/api/catalog/wikidata:1').json()['record']
+        assert detail['image'] == 'Mammoth Cave.jpg'

@@ -22,7 +22,8 @@
     INK = "#b8c9d4";
   const renderer = L.canvas({ padding: 0.25, tolerance: 5 }),
     layer = L.layerGroup(),
-    highlight = L.layerGroup().addTo(map);
+    highlight = L.layerGroup().addTo(map),
+    featuredLayer = L.layerGroup();
   const st = {
     on: localStorage.getItem("terra.catalog") !== "off",
     result: null, // last viewport response
@@ -37,7 +38,25 @@
     flyOnOpen: true,
     sources: null,
     attributed: false,
+    featured: [], // best-documented places in view (photo pins + Highlights cards)
   };
+  const thumb = (file, width) =>
+    "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file) + "?width=" + width;
+  const GLYPH = { Cave: "◆", "Lava tube": "◆", Tunnel: "■", Mine: "■", "Storm drain": "■", Catacomb: "▲", "Heritage site": "▲" };
+  function photo(file, width, alt, onFail) {
+    const img = el("img");
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.referrerPolicy = "no-referrer";
+    img.alt = alt || "";
+    img.src = thumb(file, width);
+    img.onerror = () => (onFail ? onFail(img) : img.remove());
+    return img;
+  }
+  function kindLine(item) {
+    const kind = item.kind && item.kind.toLowerCase() !== item.type.toLowerCase() ? item.kind : item.type;
+    return [kind.charAt(0).toUpperCase() + kind.slice(1), item.region].filter(Boolean).join(" · ");
+  }
 
   /* ---------- canvas symbols ---------- */
   // Catalog items draw as small hollow shapes (Terra's own places are larger,
@@ -138,9 +157,17 @@
     st.viewAbort = controller;
     st.loading = true;
     try {
-      const data = await getJSON("/catalog?" + viewParams(), controller.signal);
+      const params = viewParams();
+      const [data, feat] = await Promise.all([
+        getJSON("/catalog?" + params, controller.signal),
+        getJSON("/catalog/featured?limit=" + (map.getZoom() < 5 ? 30 : 40) + "&" + params, controller.signal).catch((e) => {
+          if (e.name === "AbortError") throw e;
+          return { items: [] };
+        }),
+      ]);
       if (controller.signal.aborted) return;
       st.result = data;
+      st.featured = feat.items || [];
       st.error = "";
     } catch (e) {
       if (e.name === "AbortError") return;
@@ -154,8 +181,35 @@
   function curatedIds() {
     return new Set(T.places().map((p) => p.id));
   }
+  function drawFeatured() {
+    featuredLayer.clearLayers();
+    if (!visible()) return;
+    const adopted = curatedIds();
+    for (const item of st.featured) {
+      if (!accessOk(item) || (item.place_id && adopted.has(item.place_id))) continue;
+      const pin = el("div", undefined, "hl-pin" + (item.image ? "" : " hl-pin-text"));
+      if (item.image) pin.append(photo(item.image, 96, "", (img) => {
+        pin.classList.add("hl-pin-text");
+        img.replaceWith(el("span", GLYPH[item.type] || "●"));
+      }));
+      else pin.append(el("span", GLYPH[item.type] || "●"));
+      L.marker([item.lat, item.lng], {
+        icon: L.divIcon({ html: pin, className: "hl-icon", iconSize: [44, 44], iconAnchor: [22, 22] }),
+        riseOnHover: true,
+        zIndexOffset: 500,
+        keyboard: false,
+      })
+        .bindTooltip(() => el("span", [item.name, kindLine(item)].join(" · ")), { direction: "top", offset: [0, -20] })
+        .on("click", () => {
+          st.flyOnOpen = false;
+          location.hash = "/catalog/" + encodeURIComponent(item.id);
+        })
+        .addTo(featuredLayer);
+    }
+  }
   function draw() {
     layer.clearLayers();
+    drawFeatured();
     const r = st.result;
     if (!visible() || !r) return;
     if (r.clusters) {
@@ -203,6 +257,8 @@
     const show = visible();
     if (show && !map.hasLayer(layer)) layer.addTo(map);
     if (!show && map.hasLayer(layer)) map.removeLayer(layer);
+    if (show && !map.hasLayer(featuredLayer)) featuredLayer.addTo(map);
+    if (!show && map.hasLayer(featuredLayer)) map.removeLayer(featuredLayer);
     const attr = map.attributionControl;
     if (attr && show !== st.attributed) {
       if (show) attr.addAttribution(ATTRIBUTION);
@@ -244,6 +300,21 @@
       for (const item of items) target.append(card(item));
       if (items.length >= 50) target.append(el("p", "Showing the top 50 name matches.", "muted"));
       return;
+    }
+    const hl = st.featured.filter(accessOk).slice(0, 12);
+    if (hl.length) {
+      target.append(heading("Highlights in view", String(hl.length)));
+      const grid = el("div", undefined, "hl-grid");
+      for (const item of hl) {
+        const a = el("a", undefined, "hl-card");
+        a.href = "#/catalog/" + encodeURIComponent(item.id);
+        a.onclick = () => (st.flyOnOpen = true);
+        const pic = el("div", undefined, "hl-photo");
+        pic.append(item.image ? photo(item.image, 320, item.name) : el("span", GLYPH[item.type] || "●"));
+        a.append(pic, el("strong", item.name), el("small", kindLine(item)));
+        grid.append(a);
+      }
+      target.append(grid);
     }
     const r = st.result;
     if (st.error && !r) {
@@ -402,7 +473,18 @@
       el("p", [rec.type, kind, [rec.region, rec.country].filter(Boolean).join(", "), rec.access !== "Unknown" ? rec.access : "Access unknown"].filter(Boolean).join(" · "), "muted"),
       el("span", "Open-data catalog · not reviewed by Terra", "status catalog"),
     );
+    if (rec.image) {
+      const fig = el("figure", undefined, "hero");
+      fig.append(photo(rec.image, 800, rec.name, () => fig.remove()));
+      const cap = el("figcaption");
+      cap.append(T.link("Photo: Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(rec.image.replace(/ /g, "_"))));
+      fig.append(cap);
+      target.append(fig);
+    }
     if (rec.description) target.append(el("p", rec.description));
+    const wikiBox = el("div", undefined, "wiki");
+    target.append(wikiBox);
+    if (rec.wiki) loadWiki(rec.wiki, wikiBox, !rec.image, stillCurrent);
     const coords = el("div", undefined, "coords"),
       text = `${Number(rec.lat).toFixed(6)}, ${Number(rec.lng).toFixed(6)}`;
     coords.append(el("code", text), copyButton(text));
@@ -460,6 +542,39 @@
     else if (!map.getBounds().pad(-0.1).contains(pt)) map.panTo(pt);
   }
 
+  async function loadWiki(url, box, wantPhoto, stillCurrent) {
+    // Wikipedia's public summary API (CORS-enabled); text is CC BY-SA and credited below it.
+    let u;
+    try {
+      u = new URL(url);
+    } catch {
+      return;
+    }
+    if (!/^[a-z-]+\.wikipedia\.org$/.test(u.hostname) || !u.pathname.startsWith("/wiki/")) return;
+    try {
+      const r = await fetch(`https://${u.hostname}/api/rest_v1/page/summary/${u.pathname.slice(6)}`, { credentials: "omit" });
+      if (!r.ok || !stillCurrent()) return;
+      const s = await r.json();
+      if (!s.extract) return;
+      if (wantPhoto && s.thumbnail?.source && /^https:\/\/upload\.wikimedia\.org\//.test(s.thumbnail.source)) {
+        const fig = el("figure", undefined, "hero"),
+          img = el("img");
+        img.src = s.thumbnail.source;
+        img.alt = s.title || "";
+        img.referrerPolicy = "no-referrer";
+        img.onerror = () => fig.remove();
+        fig.append(img);
+        box.append(fig);
+      }
+      box.append(el("p", s.extract.length > 900 ? s.extract.slice(0, 900).replace(/\s\S*$/, "") + "…" : s.extract));
+      const credit = el("p", undefined, "meta");
+      credit.append(T.link("Read more on Wikipedia", url), document.createTextNode(" · text CC BY-SA 4.0"));
+      box.append(credit);
+    } catch {
+      /* summary is optional */
+    }
+  }
+
   /* ---------- sources dialog ---------- */
   async function loadSources() {
     const target = $("catalog-sources");
@@ -496,6 +611,7 @@
     if (!st.on) {
       st.viewAbort?.abort();
       layer.clearLayers();
+      featuredLayer.clearLayers();
     } else scheduleLoad(0);
     scheduleSearch();
   };

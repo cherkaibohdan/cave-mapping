@@ -13,6 +13,7 @@ import re
 import sqlite3
 import time
 import unicodedata
+import urllib.parse
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -21,6 +22,7 @@ from fastapi import HTTPException, Request
 from store import ACCESS, TYPES, place_document
 
 MAX_ITEMS = 1500
+FEATURED_LIMIT = 60
 SEARCH_LIMIT = 50
 GRID_ZOOMS = range(0, 10)         # precomputed cluster grids for zoom 0..9
 CELLS_PER_TILE = 4                # cluster cell = 1/4 of a 256 px tile (64 px)
@@ -75,6 +77,8 @@ CREATE VIRTUAL TABLE IF NOT EXISTS catalog_rtree USING rtree(rid, min_lng, max_l
 CREATE VIRTUAL TABLE IF NOT EXISTS catalog_fts USING fts5(name, content='catalog', content_rowid='rid', tokenize='unicode61 remove_diacritics 2');
 CREATE TABLE IF NOT EXISTS catalog_grid(zoom INTEGER NOT NULL, gx INTEGER NOT NULL, gy INTEGER NOT NULL, type TEXT NOT NULL,
   count INTEGER NOT NULL, lat_sum REAL NOT NULL, lng_sum REAL NOT NULL, PRIMARY KEY(zoom, gx, gy, type)) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS catalog_featured(rid INTEGER PRIMARY KEY, score REAL NOT NULL, image TEXT NOT NULL DEFAULT '',
+  wiki TEXT NOT NULL DEFAULT '');
 CREATE TABLE IF NOT EXISTS catalog_sources(source TEXT PRIMARY KEY, retrieved TEXT NOT NULL DEFAULT '', count INTEGER NOT NULL DEFAULT 0,
   by_type TEXT NOT NULL DEFAULT '{}', note TEXT NOT NULL DEFAULT '');
 '''
@@ -187,6 +191,46 @@ def cell_deg(zoom):
     return 360.0 / (2 ** zoom) / CELLS_PER_TILE
 
 
+def media(extra):
+    """(Commons file name, Wikipedia article URL) from a record's extra JSON, or ''."""
+    tags = extra.get('osm_tags') or {}
+    image = extra.get('commons_image') or ''
+    if not image:
+        for v in (tags.get('wikimedia_commons'), tags.get('image')):
+            m = re.search(r'(?:^|commons\.wikimedia\.org/wiki/)File:([^?#]+)$', (v or '').strip())
+            if m: image = urllib.parse.unquote(m.group(1)).replace('_', ' '); break
+    wiki = extra.get('wikipedia') or ''
+    m = None if wiki.startswith('http') else re.fullmatch(r'([a-z][a-z-]{1,11}):(.+)', wiki)
+    if m: wiki = f"https://{m.group(1)}.wikipedia.org/wiki/{urllib.parse.quote(m.group(2).strip().replace(' ', '_'))}"
+    if not re.match(r'https://[a-z-]+\.wikipedia\.org/wiki/.', wiki): wiki = ''
+    return image[:300], wiki[:500]
+
+
+FEATURE_TYPE = {'Lava tube': 1.5, 'Catacomb': 1.5, 'Heritage site': 1.5, 'Cave': 1.0, 'Tunnel': 0.5, 'Other': 0.0, 'Mine': -1.0}
+
+
+def feature_score(row, image, wiki):
+    """Rank for the Highlights layer: places a visitor can picture and read about. None = not featured."""
+    tour = row['access'] == 'Tour'
+    if not row['name'] or not (image or wiki or tour): return None
+    score = 4 * bool(image) + 3 * bool(wiki) + 3 * tour + 0.5 * bool(row['description'])
+    score += FEATURE_TYPE.get(row['type'], 0) + (1.0 if tour and row['type'] == 'Mine' else 0)
+    return score
+
+
+def build_featured(db):
+    db.execute('DELETE FROM catalog_featured')
+    rows = db.execute("""SELECT rid, name, type, access, description, extra FROM catalog
+        WHERE dup_of IS NULL AND name<>'' AND (access='Tour' OR extra LIKE '%wiki%' OR extra LIKE '%image%')""")
+    out = []
+    for r in rows:
+        image, wiki = media(json.loads(r['extra'] or '{}'))
+        score = feature_score(r, image, wiki)
+        if score is not None: out.append((r['rid'], score, image, wiki))
+    db.executemany('INSERT INTO catalog_featured(rid, score, image, wiki) VALUES(?,?,?,?)', out)
+    return len(out)
+
+
 def finalize(path, log=print, notes=None):
     """Rebuild spatial index, dedupe, search index, cluster grids and source counts."""
     with connect(path) as db:
@@ -197,6 +241,7 @@ def finalize(path, log=print, notes=None):
         db.execute('DELETE FROM catalog_rtree')
         db.execute('INSERT INTO catalog_rtree SELECT rid, lng, lng, lat, lat FROM catalog WHERE dup_of IS NULL')
         db.execute("INSERT INTO catalog_fts(catalog_fts) VALUES('rebuild')")
+        log(f'featured: {build_featured(db)}')
         db.execute('DELETE FROM catalog_grid')
         for z in GRID_ZOOMS:
             c = cell_deg(z)
@@ -320,6 +365,31 @@ def register_catalog(app, store, user, body, rate):
                 (*box, *kinds, MAX_ITEMS)).fetchall()
         return {'items': [item(r) for r in rows], 'total': len(rows), 'zoom': z}
 
+    @app.get('/api/catalog/featured')
+    def featured(request: Request, bbox: str = '', zoom: str = '', types: str = '', limit: int = 40):
+        """Best-documented places in view, at most one per map cell so they spread across the view."""
+        rate.check(('catalog', client(request)), 240)
+        kinds = parse_types(types)
+        w, s, e, n = parse_bbox(bbox)
+        try: z = int(zoom) if zoom else max(0, min(22, int(math.log2(360.0 / (e - w))) + 2))
+        except ValueError: raise HTTPException(422, 'zoom must be an integer')
+        if not 0 <= z <= 22: raise HTTPException(422, 'zoom must be 0-22')
+        limit = max(1, min(FEATURED_LIMIT, limit))
+        c = 360.0 / (2 ** z) / 2   # half a tile: photo pins need room
+        tq = ','.join('?' * len(kinds))
+        with connect(path) as db:
+            rows = db.execute(f'''SELECT {item_cols}, c.description, f.score, f.image, f.wiki FROM catalog_featured f
+                JOIN catalog c ON c.rid=f.rid WHERE c.lng BETWEEN ? AND ? AND c.lat BETWEEN ? AND ? AND c.type IN ({tq})
+                ORDER BY f.score DESC, c.rid''', (w, e, s, n, *kinds)).fetchall()
+        best, seen = [], set()
+        for r in rows:
+            cell = (int((r['lng'] + 180) // c), int((r['lat'] + 90) // c))
+            if cell in seen: continue
+            seen.add(cell); best.append(r)
+            if len(best) >= limit: break
+        return {'items': [item(r) | {'image': r['image'], 'wiki': r['wiki'], 'description': r['description'][:200]} for r in best],
+                'total': len(rows)}
+
     @app.get('/api/catalog/sources')
     def sources(request: Request):
         rate.check(('catalog', client(request)), 240)
@@ -349,6 +419,7 @@ def register_catalog(app, store, user, body, rate):
         result.update(extra=json.loads(row['extra'] or '{}'), place_id=row['place_id'], duplicate_of=row['dup_of'],
                       source_title=meta.get('title', row['source']), license_url=meta.get('license_url', ''), rules=RULES)
         if not result['name']: result['name'] = (row['kind'] or row['type']).capitalize()
+        result['image'], result['wiki'] = media(result['extra'])
         return result
 
     @app.post('/api/catalog/{catalog_id:path}/adopt')
