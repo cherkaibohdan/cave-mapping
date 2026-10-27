@@ -188,7 +188,7 @@
     for (const item of st.featured) {
       if (!accessOk(item) || (item.place_id && adopted.has(item.place_id))) continue;
       const pin = el("div", undefined, "hl-pin" + (item.image ? "" : " hl-pin-text"));
-      if (item.image) pin.append(photo(item.image, 96, "", (img) => {
+      if (item.image) pin.append(photo(item.image, 120, "", (img) => {
         pin.classList.add("hl-pin-text");
         img.replaceWith(el("span", GLYPH[item.type] || "●"));
       }));
@@ -310,7 +310,7 @@
         a.href = "#/catalog/" + encodeURIComponent(item.id);
         a.onclick = () => (st.flyOnOpen = true);
         const pic = el("div", undefined, "hl-photo");
-        pic.append(item.image ? photo(item.image, 320, item.name) : el("span", GLYPH[item.type] || "●"));
+        pic.append(item.image ? photo(item.image, 330, item.name) : el("span", GLYPH[item.type] || "●"));
         a.append(pic, el("strong", item.name), el("small", kindLine(item)));
         grid.append(a);
       }
@@ -475,7 +475,7 @@
     );
     if (rec.image) {
       const fig = el("figure", undefined, "hero");
-      fig.append(photo(rec.image, 800, rec.name, () => fig.remove()));
+      fig.append(photo(rec.image, 960, rec.name, () => fig.remove()));
       const cap = el("figcaption");
       cap.append(T.link("Photo: Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(rec.image.replace(/ /g, "_"))));
       fig.append(cap);
@@ -556,7 +556,7 @@
       if (!r.ok || !stillCurrent()) return;
       const s = await r.json();
       if (!s.extract) return;
-      if (wantPhoto && s.thumbnail?.source && /^https:\/\/upload\.wikimedia\.org\//.test(s.thumbnail.source)) {
+      if (wantPhoto && s.thumbnail?.source && /^https:\/\/[a-z]+\.wikimedia\.org\//.test(s.thumbnail.source)) {
         const fig = el("figure", undefined, "hero"),
           img = el("img");
         img.src = s.thumbnail.source;
