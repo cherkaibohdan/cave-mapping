@@ -79,6 +79,7 @@ CREATE TABLE IF NOT EXISTS catalog_grid(zoom INTEGER NOT NULL, gx INTEGER NOT NU
   count INTEGER NOT NULL, lat_sum REAL NOT NULL, lng_sum REAL NOT NULL, PRIMARY KEY(zoom, gx, gy, type)) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS catalog_featured(rid INTEGER PRIMARY KEY, score REAL NOT NULL, image TEXT NOT NULL DEFAULT '',
   wiki TEXT NOT NULL DEFAULT '');
+CREATE INDEX IF NOT EXISTS catalog_featured_score ON catalog_featured(score);
 CREATE TABLE IF NOT EXISTS catalog_sources(source TEXT PRIMARY KEY, retrieved TEXT NOT NULL DEFAULT '', count INTEGER NOT NULL DEFAULT 0,
   by_type TEXT NOT NULL DEFAULT '{}', note TEXT NOT NULL DEFAULT '');
 '''
@@ -206,13 +207,18 @@ def media(extra):
     return image[:300], wiki[:500]
 
 
+LOCAL_BASE = 0.5       # below every place with a photo, article or tour (lowest of those scores 2)
+LOCAL_ZOOM = 9         # below this zoom, Highlights only show places with a photo, article or tour
 FEATURE_TYPE = {'Lava tube': 1.5, 'Catacomb': 1.5, 'Heritage site': 1.5, 'Cave': 1.0, 'Tunnel': 0.5, 'Other': 0.0, 'Mine': -1.0}
 
 
 def feature_score(row, image, wiki):
     """Rank for the Highlights layer: places a visitor can picture and read about. None = not featured."""
     tour = row['access'] == 'Tour'
-    if not row['name'] or not (image or wiki or tour): return None
+    if not row['name']: return None
+    if not (image or wiki or tour):
+        # Named non-mine places with nothing to show still make good local picks once zoomed in.
+        return None if row['type'] == 'Mine' else LOCAL_BASE + 0.25 * FEATURE_TYPE.get(row['type'], 0)
     score = 4 * bool(image) + 3 * bool(wiki) + 3 * tour + 0.5 * bool(row['description'])
     score += FEATURE_TYPE.get(row['type'], 0) + (1.0 if tour and row['type'] == 'Mine' else 0)
     return score
@@ -221,7 +227,7 @@ def feature_score(row, image, wiki):
 def build_featured(db):
     db.execute('DELETE FROM catalog_featured')
     rows = db.execute("""SELECT rid, name, type, access, description, extra FROM catalog
-        WHERE dup_of IS NULL AND name<>'' AND (access='Tour' OR extra LIKE '%wiki%' OR extra LIKE '%image%')""")
+        WHERE dup_of IS NULL AND name<>''""")
     out = []
     for r in rows:
         image, wiki = media(json.loads(r['extra'] or '{}'))
@@ -379,8 +385,8 @@ def register_catalog(app, store, user, body, rate):
         tq = ','.join('?' * len(kinds))
         with connect(path) as db:
             rows = db.execute(f'''SELECT {item_cols}, c.description, f.score, f.image, f.wiki FROM catalog_featured f
-                JOIN catalog c ON c.rid=f.rid WHERE c.lng BETWEEN ? AND ? AND c.lat BETWEEN ? AND ? AND c.type IN ({tq})
-                ORDER BY f.score DESC, c.rid''', (w, e, s, n, *kinds)).fetchall()
+                JOIN catalog c ON c.rid=f.rid WHERE f.score >= ? AND c.lng BETWEEN ? AND ? AND c.lat BETWEEN ? AND ? AND c.type IN ({tq})
+                ORDER BY f.score DESC, c.rid''', (0 if z >= LOCAL_ZOOM else 2, w, e, s, n, *kinds)).fetchall()
         best, seen = [], set()
         for r in rows:
             cell = (int((r['lng'] + 180) // c), int((r['lat'] + 90) // c))

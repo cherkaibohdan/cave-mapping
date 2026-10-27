@@ -228,6 +228,7 @@ def test_featured_ranks_documented_places_and_spreads(app):
             extra={'commons_image': 'Mammoth Cave.jpg', 'wikipedia': 'https://en.wikipedia.org/wiki/Mammoth_Cave'}),
         rec(2, 37.185, -86.105, 'Nearby Pit', 'Cave', 'wikidata', kind='cave', extra={'commons_image': 'Pit.jpg'}),
         rec(3, 37.5, -86.5, 'Old Adit', 'Mine', 'mrds'),                       # nothing to show: not featured
+        rec(5, 37.7, -86.7, 'Quiet Falls', 'Other', 'osm', kind='waterfall'),   # local pick only when zoomed in
         rec(4, 37.9, -85.5, '', 'Cave', 'wikidata', extra={'commons_image': 'Unnamed.jpg'}),  # unnamed: not featured
     ])
     with TestClient(app) as c:
@@ -238,6 +239,9 @@ def test_featured_ranks_documented_places_and_spreads(app):
         assert items[0]['image'] == 'Mammoth Cave.jpg' and items[0]['wiki'].startswith('https://en.wikipedia.org/')
         r = c.get('/api/catalog/featured', params={'bbox': '-86.2,37.1,-86.0,37.3', 'zoom': '16'})
         assert {i['name'] for i in r.json()['items']} == {'Mammoth Cave', 'Nearby Pit'}
+        r = c.get('/api/catalog/featured', params={'bbox': '-86.8,37.6,-86.6,37.8', 'zoom': '11'})
+        assert [i['name'] for i in r.json()['items']] == ['Quiet Falls']
+        assert c.get('/api/catalog/featured', params={'bbox': '-86.8,37.6,-86.6,37.8', 'zoom': '6'}).json()['items'] == []
         assert c.get('/api/catalog/featured', params={'bbox': 'x'}).status_code == 422
         detail = c.get('/api/catalog/wikidata:1').json()['record']
         assert detail['image'] == 'Mammoth Cave.jpg'
