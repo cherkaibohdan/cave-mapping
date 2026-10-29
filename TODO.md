@@ -21,6 +21,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Delete `_claude-test.txt` from the Box folder once you've confirmed it synced
 
 ## Public exploration app — 2026-10-09
+- [x] 2026-10-29 Final264 Python+16 subtests/14 Node/Linux CI pass, Edge customer/operator/isolation/restart verified, clean Windows ZIP launcher and five fresh-package checks pass. Draft PR9 is review-only. Current offer/cost/evidence reconciliation and company milestone audit in docs/35-company-readiness-2026-10-28.md; website proposals not implemented.
 - [x] 2026-10-28 Isolated sales/onboarding source and local class exercise, actual Claude Code integration/review, seven reproduced/repaired defects and30 focused tests. Current website unchanged; review before merge/deploy. See docs/34-sales-onboarding-2026-10-28.md.
 - [ ] November3: another team performs the actual peer journey/operator test, records failed-step repair/retest; student Claude Code participation remains personal evidence. Agent rehearsal is not a peer/customer trial.
 - [x] 2026-10-19 Empirical Lava Beds / Medicine Lake / Klamath data-yield pilot: 64 named candidates plus one unverified lead, source-linked private map/dataset, 26 review points and explicit uncertainty. Preserved stable app. See notes/ian/data-yield-20261019/REPORT.md.

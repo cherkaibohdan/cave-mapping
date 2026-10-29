@@ -1,0 +1,31 @@
+TERRA COMPANY RECORDS — OCTOBER 29, 2026
+
+Current offer/readiness: docs/35-company-readiness-2026-10-28.md
+Current staged cost/evidence reconciliation: cost-and-evidence-record.json here.
+Actual invoices/billing authority: not established in this reviewed snapshot.
+Prior service decision/model: docs/26 and its linked reviewed workbook; not beta economics.
+
+Research: research/, sourced project notes and notes/ian/*/REPORT.md.
+Specs/decisions: docs/, comms/decisions.md; later human instructions govern scope.
+Code/history: private GitHub cherkaibohdan/cave-mapping; preserve branch history.
+Current review branch: codex/sales-onboarding-20261028; draft PR9 on Bohdan PR8 branch.
+Main public app: apps/public_explore; existing private mapping tools are separate.
+Current deployed address/store authority: needs verification; do not guess a new live URL.
+
+Accounts/customer identity: app users table, private server records.
+Campaigns and responses: app campaigns/leads plus visible revisions/events.
+Sales plans/attempts/support/fulfillment: isolated class SQLite store only in this work.
+Real human conversations: notes/outreach-log.md links to private notes; currently blank.
+Actual private job/time/payment records: existing Box pilot ledger per notes/2026-09-18-pilot-ledger.md.
+Never copy filled private records, contact details, raw scans or cave coordinates into this index.
+Tasks/status: TODO.md and README.md; older entries remain historical, not fresh verification.
+
+Class opening instructions: apps/public_explore/SALES-DEMO.txt
+Windows local launcher: apps/public_explore/START-SALES-DEMO.cmd
+Real peer record: apps/public_explore/PEER-TEST.txt (blank until a real team tests).
+Engineering verification: completion-evidence.json here; handoff ZIP contains source/screenshots.
+Historical frontier candidate: docs/31, held-out sinkhole ranking; label/cost/field limits apply.
+Source-yield experiment: notes/ian/data-yield-20261019/REPORT.md; location data, not demand evidence.
+
+No messages, public campaign, real charge, deployment, merge or graded submission occurred.
+Individual coursework portfolio and other assignments are owned by the other chat.

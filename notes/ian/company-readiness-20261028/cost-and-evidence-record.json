@@ -1,0 +1,50 @@
+{
+  "as_of": "2026-10-29",
+  "record_role": "Staged company reconciliation; founders must confirm the actual finance evidence location. No invoices or private customer data are stored here.",
+  "current_offer": {
+    "name": "Free Terra public exploration beta",
+    "price_usd": 0,
+    "includes": ["browse sourced public places", "source and access information", "saved places", "private places, notes and files"],
+    "supporting_tools": ["karst and elevation map layers", "simple connected waypoints"],
+    "paid_entitlement": false,
+    "demand_or_profitability_validated": false
+  },
+  "class_exercise": {
+    "fictional_price_usd": 19,
+    "payment_mode": "local simulator",
+    "payment_provider_test_mode": false,
+    "real_revenue_usd": 0,
+    "scope_of_revenue_statement": "This exercise only; not a company-wide accounting claim",
+    "messages_sent": false,
+    "publicly_deployed": false,
+    "instructor_acceptance_of_local_simulator": "not confirmed"
+  },
+  "historical_service_model": {
+    "source": "docs/26-september-29-business-decision.md",
+    "offer": "Experimental assisted mapping service, separate from free beta",
+    "assumed_job_price_usd": 900,
+    "assumed_labor_adjusted_contribution_per_job_usd": -116.7,
+    "evidence": "outputs/01a0ea6b-b26a-7ec1-94e0-706edc8f0a50/business-model-independent-check.json",
+    "use_as_beta_forecast": false
+  },
+  "actual_costs": [
+    {"category": "Claude Code subscription or API", "use": "observed existing authenticated subscription", "amount_usd": null, "period": null, "terra_allocation": null, "receipt_reference": null},
+    {"category": "ChatGPT/Codex subscription", "use": "agent work observed; billing not inspected", "amount_usd": null, "period": null, "terra_allocation": null, "receipt_reference": null},
+    {"category": "VPS", "use": "authorized VPS used for isolated Claude Code and earlier demo", "amount_usd": null, "period": null, "terra_allocation": null, "receipt_reference": null},
+    {"category": "Domain and stable hosting", "use": "current configuration not verified", "amount_usd": null, "period": null, "terra_allocation": null, "receipt_reference": null},
+    {"category": "Email and storage", "use": "current service/billing not verified", "amount_usd": null, "period": null, "terra_allocation": null, "receipt_reference": null},
+    {"category": "Data and map providers", "use": "public-source layers used; billing not reviewed", "amount_usd": null, "period": null, "terra_allocation": null, "receipt_reference": null}
+  ],
+  "actual_total_spend_usd": null,
+  "actual_company_revenue_usd": null,
+  "actual_company_profit_usd": null,
+  "cost_rule": "Unknown is null, not zero. Provider list-price/token estimates are not subscription invoices or verified charges.",
+  "human_evidence": {
+    "customer_conversations": "No entered conversations in reviewed outreach log; activity elsewhere unknown",
+    "outside_user_trials": "Deferred by Ian; not replaced by automated tests",
+    "acquisition_results": "Staged workflow; delivered invitations and qualified responses not established",
+    "outside_team_sales_peer_test": "Not performed by agents; blank record supplied",
+    "each_founders_personal_claude_code_participation": "Not established by agent implementation history",
+    "current_public_hosting_and_recovery_mail": "Not verified; old service status and inaccessible old links do not establish global outage"
+  }
+}

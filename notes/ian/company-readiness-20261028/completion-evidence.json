@@ -1,0 +1,124 @@
+{
+  "as_of": "2026-10-29",
+  "code_commit": "b4cfa2ec890e03c8325710e170a9b490ecd1c00a",
+  "pr": "https://github.com/cherkaibohdan/cave-mapping/pull/9",
+  "base_commit": "22c1b01",
+  "review_only": true,
+  "tests": {
+    "windows_full": {
+      "passed": 264,
+      "subtests_passed": 16,
+      "warnings": 1,
+      "warning": "Existing Starlette/httpx TestClient deprecation"
+    },
+    "focused_sales_integration_launcher": {
+      "passed": 30
+    },
+    "node": {
+      "passed": 14,
+      "new_sales_js_syntax_checked": true
+    },
+    "linux_ci": [
+      {
+        "name": "test",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/cherkaibohdan/cave-mapping/actions/runs/40815241648/job/123254657447"
+      }
+    ],
+    "fresh_extracted_package": {
+      "passed": 5,
+      "includes": [
+        "free setup",
+        "premature completion rejected",
+        "fresh private note",
+        "private synthetic GPX file API upload",
+        "second customer isolation"
+      ]
+    },
+    "windows_launcher": "Actual clean extraction, new private runtime, pinned dependency install and loopback server startup passed"
+  },
+  "claude_code": {
+    "backend_round1": {
+      "completed": true,
+      "session_id": "3faa270e-6e88-4289-92f8-e30154869e92",
+      "turns": 29,
+      "tests_run_by_claude": false
+    },
+    "backend_repair": {
+      "completed": true,
+      "session_id": "3faa270e-6e88-4289-92f8-e30154869e92",
+      "turns": 35,
+      "tests_run_by_claude": false
+    },
+    "integration_review": {
+      "completed": true,
+      "session_id": "3faa270e-6e88-4289-92f8-e30154869e92",
+      "turns": 16,
+      "tests_run_by_claude": false
+    },
+    "company_review": {
+      "completed": true,
+      "session_id": "3faa270e-6e88-4289-92f8-e30154869e92",
+      "turns": 30,
+      "tests_run_by_claude": false
+    }
+  },
+  "independent_defect_reproductions": {
+    "first_backend_round": 4,
+    "final_integration_review": 3,
+    "all_reproduced_before_repair": true,
+    "all_regressions_pass_after_repair": true
+  },
+  "edge": {
+    "observed": [
+      "customer inquiry",
+      "operator identity/request",
+      "plan",
+      "private follow-up draft",
+      "acceptance",
+      "simulated decline then new success",
+      "incomplete setup error",
+      "actual fresh private place note",
+      "completion receipt",
+      "support reply/resolution",
+      "second customer isolation",
+      "refresh and server restart persistence"
+    ],
+    "phone_viewport": [
+      390,
+      844
+    ],
+    "phone_document_and_scroll_width": [
+      375,
+      375
+    ],
+    "gui_upload": "Not verified; Edge extension file-URL permission blocks automation. Setting unchanged; actual API upload passes."
+  },
+  "website_unchanged": {
+    "original_checkout_app_site_src_matches_22c1b01": true,
+    "feature_branch_existing_static_site_private_tools_unchanged": true,
+    "merged": false,
+    "deployed": false,
+    "live_services_restarted": false
+  },
+  "human_evidence": {
+    "actual_peer_test": "not performed",
+    "outside_user_feedback": "deferred by Ian",
+    "personal_student_participation": "not established by agent logs",
+    "graded_submission": "none"
+  },
+  "external_actions": [
+    "Pushed authorized separate private GitHub branch",
+    "Created and attached draft PR9; no merge",
+    "Used existing authorized VPS Claude Code in isolated source directory"
+  ],
+  "real_charges_or_messages_or_spending": false,
+  "evidence_files": {
+    "final-full-tests.txt": "0dddf3224537d865ca629beb445237b44025157de69c2db1ebee9ef82dbb8247",
+    "round3-before.txt": "4095a985cff61c32c32fdb7df01da7b09d92d96412a899bd65894c4fcead07c5",
+    "round3-after.txt": "4454257a14ba6220b4399706b4c0b31ca94de7a4dcae0edfb8a9713acd0815e6",
+    "integrity-before.txt": "9532006e065578cd66fe0de0f4f75323a085c31d6a7c0ba69ecacc69c0e31161",
+    "round2-tests.txt": "8738f3790c363001234d11574c46165838c61c5dea16b91d34b6b8b70e7f50e7"
+  }
+}

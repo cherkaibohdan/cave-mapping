@@ -1,5 +1,7 @@
 # Open the Cave Mapping project
 
+**November3 company demo — reviewed October29:** [open the isolated local preview](http://127.0.0.1:8814/sales.html) after starting [the Windows launcher](apps/public_explore/START-SALES-DEMO.cmd). [Five-minute demo and operator instructions](apps/public_explore/SALES-DEMO.txt) · [Draft PR9](https://github.com/cherkaibohdan/cave-mapping/pull/9) · [Current company readiness and evidence gaps](docs/35-company-readiness-2026-10-28.md). Free beta; fictional19USD local simulator only. This branch has not changed, merged or deployed the current website. The older live links below have not been freshly verified; they remain historical references.
+
 **2026-10-19 class-launch work:** the working public app is `apps/public_explore/`, on `codex/class-launch-20261019`. See [the verified deadlines, tested changes and remaining evidence](docs/32-class-launch-2026-10-19.md). The static website linked below is the older project page, not the account-based explorer app. Private mapping tools remain separate.
 
 **October 20 marketing demo:** [open the prepared private campaign](https://runner-instrument-mean-reported.trycloudflare.com/studio.html?campaign=terra-cavers-oct20), change the offer, review the matching image/text and export PNG/bundle. See the [five-minute walkthrough](docs/32-class-launch-2026-10-19.md#five-minute-walkthrough). This preparation uses the October 7 syllabus; the investment presentation was cancelled. The acquisition campaign is staged, not sent or published; real response evidence is still missing.
