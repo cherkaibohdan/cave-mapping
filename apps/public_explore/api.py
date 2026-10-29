@@ -70,9 +70,13 @@ def smtp_mailer(origin):
             if os.environ.get('TERRA_SMTP_USER'): connection.login(os.environ['TERRA_SMTP_USER'],os.environ['TERRA_SMTP_PASSWORD'])
             connection.send_message(message)
     return send
-def create_app(directory=None, origin=None, mailer=None):
+def create_app(directory=None, origin=None, mailer=None, sales_enabled=False, sales_demo=False):
     store=Store(directory or os.environ.get('TERRA_DATA',str(Path(__file__).resolve().parents[2]/'data/private/public-explore')))
     allowed_origin=(origin or os.environ.get('TERRA_ORIGIN','http://127.0.0.1:8781')).rstrip('/')
+    if sales_demo:
+        from urllib.parse import urlsplit
+        if urlsplit(allowed_origin).hostname not in {'127.0.0.1','localhost','::1'}:
+            raise ValueError('The disposable sales demo must use a loopback origin')
     secure=allowed_origin.startswith('https://')
     app=FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     app.state.store=store
@@ -82,10 +86,12 @@ def create_app(directory=None, origin=None, mailer=None):
     @app.middleware('http')
     async def security(request, call_next):
         try:
+            if sales_demo and request.headers.get('host','').lower()!=urlsplit(allowed_origin).netloc.lower():
+                raise HTTPException(403,'The class exercise is available only at its local address')
             if request.method not in {'GET','HEAD','OPTIONS'}:
                 if request.headers.get('origin')!=allowed_origin: raise HTTPException(403,'Origin rejected')
                 rate.check(('write',request.client.host if request.client else ''),120)
-                public_write=request.url.path in {'/api/register','/api/login','/api/forgot-password','/api/reset-password','/api/setup-owner'} or bool(re.fullmatch(r'/api/acquire/[^/]+/(visit|interest)',request.url.path))
+                public_write=request.url.path in {'/api/register','/api/login','/api/forgot-password','/api/reset-password','/api/setup-owner'} or bool(re.fullmatch(r'/api/acquire/[^/]+/(visit|interest)',request.url.path)) or (sales_demo and request.url.path=='/api/sales-demo/session')
                 if not public_write:
                     user=store.session(request.cookies.get('terra_session'))
                     if not user: raise HTTPException(401,'Sign in first')
@@ -424,6 +430,29 @@ def create_app(directory=None, origin=None, mailer=None):
     register_leads(app,store,user,body,rate)
     from catalog import register_catalog
     register_catalog(app,store,user,body,rate)
+    # Review-only extension. Default app behavior and navigation stay unchanged.
+    if sales_enabled or sales_demo:
+        from sales import register_sales
+        register_sales(app,store,user,body,demo=sales_demo)
+        @app.get('/sales.{extension}')
+        def sales_asset(extension:str):
+            if extension not in {'html','css','js'}:raise HTTPException(404,'Not found')
+            return FileResponse(Path(__file__).parent/'sales_static'/('sales.'+extension))
+    if sales_demo:
+        @app.post('/api/sales-demo/session')
+        async def exercise_session(request:Request):
+            if not request.client or request.client.host not in {'127.0.0.1','::1'}:
+                raise HTTPException(403,'Exercise roles are available only on this computer')
+            rate.check(('exercise-session',request.client.host),60,300)
+            payload=await body(request)
+            ident=payload.get('role')
+            if not isinstance(ident,str) or ident not in {'demo-operator','demo-customer','demo-other'}:
+                raise ValueError('Choose an exercise role')
+            with store.connect() as db:
+                row=db.execute('SELECT id,email FROM users WHERE id=?',(ident,)).fetchone()
+            if not row or row['email']!=ident+'@example.test':
+                raise HTTPException(404,'Exercise accounts have not been prepared')
+            return session_response(row['id'])
     app.mount('/',StaticFiles(directory=STATIC,html=True),name='static')
     return app
 

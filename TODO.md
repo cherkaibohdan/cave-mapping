@@ -21,6 +21,8 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Delete `_claude-test.txt` from the Box folder once you've confirmed it synced
 
 ## Public exploration app — 2026-10-09
+- [x] 2026-10-28 Isolated sales/onboarding source and local class exercise, actual Claude Code integration/review, seven reproduced/repaired defects and30 focused tests. Current website unchanged; review before merge/deploy. See docs/34-sales-onboarding-2026-10-28.md.
+- [ ] November3: another team performs the actual peer journey/operator test, records failed-step repair/retest; student Claude Code participation remains personal evidence. Agent rehearsal is not a peer/customer trial.
 - [x] 2026-10-19 Empirical Lava Beds / Medicine Lake / Klamath data-yield pilot: 64 named candidates plus one unverified lead, source-linked private map/dataset, 26 review points and explicit uncertainty. Preserved stable app. See notes/ian/data-yield-20261019/REPORT.md.
 - [ ] Locate and verify the remaining 15 current NPS visitor-listed caves; keep historical/infrastructure research records searchable without inventing pins. Complete public-display review before any publication.
 - [x] 2026-10-19 Added Lava tube/Catacomb across app types, preserved legacy records and independent access rules; focused type and marketing checks plus private export rehearsal pass. No new collection or publication in this pass.
@@ -34,7 +36,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [x] 2026-10-19 One-time owner setup; publication version guard; safe public removal; editable personal notes; recovery-token revocation. 67 integrated tests pass.
 - [ ] Optional if asked in class: demonstrate changed offer -> reviewed publishing/export -> inquiry -> qualified/test separation. October 20 is a syllabus milestone, not a confirmed presentation slot; further rehearsal/slide work deferred by Ian.
 - [ ] Deferred by Ian on 2026-10-19: three outside intended-user trials and actual acquisition evidence. Do not replace with automated tests or fictional feedback. Current priority is measured source yield while preserving the stable beta.
-- [ ] October 29: peer-test onboarding/sales/support and a sandbox payment workflow after deciding the actual offer.
+- [ ] November3 (Ian confirmation and syllabus weekly schedule supersede old October29 roadmap): review isolated free-beta setup and fictional19USD local simulator, then real peer-test onboarding/sales/support; no real payment or price change is authorized.
 - [ ] November 5: stable launch domain, recovery-email delivery, permission/payment/refund responsibilities and acquisition/support process.
 - [x] Built browse map, filters, source/access details, saved places and device-local journal/export on a separate branch; private mapping tools preserved.
 - [x] 2026-10-19 Recovered authorized VPS connection and deployed/tested an isolated temporary HTTPS class demo; existing services preserved.

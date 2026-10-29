@@ -290,6 +290,10 @@ def register_marketing(app, store, user, body, rate, origin):
             if status not in ('inquiry', 'qualified'): raise ValueError('Status must be inquiry or qualified')
             is_test = payload.get('is_test', bool(row['is_test']))
             if not isinstance(is_test, bool): raise ValueError('Test flag must be true or false')
+            if not is_test and row['is_test']:
+                sales_exists=db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='sales_deals'").fetchone()
+                if sales_exists and db.execute('SELECT 1 FROM sales_deals WHERE lead_id=? AND test=1',(lead_id,)).fetchone():
+                    raise HTTPException(409,'This simulated request cannot be marked as a real response.')
             notes = clean(payload.get('notes', row['notes']), 'Notes', 2000, multiline=True)
             erase = payload.get('erase_contact') is True and bool(row['name'] or row['email'])
             actions = []
