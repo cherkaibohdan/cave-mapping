@@ -4,8 +4,16 @@
   "current_offer": {
     "name": "Free Terra public exploration beta",
     "price_usd": 0,
-    "includes": ["browse sourced public places", "source and access information", "saved places", "private places, notes and files"],
-    "supporting_tools": ["karst and elevation map layers", "simple connected waypoints"],
+    "includes": [
+      "browse sourced public places",
+      "source and access information",
+      "saved places",
+      "private places, notes and files"
+    ],
+    "supporting_tools": [
+      "karst and elevation map layers",
+      "simple connected waypoints"
+    ],
     "paid_entitlement": false,
     "demand_or_profitability_validated": false
   },
@@ -28,12 +36,54 @@
     "use_as_beta_forecast": false
   },
   "actual_costs": [
-    {"category": "Claude Code subscription or API", "use": "observed existing authenticated subscription", "amount_usd": null, "period": null, "terra_allocation": null, "receipt_reference": null},
-    {"category": "ChatGPT/Codex subscription", "use": "agent work observed; billing not inspected", "amount_usd": null, "period": null, "terra_allocation": null, "receipt_reference": null},
-    {"category": "VPS", "use": "authorized VPS used for isolated Claude Code and earlier demo", "amount_usd": null, "period": null, "terra_allocation": null, "receipt_reference": null},
-    {"category": "Domain and stable hosting", "use": "current configuration not verified", "amount_usd": null, "period": null, "terra_allocation": null, "receipt_reference": null},
-    {"category": "Email and storage", "use": "current service/billing not verified", "amount_usd": null, "period": null, "terra_allocation": null, "receipt_reference": null},
-    {"category": "Data and map providers", "use": "public-source layers used; billing not reviewed", "amount_usd": null, "period": null, "terra_allocation": null, "receipt_reference": null}
+    {
+      "category": "Claude Code subscription or API",
+      "use": "observed existing authenticated subscription",
+      "amount_usd": null,
+      "period": null,
+      "terra_allocation": null,
+      "receipt_reference": null
+    },
+    {
+      "category": "ChatGPT/Codex subscription",
+      "use": "agent work observed; billing not inspected",
+      "amount_usd": null,
+      "period": null,
+      "terra_allocation": null,
+      "receipt_reference": null
+    },
+    {
+      "category": "VPS",
+      "use": "authorized VPS used for isolated Claude Code and earlier demo",
+      "amount_usd": null,
+      "period": null,
+      "terra_allocation": null,
+      "receipt_reference": null
+    },
+    {
+      "category": "Domain and stable hosting",
+      "use": "current configuration not verified",
+      "amount_usd": null,
+      "period": null,
+      "terra_allocation": null,
+      "receipt_reference": null
+    },
+    {
+      "category": "Email and storage",
+      "use": "current service/billing not verified",
+      "amount_usd": null,
+      "period": null,
+      "terra_allocation": null,
+      "receipt_reference": null
+    },
+    {
+      "category": "Data and map providers",
+      "use": "public-source layers used; billing not reviewed",
+      "amount_usd": null,
+      "period": null,
+      "terra_allocation": null,
+      "receipt_reference": null
+    }
   ],
   "actual_total_spend_usd": null,
   "actual_company_revenue_usd": null,
@@ -44,7 +94,6 @@
     "outside_user_trials": "Deferred by Ian; not replaced by automated tests",
     "acquisition_results": "Staged workflow; delivered invitations and qualified responses not established",
     "outside_team_sales_peer_test": "Not performed by agents; blank record supplied",
-    "each_founders_personal_claude_code_participation": "Not established by agent implementation history",
-    "current_public_hosting_and_recovery_mail": "Not verified; old service status and inaccessible old links do not establish global outage"
+    "current_public_hosting_and_recovery_mail": "Read-only October29 check: public Terra and health respond200; recovery disabled; public sales API404. Stable hosting and actual email delivery remain unverified."
   }
 }

@@ -2,6 +2,8 @@
 
 > Raw Claude Code critique retained for traceability. Root independently checked it and corrected several overstatements, including frontier evidence, existing operator instructions, unknown hosting and the source-collector distinction. Use [the verified readiness note](../../../docs/35-company-readiness-2026-10-28.md) as the current synthesis.
 
+> October29 clarification: Ian reports explicit professor approval of his exact delegated AI/Claude Code workflow. Historical passages below demanding personal Claude Code operation or additional who-did-what records are superseded, not current tasks or blockers. No duplicate participation exercise or attribution bookkeeping is required. The public app/health were also subsequently verified reachable; recovery is disabled. Website changes still require review.
+
 Claude Code, 2026-10-29. Read-only review of the isolated snapshot. No source edits, no tests run, no contact with
 anyone. This covers the **company** project only; the individual portfolio and other course assignments are excluded.
 

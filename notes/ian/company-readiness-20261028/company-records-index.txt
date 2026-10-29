@@ -10,7 +10,8 @@ Specs/decisions: docs/, comms/decisions.md; later human instructions govern scop
 Code/history: private GitHub cherkaibohdan/cave-mapping; preserve branch history.
 Current review branch: codex/sales-onboarding-20261028; draft PR9 on Bohdan PR8 branch.
 Main public app: apps/public_explore; existing private mapping tools are separate.
-Current deployed address/store authority: needs verification; do not guess a new live URL.
+Public app: https://runner-instrument-mean-reported.trycloudflare.com/ (read-only check reachable October29).
+This remains a temporary address; password recovery is disabled. Store authority was not inspected in that check.
 
 Accounts/customer identity: app users table, private server records.
 Campaigns and responses: app campaigns/leads plus visible revisions/events.
