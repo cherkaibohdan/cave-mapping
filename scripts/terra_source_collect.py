@@ -1,4 +1,4 @@
-"""Collect permission-reviewed public documents into a private, resumable Terra cache."""
+"""Collect public cave and tunnel sources into a private, resumable Terra cache."""
 from __future__ import annotations
 
 import argparse
@@ -97,6 +97,7 @@ class HostRule:
     permission: str
     license_note: str
     delay: float
+    exact_paths: bool = False
 
 
 def config_from_json(obj):
@@ -131,12 +132,43 @@ def config_from_json(obj):
     return rules, verified
 
 
+def public_seeds_from_json(obj):
+    """Give each explicitly supplied public URL exact scope and preserve its provenance."""
+    if not isinstance(obj, list) or not 1 <= len(obj) <= 1000:
+        raise Refused('Supply a JSON list of 1–1000 public sources')
+    paths_by_host = {}
+    kinds_by_host = {}
+    seeds = {}
+    for item in obj:
+        if not isinstance(item, dict) or set(item) - {'url', 'kind'}:
+            raise Refused('Each public source needs a url and may have a kind')
+        url = canonical_url(item.get('url'))
+        host, path = urlsplit(url).hostname, urlsplit(url).path
+        kind = item.get('kind', 'other')
+        if not isinstance(kind, str) or kind not in KINDS:
+            raise Refused('Unknown public source kind')
+        if kinds_by_host.setdefault(host, kind) != kind:
+            raise Refused('Use one provenance kind per hostname in a seed list')
+        paths_by_host.setdefault(host, set()).add(path)
+        seeds[url] = None
+    rules = {
+        host: HostRule(kinds_by_host[host], tuple(sorted(paths)), (),
+                       'Public URL supplied for discovery; source use has not been reviewed.',
+                       'Unreviewed; public citation may link to the original.', 3, exact_paths=True)
+        for host, paths in paths_by_host.items()
+    }
+    return rules, seeds
+
+
 def approved_url(value, rules):
     url = canonical_url(value)
     parts = urlsplit(url)
     rule = rules.get(parts.hostname)
-    if not rule or not any(path_match(parts.path, path) for path in rule.paths):
-        raise Refused('URL outside reviewed host/path scope')
+    if not rule:
+        raise Refused('URL outside configured host/path scope')
+    scoped = parts.path in rule.paths if rule.exact_paths else any(path_match(parts.path, path) for path in rule.paths)
+    if not scoped:
+        raise Refused('URL outside configured host/path scope')
     if any(path_match(parts.path, path) for path in rule.deny):
         raise Refused('URL denied by operator')
     return url
@@ -649,8 +681,8 @@ class Collector:
         return removed
 
 
-def collect(config, folder, max_requests, max_seconds, max_depth, requester=fetch, prune=False):
-    rules, seeds = config_from_json(config)
+def collect(config, folder, max_requests, max_seconds, max_depth, requester=fetch, prune=False, public_seeds=False):
+    rules, seeds = public_seeds_from_json(config) if public_seeds else config_from_json(config)
     folder = folder.resolve()
     private = (ROOT / 'data/private').resolve()
     if folder.is_relative_to(ROOT) and not folder.is_relative_to(private):
@@ -685,7 +717,9 @@ def main():
         pdf_worker(sys.argv[2])
         return
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--config', required=True, type=Path, help='Permission-reviewed JSON configuration')
+    sources = parser.add_mutually_exclusive_group(required=True)
+    sources.add_argument('--config', type=Path, help='Reviewed host and path prefixes')
+    sources.add_argument('--public-seeds', type=Path, help='JSON list of exact public source URLs to investigate')
     parser.add_argument('--state', required=True, type=Path, help='Private cache and crawl checkpoint')
     parser.add_argument('--max-requests', type=int, default=20, help='Per-run request cap including robots')
     parser.add_argument('--max-seconds', type=float, default=90)
@@ -696,9 +730,9 @@ def main():
     if not (1 <= args.max_requests <= 1000 and 1 <= args.max_seconds <= 1200 and 0 <= args.max_depth <= MAX_DEPTH):
         parser.error('Set max requests 1–1000, max seconds 1–1200, and max depth 0–3')
     try:
-        config = json.loads(args.config.read_text(encoding='utf-8-sig'))
+        config = json.loads((args.public_seeds or args.config).read_text(encoding='utf-8-sig'))
         print(json.dumps(collect(config, args.state, args.max_requests, args.max_seconds, args.max_depth,
-                                 prune=args.prune_out_of_scope)))
+                                 prune=args.prune_out_of_scope, public_seeds=args.public_seeds is not None)))
     except (OSError, ValueError, sqlite3.Error) as error:
         parser.exit(1, f'Collector could not complete: {error}\n')
 

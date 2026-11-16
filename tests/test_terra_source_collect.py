@@ -90,6 +90,28 @@ def test_robot_specific_allow_uses_longest_match_and_paths_are_bounded():
             collector.approved_url(url, allowed)
 
 
+def test_public_seed_intake_resumes_without_following_unlisted_paths(tmp_path, clock):
+    second = 'https://public-forum.example.net/thread'
+    calls = []
+    routes = {
+        ROBOTS: response(status=404),
+        INDEX: response('<main>Cave map <a href="/guides/index.html/child">related</a></main>', 'text/html'),
+        'https://public-forum.example.net/robots.txt': response(status=404),
+        second: response('Tunnel walk from the public trailhead.'),
+    }
+    seeds = [{'url': INDEX, 'kind': 'government'}, {'url': INDEX + '#map', 'kind': 'government'},
+             {'url': second, 'kind': 'forum'}]
+    requester = feed(routes, calls)
+    first = collector.collect(seeds, tmp_path, 2, 40, 3, requester=requester, public_seeds=True)
+    assert first['frontier'] == {'queued': 2}
+    after = collector.collect(seeds, tmp_path, 10, 40, 3, requester=requester, public_seeds=True)
+    assert after['frontier'] == {'done': 2}
+    assert set(calls) == set(routes)
+    rows = manifest(tmp_path)
+    assert {row['kind'] for row in rows} == {'forum', 'government'}
+    assert all(row['publication_state'] == 'unreviewed' for row in rows)
+
+
 def test_resumes_frontier_discards_unapproved_links_and_produces_private_evidence(tmp_path, clock):
     accepted = HOST + '/guides/metadata.txt'
     noindex = HOST + '/guides/noindex.html'
