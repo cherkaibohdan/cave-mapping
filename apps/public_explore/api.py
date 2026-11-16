@@ -70,7 +70,8 @@ def smtp_mailer(origin):
             if os.environ.get('TERRA_SMTP_USER'): connection.login(os.environ['TERRA_SMTP_USER'],os.environ['TERRA_SMTP_PASSWORD'])
             connection.send_message(message)
     return send
-def create_app(directory=None, origin=None, mailer=None, sales_enabled=False, sales_demo=False):
+def create_app(directory=None, origin=None, mailer=None, sales_enabled=False, sales_demo=False,
+               raw_evidence_enabled=False):
     store=Store(directory or os.environ.get('TERRA_DATA',str(Path(__file__).resolve().parents[2]/'data/private/public-explore')))
     allowed_origin=(origin or os.environ.get('TERRA_ORIGIN','http://127.0.0.1:8781')).rstrip('/')
     if sales_demo:
@@ -427,9 +428,18 @@ def create_app(directory=None, origin=None, mailer=None, sales_enabled=False, sa
     from marketing import register_marketing
     register_marketing(app,store,user,body,rate,allowed_origin)
     from leads import register_leads
-    register_leads(app,store,user,body,rate)
+    register_leads(app,store,user,body,rate,raw_evidence_enabled=raw_evidence_enabled)
     from catalog import register_catalog
     register_catalog(app,store,user,body,rate)
+    if raw_evidence_enabled:
+        from raw_evidence import register_raw_evidence
+        register_raw_evidence(app,store,user,body,rate)
+
+        @app.get('/raw-evidence.{extension}')
+        def raw_evidence_asset(extension: str):
+            if extension not in {'html', 'css', 'js', 'json'}:
+                raise HTTPException(404, 'Not found')
+            return FileResponse(Path(__file__).parent / 'raw_evidence_static' / f'raw-evidence.{extension}')
     # Review-only extension. Default app behavior and navigation stay unchanged.
     if sales_enabled or sales_demo:
         from sales import register_sales

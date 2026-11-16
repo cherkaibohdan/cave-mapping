@@ -84,13 +84,16 @@ def run_search(store, search_id, box):
     """Background job: elevation, detection, context, ranking. Saves only if the search still runs."""
     west, south, east, north = box
     notices = []
+    folder = store.directory / 'leads'
+    grid_file = folder / f'{search_id}.npz'
+    pending_grid = folder / f'{search_id}.pending.npz'
     try:
         bbox = BBox(west, south, east, north).buffered(BUFFER_M)
         grid, tile_notes = fetch_dem_tiled(bbox, cell_m=CELL_M, tile_pixels=600)
         notices.extend(n for n in tile_notes if not n.startswith('Fetched '))
-        folder = store.directory / 'leads'
-        folder.mkdir(exist_ok=True)
-        save_dem(grid, folder / f'{search_id}.npz')
+        with store.connect() as db:
+            if not db.execute("SELECT 1 FROM lead_searches WHERE id=? AND status='running'", (search_id,)).fetchone():
+                return
         found = [c.to_dict() for c in detect_depressions(grid, None, DetectionParams())]
         found = [c for c in found if west <= c['lon'] <= east and south <= c['lat'] <= north]
         try:
@@ -124,11 +127,14 @@ def run_search(store, search_id, box):
             rows = rows[:MAX_LEADS]
         b = grid.bbox
         now = time.time()
+        folder.mkdir(exist_ok=True)
+        save_dem(grid, pending_grid)
         with store.connect() as db:
             db.execute('BEGIN IMMEDIATE')
             current = db.execute('SELECT owner,status FROM lead_searches WHERE id=?', (search_id,)).fetchone()
             if not current or current['status'] != 'running':
                 return  # deleted or timed out meanwhile
+            pending_grid.replace(grid_file)
             for n, r in enumerate(rows, 1):
                 water = r.get('water_mapped')
                 db.execute('INSERT INTO lidar_leads(id,search_id,owner,rank,lon,lat,depth_m,area_m2,width_m,compactness,likely_water,road_m,water_mapped,algo_score,model_score,floor_elev_m,why,outline,updated) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
@@ -148,9 +154,11 @@ def run_search(store, search_id, box):
                        (message, time.time(), json.dumps(notices), search_id))
         for suffix in ('.npz', '.png'):
             (store.directory / 'leads' / f'{search_id}{suffix}').unlink(missing_ok=True)
+    finally:
+        pending_grid.unlink(missing_ok=True)
 
 
-def register_leads(app, store, user, body, rate):
+def register_leads(app, store, user, body, rate, raw_evidence_enabled=False):
     with store.connect() as db: db.executescript(SCHEMA)
     # Tests replace this with a synchronous call.
     app.state.leads_start = lambda job: threading.Thread(target=job, daemon=True).start()
@@ -162,7 +170,7 @@ def register_leads(app, store, user, body, rate):
         return current
 
     def expire(db):
-        db.execute("UPDATE lead_searches SET status='failed',error='Search took too long and was stopped.',finished=? WHERE status='running' AND created<?",
+        db.execute("UPDATE lead_searches SET status='failed',error='Search took too long. Start a new scan to retry.',finished=? WHERE status='running' AND created<?",
                    (time.time(), time.time() - STALE_S))
 
     def search_row(db, search_id, current):
@@ -194,7 +202,10 @@ def register_leads(app, store, user, body, rate):
     @app.get('/api/leads/status')
     def lead_status(request: Request):
         user(request, True)
-        return {'available': False, 'reason': UNAVAILABLE} if UNAVAILABLE else {'available': True}
+        status = {'available': False, 'reason': UNAVAILABLE} if UNAVAILABLE else {'available': True}
+        if raw_evidence_enabled:
+            status['raw_evidence'] = True
+        return status
 
     @app.post('/api/leads/searches', status_code=202)
     async def create_search(request: Request):

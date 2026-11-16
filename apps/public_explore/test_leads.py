@@ -198,6 +198,32 @@ def test_delete_search(done):
     with app.state.store.connect() as db: assert db.execute('SELECT COUNT(*) FROM lidar_leads').fetchone()[0]==0
 
 
+@pytest.mark.parametrize('during', ['fetch', 'save'])
+def test_delete_running_search_does_not_leave_a_private_grid(setup, monkeypatch, demo_grid, during):
+    app, owner = setup
+    jobs = []
+    app.state.leads_start = jobs.append
+    search_id = owner.post('/api/leads/searches', json=BOX).json()['id']
+
+    def delete_while_fetching(*args, **kwargs):
+        assert owner.delete('/api/leads/searches/' + search_id).status_code == 200
+        return demo_grid, []
+
+    def delete_while_saving(grid, path):
+        original_save(grid, path)
+        assert owner.delete('/api/leads/searches/' + search_id).status_code == 200
+
+    if during == 'fetch':
+        monkeypatch.setattr(leads, 'fetch_dem_tiled', delete_while_fetching)
+    else:
+        original_save = leads.save_dem
+        monkeypatch.setattr(leads, 'save_dem', delete_while_saving)
+    monkeypatch.setattr(leads, 'detect_depressions', lambda *args: [])
+    jobs[0]()
+    assert owner.get('/api/leads/searches/' + search_id).status_code == 404
+    assert not list((app.state.store.directory / 'leads').glob(search_id + '*'))
+
+
 def test_server_wide_running_limit(tmp_path):
     app = create_app(tmp_path, ORIGIN)
     app.state.leads_start = lambda job: None  # leave searches running

@@ -13,6 +13,7 @@ services:
       TERRA_SMTP_USER: ${TERRA_SMTP_USER:-}
       TERRA_SMTP_PASSWORD: ${TERRA_SMTP_PASSWORD:-}
       TERRA_MAIL_FROM: ${TERRA_MAIL_FROM:-}
+      TERRA_RAW_EVIDENCE: ${TERRA_RAW_EVIDENCE:-0}
     networks:
       internal:
         ipv4_address: 172.30.88.11

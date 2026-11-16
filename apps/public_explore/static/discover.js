@@ -463,6 +463,11 @@
       target.append(el("p", "Checking the lead finder…", "meta"));
       return;
     }
+    if (st.status.raw_evidence) {
+      const evidence = el("a", "Review raw-return evidence", "button");
+      evidence.href = "/raw-evidence.html";
+      target.append(evidence);
+    }
     if (!st.status.available) {
       target.append(
         el("p", st.status.reason || "The lead finder is not available on this server.", "callout"),

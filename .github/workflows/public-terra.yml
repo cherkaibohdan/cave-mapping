@@ -19,4 +19,16 @@ jobs:
       - run: python -m pytest apps/public_explore notes/ian/public-source-pilot -q
       - run: node --test apps/public_explore/test_tiles.cjs apps/public_explore/test_waypoints.cjs
       - run: |
-          for file in apps/public_explore/static/*.js apps/public_explore/sales_static/*.js; do node --check "$file"; done
+          for file in apps/public_explore/static/*.js apps/public_explore/sales_static/*.js apps/public_explore/raw_evidence_static/*.js; do node --check "$file"; done
+      - name: Start the packaged public app
+        run: |
+          docker build -f apps/public_explore/Dockerfile -t terra-ci .
+          container=$(docker run --rm -d -e TERRA_ORIGIN=https://terra.example.test -e TERRA_RAW_EVIDENCE=1 terra-ci)
+          trap 'docker logs "$container"; docker stop "$container"' EXIT
+          for attempt in {1..15}; do
+            if docker exec "$container" python -c "import urllib.request as u; u.urlopen('http://127.0.0.1:8781/api/health', timeout=3); u.urlopen('http://127.0.0.1:8781/raw-evidence.html', timeout=3)"; then
+              exit 0
+            fi
+            sleep 2
+          done
+          exit 1

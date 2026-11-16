@@ -71,6 +71,9 @@ def candidates_to_gpx(
     rows: Sequence[Dict],
     project_name: str = "",
     creator: str = "Terra LiDAR Lead Review (prototype)",
+    *,
+    description: str = ("Candidate terrain depressions for field checking. Leads for human "
+                        "review, not verified cave entrances."),
 ) -> str:
     """GPX 1.1 waypoint file for Gaia GPS."""
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -80,8 +83,7 @@ def candidates_to_gpx(
         f' xmlns:terra="{TERRA_NS}">',
         "  <metadata>",
         f"    <name>{escape(project_name or 'Terra leads')}</name>",
-        "    <desc>Candidate terrain depressions for field checking. Leads for human"
-        " review, not verified cave entrances.</desc>",
+        f"    <desc>{escape(description)}</desc>",
         f"    <time>{stamp}</time>",
         "  </metadata>",
     ]
