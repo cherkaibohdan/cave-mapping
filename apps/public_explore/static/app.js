@@ -202,6 +202,7 @@ async function refreshSession() {
   session = await api("/session");
   $("account").textContent = session.user ? session.user.name : "Sign in";
   $("studio-link").hidden = session.user?.role !== "admin";
+  $("search-areas-link").hidden = !session.observations_available;
 }
 async function refresh() {
   await refreshSession();

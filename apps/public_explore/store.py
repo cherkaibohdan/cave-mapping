@@ -199,6 +199,13 @@ class Store:
             row=db.execute('SELECT users.*, sessions.csrf FROM sessions JOIN users ON users.id=sessions.user_id WHERE hash=? AND expires>?', (token_hash(token),time.time())).fetchone()
         return dict(row) if row else None
 
+    @staticmethod
+    def attachment_bytes(db, owner_id):
+        used = db.execute('SELECT COALESCE(SUM(size),0) FROM files WHERE owner=?', (owner_id,)).fetchone()[0]
+        if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='evidence_files'").fetchone():
+            used += db.execute('SELECT COALESCE(SUM(size),0) FROM evidence_files WHERE owner=?', (owner_id,)).fetchone()[0]
+        return used
+
     def new_session(self, user_id):
         token, csrf = secrets.token_urlsafe(32), secrets.token_urlsafe(32)
         with self.connect() as db:

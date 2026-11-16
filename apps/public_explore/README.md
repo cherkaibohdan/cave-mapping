@@ -65,7 +65,7 @@ Register a reviewer account, then run on the authorized server:
 python apps/public_explore/server.py --make-admin reviewer@example.com
 ```
 
-Review pending records in the app, inspect the actual source/publication permission and sensitivity, then confirm publication. Agents must not self-approve a new place. The software allows a human admin to review their own submission; it does not enforce separate author/reviewer identities. This app does not scrape the internet. New collection remains in the separate offline review pilot; broad live ingestion is later work: use licensed/publicly permitted source material, retain provenance and access restrictions, and queue records for review. An offline, unpublished source pilot now retains 93 government source documents including 39 PDFs, linked to 18 visitor-site groups (12 new candidates). It is outside this app and cannot import or publish records; see notes/ian/public-source-pilot/REPORT.md. A visible coordinate is not automatically appropriate for public cave publication. Ian's scans, cave names and exact locations must never enter the public catalogue.
+Review pending records in the app, inspect the actual source, publication permission and sensitivity, then confirm publication. Legacy place review allows an administrator to review their own submission. The separate Search areas workflow requires an independent reviewer. The offline source collector keeps candidate documents private for manual source review. See [discovery demo and release status](../../docs/terra_discovery_release.md) and the [earlier source pilot](../../notes/ian/public-source-pilot/REPORT.md). Ian's scans, cave names and exact locations must never enter the public catalogue.
 
 ## HTTPS deployment
 

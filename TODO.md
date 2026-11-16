@@ -21,6 +21,8 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Delete `_claude-test.txt` from the Box folder once you've confirmed it synced
 
 ## Public exploration app — 2026-10-09
+- [x] 2026-11-16: Build uncertainty areas, location-linked observations and review, independent LAS/LAZ scanning, bounded source collection, and a property-holdout evaluation tool. See docs/terra_discovery_release.md.
+- [ ] Review a pilot collection of permitted sources and field-label candidate and non-target points across separate properties before enabling a trained ranker or scaling ingestion.
 - [x] 2026-11-15: Private raw-return JSON evidence review, ranked export, bounded synthetic cases, launch package and cancellation repair. See docs/terra_current_state.md.
 - [ ] Obtain Ryan's unfinished source ZIP and a representative result through private access. Reproduce a bounded case and verify independent outputs before testing any performance claim.
 - [x] 2026-10-29 Final264 Python+16 subtests/14 Node/Linux CI pass, Edge customer/operator/isolation/restart verified, clean Windows ZIP launcher and five fresh-package checks pass. Draft PR9 is review-only. Current offer/cost/evidence reconciliation and company milestone audit in docs/35-company-readiness-2026-10-28.md; website proposals not implemented.

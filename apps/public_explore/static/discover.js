@@ -521,6 +521,25 @@
       go.id = "disc-scan-view";
       actions.append(go, btn("Draw area", startDrawing));
     }
+    if (!st.drawing && st.status.raw_evidence) {
+      actions.append(btn("Download raw scan area", () => {
+        const bounds = st.rect || map.getBounds();
+        const area = {west: bounds.getWest(), south: bounds.getSouth(), east: bounds.getEast(), north: bounds.getNorth()};
+        const size = measure(bounds);
+        if (size.width <= 0 || size.height <= 0 || Math.max(size.width, size.height) > 1500 ||
+            area.west < -180 || area.east > 180 || area.north > 90 || area.south < -90) {
+          throw Error("Draw an area up to 1.5 km across and within the supported longitude range.");
+        }
+        const link = el("a");
+        const url = URL.createObjectURL(new Blob([JSON.stringify(area, null, 2)], {type: "application/json"}));
+        link.href = url;
+        link.download = "terra-raw-scan-area.json";
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+      }));
+    }
     box.append(actions);
     target.append(box);
     updateReadout(st.rect || map.getBounds(), st.rect ? "area" : "view");

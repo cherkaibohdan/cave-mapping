@@ -34,6 +34,7 @@ if __name__ == '__main__':
         origin=os.environ.get('TERRA_ORIGIN',f'http://127.0.0.1:{args.port}')
         if args.host not in {'127.0.0.1','localhost','::1'} and not origin.startswith('https://'):
             raise SystemExit('Set TERRA_ORIGIN to the HTTPS public origin before binding externally')
-        uvicorn.run(create_app(origin=origin, raw_evidence_enabled=os.environ.get('TERRA_RAW_EVIDENCE') == '1'),
+        uvicorn.run(create_app(origin=origin, raw_evidence_enabled=os.environ.get('TERRA_RAW_EVIDENCE') == '1',
+                               observations_enabled=os.environ.get('TERRA_OBSERVATIONS') == '1'),
                     host=args.host,port=args.port,proxy_headers=bool(os.environ.get('TERRA_PROXY_IPS')),
                     forwarded_allow_ips=os.environ.get('TERRA_PROXY_IPS',''),access_log=False)

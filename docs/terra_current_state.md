@@ -1,5 +1,7 @@
 # Terra current state · November 15, 2026
 
+The November 16 branch adds [search areas, independent raw LiDAR scanning, and source collection](terra_discovery_release.md).
+
 The authorized repository fetch confirmed Bohdan's public polish at `22c1b01`, the existing sales rehearsal at `f8e7d1c`, and remote main at `94622c5`. Branch `codex/raw-evidence-launch-20261115` starts at `f8e7d1c`. The old Windows lead-review checkout remains on `10995ad`.
 
 The production tunnel and app service were active on the authorized VPS. The release directory was `de47e349`. Public home, health and anonymous session responded 200. The anonymous session reported password recovery disabled. Discover's lead-status route and the sales configuration route returned 404 on that release. The public address uses a temporary tunnel. [Public map](https://runner-instrument-mean-reported.trycloudflare.com/).

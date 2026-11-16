@@ -71,7 +71,7 @@ def smtp_mailer(origin):
             connection.send_message(message)
     return send
 def create_app(directory=None, origin=None, mailer=None, sales_enabled=False, sales_demo=False,
-               raw_evidence_enabled=False):
+               raw_evidence_enabled=False, observations_enabled=False):
     store=Store(directory or os.environ.get('TERRA_DATA',str(Path(__file__).resolve().parents[2]/'data/private/public-explore')))
     allowed_origin=(origin or os.environ.get('TERRA_ORIGIN','http://127.0.0.1:8781')).rstrip('/')
     if sales_demo:
@@ -104,6 +104,8 @@ def create_app(directory=None, origin=None, mailer=None, sales_enabled=False, sa
             response=JSONResponse({'detail':exc.detail},status_code=exc.status_code)
         response.headers['X-Content-Type-Options']='nosniff'
         response.headers['Referrer-Policy']='strict-origin-when-cross-origin'
+        if request.url.path in {'/observations.html', '/observations.js', '/observations.css'}:
+            response.headers['Referrer-Policy']='no-referrer'
         response.headers['Content-Security-Policy']="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.tile.openstreetmap.org https://*.nationalmap.gov https://tiles.arcgis.com https://*.wikimedia.org; connect-src 'self' https://*.wikipedia.org; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
         response.headers['Cache-Control']='no-store' if request.url.path.startswith('/api/') else 'no-cache'
         if secure: response.headers['Strict-Transport-Security']='max-age=31536000'
@@ -138,7 +140,11 @@ def create_app(directory=None, origin=None, mailer=None, sales_enabled=False, sa
     @app.get('/api/session')
     def session(request:Request):
         current=user(request)
-        return {'user':{k:current[k] for k in ('id','email','name','role')} if current else None,'csrf':current['csrf'] if current else None,'password_reset_available':app.state.send_reset is not None}
+        result = {'user':{k:current[k] for k in ('id','email','name','role')} if current else None,
+                  'csrf':current['csrf'] if current else None,'password_reset_available':app.state.send_reset is not None}
+        if observations_enabled:
+            result['observations_available'] = True
+        return result
 
     @app.post('/api/register')
     async def register(request:Request):
@@ -386,7 +392,7 @@ def create_app(directory=None, origin=None, mailer=None, sales_enabled=False, sa
             if size==0: raise ValueError('Empty file')
             with store.connect() as db:
                 db.execute('BEGIN IMMEDIATE')
-                used=db.execute('SELECT COALESCE(SUM(size),0) FROM files WHERE owner=?',(current['id'],)).fetchone()[0]
+                used=store.attachment_bytes(db,current['id'])
                 if used+size>USER_QUOTA: raise HTTPException(413,'Account file limit is 100 MB')
                 db.execute('INSERT INTO files VALUES(?,?,?,?,?,?,?)',(ident,place_id,current['id'],name,size,int(shared),time.time()))
         except BaseException:
@@ -431,6 +437,16 @@ def create_app(directory=None, origin=None, mailer=None, sales_enabled=False, sa
     register_leads(app,store,user,body,rate,raw_evidence_enabled=raw_evidence_enabled)
     from catalog import register_catalog
     register_catalog(app,store,user,body,rate)
+    if observations_enabled:
+        from observations import register_observations
+        register_observations(app,store,user,body,rate,MAX_FILE,USER_QUOTA,FILE_TYPES)
+
+        @app.get('/observations.{extension}')
+        def observations_asset(extension: str):
+            if extension not in {'html', 'css', 'js'}:
+                raise HTTPException(404, 'Not found')
+            return FileResponse(Path(__file__).parent / 'observation_static' / f'observations.{extension}')
+
     if raw_evidence_enabled:
         from raw_evidence import register_raw_evidence
         register_raw_evidence(app,store,user,body,rate)

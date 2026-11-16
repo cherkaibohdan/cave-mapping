@@ -1,0 +1,27 @@
+# Terra discovery · November 16, 2026
+
+## Show this in class
+
+1. Open the local Terra preview and sign in. In **Map**, switch on **Karst** and show an existing public visitor site with its source and access information.
+2. Open **Search areas** from the top navigation. Show one fictional search area as a circle. Open **Source evidence** and point to the original link, where the claim came from, and how the radius was estimated. Label the example as fictional.
+3. Open the area's private observation. Show a required location, a trip note, and optional orientation or reported rope sections. Refresh the page to show it persisted. Explain that public sharing goes through an independent reviewer and keeps the exact user coordinates private.
+4. Open **Discover → Review raw-return evidence → Try synthetic example**. Click a lead and show the points below the locally fitted surface. For a demo that uses the independent scanner's actual output, run the detector fixture command first and import its generated JSON on that screen instead. End with “These are places to investigate. We still need independent field checks.”
+
+To start from the branch, install the public app requirements, point `TERRA_DATA` at a fresh private folder, set `TERRA_ORIGIN=http://127.0.0.1:8818`, `TERRA_OBSERVATIONS=1`, and `TERRA_RAW_EVIDENCE=1`, then run `python apps/public_explore/server.py --port 8818`. Both experimental features default off. Create a disposable demo account with fictional records. Leave the class demo data outside Git.
+
+## What each tool does
+
+- **Source collection.** Collect from reviewed exact hosts and paths, with a private cache and a durable queue. Each run is bounded and can resume later from the same private state folder. Review source permissions and suggested excerpts before using them. Paste one reviewed item from `evidence.jsonl` into **Import evidence JSON** on a new search area. The form fills citation fields. You supply or import a separate location estimate, then save privately. [Collector guide](terra_source_collection.md).
+- **Radius estimate.** Use at least four reviewed landmarks on a local image map and the matching coordinates. Supply an image pin with pixel uncertainty and an estimate for landmark coordinate error. The tool accounts for image blur, coordinate uncertainty and the largest error when a control is held out, then produces a draft circle. Paste the output into **Import evidence JSON** and review or enlarge the circle. This is an error allowance for review and has no calibrated confidence level. [Map-estimation command](../scripts/terra_uncertainty_circle.py).
+- **Raw LiDAR.** Draw a small area in Discover and download its bounds. Scan locally with classified LAS/LAZ and verified vertical metadata, then import the private evidence JSON. Terrain hillshade and regional karst remain available as visual context. The scanner uses classified ground from the point cloud and does not weight geology or calibrate a probability. [Raw detector guide](terra_raw_detector.md).
+- **Community observations.** Exact locations, original files and saved extracts are available to the owner. Submitting for review lets the reviewer see the submitted record. Public search areas need a shareable citation and a radius of at least 250 m. Public observations show a conservatively coarsened circle and, with separate consent, a scrubbed photo copy. The reviewer checks the content and access restrictions before approval. Private documents and exact points stay out of the public record. Field explanations and trips are attributed reports. Owners can withdraw.
+
+## Train and check the ranker
+
+Use independent field outcomes tied to each raw detector batch. The manifest schema is `1` with a `properties` list. Each entry has `property_id`, `partition` (`train` or `holdout`), `batch` and `labels` (paths relative to the manifest). Each labels file supplies `basis: "field_review"`, the detector batch's exact `run_id`, and a `labels` object mapping site IDs to `confirmed_target`, `confirmed_non_target` or `unknown`. Start with at least two training properties and one held-out property. Fix the holdout and review budget before training.
+
+Run `python scripts/terra_raw_rank.py private-manifest.json --budget 5 --output private-result.json`. Compare the mechanical and trained rankings by reviewed outcomes at the same budget. Keep unvisited or ambiguous candidates unknown. The report does not estimate how many real caves the candidate generator missed. Synthetic checks verify the pipeline. No field-trained model is shipped.
+
+## Release status
+
+The branch is a demo and review candidate. It does not change the public deployment or publish any new locations. The live collection pilot processed one official NPS page and found eight candidate excerpts. It assigned zero coordinates. No repeated production collection or community beta feedback has been recorded. Before cutover, verify the stable HTTPS and recovery-mail target, back up current storage, complete a staged recovery drill and review the staged features. The highest-value field test is a permission-cleared, labeled set covering separate properties with both genuine targets and plausible false positives. [November 15 launch checklist](terra_launch_readiness.md).
