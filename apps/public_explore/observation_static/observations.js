@@ -23,6 +23,7 @@ let mapDrafts = null;
 let areaCircle = null;
 let pickMode = "";
 let currentAreaDraft = null;
+const circleDraft = {revision: 0, imageRevision: 0, sourceUrl: "", image: null, controls: [], pick: "landmark"};
 
 function el(tag, text, className) {
   const element = document.createElement(tag);
@@ -506,6 +507,7 @@ function resetContribution() {
 }
 
 function showArea(refit) {
+  if (!$("new-area-region").hidden) resetCircleDraft();
   $("new-area-region").hidden = true;
   $("source-region").hidden = false;
   $("observation-region").hidden = false;
@@ -517,6 +519,7 @@ function showArea(refit) {
 }
 
 function hideArea() {
+  if (!$("new-area-region").hidden) resetCircleDraft();
   for (const id of ["area-map-region", "source-region", "observation-region", "contribution-region", "new-area-region"]) {
     $(id).hidden = true;
   }
@@ -600,6 +603,7 @@ async function reloadSession() {
 function beginArea() {
   if (!session.user || mutationPending) return;
   $("new-area-form").reset();
+  resetCircleDraft();
   $("new-area-import").open = false;
   $("new-area-source").open = false;
   $("new-source-id").value = "";
@@ -631,6 +635,260 @@ function importedText(value, limit) {
   return text;
 }
 
+function applyCircleEvidence(evidence) {
+  const {lat, lon, radius_m: radius} = evidence;
+  const method = importedText(evidence.uncertainty_method, 800);
+  if (!coordinatePair(lat, lon) || Math.abs(lat) > 85 || !Number.isFinite(radius) || radius < 1 || radius > 50000 || !method) {
+    throw new Error("The circle needs valid coordinates, a radius from 1 to 50,000 m, and an estimation method.");
+  }
+  $("new-area-lat").value = lat;
+  $("new-area-lon").value = lon;
+  $("new-area-radius").value = radius;
+  $("new-area-method").value = method;
+  updatePickMode("");
+  updateAreaDraft(true);
+  putText("new-area-location-status", distanceLabel(radius) + " estimated radius.");
+}
+
+function circleValue(id) {
+  const value = $(id).value.trim();
+  return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(value) ? Number(value) : NaN;
+}
+
+function circleNumber(id, label, low, high) {
+  const number = circleValue(id);
+  if (!Number.isFinite(number) || number < low || number > high) {
+    throw new Error(label + " must be between " + low + " and " + high + ".");
+  }
+  return number;
+}
+
+function invalidatePendingCircle() {
+  const estimate = $("circle-estimate");
+  if (!estimate.disabled) return;
+  circleDraft.revision += 1;
+  estimate.disabled = false;
+  putText("circle-estimate-status", "Evidence changed. Preview the estimate again.");
+}
+
+function renderCircleMarkers() {
+  const holder = $("circle-image-markers");
+  holder.replaceChildren();
+  if (!circleDraft.image) return;
+  const {width, height} = circleDraft.image;
+  function marker(x, y, text, target = false) {
+    if (!Number.isFinite(x) || !Number.isFinite(y) || x < 0 || y < 0 || x >= width || y >= height) return;
+    const pin = el("span", text, "circle-image-marker" + (target ? " is-target" : ""));
+    pin.style.left = 100 * x / width + "%";
+    pin.style.top = 100 * y / height + "%";
+    holder.append(pin);
+  }
+  circleDraft.controls.forEach(({x, y}, index) => marker(x, y, index + 1));
+  marker(circleValue("circle-control-x"), circleValue("circle-control-y"), "+");
+  marker(circleValue("circle-target-x"), circleValue("circle-target-y"), "×", true);
+}
+
+function renderCircleControls() {
+  const list = $("circle-control-list");
+  list.replaceChildren(...circleDraft.controls.map(({x, y, lat, lon}, index) => {
+    const row = el("li", `Pixel ${x}, ${y} → ${coordinatesLabel(lat, lon, 6)}`);
+    const remove = button("Remove", () => {
+      invalidatePendingCircle();
+      circleDraft.controls.splice(index, 1);
+      renderCircleControls();
+      $("circle-add-landmark").focus();
+    });
+    remove.setAttribute("aria-label", `Remove landmark ${index + 1}`);
+    row.append(remove);
+    return row;
+  }));
+  renderCircleMarkers();
+}
+
+function setCirclePick(target) {
+  circleDraft.pick = target;
+  $("circle-pick-landmark").setAttribute("aria-pressed", String(target === "landmark"));
+  $("circle-pick-place").setAttribute("aria-pressed", String(target === "place"));
+  putText("circle-picker-status", target === "landmark"
+    ? "Click a landmark, then enter its known coordinates below."
+    : "Click the center of the marked place on the image.");
+}
+
+function clearCircleImage() {
+  circleDraft.image = null;
+  circleDraft.controls = [];
+  $("circle-map-image").removeAttribute("src");
+  $("circle-image-workspace").hidden = true;
+  for (const id of ["circle-control-x", "circle-control-y", "circle-control-lat", "circle-control-lon",
+    "circle-target-x", "circle-target-y"]) $(id).value = "";
+  renderCircleControls();
+}
+
+function resetCircleDraft() {
+  circleDraft.revision += 1;
+  circleDraft.imageRevision += 1;
+  circleDraft.sourceUrl = "";
+  $("area-circle-tools").open = false;
+  $("circle-evidence-kind").value = "distance";
+  $("circle-map-file").value = "";
+  $("circle-estimate").disabled = false;
+  clearCircleImage();
+  renderCircleMode();
+}
+
+function renderCircleMode() {
+  const fromImage = $("circle-evidence-kind").value === "map";
+  $("circle-image-fields").hidden = !fromImage;
+  $("circle-distance-fields").hidden = fromImage;
+  putText("circle-estimate-status", "");
+}
+
+async function loadCircleImage() {
+  invalidatePendingCircle();
+  const token = ++circleDraft.imageRevision;
+  clearCircleImage();
+  const file = $("circle-map-file").files[0];
+  if (!file) return;
+  if (!["image/png", "image/jpeg", "image/webp"].includes(file.type) || file.size > 12 * 1024 ** 2) {
+    throw new Error("Choose a PNG, JPEG, or WebP map image up to 12 MB.");
+  }
+  const reader = new FileReader();
+  const url = await new Promise((resolve, reject) => {
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error("The map image could not be read."));
+    reader.readAsDataURL(file);
+  });
+  const candidate = new Image();
+  candidate.src = url;
+  await candidate.decode().catch(() => { throw new Error("The map image could not be opened."); });
+  if (token !== circleDraft.imageRevision) return;
+  const width = candidate.naturalWidth;
+  const height = candidate.naturalHeight;
+  if (width > 10000 || height > 10000 || width * height > 32_000_000) {
+    throw new Error("Choose a smaller image, up to 10,000 pixels on a side and 32 megapixels.");
+  }
+  circleDraft.image = {width, height};
+  $("circle-map-image").src = url;
+  $("circle-image-workspace").hidden = false;
+  setCirclePick("landmark");
+}
+
+function pickCirclePixel(event) {
+  if (!circleDraft.image) return;
+  const bounds = event.currentTarget.getBoundingClientRect();
+  if (bounds.width < 1 || bounds.height < 1) return;
+  invalidatePendingCircle();
+  const {width, height} = circleDraft.image;
+  const x = Math.max(0, Math.min(width - 1, Math.floor((event.clientX - bounds.left) / bounds.width * width)));
+  const y = Math.max(0, Math.min(height - 1, Math.floor((event.clientY - bounds.top) / bounds.height * height)));
+  const landmark = circleDraft.pick === "landmark";
+  const prefix = landmark ? "circle-control-" : "circle-target-";
+  $(prefix + "x").value = x;
+  $(prefix + "y").value = y;
+  putText("circle-picker-status", landmark ? "Landmark selected. Enter its known coordinates and add it." : "Marked place selected.");
+  renderCircleMarkers();
+  if (landmark) $("circle-control-lat").focus({preventScroll: true});
+}
+
+function addCircleControl() {
+  if (circleDraft.controls.length >= 40) throw new Error("Use at most 40 landmarks.");
+  const point = {
+    x: circleNumber("circle-control-x", "Landmark X", 0, (circleDraft.image?.width ?? 100001) - 1),
+    y: circleNumber("circle-control-y", "Landmark Y", 0, (circleDraft.image?.height ?? 100001) - 1),
+    lat: circleNumber("circle-control-lat", "Landmark latitude", -80, 80),
+    lon: circleNumber("circle-control-lon", "Landmark longitude", -180, 180),
+  };
+  if (circleDraft.controls.some(({x, y}) => x === point.x && y === point.y)) {
+    throw new Error("That image point is already a landmark.");
+  }
+  invalidatePendingCircle();
+  circleDraft.controls.push(point);
+  for (const id of ["circle-control-x", "circle-control-y", "circle-control-lat", "circle-control-lon"]) {
+    $(id).value = "";
+  }
+  renderCircleControls();
+  putText("circle-estimate-status", `${circleDraft.controls.length} landmarks added.`);
+}
+
+function circleEstimateInput() {
+  const kind = $("circle-evidence-kind").value;
+  if (kind === "map") {
+    if (circleDraft.controls.length < 4) throw new Error("Add at least four landmarks.");
+    return {
+      kind, controls: circleDraft.controls,
+      pin: {
+        x: circleNumber("circle-target-x", "Marked place X", 0, (circleDraft.image?.width ?? 100001) - 1),
+        y: circleNumber("circle-target-y", "Marked place Y", 0, (circleDraft.image?.height ?? 100001) - 1),
+        uncertainty_px: circleNumber("circle-pin-uncertainty", "Mark uncertainty", .5, 10000),
+      },
+      control_accuracy_m: circleNumber("circle-control-accuracy", "Landmark uncertainty", 1, 50000),
+    };
+  }
+  const anchorRole = $("circle-anchor-role").value.trim();
+  const distance = $("circle-reported-distance").value.trim();
+  if (!anchorRole || !distance) throw new Error("Name the known place and enter the reported distance.");
+  const margin = $("circle-distance-margin").value.trim();
+  return {
+    kind, anchor_role: anchorRole, distance_value: distance, distance_unit: $("circle-distance-unit").value,
+    lat: circleNumber("circle-anchor-lat", "Known latitude", -85, 85),
+    lon: circleNumber("circle-anchor-lon", "Known longitude", -180, 180),
+    margin_m: margin ? circleNumber("circle-distance-margin", "Extra uncertainty", 0, 50000) : 0,
+  };
+}
+
+async function previewEvidenceCircle() {
+  const revision = circleDraft.revision;
+  const estimate = $("circle-estimate");
+  const source = $("new-source-url").value.trim();
+  const title = $("new-source-title").value.trim();
+  if (!title || !externalLink(source, "")) {
+    $("new-area-source").open = true;
+    $(title ? "new-source-url" : "new-source-title").focus();
+    putText("circle-estimate-status", "Add the source title and link before estimating.");
+    return;
+  }
+  try {
+    const payload = {...circleEstimateInput(), source_url: source, source_title: title};
+    estimate.disabled = true;
+    const value = await api("/api/evidence-circle", "POST", payload);
+    if (revision !== circleDraft.revision || $("new-area-region").hidden) return;
+    if (source !== $("new-source-url").value.trim()) throw new Error("The source link changed. Estimate again for the current link.");
+    applyCircleEvidence(value);
+    circleDraft.sourceUrl = source;
+    putText("circle-estimate-status", `Draft circle · ${distanceLabel(value.radius_m)}. Review the center and radius before saving.`);
+  } catch (error) {
+    if (revision === circleDraft.revision) putText("circle-estimate-status", error.message);
+  } finally {
+    if (revision === circleDraft.revision) estimate.disabled = false;
+  }
+}
+
+function readImportedDistance(evidence) {
+  if (!["anchor_role", "distance_value", "distance_unit"].some(key => Object.hasOwn(evidence, key))) return null;
+  const role = importedText(evidence.anchor_role, 120);
+  const value = evidence.distance_value;
+  const unit = evidence.distance_unit;
+  const reported = importedText(evidence.reported_distance, 100);
+  if (!role || !Number.isFinite(value) || value <= 0 || value > 1000000 ||
+      ![...$("circle-distance-unit").options].some(option => option.value === unit)) {
+    throw new Error("The distance clue needs a landmark, positive distance, and a supported unit.");
+  }
+  return {role, value, unit, reported};
+}
+
+function prefillDistanceClue(clue) {
+  invalidatePendingCircle();
+  $("area-circle-tools").open = true;
+  $("circle-evidence-kind").value = "distance";
+  renderCircleMode();
+  $("circle-anchor-role").value = clue.role;
+  $("circle-reported-distance").value = clue.value;
+  $("circle-distance-unit").value = clue.unit;
+  for (const id of ["circle-anchor-lat", "circle-anchor-lon", "circle-distance-margin"]) $(id).value = "";
+  putText("circle-estimate-status", (clue.reported ? `Source distance: ${clue.reported}. ` : "") +
+    "Verify the landmark and enter its coordinates.");
+}
+
 function importAreaEvidence() {
   const input = $("new-area-import-json");
   const evidence = JSON.parse(input.value);
@@ -644,6 +902,7 @@ function importAreaEvidence() {
     const excerpt = importedText(evidence.excerpt, 800);
     const sourceId = importedText(evidence.source_id, 100);
     if (!title || !externalLink(url, "")) throw new Error("The source record needs a title and an HTTP(S) URL.");
+    const clue = readImportedDistance(evidence);
     $("new-source-title").value = title;
     $("new-source-url").value = url;
     $("new-source-kind").value = typeof evidence.kind === "string" && Object.hasOwn(SOURCE_LABELS, evidence.kind) ? evidence.kind : "other";
@@ -651,20 +910,11 @@ function importAreaEvidence() {
     $("new-source-excerpt").value = excerpt;
     $("new-source-id").value = sourceId;
     $("new-area-source").open = true;
-    putText("area-import-status", "Source fields filled in. Review them before saving.");
+    if (clue) prefillDistanceClue(clue);
+    putText("area-import-status", clue ? "Source and reported distance filled in." : "Source fields filled in. Review them before saving.");
   } else {
-    const {lat, lon, radius_m: radius} = evidence;
-    const method = importedText(evidence.uncertainty_method, 800);
-    if (!coordinatePair(lat, lon) || Math.abs(lat) > 85 || !Number.isFinite(radius) || radius < 1 || radius > 50000 || !method) {
-      throw new Error("Paste a circle with valid coordinates, a radius from 1 to 50,000 m, and an estimation method.");
-    }
-    $("new-area-lat").value = lat;
-    $("new-area-lon").value = lon;
-    $("new-area-radius").value = radius;
-    $("new-area-method").value = method;
-    updatePickMode("");
-    updateAreaDraft(true);
-    putText("new-area-location-status", distanceLabel(radius) + " estimated radius.");
+    applyCircleEvidence(evidence);
+    circleDraft.sourceUrl = "";
     putText("area-import-status", "Circle previewed. Review the coordinates and radius before saving.");
   }
   input.value = "";
@@ -746,6 +996,11 @@ async function saveArea() {
   const title = $("new-source-title").value.trim();
   const url = $("new-source-url").value.trim();
   if ((title || url) && (!title || !externalLink(url, ""))) throw new Error("Enter a title and a valid HTTP(S) link for the source.");
+  if (circleDraft.sourceUrl && (url !== circleDraft.sourceUrl || !title)) {
+    $("new-area-source").open = true;
+    $("area-circle-tools").open = true;
+    throw new Error("Keep the source link for this estimate, or estimate a new circle from its replacement.");
+  }
   const payload = {
     name: $("new-area-name").value.trim(), kind: $("new-area-kind").value,
     lat: coordinates[0], lon: coordinates[1], radius_m: radius,
@@ -773,6 +1028,31 @@ function wire() {
   $("new-source-kind").value = "other";
   putText("file-hint", "Up to 20 MB per file and 100 MB per account. Documents stay private. Reviewers can approve a sanitized copy of a photo.");
   $("new-source-url").addEventListener("input", () => { $("new-source-id").value = ""; });
+  $("area-circle-tools").addEventListener("input", invalidatePendingCircle);
+  $("circle-evidence-kind").addEventListener("change", renderCircleMode);
+  $("circle-map-file").addEventListener("change", async () => {
+    const next = circleDraft.imageRevision + 1;
+    putText("circle-estimate-status", "");
+    try {
+      await loadCircleImage();
+    } catch (error) {
+      if (next === circleDraft.imageRevision) putText("circle-estimate-status", error.message);
+    }
+  });
+  $("circle-pick-landmark").addEventListener("click", () => setCirclePick("landmark"));
+  $("circle-pick-place").addEventListener("click", () => setCirclePick("place"));
+  $("circle-map-image").addEventListener("click", pickCirclePixel);
+  for (const id of ["circle-control-x", "circle-control-y", "circle-target-x", "circle-target-y"]) {
+    $(id).addEventListener("input", renderCircleMarkers);
+  }
+  $("circle-add-landmark").addEventListener("click", () => {
+    try {
+      addCircleControl();
+    } catch (error) {
+      putText("circle-estimate-status", error.message);
+    }
+  });
+  $("circle-estimate").addEventListener("click", previewEvidenceCircle);
   $("apply-area-import").addEventListener("click", () => {
     try {
       importAreaEvidence();
@@ -831,6 +1111,7 @@ function wire() {
   $("start-area").addEventListener("click", beginArea);
   $("cancel-area").addEventListener("click", () => {
     if (mutationPending) return;
+    resetCircleDraft();
     $("new-area-region").hidden = true;
     updatePickMode("");
     if (detail) showArea(true);

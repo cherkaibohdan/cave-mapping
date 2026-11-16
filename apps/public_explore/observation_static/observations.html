@@ -62,7 +62,7 @@
             </div>
             <details id="new-area-import" class="report-details">
               <summary>Import evidence JSON</summary>
-              <label>Source record or uncertainty circle
+              <label>Source, distance clue, or circle
                 <textarea id="new-area-import-json" rows="3" maxlength="65536" spellcheck="false" autocomplete="off" placeholder="Paste one JSON object"></textarea>
               </label>
               <button id="apply-area-import" type="button">Fill draft</button>
@@ -98,6 +98,64 @@
               <label>Private source excerpt
                 <textarea id="new-source-excerpt" maxlength="800" rows="2" placeholder="A short permitted extract or your source notes"></textarea>
               </label>
+            </details>
+            <details id="area-circle-tools" class="report-details">
+              <summary>Estimate a circle from evidence</summary>
+              <label>Evidence <select id="circle-evidence-kind">
+                <option value="distance">Distance from a known place</option>
+                <option value="map">Marked place on an image map</option>
+              </select></label>
+              <div id="circle-distance-fields">
+                <p class="hint">Use a traceable starting place and the longest distance supported by the source.</p>
+                <div class="form-row">
+                  <label>Known place <input id="circle-anchor-role" maxlength="120" placeholder="Trailhead or visitor center"></label>
+                  <label>Latitude <input id="circle-anchor-lat" inputmode="decimal"></label>
+                  <label>Longitude <input id="circle-anchor-lon" inputmode="decimal"></label>
+                </div>
+                <div class="form-row">
+                  <label>Reported distance <input id="circle-reported-distance" maxlength="60" placeholder="0.5 or 1/2"></label>
+                  <label>Unit <select id="circle-distance-unit">
+                    <option value="m">Meters</option>
+                    <option value="km">Kilometers</option>
+                    <option value="ft">Feet</option>
+                    <option value="yd">Yards</option>
+                    <option value="mi">Miles</option>
+                  </select></label>
+                  <label>Extra uncertainty (m) <input id="circle-distance-margin" inputmode="decimal" placeholder="For rounding and map error"></label>
+                </div>
+              </div>
+              <div id="circle-image-fields" hidden>
+                <label>Map image <input id="circle-map-file" type="file" accept="image/png,image/jpeg,image/webp"></label>
+                <p class="hint">Use a screenshot for a PDF. The image stays on this device.</p>
+                <div id="circle-image-workspace" hidden>
+                  <div class="form-actions">
+                    <button id="circle-pick-landmark" type="button" aria-pressed="true">Pick landmark</button>
+                    <button id="circle-pick-place" type="button" aria-pressed="false">Pick marked place</button>
+                  </div>
+                  <div class="circle-image-frame">
+                    <img id="circle-map-image" alt="Source map for choosing landmarks and the marked place">
+                    <div id="circle-image-markers" aria-hidden="true"></div>
+                  </div>
+                  <p id="circle-picker-status" class="hint" role="status"></p>
+                </div>
+                <p class="hint">Match four or more landmarks to known coordinates. Spread them around the mark you want to locate.</p>
+                <div class="form-row">
+                  <label>Landmark X (px) <input id="circle-control-x" inputmode="decimal"></label>
+                  <label>Landmark Y (px) <input id="circle-control-y" inputmode="decimal"></label>
+                  <label>Landmark latitude <input id="circle-control-lat" inputmode="decimal"></label>
+                  <label>Landmark longitude <input id="circle-control-lon" inputmode="decimal"></label>
+                  <button id="circle-add-landmark" type="button">Add landmark</button>
+                </div>
+                <ol id="circle-control-list" class="circle-control-list"></ol>
+                <div class="form-row">
+                  <label>Marked place X (px) <input id="circle-target-x" inputmode="decimal"></label>
+                  <label>Marked place Y (px) <input id="circle-target-y" inputmode="decimal"></label>
+                  <label>Mark uncertainty (px) <input id="circle-pin-uncertainty" inputmode="decimal" placeholder="e.g. 12"></label>
+                  <label>Landmark uncertainty (m) <input id="circle-control-accuracy" inputmode="decimal" placeholder="e.g. 20"></label>
+                </div>
+              </div>
+              <button id="circle-estimate" type="button">Preview estimated circle</button>
+              <p id="circle-estimate-status" class="hint" role="status"></p>
             </details>
             <label class="check"><input id="new-area-sensitive" type="checkbox"> Keep marked sensitive</label>
             <p class="hint">New search areas start private. Sharing requires a public source and review.</p>

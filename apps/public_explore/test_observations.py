@@ -198,3 +198,27 @@ def test_withdrawn_public_parent_preserves_other_author_own_records(setup):
     assert records[0]['trip_notes'] == visit()['trip_notes']
     assert records[0]['status'] == 'private'
     assert reader.get(file_url).status_code == 200
+
+
+def test_circle_estimates_require_account_and_retain_source(setup):
+    _, owner, _, _, anonymous = setup
+    source = {'source_url': 'https://example.test/trail-map', 'source_title': 'Trail map'}
+    spec = {'kind': 'distance', 'lat': 30, 'lon': -90, 'anchor_role': 'visitor center',
+            'distance_value': '1/2', 'distance_unit': 'mi', 'margin_m': 45, **source}
+    assert anonymous.post('/api/evidence-circle', json=spec, headers={'Origin': ORIGIN}).status_code == 401
+    estimate = owner.post('/api/evidence-circle', json=spec)
+    assert estimate.status_code == 200
+    assert estimate.json()['radius_m'] == 850
+    assert estimate.json()['source_url'] == source['source_url']
+    missing = owner.post('/api/evidence-circle', json={**spec, 'source_url': ''})
+    assert missing.status_code == 422
+    map_payload = {
+        'kind': 'map', **source,
+        'controls': [{'x': x, 'y': y, 'lat': 0.1 - y * 0.00002, 'lon': 0.1 + x * 0.00002}
+                     for x, y in [(0, 0), (100, 0), (0, 100), (100, 100)]],
+        'pin': {'x': 50, 'y': 50, 'uncertainty_px': 20}, 'control_accuracy_m': 25,
+    }
+    fitted = owner.post('/api/evidence-circle', json=map_payload)
+    assert fitted.status_code == 200 and 70 <= fitted.json()['radius_m'] <= 75
+    assert fitted.json()['source_title'] == source['source_title']
+    assert owner.get(ROOT).json()['sites'] == []

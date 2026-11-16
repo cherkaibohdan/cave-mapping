@@ -19,6 +19,20 @@ python scripts/terra_source_collect.py --public-seeds public-urls.json --state /
 
 This takes up to 1,000 supplied HTTPS URLs per batch, deduplicates normalized URLs, checks publisher directives, and scopes collection to the listed paths. A discovered link or redirect has to appear in the seed list to be eligible. Each result is tagged unreviewed and does not infer a location. Track the source's conditions separately from whether the page is publicly readable. Use the next mode for recurring collection under specific path prefixes.
 
+## Run a multi-day campaign
+
+```text
+python scripts/terra_source_worker.py --seeds /private/public-urls.json --state /private/terra-campaign --hours 72
+```
+
+Use a fresh state directory for this mode. The worker checks the public seed list again every batch and can add relevant same-host links from the documents it fetches. It checks public DNS, TLS and robots on each host, follows at most three link levels, paces requests globally and per host, and keeps a private 2 GiB cache. It stops at the saved deadline or the request or storage limit. It waits between eligible batches when the queue is empty or a source has asked for backoff. Keep the complete seed list when adding sources.
+
+`runner/status.json` reports the saved deadline, batch count, source count, queued URLs, and exported distance clues. `distance-clues.jsonl` contains reported distances with the original link and page or section. Paste a row in Terra's **Search areas → New search area → Import evidence JSON**. The calculator fills the distance and landmark name. Enter a verified anchor coordinate and an uncertainty allowance, preview the result, and save as a private draft. Text with no bounded distance stays a review item.
+
+For a map, use **Estimate a circle from evidence → Marked place on an image map**, select a local screenshot, and identify at least four landmarks with known coordinates. Mark the possible site and enter the blur and landmark error. Terra keeps the image in the browser and calculates the circle from the selected points. The saved draft retains the original source link and method.
+
+On the November 16 campaign, the standalone worker runs under the authorized VPS user's service manager. `systemctl --user status terra-collector-20261116.service` reports current activity. The private checkpoint and outputs are in `~/.local/share/terra-collector-20261116/state`. Stopping and starting the service reuses that checkpoint and deadline.
+
 ## Collect across a set of sites
 
 Save a JSON configuration outside the checkout or under its ignored `data/private` folder. Each host entry records the human review of its automation and caching permissions, applicable rights, and the paths actually in scope. A forum is eligible only when its terms and public access permit the planned collection. Use a provenance category of `government`, `academic`, `organization`, `forum`, or `other`.

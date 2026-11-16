@@ -25,6 +25,7 @@ Raw scans and live pilot records remain in Box; the old Box `Shared/` mirror is 
 - `data/processed`                Outputs (gitignored)
 
 ## Status log
+- 2026-11-16: Started a time-boxed VPS crawl with more than 350 public seeds and added source-linked map and distance estimation to the private observation workflow. [Campaign guide](docs/terra_source_collection.md#run-a-multi-day-campaign).
 - 2026-11-16: Added direct intake from public search results. A 34-URL pilot retained 29 sources and manual review staged ten private visitor-area drafts. [Source pilot](docs/terra_source_collection.md#pilot-results).
 - 2026-11-16: Built private-first search areas and location-linked observations, an independent raw LiDAR scanner, a resumable permitted-source collector, and an offline ranker evaluation tool. [Demo and release status](docs/terra_discovery_release.md).
 - 2026-11-15: Added opt-in private raw-return evidence import and review on a branch based on Bohdan's public polish and the class rehearsal. Repaired container startup and cancelled terrain-grid cleanup. 276 Python tests plus 16 subtests, 14 Node checks and browser persistence passed. [Current state](docs/terra_current_state.md) and [launch readiness](docs/terra_launch_readiness.md).

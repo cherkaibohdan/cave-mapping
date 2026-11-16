@@ -9,6 +9,7 @@ from urllib.parse import quote, unquote
 from fastapi import HTTPException, Request
 from fastapi.responses import FileResponse, PlainTextResponse
 from PIL import Image, ImageOps, UnidentifiedImageError
+from starlette.concurrency import run_in_threadpool
 
 from store import coordinate, text, url
 
@@ -187,6 +188,26 @@ def register_observations(app, store, user, body, rate, max_file, user_quota, fi
     def require_owner(row, actor):
         if not own(row, actor):
             raise HTTPException(403, 'Only the owner can change this record')
+
+    @app.post('/api/evidence-circle')
+    async def evidence_circle(request: Request):
+        actor = user(request, True)
+        rate.check(('evidence-circle', actor['id']), 45, 3600)
+        params = await body(request)
+        title = text(params.get('source_title', ''), 140, True)
+        source_link = url(params.get('source_url', ''))
+        if not source_link:
+            raise ValueError('Add the original source link before estimating a circle')
+        kind = params.get('kind')
+        if kind == 'map':
+            from cavemap.leads.uncertainty_circle import circle
+            result = await run_in_threadpool(circle, params)
+        elif kind == 'distance':
+            from cavemap.leads.distance_clues import distance_circle
+            result = distance_circle(params)
+        else:
+            raise ValueError('Choose a map or a distance clue')
+        return {**result, 'source_url': source_link, 'source_title': title}
 
     @app.get('/api/evidence-sites')
     def list_sites(request: Request, offset: int = 0):

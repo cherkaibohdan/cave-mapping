@@ -112,6 +112,30 @@ def test_public_seed_intake_resumes_without_following_unlisted_paths(tmp_path, c
     assert all(row['publication_state'] == 'unreviewed' for row in rows)
 
 
+def test_related_link_campaign_resumes_only_relevant_same_host_documents(tmp_path, clock):
+    cave = HOST + '/guides/cave-trip.html'
+    pdf = HOST + '/guides/cave-map.pdf'
+    urls = [cave, HOST + '/account/cave.html', HOST + '/guides/cavern.mp4',
+            'https://external.example.org/tunnel.html', HOST + '/about']
+    html = '<main>Cave sources. ' + ''.join(f'<a href="{value}">Link</a>' for value in urls)
+    html += f'<a href="{HOST}/guides/extra-cave.html" rel="nofollow external">Skip</a></main>'
+    calls = []
+    request = feed({ROBOTS: response('User-agent: *\nDisallow: /guides/cave-map.pdf'),
+                    INDEX: response(html, 'text/html'),
+                    cave: response(f'<main>Cave reports. <a href="{pdf}">Report</a></main>', 'text/html')}, calls)
+    seeds = [{'url': INDEX}]
+    start = collector.collect(seeds, tmp_path, 2, 30, 3, requester=request, public_seeds=True,
+                              discover_links=True)
+    assert start['frontier'] == {'done': 1, 'queued': 1}
+    finish = collector.collect(seeds, tmp_path, 9, 30, 3, requester=request, public_seeds=True,
+                               discover_links=True)
+    assert finish['frontier'] == {'done': 2, 'skipped': 1}
+    assert calls == [ROBOTS, INDEX, cave]
+    assert set(item['url'] for item in manifest(tmp_path)) == {INDEX, cave}
+    with pytest.raises(collector.Refused, match='separate state folder'):
+        collector.collect(seeds, tmp_path, 3, 10, 1, requester=request, public_seeds=True)
+
+
 def test_resumes_frontier_discards_unapproved_links_and_produces_private_evidence(tmp_path, clock):
     accepted = HOST + '/guides/metadata.txt'
     noindex = HOST + '/guides/noindex.html'
@@ -259,3 +283,11 @@ def test_pdf_parser_failure_preserves_original_for_manual_review(tmp_path):
     assert row['hints'] == []
     assert 'Open the original PDF to review' in row['extraction_note']
     assert (tmp_path / row['cache_path']).read_bytes() == body
+
+
+def test_hint_selection_keeps_a_late_landmark_distance_after_generic_mentions():
+    body = '\n'.join([f'Cave program detail {index}' for index in range(12)] +
+                     ['Distance from visitor center: 524 foot walk.'])
+    top = collector.extract_hints(body, 'Page text')
+    assert len(top) == 8
+    assert top[0]['excerpt'] == 'Distance from visitor center: 524 foot walk.'

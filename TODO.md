@@ -21,6 +21,8 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Delete `_claude-test.txt` from the Box folder once you've confirmed it synced
 
 ## Public exploration app — 2026-10-09
+- [x] 2026-11-16: Start a resumable multi-day source campaign and ship both circle calculators to the local preview for review.
+- [ ] Sample the campaign's extracted and missed clues and review reputable and community sources before publishing additional entries.
 - [x] 2026-11-16: Run public URL intake across PDFs, agencies and community reports. Review a first group and save ten private areas with citations.
 - [x] 2026-11-16: Build uncertainty areas, location-linked observations and review, independent LAS/LAZ scanning, bounded source collection, and a property-holdout evaluation tool. See docs/terra_discovery_release.md.
 - [ ] Review a pilot collection of permitted sources and field-label candidate and non-target points across separate properties before enabling a trained ranker or scaling ingestion.

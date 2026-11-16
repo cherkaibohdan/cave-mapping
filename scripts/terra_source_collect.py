@@ -29,12 +29,17 @@ BOT = 'TerraEvidence'
 KINDS = {'government', 'academic', 'organization', 'forum', 'other'}
 DOCUMENT_TYPES = {'text/html', 'application/xhtml+xml', 'application/pdf', 'text/plain'}
 HINT = re.compile(r'\b(?:caves?|caverns?|sinkholes?|grottos?|mines?|tunnels?|karst|adits?)\b', re.I)
+LOCATION_ANCHOR = re.compile(r'\b(?:distance from|trailhead|(?:north|south|east|west) trail|visitor cent(?:er|re)|campground|parking|junction|bridge|milepost)\b', re.I)
+LOCATION_MEASURE = re.compile(r'\b(?:\d[\d,./ -]{0,27}|(?:(?:a|one) )?(?:quarter|third|half)(?: (?:of )?a)?) ?[-‑]? ?(?:miles?|mi|feet|foot|ft|yards?|yd|kilomet(?:er|re)s?|km|met(?:er|re)s?|m)\b', re.I)
+TOPIC_LINK = re.compile(r'\b(?:caves?|caving|caverns?|sinkholes?|grottos?|mines?|mining|tunnels?|karst|adits?)\b', re.I)
+ACCOUNT_LINK = re.compile(r'\b(?:login|logout|sign-in|signup|register|account|checkout|password|delete|edit)\b', re.I)
 STOP_TAGS = {'noindex', 'noarchive', 'noai', 'none'}
 RESOURCE_LIMIT = 10 * 1024 * 1024
 ROBOTS_LIMIT = 512 * 1024
 TOTAL_LIMIT = 512 * 1024 * 1024
 MAX_QUEUE = 10000
 MAX_DEPTH = 3
+MAX_DISCOVERED_PER_HOST = 350
 MAX_ATTEMPTS = 3
 ROBOTS_TTL = 12 * 3600
 SCHEMA = '''
@@ -327,7 +332,8 @@ class DocumentHTML(HTMLParser):
             self.in_title = True
         if tag in self.blocks:
             self.fragments.append('\n')
-        if tag == 'a' and attributes.get('href') and len(self.links) < 400:
+        if (tag == 'a' and attributes.get('href') and len(self.links) < 400
+                and 'nofollow' not in (attributes.get('rel') or '').lower().split()):
             self.links.append(attributes['href'])
         if tag == 'meta' and (attributes.get('name') or '').lower() in {'robots', BOT.lower()}:
             self.directives |= directives(attributes.get('content') or '')
@@ -352,18 +358,29 @@ def directives(value):
 
 
 def extract_hints(text, locator, limit=8):
-    clues = []
+    if limit <= 0:
+        return []
+    likely_locations, mentions, seen = [], [], set()
     for line in text.splitlines():
         line = ' '.join(line.split())
+        anchor = LOCATION_ANCHOR.search(line)
+        measure = LOCATION_MEASURE.search(line) if anchor else None
         match = HINT.search(line)
-        if match:
-            begin = max(0, match.start() - 85)
-            excerpt = line[begin:begin + 220].strip()
-            if excerpt and not any(existing['excerpt'] == excerpt for existing in clues):
-                clues.append({'kind': 'mention', 'excerpt': excerpt, 'locator': locator})
-        if len(clues) == limit:
-            break
-    return clues
+        if not measure and (not match or len(mentions) >= limit):
+            continue
+        start = min(anchor.start(), measure.start()) if measure else match.start()
+        begin = max(0, start - 85)
+        excerpt = line[begin:begin + 220].strip()
+        if excerpt in seen:
+            continue
+        seen.add(excerpt)
+        if measure:
+            likely_locations.append({'kind': 'mention', 'excerpt': excerpt, 'locator': locator})
+            if len(likely_locations) == limit:
+                break
+        else:
+            mentions.append({'kind': 'mention', 'excerpt': excerpt, 'locator': locator})
+    return (likely_locations + mentions)[:limit]
 
 
 def pdf_worker(path):
@@ -465,27 +482,61 @@ def retry_after(value, now):
 
 
 class Collector:
-    def __init__(self, db, folder, rules, deadline, max_requests, max_depth, requester=fetch):
+    def __init__(self, db, folder, rules, deadline, max_requests, max_depth, requester=fetch,
+                 discover_links=False, request_interval=0, max_cache_bytes=TOTAL_LIMIT):
         self.db, self.folder, self.rules = db, folder, rules
         self.deadline, self.max_requests, self.max_depth = deadline, max_requests, max_depth
         self.requester = requester
+        self.discover_links, self.request_interval = discover_links, request_interval
+        self.max_cache_bytes = max_cache_bytes
+        self.next_request = 0
         self.requests = 0
         self.stopped = None
         self.total_bytes = db.execute('SELECT COALESCE(SUM(size),0) FROM blobs').fetchone()[0]
         self.queue_size = db.execute('SELECT COUNT(*) FROM frontier').fetchone()[0]
+        self.discovered = {row['url'] for row in db.execute('SELECT url FROM frontier WHERE parent IS NOT NULL')}
+        self.discovered_by_host = dict(db.execute('SELECT host,COUNT(*) FROM frontier WHERE parent IS NOT NULL GROUP BY host'))
+
+    def eligible(self, url):
+        if self.discover_links and url in self.discovered and urlsplit(url).hostname in self.rules:
+            return url
+        return approved_url(url, self.rules)
+
+    def related_link(self, url, href):
+        target = canonical_url(urljoin(url, href))
+        try:
+            return self.eligible(target)
+        except Refused:
+            parts = urlsplit(target)
+            readable = unquote(parts.path).replace('_', '-')
+            if (not self.discover_links or parts.hostname != urlsplit(url).hostname or
+                    not TOPIC_LINK.search(readable) or ACCOUNT_LINK.search(readable) or
+                    Path(readable).suffix.lower() not in {'', '.html', '.htm', '.pdf', '.txt', '.php', '.aspx'} or
+                    self.discovered_by_host.get(parts.hostname, 0) >= MAX_DISCOVERED_PER_HOST):
+                raise
+            return target
 
     def enqueue(self, url, depth, parent=None):
         if self.queue_size >= MAX_QUEUE:
             return
-        self.queue_size += self.db.execute(
+        host = urlsplit(url).hostname
+        added = self.db.execute(
             'INSERT OR IGNORE INTO frontier(url,host,depth,parent) VALUES(?,?,?,?)',
-            (url, urlsplit(url).hostname, depth, parent),
+            (url, host, depth, parent),
         ).rowcount
+        self.queue_size += added
+        if added and parent and self.discover_links:
+            self.discovered.add(url)
+            self.discovered_by_host[host] = self.discovered_by_host.get(host, 0) + 1
 
     def request(self, url, limit, delay):
-        if self.requests >= self.max_requests or time.monotonic() >= self.deadline:
+        delay_global = max(0, self.next_request - time.monotonic())
+        if self.requests >= self.max_requests or time.monotonic() + delay_global >= self.deadline:
             raise BudgetReached
+        if delay_global:
+            time.sleep(delay_global)
         host = urlsplit(url).hostname
+        self.next_request = time.monotonic() + self.request_interval
         self.requests += 1
         try:
             return self.requester(url, limit, self.deadline)
@@ -539,7 +590,7 @@ class Collector:
     def advance(self, row):
         url, host, depth = row['url'], row['host'], row['depth']
         try:
-            approved_url(url, self.rules)
+            self.eligible(url)
             rule = self.rules[host]
             now = time.time()
             policy = self.prepare_robot_rules(host, rule, now)
@@ -556,7 +607,7 @@ class Collector:
                 raise Refused('Robots excludes this path')
             result = self.request(url, RESOURCE_LIMIT, max(rule.delay, robots.delay))
             if result.status in {301, 302, 303, 307, 308}:
-                target = approved_url(urljoin(url, result.headers.get('location', '')), self.rules)
+                target = self.related_link(url, result.headers.get('location', ''))
                 if depth >= self.max_depth or target == url:
                     raise Refused('Redirect depth limit or loop')
                 self.enqueue(target, depth + 1, url)
@@ -594,7 +645,7 @@ class Collector:
         digest = sha256(result.body).hexdigest()
         cache_path = f'cache/{digest}.blob'
         if not self.db.execute('SELECT 1 FROM blobs WHERE digest=?', (digest,)).fetchone():
-            if self.total_bytes + len(result.body) > TOTAL_LIMIT:
+            if self.total_bytes + len(result.body) > self.max_cache_bytes:
                 raise BudgetReached('Private cache byte limit reached')
             atomic_write(self.folder / cache_path, result.body)
             self.db.execute('INSERT INTO blobs VALUES(?,?)', (digest, len(result.body)))
@@ -612,12 +663,18 @@ class Collector:
                         'record=excluded.record', (url, digest, json.dumps(record, ensure_ascii=False)))
         self.db.execute("UPDATE frontier SET status='done',detail='' WHERE url=?", (url,))
         if depth < self.max_depth and 'nofollow' not in tags:
+            accepted = 0
             for href in links[:80]:
                 try:
-                    child = approved_url(urljoin(url, href), self.rules)
+                    child = self.related_link(url, href)
                 except ValueError:
                     continue
+                if child == url:
+                    continue
                 self.enqueue(child, depth + 1, url)
+                accepted += 1
+                if self.discover_links and accepted >= 16:
+                    break
 
     def run(self):
         while self.requests < self.max_requests and time.monotonic() < self.deadline:
@@ -652,7 +709,7 @@ class Collector:
                 retained = 0
                 for row in self.db.execute('SELECT url,record FROM evidence ORDER BY url'):
                     try:
-                        approved_url(row['url'], self.rules)
+                        self.eligible(row['url'])
                     except Refused:
                         continue
                     handle.write(row['record'] + '\n')
@@ -667,7 +724,7 @@ class Collector:
         removed = 0
         for row in self.db.execute('SELECT url FROM evidence').fetchall():
             try:
-                approved_url(row['url'], self.rules)
+                self.eligible(row['url'])
             except Refused:
                 self.db.execute('DELETE FROM evidence WHERE url=?', (row['url'],))
                 removed += 1
@@ -681,7 +738,10 @@ class Collector:
         return removed
 
 
-def collect(config, folder, max_requests, max_seconds, max_depth, requester=fetch, prune=False, public_seeds=False):
+def collect(config, folder, max_requests, max_seconds, max_depth, requester=fetch, prune=False, public_seeds=False,
+            discover_links=False, request_interval=0, max_cache_bytes=TOTAL_LIMIT):
+    if discover_links and not public_seeds:
+        raise Refused('Related-link discovery requires public seeds and its own state folder')
     rules, seeds = public_seeds_from_json(config) if public_seeds else config_from_json(config)
     folder = folder.resolve()
     private = (ROOT / 'data/private').resolve()
@@ -699,8 +759,15 @@ def collect(config, folder, max_requests, max_seconds, max_depth, requester=fetc
         db.row_factory = sqlite3.Row
         db.execute('PRAGMA foreign_keys=ON')
         db.executescript(SCHEMA)
+        desired_version = 2 if discover_links else 0
+        stored_version = db.execute('PRAGMA user_version').fetchone()[0]
+        if stored_version != desired_version:
+            if stored_version or db.execute('SELECT 1 FROM frontier LIMIT 1').fetchone():
+                raise Refused('Use a separate state folder for related-link discovery')
+            db.execute('PRAGMA user_version=2')
         collector = Collector(db, folder, rules, time.monotonic() + max_seconds, max_requests,
-                              max_depth, requester=requester)
+                              max_depth, requester=requester, discover_links=discover_links,
+                              request_interval=request_interval, max_cache_bytes=max_cache_bytes)
         for url in seeds:
             collector.enqueue(url, 0)
         db.commit()
@@ -724,6 +791,7 @@ def main():
     parser.add_argument('--max-requests', type=int, default=20, help='Per-run request cap including robots')
     parser.add_argument('--max-seconds', type=float, default=90)
     parser.add_argument('--max-depth', type=int, default=1)
+    parser.add_argument('--discover-links', action='store_true', help='Queue related same-host links from public seeds')
     parser.add_argument('--prune-out-of-scope', action='store_true',
                         help='Remove local cached records excluded by the current host and path configuration')
     args = parser.parse_args()
@@ -732,7 +800,8 @@ def main():
     try:
         config = json.loads((args.public_seeds or args.config).read_text(encoding='utf-8-sig'))
         print(json.dumps(collect(config, args.state, args.max_requests, args.max_seconds, args.max_depth,
-                                 prune=args.prune_out_of_scope, public_seeds=args.public_seeds is not None)))
+                                 prune=args.prune_out_of_scope, public_seeds=args.public_seeds is not None,
+                                 discover_links=args.discover_links, request_interval=1 if args.discover_links else 0)))
     except (OSError, ValueError, sqlite3.Error) as error:
         parser.exit(1, f'Collector could not complete: {error}\n')
 
