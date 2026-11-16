@@ -32,4 +32,6 @@ This is an independently implemented baseline and gives priority to inspectable 
 
 The November 16 USGS lookup found an 11,078,917-byte public-domain Kentucky 3DEP tile. Its listed download returned HTTP 429. The official catalog listed no alternate LAZ download, so this tile has no scanner result or runtime. [USGS dataset access and license](https://data.usgs.gov/datacatalog/data/USGS%3Ab7e353d2-325f-4fc6-8d95-01254705638a) · [Tile metadata](https://www.sciencebase.gov/catalog/item/66c01d8cd34e0338828403af)
 
+A second November 16 check completed on two public-domain USGS Southeast Maryland LAZ chunks. From 89,545 source points, the ~75 × 75 m crop and halo retained 59,800 points. None of the 1,942 examined non-ground returns met the 0.8 m minimum offset, so the 6.53-second run produced a diagnostic report with zero sites. The chunks were partial-depth EPT samples with project-supplied vertical datum. There were no field labels or independently verified targets in this sample. [NOAA catalog and data link](https://www.fisheries.noaa.gov/inport/item/67614) · [USGS collection and license](https://registry.opendata.aws/usgs-lidar/)
+
 [LAS reading and chunking](https://laspy.readthedocs.io/en/latest/basic.html) · [USGS LiDAR classes](https://www.usgs.gov/ngp-standards-and-specifications/lidar-base-specification-tables)

@@ -223,3 +223,17 @@ def test_pdf_text_has_a_page_locator_and_no_map_position(tmp_path):
     assert row['locator'] == 'Page 2'
     assert row['excerpt'] == 'Synthetic cavern inventory with uncertain map reference.'
     assert not {'lat', 'lon', 'coordinates', 'radius_m'} & row.keys()
+
+
+def test_pdf_parser_failure_preserves_original_for_manual_review(tmp_path):
+    pytest.importorskip('pypdf', reason='Optional pypdf dependency for PDF text extraction')
+    pdf_url = HOST + '/guides/unreadable.pdf'
+    body = b'%PDF-1.7\nThis PDF cannot be parsed.'
+    responses = {ROBOTS: response(status=404), pdf_url: collector.Response(
+        200, {'content-type': 'application/pdf'}, body,
+    )}
+    collector.collect(config(pdf_url), tmp_path, 2, 25, 0, requester=feed(responses, []))
+    row = manifest(tmp_path)[0]
+    assert row['hints'] == []
+    assert 'Open the original PDF to review' in row['extraction_note']
+    assert (tmp_path / row['cache_path']).read_bytes() == body

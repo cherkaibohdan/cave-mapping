@@ -24,4 +24,8 @@ Run `python scripts/terra_raw_rank.py private-manifest.json --budget 5 --output 
 
 ## Release status
 
-The branch is a demo and review candidate. It does not change the public deployment or publish any new locations. The live collection pilot processed one official NPS page and found eight candidate excerpts. It assigned zero coordinates. No repeated production collection or community beta feedback has been recorded. Before cutover, verify the stable HTTPS and recovery-mail target, back up current storage, complete a staged recovery drill and review the staged features. The highest-value field test is a permission-cleared, labeled set covering separate properties with both genuine targets and plausible false positives. [November 15 launch checklist](terra_launch_readiness.md).
+The branch is a demo and review candidate. The live collection pilot processed one official NPS page and found eight candidate excerpts. A separate official USGS PDF was cached for private review, but the parser rejected it at its security limit. No coordinates were assigned. Reviewers can open the original when extraction fails. [NPS cave tours](https://www.nps.gov/maca/planyourvisit/cave-tours.htm) · [USGS fact sheet](https://www.usgs.gov/publications/sinkholes).
+
+The raw scanner processed a real USGS crop and flagged zero candidates. Generated fixtures exercised positive suggestions, negative examples and actual LAS and LAZ inputs. The real crop had no field labels. [Raw scanner results](terra_raw_detector.md).
+
+Before cutover, verify the stable HTTPS and recovery-mail target, back up current storage, complete a staged recovery drill and review the staged features. The highest-value field test is a permission-cleared, labeled set covering separate properties with both genuine targets and plausible false positives. [November 15 launch checklist](terra_launch_readiness.md).

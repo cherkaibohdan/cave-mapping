@@ -9,6 +9,7 @@ from email.utils import parsedate_to_datetime
 from hashlib import sha256
 from html.parser import HTMLParser
 import http.client
+from importlib.util import find_spec
 import ipaddress
 import json
 import os
@@ -360,6 +361,8 @@ def inspect_document(url, mime_type, body, private_folder, deadline):
     if mime_type == 'application/pdf':
         if not body.startswith(b'%PDF-'):
             raise Refused('PDF content has no PDF header')
+        if find_spec('pypdf') is None:
+            return title[:140], [], [], set(), 'Install pypdf to extract text, or open the original PDF.'
         with tempfile.TemporaryDirectory(dir=private_folder) as temp:
             sample = Path(temp) / 'input.pdf'
             sample.write_bytes(body)
@@ -371,8 +374,10 @@ def inspect_document(url, mime_type, body, private_folder, deadline):
                 )
                 hints = json.loads(extracted.stdout)
                 note = '' if hints else 'No text mentions found in the first 40 pages. Image-only pages require manual review.'
+            except subprocess.TimeoutExpired:
+                hints, note = [], 'PDF text extraction timed out. Open the original PDF to review.'
             except (subprocess.SubprocessError, ValueError):
-                hints, note = [], 'PDF text was not extracted. Review manually or install pypdf.'
+                hints, note = [], 'PDF text could not be read. Open the original PDF to review.'
         return title[:140], hints, [], set(), note
     decoded = body.decode('utf-8', errors='replace')
     if mime_type == 'text/plain':
