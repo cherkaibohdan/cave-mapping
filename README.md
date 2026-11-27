@@ -5,6 +5,7 @@ A platform for underground explorers. The private mapping prototype produces edi
 **Open the current files:** [Start Here](START_HERE.md) or the grouped [Open Project](<Open Project>) folder. The index points to the presentation, reviewed financial model, live website, private maps and project tasks.
 
 Founders: Ian (caver / surveyor, domain + network), Bohdan (technical). Advisor: Prof. Schatten.
+Current public workflow (2026-11-27): source search circles and the open-data catalogue share the main Map. Discover is deferred. See the [simplified class build](docs/terra_simple_map_release_20261127.md).
 Claude acts as an active cofounder: proposes, drafts, builds, pushes back.
 
 Project home: [private GitHub repository](https://github.com/cherkaibohdan/cave-mapping), branch `main`.

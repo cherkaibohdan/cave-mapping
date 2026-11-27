@@ -293,10 +293,13 @@ def test_delete_withdrawn_area_preserves_other_contributors_data(setup):
 
 def test_street_map_assets_match_page_security_and_provider_identification(setup):
     _, owner, _, _, anonymous = setup
-    page = anonymous.get('/observations.html')
+    old_page = anonymous.get('/observations.html', follow_redirects=False)
+    assert old_page.status_code == 307 and old_page.headers['location'] == '/#/'
+    page = anonymous.get('/')
     assert page.status_code == 200
     assert 'https://tile.openstreetmap.org' in page.headers['content-security-policy']
     assert page.headers['referrer-policy'] == 'strict-origin-when-cross-origin'
-    script = anonymous.get('/observations.js').text
+    script = anonymous.get('/app.js').text
     assert 'https://tile.openstreetmap.org/{z}/{x}/{y}.png' in script
-    assert 'Street map' in page.text and 'OpenStreetMap' in page.text
+    assert 'source_areas.js' in page.text
+    assert 'discover.js' not in page.text and 'href="/observations.html"' not in page.text

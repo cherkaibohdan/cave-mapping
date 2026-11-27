@@ -1,0 +1,503 @@
+"use strict";
+
+// Source circles and their observations share the main map and sidebar.
+(() => {
+  const T = window.TerraApp;
+  if (!T) return;
+  const {map, api, el, btn, guard, link, message} = T;
+  const $ = id => document.getElementById(id);
+  const ROOT = "/evidence-sites";
+  const STATE = {private: "Private", pending: "Pending review", public: "Public"};
+  const OUTCOME = {unverified: "Unverified location", visited: "Reported visit", not_found: "Searched, not found"};
+  const SOURCE_TYPES = {government: "Government source", academic: "Academic source", organization: "Organization", forum: "Community source", other: "Source"};
+  const SHOW_ON = ["", "source", "mine"];
+  const FILE_LIMIT = 20 * 1024 * 1024;
+  const FILE_ACCEPT = ".jpg,.jpeg,.png,.webp,.pdf,.txt,.gpx,.kml,.geojson,.json,.csv";
+  const areasLayer = L.layerGroup();
+  const selectedLayer = L.layerGroup();
+  let areas = [];
+  let loading = false;
+  let error = "";
+  let requestId = 0;
+  let selectionId = 0;
+  let opened = null;
+  let pickHandler = null;
+  let truncated = false;
+  let loadedUser;
+
+  function path(id, observation) {
+    const base = ROOT + "/" + encodeURIComponent(id);
+    return observation ? base + "/observations/" + encodeURIComponent(observation) : base;
+  }
+
+  function radiusLabel(value) {
+    return value < 1000
+      ? Math.round(value).toLocaleString() + " m"
+      : new Intl.NumberFormat(undefined, {maximumFractionDigits: 1}).format(value / 1000) + " km";
+  }
+
+  function currentFilters() {
+    // Session changes can reach route() before the replacement request finishes.
+    if (loadedUser !== T.user()?.id) return [];
+    const query = $("search").value.trim().toLowerCase();
+    return areas.filter(area =>
+      (!query || [area.name, area.kind, area.summary].join(" ").toLowerCase().includes(query)) &&
+      (!$("type").value || area.kind === $("type").value) &&
+      !$("access").value &&
+      (T.view() !== "mine" || area.owner));
+  }
+
+  function insideView(area) {
+    const bounds = map.getBounds();
+    const latitudePadding = area.radius_m / 110574;
+    const longitudePadding = area.radius_m / (111320 * Math.max(.1, Math.cos(area.lat * Math.PI / 180)));
+    return area.lat + latitudePadding >= bounds.getSouth() &&
+      area.lat - latitudePadding <= bounds.getNorth() &&
+      area.lon + longitudePadding >= bounds.getWest() &&
+      area.lon - longitudePadding <= bounds.getEast();
+  }
+
+  function areaColor(area) {
+    return area.status === "public" ? "#e6aa3c" : "#8fb4cf";
+  }
+
+  function drawArea(area, layer, selected = false) {
+    if (!Number.isFinite(area.lat) || Math.abs(area.lat) > 85 ||
+        !Number.isFinite(area.lon) || !Number.isFinite(area.radius_m)) return;
+    const color = areaColor(area);
+    const circle = L.circle([area.lat, area.lon], {
+      radius: area.radius_m, color, weight: selected ? 2 : 1, fillOpacity: selected ? .12 : .05,
+      interactive: false,
+    }).addTo(layer);
+    const marker = L.circleMarker([area.lat, area.lon], {
+      radius: selected ? 6 : 5, color, weight: 2, fillOpacity: 0,
+    }).addTo(layer);
+    marker.bindTooltip(el("span", area.name + " · " + radiusLabel(area.radius_m) + " search radius"));
+    marker.on("click", () => { location.hash = "/source/" + encodeURIComponent(area.id); });
+    return circle;
+  }
+
+  function renderList() {
+    const target = $("source-areas-list");
+    if (!target) return;
+    const visible = ["", "mine"].includes(T.view());
+    target.hidden = !visible;
+    if (!visible) return;
+    target.replaceChildren();
+    const filtered = currentFilters();
+    const matching = $("search").value.trim() || T.view() === "mine" ? filtered : filtered.filter(insideView);
+    if (!matching.length && !loading && !error) return;
+    const heading = el("div", undefined, "row source-area-heading");
+    heading.append(el("h3", "From sources"), el("span", matching.length.toLocaleString(), "pill"));
+    target.append(heading);
+    if (error && !areas.length) {
+      target.append(el("p", error, "muted"), btn("Retry sources", load));
+      return;
+    }
+    if (loading && !areas.length) {
+      target.append(el("p", "Loading sources…", "muted"));
+      return;
+    }
+    for (const area of matching.slice(0, 30)) {
+      const card = el("article", undefined, "card source-area-card");
+      const heading = el("h2");
+      const anchor = el("a", area.name);
+      anchor.href = "#/source/" + encodeURIComponent(area.id);
+      heading.append(anchor);
+      card.append(heading, el("p", [area.kind, radiusLabel(area.radius_m) + " search radius",
+        area.status !== "public" ? STATE[area.status] : ""].filter(Boolean).join(" · ")));
+      target.append(card);
+    }
+    if (matching.length > 30 || truncated) target.append(el("p", "Zoom in or search to narrow the list.", "meta"));
+  }
+
+  function sync() {
+    const visible = SHOW_ON.includes(T.view());
+    if (visible && !map.hasLayer(areasLayer)) areasLayer.addTo(map);
+    if (!visible && map.hasLayer(areasLayer)) map.removeLayer(areasLayer);
+    areasLayer.clearLayers();
+    if (visible) {
+      for (const area of currentFilters().filter(insideView).slice(0, 750)) {
+        if (area.id !== opened?.site.id || T.view() !== "source") drawArea(area, areasLayer);
+      }
+    }
+    if (T.view() !== "source") hide();
+    renderList();
+  }
+
+  async function load() {
+    const ticket = ++requestId;
+    const user = T.user()?.id;
+    if (loadedUser !== user) {
+      hide();
+      if (T.view() === "source") $("detail").replaceChildren(el("p", "Loading source…", "muted"));
+    }
+    loadedUser = user;
+    loading = true;
+    error = "";
+    areas = [];
+    sync();
+    try {
+      const result = [];
+      let offset = 0;
+      for (let page = 0; page < 10; page += 1) {
+        const data = await api(ROOT + (offset ? "?offset=" + offset : ""));
+        if (ticket !== requestId || user !== T.user()?.id) return;
+        result.push(...data.sites);
+        offset = data.next_offset;
+        if (offset === null || offset === undefined) break;
+      }
+      if (ticket !== requestId || user !== T.user()?.id) return;
+      areas = result;
+      truncated = offset !== null && offset !== undefined;
+    } catch (failure) {
+      if (ticket !== requestId) return;
+      if (failure.status !== 404) error = "Sources could not be loaded.";
+    } finally {
+      if (ticket === requestId) {
+        loading = false;
+        sync();
+      }
+    }
+  }
+
+  function hide() {
+    selectionId += 1;
+    opened = null;
+    selectedLayer.clearLayers();
+    if (map.hasLayer(selectedLayer)) map.removeLayer(selectedLayer);
+    if (pickHandler) map.off("click", pickHandler);
+    pickHandler = null;
+    map.getContainer().classList.remove("source-picking");
+  }
+
+  function formField(labelText, input) {
+    const label = el("label", labelText);
+    label.append(input);
+    return label;
+  }
+
+  function input(type, value, constraints = {}) {
+    const field = el("input");
+    field.type = type;
+    if (value !== undefined) field.value = value;
+    Object.assign(field, constraints);
+    return field;
+  }
+
+  function select(values, value) {
+    const field = el("select");
+    for (const [key, text] of Object.entries(values)) {
+      const option = el("option", text);
+      option.value = key;
+      field.append(option);
+    }
+    field.value = value;
+    return field;
+  }
+
+  function action(label, perform, className) {
+    const button = btn(label, async () => {
+      button.disabled = true;
+      try {
+        await perform();
+      } finally {
+        button.disabled = false;
+      }
+    }, className);
+    return button;
+  }
+
+  async function refreshArea(id, fit = false) {
+    await load();
+    if (T.view() === "source" && decodeURIComponent(location.hash.split("/")[2] || "") === id) {
+      await show(id, {fit});
+    }
+  }
+
+  function reviewControls(record, url, site) {
+    const controls = el("div", undefined, "actions source-record-actions");
+    if (record.owner) {
+      if (record.status === "private") {
+        const canShare = Array.isArray(record.sources)
+          ? !record.sensitive && record.sources.length && record.radius_m >= 250
+          : site.status === "public" && !site.sensitive;
+        if (canShare) {
+          const includePhotos = input("checkbox");
+          const hasPhotos = !record.sources && record.files?.some(file => /\.(?:jpe?g|png|webp)$/i.test(file.name));
+          if (hasPhotos) controls.append(formField("Include photos in review", includePhotos));
+          controls.append(action("Submit for review", async () => {
+            await api(url + "/submit", "POST", {include_files: hasPhotos && includePhotos.checked});
+            await refreshArea(site.id);
+            message("Submitted for review.");
+          }));
+        }
+        controls.append(T.deleteButton("Delete private " + (record.sources ? "area" : "observation"), async () => {
+          const stillCurrent = T.viewContext();
+          await api(url, "DELETE");
+          await load();
+          if (!stillCurrent()) return;
+          if (record.sources) location.hash = "/";
+          else await show(site.id, {fit: false});
+        }));
+      } else {
+        controls.append(action("Make private", async () => {
+          await api(url + "/withdraw", "POST", {});
+          await refreshArea(site.id);
+          message("The record is private.");
+        }));
+      }
+    }
+    if (record.status === "pending" && T.user()?.role === "admin" && !record.owner) {
+      const checked = input("checkbox");
+      controls.append(formField("Source and sharing reviewed", checked));
+      const sharePhotos = input("checkbox");
+      if (record.files_requested) controls.append(formField("Publish submitted photos", sharePhotos));
+      for (const [label, decision] of [["Publish", "approve"], ["Return", "return"]]) {
+        controls.append(action(label, async () => {
+          if (decision === "approve" && !checked.checked) throw Error("Confirm the source and sharing review.");
+          await api(url + "/moderate", "POST", {
+            decision, confirmed: checked.checked, include_files: !!record.files_requested && sharePhotos.checked,
+          });
+          await refreshArea(site.id);
+        }));
+      }
+    }
+    return controls;
+  }
+
+  function fileList(files) {
+    const list = el("ul", undefined, "source-files");
+    for (const file of files || []) {
+      const item = el("li");
+      const anchor = el("a", file.name);
+      anchor.href = "/api/evidence-files/" + encodeURIComponent(file.id);
+      item.append(anchor);
+      list.append(item);
+    }
+    return list;
+  }
+
+  async function attachFiles(url, files) {
+    const failures = [];
+    for (const file of files) {
+      try {
+        await api(url + "/files", "POST", file, {"X-File-Name": encodeURIComponent(file.name)});
+      } catch (failure) {
+        failures.push(file.name + ": " + failure.message);
+      }
+    }
+    return failures;
+  }
+
+  function validateFiles(files) {
+    if (files.length > 12) throw Error("Choose up to twelve files.");
+    if (files.some(file => !file.size || file.size > FILE_LIMIT)) throw Error("Choose files between 1 byte and 20 MB.");
+  }
+
+  function attachmentForm(site, record, holder) {
+    const details = el("details", undefined, "source-extra");
+    details.append(el("summary", "Attach files"));
+    const files = input("file", undefined, {multiple: true, accept: FILE_ACCEPT});
+    details.append(formField("Photos or documents", files));
+    details.append(action("Upload", async () => {
+      const selected = [...files.files];
+      validateFiles(selected);
+      if (!selected.length) throw Error("Select a file.");
+      const failures = await attachFiles(path(site.id, record.id), selected);
+      await refreshArea(site.id);
+      message(failures.length ? failures.join(" ") : "Files saved privately.");
+    }));
+    holder.append(details);
+  }
+
+  function observationCard(site, record) {
+    const card = el("article", undefined, "card source-observation");
+    card.append(el("h3", OUTCOME[record.kind] || "Observation"));
+    card.append(el("p", [
+      record.owner ? "Yours" : "Community report",
+      STATE[record.status],
+      record.approximate ? "Approximate location" : "Private location",
+      record.radius_m > 0 ? radiusLabel(record.radius_m) + " radius" : "",
+    ].filter(Boolean).join(" · "), "meta"));
+    if (record.trip_notes) card.append(el("p", record.trip_notes, "source-note"));
+    if (record.orientation !== "unknown") card.append(el("p", "Reported layout " + record.orientation, "meta"));
+    if (record.rope_notes) card.append(el("p", "Reported rope information " + record.rope_notes, "source-note"));
+    if (record.files?.length) card.append(fileList(record.files));
+    if (record.owner && record.status === "private") attachmentForm(site, record, card);
+    card.append(reviewControls(record, path(site.id, record.id), site));
+    return card;
+  }
+
+  function contributionForm(site, stillCurrent) {
+    const details = el("details", undefined, "source-extra source-contribution");
+    details.append(el("summary", "Add a location, note or files"));
+    if (!T.user()) {
+      details.append(btn("Sign in", () => T.requireUser({keepView: true, run: () => show(site.id, {fit: false})})));
+      return details;
+    }
+    if (site.status !== "public" && !site.owner) return details;
+    const form = el("form", undefined, "source-form");
+    const latitude = input("number", undefined, {required: true, min: -90, max: 90, step: "any"});
+    const longitude = input("number", undefined, {required: true, min: -180, max: 180, step: "any"});
+    const radius = input("number", undefined, {required: true, min: 1, max: 50000, step: "any"});
+    const row = el("div", undefined, "source-coordinate-fields");
+    row.append(formField("Latitude", latitude), formField("Longitude", longitude), formField("Accuracy radius (m)", radius));
+    const pick = btn("Pick on map", () => {
+      if (pickHandler) {
+        map.off("click", pickHandler);
+        pickHandler = null;
+        map.getContainer().classList.remove("source-picking");
+        pick.textContent = "Pick on map";
+        status.textContent = "Location selection cancelled.";
+        return;
+      }
+      map.getContainer().classList.add("source-picking");
+      pick.textContent = "Cancel selection";
+      status.textContent = "Choose the observation location on the map.";
+      pickHandler = event => {
+        latitude.value = event.latlng.lat.toFixed(6);
+        longitude.value = event.latlng.wrap().lng.toFixed(6);
+        map.off("click", pickHandler);
+        pickHandler = null;
+        map.getContainer().classList.remove("source-picking");
+        pick.textContent = "Pick on map";
+        status.textContent = "Location selected. Enter its accuracy radius.";
+      };
+      map.on("click", pickHandler);
+    });
+    const note = el("textarea");
+    note.rows = 3;
+    note.maxLength = 3000;
+    const outcome = select(OUTCOME, "unverified");
+    outcome.addEventListener("change", () => { radius.min = outcome.value === "unverified" ? "1" : "0"; });
+    const files = input("file", undefined, {multiple: true, accept: FILE_ACCEPT});
+    const extra = el("details", undefined, "source-extra");
+    extra.append(el("summary", "Trip details"));
+    const orientation = select({unknown: "Unknown", horizontal: "Horizontal", vertical: "Vertical", mixed: "Mixed"}, "unknown");
+    const ropes = el("textarea");
+    ropes.rows = 2;
+    ropes.maxLength = 1000;
+    extra.append(formField("Reported layout", orientation), formField("Reported rope sections and lengths", ropes));
+    form.append(row, pick, formField("Field status", outcome), formField("Observation or trip notes", note), extra,
+      formField("Photos or documents", files), el("p", "Saved privately. Sharing is a separate review.", "meta"));
+    const save = el("button", "Save private observation", "primary");
+    save.type = "submit";
+    const status = el("p", "", "source-form-status");
+    status.setAttribute("role", "status");
+    form.append(save, status);
+    form.onsubmit = event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      guard(async () => {
+        save.disabled = true;
+        try {
+          const selected = [...files.files];
+          validateFiles(selected);
+          const result = await api(path(site.id) + "/observations", "POST", {
+            lat: latitude.valueAsNumber, lon: longitude.valueAsNumber, radius_m: radius.valueAsNumber,
+            kind: outcome.value, trip_notes: note.value.trim(), orientation: orientation.value, rope_notes: ropes.value.trim(),
+          });
+          const failures = await attachFiles(path(site.id, result.observation.id), selected);
+          if (stillCurrent()) await refreshArea(site.id);
+          message(failures.length ? "Observation saved. " + failures.join(" ") : "Private observation saved.");
+        } catch (failure) {
+          if (stillCurrent()) status.textContent = failure.message;
+        } finally {
+          save.disabled = false;
+        }
+      });
+    };
+    details.append(form);
+    return details;
+  }
+
+  async function show(rawId, options = {}) {
+    hide();
+    const ticket = selectionId;
+    const stillCurrent = T.viewContext();
+    const target = $("detail");
+    let id;
+    try {
+      id = decodeURIComponent(rawId || "");
+    } catch {
+      id = "";
+    }
+    target.replaceChildren(el("p", "Loading source…", "muted"));
+    let data;
+    try {
+      data = await api(path(id));
+    } catch (failure) {
+      if (ticket !== selectionId || !stillCurrent()) return;
+      target.replaceChildren(el("h2", failure.status === 404 ? "Source area unavailable" : "Could not load source area"),
+        el("p", failure.status === 404 ? "It may be private or have been removed." : failure.message, "muted"),
+        btn("Back to map", () => { location.hash = "/"; }));
+      return;
+    }
+    if (ticket !== selectionId || !stillCurrent()) return;
+    opened = data;
+    const site = data.site;
+    document.title = site.name + " — Terra";
+    selectedLayer.addTo(map);
+    const circle = drawArea(site, selectedLayer, true);
+    if (circle && options.fit !== false) map.fitBounds(circle.getBounds(), {padding: [40, 40], maxZoom: 16});
+    for (const observation of data.observations) {
+      if (!Number.isFinite(observation.lat) || Math.abs(observation.lat) > 85 ||
+          !Number.isFinite(observation.lon)) continue;
+      const marker = L.circleMarker([observation.lat, observation.lon], {
+        radius: 5, color: observation.approximate ? "#e6aa3c" : "#8fb4cf", fillOpacity: 1, weight: 1,
+      }).addTo(selectedLayer);
+      marker.bindTooltip(el("span", OUTCOME[observation.kind] + (observation.owner ? " · yours" : "")));
+      if (observation.approximate && observation.radius_m > 0) {
+        L.circle([observation.lat, observation.lon], {
+          radius: observation.radius_m, color: "#e6aa3c", weight: 1, dashArray: "4 4", fillOpacity: .03,
+        }).addTo(selectedLayer);
+      }
+    }
+    const top = el("div", undefined, "row");
+    top.append(el("h2", site.name), btn("Back", () => { location.hash = T.backHash(); }));
+    target.replaceChildren(top, el("p", [site.kind, STATE[site.status],
+      radiusLabel(site.radius_m) + " search radius"].join(" · "), "muted"));
+    if (site.summary) target.append(el("p", site.summary, "source-note"));
+    const evidence = el("details", undefined, "source-extra");
+    evidence.append(el("summary", "Sources and location estimate"));
+    evidence.append(el("p", site.uncertainty_method, "source-note"));
+    for (const [index, source] of site.sources.entries()) {
+      const card = el("article", undefined, "source-citation");
+      card.append(link(source.title, source.url));
+      card.append(el("p", [SOURCE_TYPES[source.kind] || "Source", source.locator].filter(Boolean).join(" · "), "meta"));
+      if (source.excerpt) {
+        card.append(el("p", source.excerpt, "source-note"));
+        const snapshot = el("a", "Download saved source note");
+        snapshot.href = "/api" + path(site.id) + "/sources/" + index + "/snapshot";
+        card.append(snapshot);
+      }
+      evidence.append(card);
+    }
+    target.append(evidence, reviewControls(site, path(site.id), site));
+    if (data.observations.length) {
+      target.append(el("h3", "Observations"));
+      for (const observation of data.observations) target.append(observationCard(site, observation));
+    }
+    target.append(contributionForm(site, stillCurrent));
+    sync();
+  }
+
+  for (const id of ["search", "type", "access"]) {
+    $(id).addEventListener(id === "search" ? "input" : "change", sync);
+  }
+  map.on("moveend", sync);
+  window.TerraSources = {
+    load, sync, renderList, show, hide,
+    bounds() {
+      const bounds = L.latLngBounds([]);
+      if (!SHOW_ON.includes(T.view())) return bounds;
+      for (const area of currentFilters()) {
+        if (!Number.isFinite(area.lat) || Math.abs(area.lat) > 85 || !Number.isFinite(area.lon)) continue;
+        bounds.extend(L.circle([area.lat, area.lon], {radius: area.radius_m}).getBounds());
+      }
+      return bounds;
+    },
+  };
+  guard(load);
+})();

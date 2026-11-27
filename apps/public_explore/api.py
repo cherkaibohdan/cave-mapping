@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import quote, unquote
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from store import Store, password_hash, password_matches, place_document, text, token_hash
@@ -104,7 +104,7 @@ def create_app(directory=None, origin=None, mailer=None, sales_enabled=False, sa
             response=JSONResponse({'detail':exc.detail},status_code=exc.status_code)
         response.headers['X-Content-Type-Options']='nosniff'
         response.headers['Referrer-Policy']='strict-origin-when-cross-origin'
-        response.headers['Content-Security-Policy']="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://*.nationalmap.gov https://tiles.arcgis.com https://*.wikimedia.org; connect-src 'self' https://*.wikipedia.org; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+        response.headers['Content-Security-Policy']="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://*.nationalmap.gov https://tiles.arcgis.com https://energy.virginia.gov https://*.wikimedia.org; connect-src 'self' https://*.wikipedia.org; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
         response.headers['Cache-Control']='no-store' if request.url.path.startswith('/api/') else 'no-cache'
         if secure: response.headers['Strict-Transport-Security']='max-age=31536000'
         return response
@@ -469,6 +469,8 @@ def create_app(directory=None, origin=None, mailer=None, sales_enabled=False, sa
         def observations_asset(extension: str):
             if extension not in {'html', 'css', 'js'}:
                 raise HTTPException(404, 'Not found')
+            if extension == 'html':
+                return RedirectResponse('/#/', status_code=307)
             return FileResponse(Path(__file__).parent / 'observation_static' / f'observations.{extension}')
 
     if raw_evidence_enabled:

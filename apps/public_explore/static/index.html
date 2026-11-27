@@ -7,12 +7,14 @@
     <meta name="description" content="Underground places, maps and notes." />
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="source_areas.css" />
     <script src="vendor/leaflet/leaflet.js" defer></script>
     <script src="tile_recovery.js" defer></script>
+    <script src="karst_layers.js" defer></script>
     <script src="waypoints.js" defer></script>
     <script src="app.js" defer></script>
-    <script src="discover.js" defer></script>
     <script src="catalog.js" defer></script>
+    <script src="source_areas.js" defer></script>
   </head>
   <body>
     <header>
@@ -20,9 +22,8 @@
         ><svg class="glyph" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 15 8 8 15 1 8Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 5 11 8 8 11 5 8Z" fill="currentColor"/></svg
         ><span>Terra</span></a>
       <nav>
-        <a href="#/">Map</a><a href="#/discover">Discover</a
-        ><a href="#/saved">Saved</a><a href="#/mine">My places</a
-        ><a href="#/journal">Notes</a><a id="search-areas-link" href="/observations.html" hidden>Search areas</a>
+        <a href="#/">Map</a><a href="#/saved">Saved</a><a href="#/mine">My places</a
+        ><a href="#/journal">Notes</a>
       </nav>
       <button id="add-place">Add place</button
       ><button id="account">Sign in</button>
@@ -64,12 +65,12 @@
             <span id="count"></span><button id="fit">Fit map</button>
           </div>
           <div id="results"></div>
+          <div id="source-areas-list" aria-live="polite"></div>
           <div id="catalog-list" aria-live="polite"></div>
         </section>
         <section id="detail" hidden></section>
         <section id="editor" hidden></section>
         <section id="journal" hidden></section>
-        <section id="discover" hidden></section>
       </aside>
       <section id="map-area">
         <div id="map" aria-label="Map"></div>
@@ -80,7 +81,7 @@
             <select id="basemap" aria-label="Base map">
               <option value="street">Street</option>
               <option value="satellite">Satellite</option>
-              <option value="elevation">LiDAR / elevation</option>
+              <option value="elevation">Terrain</option>
             </select></label
           ><label title="Open-data catalog of caves, mines and tunnels"><input type="checkbox" id="catalog-toggle" checked /> Catalog</label
           ><label><input type="checkbox" id="karst" /> Karst</label
@@ -180,15 +181,8 @@
         >: bare-earth hillshade. Resolution and LiDAR coverage vary.
       </p>
       <p><a href="https://basemap.nationalmap.gov/arcgis/rest/services/USGSShadedReliefOnly/MapServer" target="_blank" rel="noopener">USGS cached relief</a>: used at wider zooms; detailed views use 3DEP. Coverage and resolution vary.</p>
-      <p>
-        <a
-          href="https://tiles.arcgis.com/tiles/hoKRg7d6zCP8hwp2/arcgis/rest/services/uskarst/MapServer"
-          target="_blank"
-          rel="noopener"
-          >US karst</a
-        >: regional geology, based on the 1984 USGS map. Not site-level
-        evidence.
-      </p>
+      <div id="karst-sources"></div>
+      <p id="karst-status" class="muted"></p>
       <p>
         <a
           href="https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer"

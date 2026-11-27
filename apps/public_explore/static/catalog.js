@@ -13,7 +13,7 @@
     MOVE_DEBOUNCE = 250,
     SEARCH_DEBOUNCE = 300,
     ATTRIBUTION = "Catalog: © OpenStreetMap contributors, Wikidata, USGS, BRGM &amp; others",
-    SHOWN_VIEWS = ["", "catalog", "place"],
+    SHOWN_VIEWS = ["", "catalog", "place", "source"],
     SHAPES = {
       Cave: "diamond", "Lava tube": "diamond",
       Tunnel: "square", "Storm drain": "square", Mine: "square",
@@ -366,17 +366,6 @@
   }
 
   /* ---------- detail panel ---------- */
-  function scanZoom(lat) {
-    // Smallest zoom whose view fits Discover's scan limits (4 km side, 9 km²).
-    const size = map.getSize();
-    for (let z = 12; z <= 18; z++) {
-      const mpp = (156543.03392 * Math.cos((lat * Math.PI) / 180)) / 2 ** z,
-        w = size.x * mpp,
-        h = size.y * mpp;
-      if (w <= 3800 && h <= 3800 && w * h <= 8.5e6) return z;
-    }
-    return 18;
-  }
   async function adopt(rec) {
     const result = await api("/catalog/" + encodeURIComponent(rec.id) + "/adopt", "POST");
     rec.place_id = result.place_id;
@@ -496,10 +485,6 @@
     actions.append(
       btn("Save", () => saveRecord(rec), "primary"),
       btn("Add note", () => noteRecord(rec)),
-      btn("Scan LiDAR here", () => {
-        map.setView([rec.lat, rec.lng], scanZoom(rec.lat));
-        location.hash = "/discover";
-      }),
     );
     target.append(actions);
     const open = el("div", undefined, "actions");

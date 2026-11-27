@@ -115,3 +115,10 @@ Bohdan asked to fill the map with "cool spots, caves, etc. that people will expl
 Added: a Highlights layer (places with a Wikimedia Commons photo, a Wikipedia article or public tours shown as photo pins and cards, with a Wikipedia summary on the place page); Wikidata cenotes, blue holes, underground lakes, sinkholes and ghost stations; named OpenStreetMap ruins, waterfalls, natural arches, swimming holes, sinkholes and kilns, plus all OSM bunkers. Fountains and baptismal fonts that were arriving as "cisterns" are excluded.
 Ian's VPS address and login are not on Bohdan's Mac, so the new build is served from the Mac through a temporary Cloudflare link (up only while the Mac and server run). The class-demo VPS still runs Ian's October 19 build.
 CONFIRMED 2026-10-27 Bohdan (explicit instructions in Claude Code). This publishes the exact-pin catalog from the 2026-10-20 entry before Ian has reviewed it. **Ian: the open question above still stands.**
+
+## 2026-11-27 | directed by: Ian | One map and a simpler class beta
+Ian explicitly requested removing Discover and the separate Search areas page, placing sourced search circles directly on the main Map, improving available karst data, and concentrating on usable public location data rather than advanced raw-LiDAR discovery for this beta. Terrain imagery remains available. Existing private mapping code, raw evidence and account exports are preserved; the experimental raw interface is disabled for this release.
+
+The source-coordinate catalogue is refreshed using Bohdan's existing importer, with original sources/licences and access labels retained. Its points remain unreviewed source positions, not verified entrances. Document-derived circles retain their own stated radius and method; no radius is invented when a catalogue source gives no precision. Private cave/ranch data remains excluded from public commits and demos.
+
+CONFIRMED 2026-11-27 Ian (explicit direction in this Codex chat). Implementation and evidence: docs/terra_simple_map_release_20261127.md, docs/terra_catalog_refresh_20261127.md and docs/terra_karst_layers.md.

@@ -165,7 +165,9 @@ def dedupe(db, log=print):
     marked = 0
     for i, src in enumerate(order[:-1]):
         lower = order[i + 1:]
-        q = f"SELECT c.rid, c.id, c.name, c.source, c.lat, c.lng FROM catalog_rtree r JOIN catalog c ON c.rid=r.rid WHERE r.min_lng<=? AND r.max_lng>=? AND r.min_lat<=? AND r.max_lat>=? AND c.source IN ({','.join('?' * len(lower))}) AND c.name!='' AND c.dup_of IS NULL"
+        # Keep the bounded spatial lookup first; a source-index-first plan scans
+        # most of the catalogue once for every named place on large imports.
+        q = f"SELECT c.rid, c.id, c.name, c.source, c.lat, c.lng FROM catalog_rtree r CROSS JOIN catalog c ON c.rid=r.rid WHERE r.min_lng<=? AND r.max_lng>=? AND r.min_lat<=? AND r.max_lat>=? AND c.source IN ({','.join('?' * len(lower))}) AND c.name!='' AND c.dup_of IS NULL"
         for row in db.execute("SELECT id, name, lat, lng FROM catalog WHERE source=? AND name!='' AND dup_of IS NULL", (src,)).fetchall():
             a = norm_name(row['name'])
             if not a: continue

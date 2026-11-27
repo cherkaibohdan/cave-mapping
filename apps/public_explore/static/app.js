@@ -68,23 +68,25 @@ const elevation = new Elevation("", {
   maxZoom: 18,
   attribution: "USGS 3DEP / GMTED2010 — elevation; resolution varies",
 });
-const karst = L.tileLayer(
-  "https://tiles.arcgis.com/tiles/hoKRg7d6zCP8hwp2/arcgis/rest/services/uskarst/MapServer/tile/{z}/{y}/{x}",
-  {
-    maxNativeZoom: 10,
-    maxZoom: 18,
-    opacity: 0.45,
-    attribution: "Karst: USGS OFR 2004-1352 / NPS / AGI; Esri",
-  },
-);
+let baseTileFailures = [], karstTileFailures = [];
+function showTileFailures() {
+  const names = [...new Set([...baseTileFailures, ...karstTileFailures])];
+  $("map-error-text").textContent = names.join(" / ") + " tiles unavailable.";
+  $("map-error").hidden = names.length === 0;
+}
+const karst = TerraKarst.create(map, (names) => {
+  karstTileFailures = names;
+  showTileFailures();
+  updateKarstInfo();
+});
 const bases = { street, satellite, elevation };
 let base = street.addTo(map);
 const tileRecovery = TerraTiles.watch(map, [
   { layer: street, name: "Street" }, { layer: satellite, name: "Imagery" },
-  { layer: elevation, name: "Elevation" }, { layer: karst, name: "Karst" },
+  { layer: elevation, name: "Elevation" },
 ], (names) => {
-  $("map-error-text").textContent = names.join(" / ") + " tiles unavailable.";
-  $("map-error").hidden = names.length === 0;
+  baseTileFailures = names;
+  showTileFailures();
 });
 // HUD: cursor position (or map centre when the pointer is off the map), zoom
 // and Leaflet's own scale bar. Values come straight from the map.
@@ -202,13 +204,13 @@ async function refreshSession() {
   session = await api("/session");
   $("account").textContent = session.user ? session.user.name : "Sign in";
   $("studio-link").hidden = session.user?.role !== "admin";
-  $("search-areas-link").hidden = !session.observations_available;
 }
 async function refresh() {
   await refreshSession();
   const result = await api("/places");
   places = result.places;
   saved = session.user ? (await api("/saves")).saved : [];
+  await window.TerraSources?.load();
 }
 // `next` runs after a successful sign-in so the intended action is not lost.
 // With keepView it runs without re-rendering the current view (open editor).
@@ -360,6 +362,7 @@ function renderBrowse() {
       target.append(btn("Add place", () => (location.hash = "/new")));
   }
   renderMap(list);
+  window.TerraSources?.sync();
 }
 function renderMap(list = places) {
   pins.clearLayers();
@@ -1489,6 +1492,9 @@ $("finish-drawing").onclick = () => {
 };
 $("cancel-drawing").onclick = cancelDrawing;
 async function route() {
+  if (view() === "discover") {
+    history.replaceState(null, "", "#/");
+  }
   const generation = ++routeGeneration;
   cancelDrawing();
   features.clearLayers();
@@ -1499,16 +1505,17 @@ async function route() {
   editorHash = null;
   for (const id of ["detail", "editor", "journal"]) $(id).replaceChildren();
   const v = view();
-  if (["", "saved", "mine", "journal", "discover"].includes(v))
+  if (["", "saved", "mine", "journal"].includes(v))
     lastListHash = location.hash.slice(1) || "/";
   backHash = lastListHash;
-  window.TerraDiscover?.hide();
+  window.TerraSources?.hide();
+  window.TerraSources?.sync();
   window.TerraCatalog?.route(v);
   for (const a of document.querySelectorAll("nav a"))
     if (a.getAttribute("href").slice(2) === v)
       a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
-  for (const id of ["browse", "detail", "editor", "journal", "discover"])
+  for (const id of ["browse", "detail", "editor", "journal"])
     $(id).hidden = true;
   const id = location.hash.split("/")[2];
   renderMap();
@@ -1536,20 +1543,25 @@ async function route() {
     $("sidebar").scrollTop = 0;
     requestAnimationFrame(() => map.invalidateSize());
     return;
-  } else if (v === "discover" && window.TerraDiscover) {
-    $("discover").hidden = false;
-    await window.TerraDiscover.show(id);
+  } else if (v === "source" && window.TerraSources) {
+    $("detail").hidden = false;
+    await window.TerraSources.show(id);
+    if (generation !== routeGeneration) return;
+    $("sidebar").scrollTop = 0;
+    requestAnimationFrame(() => map.invalidateSize());
+    return;
   } else {
     $("browse").hidden = false;
     renderBrowse();
     window.TerraCatalog?.renderList();
+    window.TerraSources?.sync();
   }
   if (generation !== routeGeneration) return;
   document.title = selected ? selected.name + " — Terra" : "Terra";
   $("sidebar").scrollTop = 0;
   requestAnimationFrame(() => map.invalidateSize());
 }
-// Narrow surface for discover.js (LiDAR lead finder).
+// Shared map controls for sourced areas and catalog records.
 window.TerraApp = {
   map,
   api,
@@ -1665,20 +1677,40 @@ $("basemap").onchange = () => {
   base = bases[$("basemap").value].addTo(map);
   base.bringToBack();
 };
-$("retry-map").onclick = () => tileRecovery.retry();
+$("retry-map").onclick = () => { tileRecovery.retry(); karst.retry(); };
 $("karst").onchange = () => {
-  if ($("karst").checked) karst.addTo(map);
-  else map.removeLayer(karst);
+  karst.setEnabled($("karst").checked);
+  updateKarstInfo();
 };
+function updateKarstInfo() {
+  const description = karst.description();
+  $("karst").closest("label").title = description;
+  $("karst-status").textContent = description;
+}
+for (const source of karst.sources) {
+  const paragraph = el("p");
+  paragraph.append(link(source.title, source.url), ": " + source.description);
+  for (const legend of source.legends || [{title: "Legend", url: source.legendUrl}]) {
+    paragraph.append(" · ", link(legend.title + (source.legends ? " legend" : ""), legend.url));
+  }
+  $("karst-sources").append(paragraph);
+}
+map.on("moveend zoomend", updateKarstInfo);
+updateKarstInfo();
 $("layer-info").onclick = () => $("source-dialog").showModal();
 $("close-sources").onclick = () => $("source-dialog").close();
 for (const id of ["search", "type", "access"])
   $(id).addEventListener(id === "search" ? "input" : "change", renderBrowse);
 $("fit").onclick = () => {
   const list = filter();
-  if (list.length)
+  const points = list.map((p) => [p.lat, p.lng]);
+  const sourceBounds = window.TerraSources?.bounds();
+  if (sourceBounds?.isValid()) {
+    points.push(sourceBounds.getSouthWest(), sourceBounds.getNorthEast());
+  }
+  if (points.length)
     map.fitBounds(
-      list.map((p) => [p.lat, p.lng]),
+      points,
       { padding: [30, 30], maxZoom: 15 },
     );
 };

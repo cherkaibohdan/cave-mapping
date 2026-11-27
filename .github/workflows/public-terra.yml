@@ -18,7 +18,7 @@ jobs:
       - run: pip install -r apps/public_explore/requirements.txt -r apps/public_explore/requirements-test.txt
       - run: pip install laspy==2.7.0 lazrs==0.8.2 pyproj==3.8.0 pypdf==6.21.4
       - run: python -m pytest apps/public_explore notes/ian/public-source-pilot tests/test_raw_returns.py tests/test_terra_source_collect.py tests/test_terra_uncertainty_circle.py tests/test_terra_distance_clues.py tests/test_terra_raw_rank.py -q
-      - run: node --test apps/public_explore/test_tiles.cjs apps/public_explore/test_waypoints.cjs
+      - run: node --test apps/public_explore/test_*.cjs
       - run: |
           for file in apps/public_explore/static/*.js apps/public_explore/sales_static/*.js apps/public_explore/raw_evidence_static/*.js apps/public_explore/observation_static/*.js; do node --check "$file"; done
       - name: Start the packaged public app
