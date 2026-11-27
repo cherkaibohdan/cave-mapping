@@ -21,6 +21,8 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Delete `_claude-test.txt` from the Box folder once you've confirmed it synced
 
 ## Public exploration app — 2026-10-09
+- [x] 2026-11-27: Review final crawl, publish six primary-source visitor planning areas, deploy the latest workflow, repair evidence export/draft deletion, and prepare Word/financial/local-backup class artifacts.
+- [ ] December 1 rehearsal and December 3 submission. Use docs/terra_class_final_20261127.md and the final handoff folder. Actual costs, customer feedback and founder-agreement evidence remain unverified.
 - [x] 2026-11-16: Start a resumable multi-day source campaign and ship both circle calculators to the local preview for review.
 - [ ] Sample the campaign's extracted and missed clues and review reputable and community sources before publishing additional entries.
 - [x] 2026-11-16: Run public URL intake across PDFs, agencies and community reports. Review a first group and save ten private areas with citations.

@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-10-29",
-  "record_role": "Staged company reconciliation; founders must confirm the actual finance evidence location. No invoices or private customer data are stored here.",
+  "as_of": "2026-11-27",
+  "record_role": "Editable Terra company finance and evidence reconciliation. Verified operating snapshots and experimental counts are dated separately. Actual expenses require invoice, period and allocation evidence.",
   "current_offer": {
     "name": "Free Terra public exploration beta",
     "price_usd": 0,
@@ -12,7 +12,9 @@
     ],
     "supporting_tools": [
       "karst and elevation map layers",
-      "simple connected waypoints"
+      "source-linked uncertain search areas",
+      "location-backed observations",
+      "experimental offline raw LiDAR evidence import"
     ],
     "paid_entitlement": false,
     "demand_or_profitability_validated": false
@@ -38,7 +40,7 @@
   "actual_costs": [
     {
       "category": "Claude Code subscription or API",
-      "use": "observed existing authenticated subscription",
+      "use": "Earlier authenticated use observed. November 16 login expired. Current invoice, billing period and Terra allocation unverified.",
       "amount_usd": null,
       "period": null,
       "terra_allocation": null,
@@ -54,7 +56,7 @@
     },
     {
       "category": "VPS",
-      "use": "authorized VPS used for isolated Claude Code and earlier demo",
+      "use": "Authorized VPS hosted the app and completed the November 16–19 crawler campaign. Actual bill and Terra allocation unverified.",
       "amount_usd": null,
       "period": null,
       "terra_allocation": null,
@@ -62,7 +64,7 @@
     },
     {
       "category": "Domain and stable hosting",
-      "use": "current configuration not verified",
+      "use": "November 27 audit verified a reachable temporary tunnel. Stable domain charges unverified.",
       "amount_usd": null,
       "period": null,
       "terra_allocation": null,
@@ -70,7 +72,7 @@
     },
     {
       "category": "Email and storage",
-      "use": "current service/billing not verified",
+      "use": "November 27 pre-release anonymous session reported recovery disabled. Source cache was approximately 193 MB on the VPS.",
       "amount_usd": null,
       "period": null,
       "terra_allocation": null,
@@ -94,6 +96,131 @@
     "outside_user_trials": "Deferred by Ian; not replaced by automated tests",
     "acquisition_results": "Staged workflow; delivered invitations and qualified responses not established",
     "outside_team_sales_peer_test": "Not performed by agents; blank record supplied",
-    "current_public_hosting_and_recovery_mail": "Read-only October29 check: public Terra and health respond200; recovery disabled; public sales API404. Stable hosting and actual email delivery remain unverified."
+    "current_public_hosting_and_recovery_mail": "November 27 class release deployed at the existing temporary HTTPS origin. Observations and raw-return review enabled. Recovery email remains disabled. Stable hosting and actual mail delivery remain unverified."
+  },
+  "observed_operations": {
+    "snapshot_date": "2026-11-27",
+    "scope": "Deployed app before class-readiness release work",
+    "accounts": 1,
+    "account_fixture_status": "unknown",
+    "places": 6,
+    "notes": 0,
+    "files": 0,
+    "campaign_records": 2,
+    "campaign_visit_rows": 1,
+    "interpretation": "Stored records and visit rows do not establish customer adoption, unique visitors, paid sales, company revenue, or campaign conversion."
+  },
+  "source_campaign": {
+    "started_date": "2026-11-16",
+    "completed_at_utc": "2026-11-19T08:14:33.278973+00:00",
+    "inspected_date": "2026-11-27",
+    "seed_urls": 355,
+    "retained_source_records": 568,
+    "unique_content_hashes": 566,
+    "html_records": 509,
+    "pdf_records": 59,
+    "network_requests_including_robots": 682,
+    "skipped_frontier_records": 158,
+    "keyword_mentions": 2946,
+    "explicit_distance_clues": 7,
+    "cache_size_mb_approximate": 193,
+    "source_kinds": {
+      "government": 436,
+      "organization": 83,
+      "academic": 15,
+      "other": 32,
+      "forum": 2
+    },
+    "pdf_exceptions": {
+      "timed_out": 7,
+      "parse_failed": 1,
+      "zero_text_hits": 3
+    },
+    "comparison_limit": "The earlier 29-source manual pilot and ten private drafts use a different process and sample. No measured source-to-circle accuracy, extraction recall or field outcomes."
+  },
+  "monthly_core_model": {
+    "currency": "USD",
+    "core_price_usd": 0,
+    "revenue_formula": "core_price_usd * paid_core_accounts",
+    "monthly_actual_cash_cost_usd": null,
+    "monthly_actual_economic_result_usd": null,
+    "calculation_rules": {
+      "review_hours": "target_reviewed_areas * minutes_per_review / 60",
+      "core_revenue": "core_price_usd * paid_core_accounts",
+      "cash_result": "core_revenue - monthly_cash_budget_usd",
+      "economic_result": "cash_result - review_hours * hourly_review_value_usd",
+      "cost_per_reviewed_area": "(monthly_cash_budget_usd + review_hours * hourly_review_value_usd) / target_reviewed_areas"
+    },
+    "assumption_status": "All scenario budgets, minutes and labor values are hypothetical inputs. They are neither invoices nor paid commitments. They exclude unmeasured fixed development time.",
+    "scenarios": [
+      {
+        "name": "Small workload",
+        "target_reviewed_areas": 10,
+        "minutes_per_review": 6,
+        "hourly_review_value_usd": 25,
+        "monthly_cash_budget_usd": 25,
+        "paid_core_accounts": 0,
+        "review_hours": 1.0,
+        "core_revenue_usd": 0,
+        "cash_result_usd": -25,
+        "economic_result_usd": -50.0,
+        "cost_per_reviewed_area_usd": 5.0
+      },
+      {
+        "name": "Moderate workload",
+        "target_reviewed_areas": 10,
+        "minutes_per_review": 24,
+        "hourly_review_value_usd": 25,
+        "monthly_cash_budget_usd": 75,
+        "paid_core_accounts": 0,
+        "review_hours": 4.0,
+        "core_revenue_usd": 0,
+        "cash_result_usd": -75,
+        "economic_result_usd": -175.0,
+        "cost_per_reviewed_area_usd": 17.5
+      },
+      {
+        "name": "Large workload",
+        "target_reviewed_areas": 10,
+        "minutes_per_review": 60,
+        "hourly_review_value_usd": 25,
+        "monthly_cash_budget_usd": 150,
+        "paid_core_accounts": 0,
+        "review_hours": 10.0,
+        "core_revenue_usd": 0,
+        "cash_result_usd": -150,
+        "economic_result_usd": -400.0,
+        "cost_per_reviewed_area_usd": 40.0
+      }
+    ],
+    "workbook": "Terra-Beta-Financial-Model.xlsx",
+    "verification": {
+      "engine": "Artifact Tool and native Excel",
+      "scenario_switch": "Three cases match independent arithmetic",
+      "active_driver_edit": "Quantity change recalculated through the same active model",
+      "zero_review_quantity": "Returns n.a. for cost per area",
+      "missing_actuals": "Blank outputs preserved",
+      "verified_zero_inputs": "True zero calculates as zero"
+    }
+  },
+  "current_class_release": {
+    "date": "2026-11-27",
+    "url": "https://runner-instrument-mean-reported.trycloudflare.com/",
+    "public_visitor_area_circles": 6,
+    "source_review": "Primary-source review, published through distinct author and reviewer accounts; no fabricated field visits",
+    "demo_records": "One explicitly designated class account with private unverified note, attachment, planning note and two synthetic raw-return leads. Original account preserved.",
+    "verification": {
+      "python_tests_passed": 349,
+      "python_subtests_passed": 16,
+      "javascript_tests_passed": 14,
+      "staged_restore": "Database, attachment bytes, saved updates and raw batch passed",
+      "service_restart": "Passed"
+    },
+    "remaining_limits": [
+      "temporary hostname",
+      "actual password-reset delivery disabled",
+      "outside-user feedback deferred",
+      "actual expense allocation unknown"
+    ]
   }
 }

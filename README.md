@@ -25,6 +25,7 @@ Raw scans and live pilot records remain in Box; the old Box `Shared/` mirror is 
 - `data/processed`                Outputs (gitignored)
 
 ## Status log
+- 2026-11-27: Prepared the final company report, editable beta financial model and local demo backup. Deployed the reviewed discovery workflow with six sourced public visitor areas, repaired export/private-draft deletion, and verified restart/restore. The crawl finished with 568 sources and seven extracted distance clues. [Class report](docs/terra_class_final_20261127.md).
 - 2026-11-16: Started a time-boxed VPS crawl with more than 350 public seeds and added source-linked map and distance estimation to the private observation workflow. [Campaign guide](docs/terra_source_collection.md#run-a-multi-day-campaign).
 - 2026-11-16: Added direct intake from public search results. A 34-URL pilot retained 29 sources and manual review staged ten private visitor-area drafts. [Source pilot](docs/terra_source_collection.md#pilot-results).
 - 2026-11-16: Built private-first search areas and location-linked observations, an independent raw LiDAR scanner, a resumable permitted-source collector, and an offline ranker evaluation tool. [Demo and release status](docs/terra_discovery_release.md).

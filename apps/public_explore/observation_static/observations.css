@@ -27,6 +27,10 @@ body { max-width: 83rem; }
 .map-heading, .form-actions { display: flex; gap: .75rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 .map-heading { margin: 0 0 .75rem; }
 .map-heading p { margin: .2rem 0 0; }
+.map-controls { display: flex; align-items: center; gap: .85rem; flex-wrap: wrap; }
+.map-controls label { margin: 0; }
+#map-provider-note { margin: .15rem 0 0; }
+#map-layer-error button { padding: .2rem .5rem; }
 #area-map {
   min-height: 18rem;
   height: min(55vh, 29rem);

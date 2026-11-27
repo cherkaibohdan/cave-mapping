@@ -28,7 +28,7 @@ const map = L.map("map").setView([38.7, -96], 4),
   draftPin = L.layerGroup().addTo(map),
   sketch = L.layerGroup().addTo(map);
 const street = L.tileLayer(
-  "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
   {
     maxZoom: 19,
     className: "street-tiles",

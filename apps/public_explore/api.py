@@ -104,9 +104,7 @@ def create_app(directory=None, origin=None, mailer=None, sales_enabled=False, sa
             response=JSONResponse({'detail':exc.detail},status_code=exc.status_code)
         response.headers['X-Content-Type-Options']='nosniff'
         response.headers['Referrer-Policy']='strict-origin-when-cross-origin'
-        if request.url.path in {'/observations.html', '/observations.js', '/observations.css'}:
-            response.headers['Referrer-Policy']='no-referrer'
-        response.headers['Content-Security-Policy']="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.tile.openstreetmap.org https://*.nationalmap.gov https://tiles.arcgis.com https://*.wikimedia.org; connect-src 'self' https://*.wikipedia.org; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+        response.headers['Content-Security-Policy']="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://*.nationalmap.gov https://tiles.arcgis.com https://*.wikimedia.org; connect-src 'self' https://*.wikipedia.org; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
         response.headers['Cache-Control']='no-store' if request.url.path.startswith('/api/') else 'no-cache'
         if secure: response.headers['Strict-Transport-Security']='max-age=31536000'
         return response
@@ -427,7 +425,33 @@ def create_app(directory=None, origin=None, mailer=None, sales_enabled=False, sa
             notes=[dict(r) for r in db.execute('SELECT * FROM notes WHERE owner=?',(current['id'],))]
             files=[dict(r) for r in db.execute('SELECT * FROM files WHERE owner=?',(current['id'],))]
             saves=[r[0] for r in db.execute('SELECT place_id FROM saves WHERE user_id=?',(current['id'],))]
-        return JSONResponse({'version':2,'places':[p for p in store.list_places(current) if p['owner_id']==current['id']],'notes':notes,'files':files,'saved':saves},headers={'Content-Disposition':'attachment; filename="terra-export.json"'})
+            # Experimental records remain exportable after their feature is
+            # disabled. Include only this account's data and original metadata.
+            tables={row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            search_areas, observations, observation_files, raw_batches = [], [], [], []
+            if 'evidence_sites' in tables:
+                for row in db.execute('SELECT * FROM evidence_sites WHERE owner=? ORDER BY created,id',(current['id'],)):
+                    search_areas.append({**json.loads(row['document']),'id':row['id'],
+                                         'status':row['status'],'created':row['created']})
+                for row in db.execute('SELECT * FROM evidence_observations WHERE owner=? ORDER BY created,id',(current['id'],)):
+                    observations.append({**json.loads(row['document']),'id':row['id'],'site_id':row['site_id'],
+                                         'status':row['status'],'created':row['created']})
+                observation_files=[dict(row) for row in db.execute(
+                    'SELECT id,observation_id,name,size,shared FROM evidence_files WHERE owner=? ORDER BY id',
+                    (current['id'],))]
+            if 'raw_evidence_batches' in tables:
+                for row in db.execute('SELECT * FROM raw_evidence_batches WHERE owner=? ORDER BY created,id',(current['id'],)):
+                    sites=[]
+                    for site in db.execute('SELECT * FROM raw_evidence_sites WHERE batch_id=? ORDER BY rank',(row['id'],)):
+                        sites.append({**json.loads(site['evidence']),'review':site['review'],'outcome':site['outcome'],
+                                      'note':site['note'],'priority':site['priority'],'version':site['version']})
+                    raw_batches.append({'id':row['id'],'source':json.loads(row['source']),
+                                        'created':row['created'],'sites':sites})
+        return JSONResponse({'version':2,'places':[p for p in store.list_places(current) if p['owner_id']==current['id']],
+                             'notes':notes,'files':files,'saved':saves,'search_areas':search_areas,
+                             'observations':observations,'observation_files':observation_files,
+                             'raw_evidence_batches':raw_batches},
+                            headers={'Content-Disposition':'attachment; filename="terra-export.json"'})
 
     from bootstrap import register_bootstrap
     register_bootstrap(app,store,body,rate,allowed_origin,session_response)

@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="/studio.css">
   <link rel="stylesheet" href="/observations.css">
   <script src="/vendor/leaflet/leaflet.js" defer></script>
+  <script src="/tile_recovery.js" defer></script>
   <script src="/observations.js" defer></script>
 </head>
 <body>
@@ -43,7 +44,10 @@
               <h2 id="area-title"></h2>
               <p id="area-summary" class="hint"></p>
             </div>
-            <button id="reset-map" type="button">Fit search area</button>
+            <div class="map-controls">
+              <label class="check"><input id="street-map" type="checkbox">Street map</label>
+              <button id="reset-map" type="button">Fit search area</button>
+            </div>
           </div>
           <div id="area-map" aria-label="Local map showing the uncertainty radius and observations"></div>
           <p class="map-key hint">
@@ -52,6 +56,8 @@
             <span class="key-private"></span> Private location
           </p>
           <p id="map-center" class="hint"></p>
+          <p id="map-provider-note" class="hint">Street maps request the viewed area from OpenStreetMap.</p>
+          <p id="map-layer-error" class="hint" role="status" hidden>Street map unavailable. <button id="retry-street-map" type="button">Retry</button></p>
         </section>
         <section id="new-area-region" aria-labelledby="new-area-heading" hidden>
           <h2 id="new-area-heading">Add a search area</h2>

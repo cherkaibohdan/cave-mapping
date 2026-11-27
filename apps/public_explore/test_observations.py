@@ -1,5 +1,7 @@
 """Acceptance tests for private observation records and explicit publication."""
 import io
+import json
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -222,3 +224,79 @@ def test_circle_estimates_require_account_and_retain_source(setup):
     assert fitted.status_code == 200 and 70 <= fitted.json()['radius_m'] <= 75
     assert fitted.json()['source_title'] == source['source_title']
     assert owner.get(ROOT).json()['sites'] == []
+
+
+def test_account_export_preserves_new_owned_records_even_with_features_disabled(tmp_path):
+    app = create_app(tmp_path, ORIGIN, observations_enabled=True, raw_evidence_enabled=True)
+    owner, _ = signed_in(app, 'export-owner')
+    reader, _ = signed_in(app, 'export-reader')
+    own_area = create_site(owner)
+    own_observation = create_observation(owner, own_area)
+    own_file = upload(owner, own_observation)
+    create_site(reader, summary='Other account private source')
+    raw = json.loads((Path(__file__).parent / 'raw_evidence_static/raw-evidence.json').read_text(encoding='utf8'))
+    batch = owner.post('/api/raw-evidence/batches', json=raw).json()['batch']
+    assert reader.post('/api/raw-evidence/batches', json=raw).status_code == 200
+    updated = owner.put('/api/raw-evidence/batches/' + batch['id'] + '/sites/Cluster',
+                        json={'version': 1, 'review': 'defer', 'outcome': 'unknown',
+                              'note': 'Review after class', 'priority': 2})
+    assert updated.status_code == 200, updated.text
+    # Turning a preview off must preserve the user's recovery path.
+    restarted = TestClient(create_app(tmp_path, ORIGIN))
+    restarted.cookies.update(owner.cookies)
+    exported = restarted.get('/api/export')
+    assert exported.status_code == 200
+    result = exported.json()
+    assert len(result['search_areas']) == len(result['observations']) == len(result['observation_files']) == 1
+    assert result['search_areas'][0]['sources'][0]['excerpt'] == 'Private field extraction text'
+    assert result['observations'][0]['trip_notes'] == visit()['trip_notes']
+    assert result['observations'][0]['site_id'] == own_area.rsplit('/', 1)[1]
+    assert result['observation_files'][0]['id'] == own_file.rsplit('/', 1)[1]
+    assert len(result['raw_evidence_batches']) == 1
+    assert result['raw_evidence_batches'][0]['id'] == batch['id']
+    cluster = next(site for site in result['raw_evidence_batches'][0]['sites'] if site['id'] == 'Cluster')
+    assert (cluster['note'], cluster['priority'], cluster['review']) == ('Review after class', 2, 'defer')
+    assert cluster['points']
+    assert 'Other account private source' not in exported.text
+
+
+def test_delete_private_drafts_removes_files_and_enforces_owner(setup):
+    app, owner, reader, _, anonymous = setup
+    area = create_site(owner)
+    observation = create_observation(owner, area)
+    attachment = upload(owner, observation)
+    file_id = attachment.rsplit('/', 1)[1]
+    assert reader.delete(observation).status_code == 404
+    assert owner.delete(observation).status_code == 200
+    assert owner.get(attachment).status_code == 404
+    assert not (app.state.store.files / file_id).exists()
+    create_observation(owner, area)
+    assert owner.delete(area).status_code == 200
+    assert owner.get(area).status_code == anonymous.get(area).status_code == 404
+
+
+def test_delete_withdrawn_area_preserves_other_contributors_data(setup):
+    _, owner, reader, reviewer, anonymous = setup
+    area = public_area(owner, reviewer)
+    observation = create_observation(reader, area)
+    attachment = upload(reader, observation)
+    assert owner.delete(area).status_code == 409
+    assert owner.post(area + '/withdraw', json={}).status_code == 200
+    assert owner.delete(area).status_code == 409
+    assert reader.get(attachment).status_code == 200
+    assert anonymous.get(attachment).status_code == 404
+    exported = reader.get('/api/export').json()
+    assert len(exported['observations']) == len(exported['observation_files']) == 1
+    assert exported['search_areas'] == []
+    assert exported['observations'][0]['trip_notes'] == visit()['trip_notes']
+
+
+def test_street_map_assets_match_page_security_and_provider_identification(setup):
+    _, owner, _, _, anonymous = setup
+    page = anonymous.get('/observations.html')
+    assert page.status_code == 200
+    assert 'https://tile.openstreetmap.org' in page.headers['content-security-policy']
+    assert page.headers['referrer-policy'] == 'strict-origin-when-cross-origin'
+    script = anonymous.get('/observations.js').text
+    assert 'https://tile.openstreetmap.org/{z}/{x}/{y}.png' in script
+    assert 'Street map' in page.text and 'OpenStreetMap' in page.text

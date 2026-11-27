@@ -251,6 +251,47 @@ def register_observations(app, store, user, body, rate, max_file, user_quota, fi
             return {'site': site_document(row, actor),
                     'observations': [observation_document(db, observation, actor) for observation in candidates]}
 
+    def delete_private_files(files):
+        for file in files:
+            for path in (store.files / file['id'], public_photo_path(store, file['id'])):
+                try:
+                    path.unlink(missing_ok=True)
+                except OSError:
+                    # Removed metadata makes a remaining copy inaccessible.
+                    pass
+
+    @app.delete('/api/evidence-sites/{site_id}')
+    def delete_site(site_id: str, request: Request):
+        actor = user(request, True)
+        with store.connect() as db:
+            db.execute('BEGIN IMMEDIATE')
+            row = site_row(db, site_id, actor)
+            require_owner(row, actor)
+            if row['status'] != 'private':
+                raise HTTPException(409, 'Withdraw this search area before deleting it')
+            if db.execute('SELECT 1 FROM evidence_observations WHERE site_id=? AND owner!=? LIMIT 1',
+                          (site_id, actor['id'])).fetchone():
+                raise HTTPException(409, 'Keep this private area to preserve other contributors’ observations')
+            files = db.execute('SELECT f.id FROM evidence_files f JOIN evidence_observations o '
+                               'ON o.id=f.observation_id WHERE o.site_id=?', (site_id,)).fetchall()
+            db.execute('DELETE FROM evidence_sites WHERE id=?', (site_id,))
+        delete_private_files(files)
+        return {'ok': True}
+
+    @app.delete('/api/evidence-sites/{site_id}/observations/{observation_id}')
+    def delete_observation(site_id: str, observation_id: str, request: Request):
+        actor = user(request, True)
+        with store.connect() as db:
+            db.execute('BEGIN IMMEDIATE')
+            _, row = observation_row(db, site_id, observation_id, actor)
+            require_owner(row, actor)
+            if row['status'] != 'private':
+                raise HTTPException(409, 'Withdraw this observation before deleting it')
+            files = db.execute('SELECT id FROM evidence_files WHERE observation_id=?', (observation_id,)).fetchall()
+            db.execute('DELETE FROM evidence_observations WHERE id=?', (observation_id,))
+        delete_private_files(files)
+        return {'ok': True}
+
     @app.post('/api/evidence-sites/{site_id}/submit')
     def submit_site(site_id: str, request: Request):
         actor = user(request, True)

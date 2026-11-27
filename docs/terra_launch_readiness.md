@@ -1,4 +1,10 @@
-# Terra launch readiness · November 15, 2026
+# Terra launch readiness · November 27, 2026
+
+The current class release is deployed with six source-backed visitor search circles, private observations and raw-evidence review. November 27 staging checks cover login, saved notes/files, source review, account export, restart and full database/file restore. A pre-cutover backup and the previous release are retained. The local backup demo uses its own class data. The final Word report and editable beta model are in the handoff folder. [Class report and evidence](terra_class_final_20261127.md).
+
+The public hostname is still a temporary tunnel and email recovery is disabled. Actual outside-user feedback, acquisition outcomes, company costs and field discovery accuracy remain unverified. Review these as explicit limits in the final defense.
+
+## November 15 audit
 
 The local release candidate supports the free launch workflow and a private, opt-in raw evidence prototype. The existing public address responded successfully on the authorized VPS release. Stable hosting, recovery delivery, and peer/acquisition evidence remain unresolved. Review the reversible branch before any live cutover.
 

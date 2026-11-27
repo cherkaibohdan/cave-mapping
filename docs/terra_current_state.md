@@ -1,4 +1,12 @@
-# Terra current state · November 15, 2026
+# Terra current state · November 27, 2026
+
+The class release integrates the earlier development branches while retaining Bohdan's work. The public app serves Search areas, the circle estimators and private raw-return review. Six reviewed visitor planning areas are public. Source links, methods and seasonal access notes are retained. Class demonstration records are explicitly labeled and provide no customer or field outcomes.
+
+The completed November 16–19 crawl retained 568 sources, including 59 PDFs, and seven explicit distance clues. The next experiment is review of the existing cache. The November 27 verification passed 349 Python tests plus 16 subtests and 14 JavaScript tests. Staging recovered notes, source areas, an original private attachment and raw evidence from a copied database/files backup. An actual service restart retained the workflow.
+
+The original live data was backed up before cutover, and prior releases remain available. Recovery-mail delivery and a stable hostname remain launch gaps. Claude Code's login is expired. Independent Codex review reproduced and repaired missing evidence in account export and missing private-draft deletion. The final visual check also found and repaired a basemap address mismatch. [Current class report](terra_class_final_20261127.md).
+
+## November 15 audit
 
 The November 16 branch adds [search areas, independent raw LiDAR scanning, and source collection](terra_discovery_release.md).
 

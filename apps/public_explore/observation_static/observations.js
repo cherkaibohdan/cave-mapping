@@ -23,6 +23,11 @@ let mapDrafts = null;
 let areaCircle = null;
 let pickMode = "";
 let currentAreaDraft = null;
+let streetLayer = null;
+let tileRecovery = null;
+let mapAttribution = null;
+let basemapContext = null;
+let gridAttributionVisible = true;
 const circleDraft = {revision: 0, imageRevision: 0, sourceUrl: "", image: null, controls: [], pick: "landmark"};
 
 function el(tag, text, className) {
@@ -142,7 +147,14 @@ function createMap() {
   map.setView(GEO_CENTER, 4);
   mapGeometry = L.featureGroup().addTo(map);
   mapDrafts = L.featureGroup().addTo(map);
-  L.control.attribution({prefix: false}).addAttribution("Coordinate grid · no basemap").addTo(map);
+  mapAttribution = L.control.attribution({prefix: false}).addTo(map);
+  mapAttribution.addAttribution("Coordinate grid");
+  streetLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  });
+  tileRecovery = TerraTiles.watch(map, [{name: "Street map", layer: streetLayer}], failed => {
+    $("map-layer-error").hidden = !failed.length;
+  });
   L.control.scale({imperial: false}).addTo(map);
   map.on("click", handleMapClick);
   const drawCenter = () => {
@@ -151,6 +163,24 @@ function createMap() {
   };
   map.on("moveend", drawCenter);
   drawCenter();
+}
+
+function setMapContext(context, defaultStreetMap) {
+  if (basemapContext === context) return;
+  // Remove the old tiles before moving the view to a private draft.
+  if (map.hasLayer(streetLayer)) map.removeLayer(streetLayer);
+  $("street-map").checked = defaultStreetMap;
+  basemapContext = context;
+}
+
+function applyStreetMap() {
+  if (!map) return;
+  const enabled = $("street-map").checked;
+  if (enabled && !map.hasLayer(streetLayer)) streetLayer.addTo(map);
+  if (!enabled && map.hasLayer(streetLayer)) map.removeLayer(streetLayer);
+  if (enabled && gridAttributionVisible) mapAttribution.removeAttribution("Coordinate grid");
+  if (!enabled && !gridAttributionVisible) mapAttribution.addAttribution("Coordinate grid");
+  gridAttributionVisible = !enabled;
 }
 
 function fitBounds(layer) {
@@ -164,6 +194,7 @@ function renderMap(refit) {
   const {site, observations} = detail;
   $("area-map-region").hidden = false;
   createMap();
+  setMapContext(site.id + ":" + site.status, site.status === "public");
   mapGeometry.clearLayers();
   putText("area-title", site.name);
   putText("area-summary", [site.kind, PRIVACY[site.status], distanceLabel(site.radius_m) + " estimated radius"].filter(Boolean).join(" · "));
@@ -194,6 +225,7 @@ function renderMap(refit) {
   }
   if (refit && !areaCircle) fitBounds(mapGeometry);
   map.invalidateSize();
+  applyStreetMap();
 }
 
 function updatePickMode(mode) {
@@ -347,6 +379,19 @@ function moderationControls(record, path) {
   const controls = el("div", null, "record-links");
   if (!session.user || !record) return controls;
   const isSite = Array.isArray(record.sources);
+  if (record.owner && record.status === "private") {
+    const discard = button(isSite ? "Delete private area" : "Delete private observation");
+    discard.onclick = mutation(discard, async () => {
+      const question = isSite
+        ? "Delete this private search area and your linked observations and files?"
+        : "Delete this private observation and its files?";
+      if (!window.confirm(question)) return;
+      await api(path, "DELETE");
+      await loadAreas(isSite ? null : selected, !isSite);
+      status(isSite ? "Private search area deleted." : "Private observation deleted.");
+    });
+    controls.append(discard);
+  }
   if (record.owner && record.status === "private" && !record.sensitive) {
     const canSubmit = isSite ? record.sources.length > 0 && record.radius_m >= 250 : detail.site.status === "public" && !detail.site.sensitive;
     if (canSubmit) {
@@ -526,6 +571,8 @@ function hideArea() {
   mapGeometry?.clearLayers();
   mapDrafts?.clearLayers();
   areaCircle = null;
+  if (map && streetLayer && map.hasLayer(streetLayer)) map.removeLayer(streetLayer);
+  basemapContext = null;
   $("source-list").replaceChildren();
   $("observation-list").replaceChildren();
 }
@@ -619,6 +666,8 @@ function beginArea() {
   $("contribution-region").hidden = true;
   $("area-map-region").hidden = false;
   createMap();
+  setMapContext("new-area", false);
+  applyStreetMap();
   mapGeometry.clearLayers();
   map.invalidateSize();
   putText("area-title", "New search area");
@@ -1021,6 +1070,8 @@ async function saveArea() {
 }
 
 function wire() {
+  $("street-map").addEventListener("change", applyStreetMap);
+  $("retry-street-map").addEventListener("click", () => tileRecovery?.retry());
   setOptions($("field-status"), FIELD_LABELS);
   setOptions($("entrance-type"), ORIENTATIONS);
   setOptions($("new-area-kind"), Object.fromEntries(KINDS.map(kind => [kind, kind])));
