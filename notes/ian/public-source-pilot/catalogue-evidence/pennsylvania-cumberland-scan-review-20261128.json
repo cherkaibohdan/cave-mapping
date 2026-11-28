@@ -1,0 +1,88 @@
+{
+  "created": "2026-11-28",
+  "scope": "The 23 Cumberland County rows of the 272-row index (context/pennsylvania-b15-index.json) checked against the scan headings with physical PDF pages (context/pa-scan-cumberland-headings.json). Read-only; no web calls. No coordinates, directions, access, radii or map edits.",
+  "limits": [
+    "The scan lists headings and quadrangle lines only, so each row's status (named description, report, destroyed, artificial) is unverified pending body check.",
+    "A matched body heading shows that a printed entry exists; it does not establish a mappable cave, a located entrance or present access.",
+    "OCR damage remains in the scan (for example 'New v ille Quadrang le', 'Quadrangle' alone where the sheet name was lost).",
+    "Quadrangle scale and edition for the 1953 printing are unverified.",
+    "I did not see printed footers for these pages; physical PDF pages come from the scan's page keys."
+  ],
+  "section_extent": {
+    "scan_county_label": "CUMBERLAND COUNTY on PDF 84 (first Cumberland heading is BOILING SPRINGS CAVES); the last Cumberland heading, WALNUT BOTTOM CAVE, is on PDF 90; 'OTHER CAVES' and the Dauphin County label start on PDF 91",
+    "physical_pdf_pages": "84-90",
+    "previous_section": "Centre ends on PDF 82; Clarion (83) lies between, so the county label and scan order follow the alphabet"
+  },
+  "page_offset_finding": {
+    "observed": "All 23 rows have scan PDF page minus index page = +4, with no exceptions in Cumberland (the three rows that were position-only in my first version are now confirmed at PDF 86, 87 and 89, each +4).",
+    "relation_to_other_counties": "Berks and early Centre rows were +2; late Centre rows (after two plate pages on PDF 75-76) were +4. Cumberland continues the +4 run. Dauphin's Brownstone and Wildcat (index 87) fall on PDF 91, also +4, which supports the same run.",
+    "caution": "This is an observation within this county, not a global rule. Each row below keeps its own scan page. The explanation that the plate pages are not counted in the printed numbering is an inference."
+  },
+  "totals": {
+    "index_rows": 23,
+    "exact_name_heading_found": 21,
+    "name_variant_heading_found": 2,
+    "heading_name_not_extracted_position_only": 0,
+    "not_found": 0,
+    "check": "21+2 = 23",
+    "scan_headings_found_by_name_or_variant": 23,
+    "page_discrepancies_with_local_offset": 0,
+    "figure_or_map_labels_ignored": 5,
+    "extra_scan_name_without_index_row": 1,
+    "check_quadrangle_lines": "Newville 15, Carlisle 5, Shippensburg 1, name lost 2 = 23",
+    "changed_since_first_version": "Conodoguinet Rock House (PDF 86, Carlisle), Devil's Den (PDF 87, Newville) and Robber Lewis Rocks (PDF 89, Newville) moved from position-only to confirmed exact headings on Codex's direct scan text; the totals changed from 18/2/3 to 21/2/0."
+  },
+  "rows": {
+    "columns": ["numbered_lead", "index_name", "index_printed_page", "verified_scan_heading", "scan_pdf_page", "pdf_minus_index", "class", "flags"],
+    "data": [
+      [26, "Boiling Springs Caves", 80, "BOILING SPRINGS CAVES", 84, 4, "exact_name", ["quadrangle: Carlisle", "plural_group_name", "first Cumberland heading"]],
+      [28, "Bowmansdale Cave", 80, "BOWMANSDALE CAVE", 84, 4, "exact_name", ["quadrangle name lost in the scan (line reads 'Quadrangle')"]],
+      [40, "Carnegie Cave", 80, "CARNEGIE CAVE", 84, 4, "exact_name", ["quadrangle: Newville (OCR-spaced)", "second CARNEGIE CAVE line plus 'CUMBERLAND COUNTY' on PDF 85 is a figure label, not the body"]],
+      [44, "Centreville Cave", 81, "CENTREVILLE CAVE", 85, 4, "exact_name", ["quadrangle: Newville"]],
+      [47, "Cleversburg Sink", 82, "CLEVERSBURG SINK", 86, 4, "exact_name", ["quadrangle: Newville", "sink, not a cave word: type unverified"]],
+      [48, "Cochlin Farm Cave", 82, "COCHLIN FARM CAVE", 86, 4, "exact_name", ["quadrangle: Newville"]],
+      [51, "Conodoguinet Cave", 82, "CONODOGUINET CAVE", 86, 4, "exact_name", ["quadrangle: Carlisle", "same-stem name as the next row (Conodoguinet Rock House); not the same lead"]],
+      [52, "Conodoguinet Rock House", 82, "CONODOGUINET ROCK HOUSE", 86, 4, "exact_name", ["quadrangle: Carlisle", "heading name CONFIRMED by Codex from direct scan text (my first version had it as position-only)", "rock-house name: shelter-type, type unverified"]],
+      [57, "Coy Cave", 83, "COY CAVE", 87, 4, "exact_name", ["quadrangle: Newville", "see Huber Coys Cave under extra_scan_names: a figure label that may be this cave's fuller name; unresolved"]],
+      [58, "Craighead Cave", 83, "CRAIGHEAD CAVE", 87, 4, "exact_name", ["quadrangle: Carlisle (a following Newville line is assigned to the next unnamed heading, not to Craighead)"]],
+      [66, "Devil's Den", 83, "DEVIL'S DEN", 87, 4, "exact_name", ["quadrangle: Newville", "heading name CONFIRMED by Codex from direct scan text (my first version had it as position-only)", "generic name: do not match on the name alone against Devils Den entries in other counties or states"]],
+      [104, "Hershey Cave", 83, "HERSHEY CAVE", 87, 4, "exact_name", ["quadrangle: Newville", "a second HERSHEY CAVE plus 'CUMBERLAND COUNTY' on PDF 88 is a figure label"]],
+      [124, "Kelly Farm Cave", 84, "KELLY FARM CAVE", 88, 4, "exact_name", ["quadrangle: Newville", "not Kelly Hole (Franklin, n125)"]],
+      [132, "Lemonstone Cave", 84, "LEMOYNE CAVE", 88, 4, "name_variant", ["UNRESOLVED SPELLING: index Lemonstone, heading Lemoyne; the pairing rests on the alphabetical slot (between Kelly Farm and Mechanicsburg), page and a lost quadrangle line, not on the name", "quadrangle name lost in the scan"]],
+      [151, "Mechanicsburg Cave", 85, "MECHANICSBURG CAVE", 89, 4, "exact_name", ["quadrangle: Carlisle"]],
+      [181, "Parker Cave", 85, "PARKER CAVE", 89, 4, "exact_name", ["quadrangle: Newville", "a second PARKER CAVE plus 'CUMBERLAND COUNTY' on PDF 89 is a figure label"]],
+      [183, "Peiper Cave", 85, "PEIPER CAVE", 89, 4, "exact_name", ["quadrangle: Shippensburg", "a second PEIPER CAVE plus 'CUMBERLAND COUNTY' on PDF 90 is a figure label"]],
+      [203, "Robber Lewis Rocks", 85, "ROBBER LEWIS ROCKS", 89, 4, "exact_name", ["quadrangle: Newville", "heading name CONFIRMED by Codex from direct scan text (my first version had it as position-only)", "'Rocks' name, not a cave word: type unverified (possible rock feature or shelter)"]],
+      [223, "Sharp Farm Cave", 86, "SHARP FARM CAVE", 90, 4, "exact_name", ["quadrangle: Newville"]],
+      [234, "Springdale Farm Cave", 86, "SPRINGSIDE FARM CAVE", 90, 4, "name_variant", ["UNRESOLVED SPELLING: index Springdale, heading Springside; slot and page agree (between Sharp Farm and Stoughstown)", "quadrangle: Newville"]],
+      [238, "Stoughstown Cave", 86, "STOUGHSTOWN CAVE", 90, 4, "exact_name", ["quadrangle: Newville"]],
+      [244, "Thrush Farm Cave", 86, "THRUSH FARM CAVE", 90, 4, "exact_name", ["quadrangle: Newville"]],
+      [255, "Walnut Bottom Cave", 86, "WALNUT BOTTOM CAVE", 90, 4, "exact_name", ["quadrangle: Newville", "last Cumberland heading"]]
+    ]
+  },
+  "figure_or_map_labels_ignored": [
+    "CARNEGIE CAVE + CUMBERLAND COUNTY (PDF 85)",
+    "HERSHEY CAVE + CUMBERLAND COUNTY (PDF 88)",
+    "PARKER CAVE + CUMBERLAND COUNTY (PDF 89)",
+    "PEIPER CAVE + CUMBERLAND COUNTY (PDF 90)",
+    "HUBER COYS CAVE + CUMBERLAND COUNTY (PDF 87), see extra_scan_names"
+  ],
+  "extra_scan_names": [
+    {"scan_text": "HUBER COYS CAVE", "scan_pdf_page": 87, "context": "appears after Hershey Cave with a 'CUMBERLAND COUNTY' line, the same pattern as the four figure labels above, so I read it as a figure or map label, not a body heading", "possible_relation": "may be a fuller name for Coy Cave (n57), whose heading is on the same PDF page; there is no index row with this name; unresolved", "counted_as_lead": false}
+  ],
+  "name_flags_summary": {
+    "plural_group": ["Boiling Springs Caves"],
+    "sink_or_rock_type_names": ["Cleversburg Sink", "Conodoguinet Rock House", "Robber Lewis Rocks", "Devil's Den"],
+    "spelling_variants_unresolved": ["Lemonstone / Lemoyne", "Springdale Farm / Springside Farm"],
+    "position_only_pairings": [],
+    "pairing_check": "My first version paired three unnamed quadrangle lines (PDF 86, 87, 89) with three index rows by order. Codex's direct scan text confirms that pairing: Conodoguinet Rock House (86, Carlisle), Devil's Den (87, Newville), Robber Lewis Rocks (89, Newville)."
+  },
+  "remaining_tasks": [
+    "Read the printed footers on PDF 84-90 to confirm +4 for each page and to rule out the risk that a +2 or +4 shift occurs inside the county.",
+    "Settle the Lemonstone/Lemoyne and Springdale/Springside spellings and the status of 'Huber Coys Cave'.",
+    "Read the bodies to classify each row (named description, report, destroyed or artificial); name-flagged rows are Cleversburg Sink, Conodoguinet Rock House, Robber Lewis Rocks and Devil's Den.",
+    "Check the Carlisle, Newville and Shippensburg quadrangle sheets (scale and edition) for the 1953 printing."
+  ],
+  "checks_not_run": "Code, body-text reading, footer reading and spatial checks NOT RUN by Claude.",
+  "published": 0
+}

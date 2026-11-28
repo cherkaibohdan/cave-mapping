@@ -1,0 +1,1540 @@
+[
+  {
+    "name": "Bertolet Cave (Berks County, PA)",
+    "lat": 40.342,
+    "lon": -75.777,
+    "radius_m": 8250,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 58",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=60",
+        "source_id": "pa-nss15-berks-19",
+        "locator": "Bertolet Cave, printed p. 58 (archive PDF p. 60).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 19, Berks County (archive PDF p. 75).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Reading, PA 1894",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Reading_169984_1894_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4658e4b00f54eb3f796b",
+        "locator": "Historical sheet corresponding to the bulletin heading.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Berks County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742011%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42011",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered cave map",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-plate-76",
+        "locator": "Map mark 19 (archive PDF p. 76).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General landowner permission guidance.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes a room reached through three openings in a former quarry, with substantial breakdown. Current entry permission is unverified.",
+    "uncertainty_method": "The numbered mark on the 1953 statewide map agrees with the Reading sheet in Berks County. The circle encloses the area supported by both, allowing 8 km around the historical mark for drafting and alignment uncertainty."
+  },
+  {
+    "name": "Centerport (Mohrsville) Cave (Berks County, PA)",
+    "lat": 40.478637,
+    "lon": -76.007438,
+    "radius_m": 3850,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 58",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=60",
+        "source_id": "pa-nss15-berks-43",
+        "locator": "Centerport (Mohrsville) Cave, printed p. 58 (archive PDF p. 60).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 43, Berks County (archive PDF p. 75).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Reading, PA 1894",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Reading_169984_1894_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4658e4b00f54eb3f796b",
+        "locator": "Historical sheet corresponding to the bulletin heading.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Wernersville, PA 1902",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Wernersville_170085_1902_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a46dae4b00f54eb3f8434",
+        "locator": "Historical sheet corresponding to the bulletin heading.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Berks County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742011%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42011",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Centerport · USGS place reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1171466&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1171466",
+        "locator": "Named community used by the bulletin.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General landowner permission guidance.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a low passage in Leesport limestone beneath farmland. Current entry permission is unverified.",
+    "uncertainty_method": "The circle encloses the part of the historical map area in Berks County within 3.2 km of Centerport. The distance allowance accounts for the historic description and the extent of the settlement."
+  },
+  {
+    "name": "Coon (Slate) Cave (Berks County, PA)",
+    "lat": 40.429633,
+    "lon": -76.112167,
+    "radius_m": 8850,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 58",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=60",
+        "source_id": "pa-nss15-berks-53",
+        "locator": "Coon (Slate) Cave, printed p. 58 (archive PDF p. 60).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 53, Berks County (archive PDF p. 75).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · historical access",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=25",
+        "source_id": "pcc-long-2012-25",
+        "locator": "Coon Cave, Berks County, PDF p. 25. The list records “Permission each time” for this entry (2/19/1992).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Wernersville, PA 1902",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Wernersville_170085_1902_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a46dae4b00f54eb3f8434",
+        "locator": "Historical sheet corresponding to the bulletin heading.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Berks County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742011%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42011",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Bernville · USGS place reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1217410&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1217410",
+        "locator": "Named community used by the bulletin.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a cave on a farm and records the origin of its local name. The 2012 conservancy list recorded permission for each visit. Current entry permission is unverified.",
+    "uncertainty_method": "The circle encloses the part of the historical map area in Berks County within 8.2 km of Bernville. The distance allowance accounts for the historic description and the extent of the settlement."
+  },
+  {
+    "name": "Crystal Cave (Berks County, PA)",
+    "lat": 40.53,
+    "lon": -75.84,
+    "radius_m": 1450,
+    "kind": "Cave",
+    "access": "Tour",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 41",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=43",
+        "source_id": "pa-nss15-berks-59",
+        "locator": "Crystal Cave, printed p. 41 (archive PDF p. 43).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 59, Berks County (archive PDF p. 75).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · historical access",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=4",
+        "source_id": "pcc-long-2012-4",
+        "locator": "Crystal Cave, Berks County, PDF p. 4. The list records “Permission each time” for this entry (2/19/1992).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Crystal Cave · Visitor address",
+        "url": "https://crystalcavepa.com/home/",
+        "source_id": "pa-nss15-berks-59-operator-0",
+        "locator": "Visitor address published by the tour operator.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Crystal Cave · Guided visits and schedule",
+        "url": "https://crystalcavepa.com/hours/",
+        "source_id": "pa-nss15-berks-59-operator-1",
+        "locator": "Guided visits and schedule published by the tour operator.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "U.S. Census · public tour address",
+        "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=963+Crystal+Cave+Road%2C+Kutztown%2C+PA+19530&benchmark=Public_AR_Current&format=json",
+        "source_id": "pa-nss15-berks-59-geocoder",
+        "locator": "Street-address match for the public tour venue.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The cave was exposed during limestone quarrying in 1871. The operator offers seasonal guided tours.",
+    "uncertainty_method": "The circle covers the public tour address with a 1 km allowance. Its center is rounded to 0.01 degrees. The bulletin independently places the cave near Virginville."
+  },
+  {
+    "name": "Greshville Cave (Berks County, PA)",
+    "lat": 40.315,
+    "lon": -75.684,
+    "radius_m": 8250,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 60",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=62",
+        "source_id": "pa-nss15-berks-97",
+        "locator": "Greshville Cave, printed p. 60 (archive PDF p. 62).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 97, Berks County (archive PDF p. 75).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · historical access",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=19",
+        "source_id": "pcc-long-2012-19",
+        "locator": "Greshville Cave, Berks County, PDF p. 19. The list records “Unknown” for this entry (2/19/1992).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Boyertown, PA 1902",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Boyertown_169810_1902_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a44e0e4b00f54eb3f526d",
+        "locator": "Historical sheet corresponding to the bulletin heading.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Berks County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742011%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42011",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered cave map",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-plate-76",
+        "locator": "Map mark 97 (archive PDF p. 76).",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "A passage beneath a former dolomite quarry led to a chamber with several crawlways. The survey reports periodic flooding. Current entry permission is unverified.",
+    "uncertainty_method": "The numbered mark on the 1953 statewide map agrees with the Boyertown sheet in Berks County. The circle encloses the area supported by both, allowing 8 km around the historical mark for drafting and alignment uncertainty."
+  },
+  {
+    "name": "Host Cave (Berks County, PA)",
+    "lat": 40.415656,
+    "lon": -76.206617,
+    "radius_m": 3400,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 61",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=63",
+        "source_id": "pa-nss15-berks-113",
+        "locator": "Host Cave, printed p. 61 (archive PDF p. 63).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 113, Berks County (archive PDF p. 75).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Wernersville, PA 1902",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Wernersville_170085_1902_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a46dae4b00f54eb3f8434",
+        "locator": "Historical sheet corresponding to the bulletin heading.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Berks County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742011%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42011",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Host · USGS place reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1203846&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1203846",
+        "locator": "Named community used by the bulletin.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General landowner permission guidance.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a chamber, side passages and a pool on farmland near the settlement of Host. Current entry permission is unverified.",
+    "uncertainty_method": "The circle encloses the part of the historical map area in Berks County within 3.2 km of Host. The distance allowance accounts for the historic description and the extent of the settlement."
+  },
+  {
+    "name": "Morgan Cave (Berks County, PA)",
+    "lat": 40.182324,
+    "lon": -75.875214,
+    "radius_m": 7300,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 62",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=64",
+        "source_id": "pa-nss15-berks-159",
+        "locator": "Morgan Cave, printed p. 62 (archive PDF p. 64).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 159, Berks County (archive PDF p. 75).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Honey Brook, PA 1905",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Honey%20Brook_171852_1905_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a458be4b00f54eb3f6495",
+        "locator": "Historical sheet corresponding to the bulletin heading.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Berks County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742011%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42011",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered cave map",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-plate-76",
+        "locator": "Map mark 159 (archive PDF p. 76).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General landowner permission guidance.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes a limestone opening that filled with water in winter. The reported long passage into Morgantown was unconfirmed. Current entry permission is unverified.",
+    "uncertainty_method": "The numbered mark on the 1953 statewide map agrees with the Honeybrook sheet in Berks County. The circle encloses the area supported by both, allowing 8 km around the historical mark for drafting and alignment uncertainty."
+  },
+  {
+    "name": "Picnic Grove Cave (Berks County, PA)",
+    "lat": 40.375,
+    "lon": -75.875,
+    "radius_m": 17750,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 62",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=64",
+        "source_id": "pa-nss15-berks-187",
+        "locator": "Picnic Grove Cave, printed p. 62 (archive PDF p. 64).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Entry 187, Berks County (archive PDF p. 76).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Reading, PA 1894",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Reading_169984_1894_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4658e4b00f54eb3f796b",
+        "locator": "Historical sheet corresponding to the bulletin heading.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Berks County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742011%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42011",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General landowner permission guidance.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a short accessible passage on farmland. Additional rooms were reported by the landowner. Current entry permission is unverified.",
+    "uncertainty_method": "The circle encloses the part of the historical Reading map sheet in Berks County."
+  },
+  {
+    "name": "Pinnacle Caves (Berks County, PA)",
+    "lat": 40.617,
+    "lon": -75.917,
+    "radius_m": 8250,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 63",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=65",
+        "source_id": "pa-nss15-berks-188",
+        "locator": "Pinnacle Caves, printed p. 63 (archive PDF p. 65).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered cave map and index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Entry 188, Berks County (archive PDF p. 76).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · historical access",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=17",
+        "source_id": "pcc-long-2012-17",
+        "locator": "Pinnacle Cave, Berks County, PDF p. 17. The list records “Blanket permission” for this entry (11/21/1997).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Hamburg, PA 1909",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Hamburg_170710_1909_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a456ce4b00f54eb3f6136",
+        "locator": "Historical sheet corresponding to the bulletin heading.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Berks County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742011%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42011",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes passages formed when blocks of quartzite separated on Kittatinny Mountain. The 2012 conservancy list recorded blanket permission at the time. Current entry permission is unverified.",
+    "uncertainty_method": "The numbered mark on the 1953 statewide map agrees with the Hamburg sheet in Berks County. The circle encloses the area supported by both, allowing 8 km around the historical mark for drafting and alignment uncertainty."
+  },
+  {
+    "name": "Schoenfeld Cave (Berks County, PA)",
+    "lat": 40.375,
+    "lon": -75.639907,
+    "radius_m": 17000,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 63",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=65",
+        "source_id": "pa-nss15-berks-214",
+        "locator": "Schoenfeld Cave, printed p. 63 (archive PDF p. 65).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Entry 214, Berks County (archive PDF p. 76).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Boyertown, PA 1902",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Boyertown_169810_1902_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a44e0e4b00f54eb3f526d",
+        "locator": "Historical sheet corresponding to the bulletin heading.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Berks County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742011%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42011",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General landowner permission guidance.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a partially filled chamber with flowstone in a quarry. Its larger historical extent was based on reports. Current entry permission is unverified.",
+    "uncertainty_method": "The circle encloses the part of the historical Boyertown map sheet in Berks County."
+  },
+  {
+    "name": "Tuckerton Cave (Berks County, PA)",
+    "lat": 40.375,
+    "lon": -75.875,
+    "radius_m": 17750,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 65",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=67",
+        "source_id": "pa-nss15-berks-248",
+        "locator": "Tuckerton Cave, printed p. 65 (archive PDF p. 67).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Entry 248, Berks County (archive PDF p. 76).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Reading, PA 1894",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Reading_169984_1894_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4658e4b00f54eb3f796b",
+        "locator": "Historical sheet corresponding to the bulletin heading.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Berks County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742011%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42011",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General landowner permission guidance.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin documents two narrow natural solution channels and describes both as dangerous. Current entry permission is unverified.",
+    "uncertainty_method": "The circle encloses the part of the historical Reading map sheet in Berks County."
+  },
+  {
+    "name": "Boalsburg Cave (Centre County, PA)",
+    "lat": 40.784,
+    "lon": -77.798,
+    "radius_m": 8250,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 69",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=71",
+        "source_id": "pa-nss15-centre-25",
+        "locator": "Boalsburg Cave, printed p. 69 (archive PDF p. 71).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 25, Centre County (archive PDF p. 75).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · historical access",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=12",
+        "source_id": "pcc-long-2012-12",
+        "locator": "Boalsburg Cave, Centre County, PDF p. 12. The list records “Unknown” for this entry (1/23/1997).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Bellefonte, PA 1908",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Bellefonte_170273_1908_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a44d2e4b00f54eb3f5104",
+        "locator": "Historical sheet corresponding to the bulletin heading.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Centre County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742027%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42027",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered cave map",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-plate-76",
+        "locator": "Map mark 25 (archive PDF p. 76).",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes low limestone passages that turn at right angles along joints. Current entry permission is unverified.",
+    "uncertainty_method": "The numbered mark on the 1953 statewide map agrees with the Bellefonte sheet in Centre County. The circle encloses the area supported by both, allowing 8 km around the historical mark for drafting and alignment uncertainty."
+  },
+  {
+    "name": "Bruckerhoff Cave (Centre County, PA)",
+    "lat": 40.875,
+    "lon": -77.625,
+    "radius_m": 17700,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 69",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=71",
+        "source_id": "pa-nss15-centre-36",
+        "locator": "Bruckerhoff Cave, printed p. 69 (archive PDF p. 71).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 36, Centre County (archive PDF p. 75).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · historical access",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=15",
+        "source_id": "pcc-long-2012-15",
+        "locator": "Bruckerhoff Cave, Centre County, PDF p. 15. The list records “Permission each time” for this entry (2/25/1990).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Centre Hall, PA 1924",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Centre%20Hall_172715_1924_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4504e4b00f54eb3f563b",
+        "locator": "Historical sheet corresponding to the bulletin heading.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Centre County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742027%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42027",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a tall limestone fissure with a muddy floor and standing water. It was on farmland. The 2012 conservancy list recorded permission for each visit. Current entry permission is unverified.",
+    "uncertainty_method": "The circle encloses the part of the historical Centre Hall map sheet in Centre County."
+  },
+  {
+    "name": "Buffalo Run Cave (Centre County, PA)",
+    "lat": 40.875,
+    "lon": -77.875,
+    "radius_m": 17700,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 69",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=71",
+        "source_id": "pa-nss15-centre-39",
+        "locator": "Buffalo Run Cave, printed p. 69 (archive PDF p. 71).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 39, Centre County (archive PDF p. 75).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · historical access",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=19",
+        "source_id": "pcc-long-2012-19",
+        "locator": "Buffalo Run Cave, Centre County, PDF p. 19. The list records “Unknown” for this entry (9/9/1981).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Bellefonte, PA 1908",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Bellefonte_170273_1908_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a44d2e4b00f54eb3f5104",
+        "locator": "Historical sheet corresponding to the bulletin heading.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Centre County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742027%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42027",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey records a sloping limestone passage. Mud blocked progress inside. Current entry permission is unverified.",
+    "uncertainty_method": "The circle encloses the part of the historical Bellefonte map sheet in Centre County."
+  },
+  {
+    "name": "Deer Bone Cave (Centre County, PA)",
+    "lat": 40.896846,
+    "lon": -77.632304,
+    "radius_m": 8200,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 70",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=72",
+        "source_id": "pa-nss15-centre-64",
+        "locator": "Deer Bone Cave, printed p. 70 (archive PDF p. 72).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 64, Centre County (archive PDF p. 75).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · historical access",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=7",
+        "source_id": "pcc-long-2012-7",
+        "locator": "Deerbone Cave, Centre County, PDF p. 7. The list records “Unknown” for this entry (8/25/2000).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Centre Hall, PA 1924",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Centre%20Hall_172715_1924_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4504e4b00f54eb3f563b",
+        "locator": "Historical sheet corresponding to the bulletin heading.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Centre County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742027%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42027",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered cave map",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-plate-76",
+        "locator": "Map mark 64 (archive PDF p. 76).",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The 1951 description records a small chamber and adjoining fissures on farmland. Current entry permission is unverified.",
+    "uncertainty_method": "The numbered mark on the 1953 statewide map agrees with the Centre Hall sheet in Centre County. The circle encloses the area supported by both, allowing 8 km around the historical mark for drafting and alignment uncertainty."
+  },
+  {
+    "name": "Fry Cave (Centre County, PA)",
+    "lat": 40.720778,
+    "lon": -77.875,
+    "radius_m": 11250,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 70",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=72",
+        "source_id": "pa-nss15-centre-91",
+        "locator": "Fry Cave, printed p. 70 (archive PDF p. 72).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 91, Centre County (archive PDF p. 75).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Allensville, PA 1935",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Allensville_167931_1935_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a44bbe4b00f54eb3f4e4d",
+        "locator": "Historical sheet corresponding to the bulletin heading.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Centre County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742027%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42027",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General landowner permission guidance.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes two openings connected by a short passage near a spring. Current entry permission is unverified.",
+    "uncertainty_method": "The circle encloses the part of the historical Allensville map sheet in Centre County."
+  },
+  {
+    "name": "Madisonburg Cave (Centre County, PA)",
+    "lat": 40.937,
+    "lon": -77.515,
+    "radius_m": 8250,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 70",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=72",
+        "source_id": "pa-nss15-centre-145",
+        "locator": "Madisonburg Cave, printed p. 70 (archive PDF p. 72).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 145, Centre County (archive PDF p. 75).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · historical access",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=20",
+        "source_id": "pcc-long-2012-20",
+        "locator": "Madisonburg Cave, Centre County, PDF p. 20. The list records “Permission each time” for this entry (3/25/1985).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Centre Hall, PA 1924",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Centre%20Hall_172715_1924_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4504e4b00f54eb3f563b",
+        "locator": "Historical sheet corresponding to the bulletin heading.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Centre County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742027%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42027",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered cave map",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-plate-76",
+        "locator": "Map mark 145 (archive PDF p. 76).",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes a chamber and side passages. Observers recorded flooding and debris filling parts of the cave. The 2012 conservancy list recorded permission for each visit. Current entry permission is unverified.",
+    "uncertainty_method": "The numbered mark on the 1953 statewide map agrees with the Centre Hall sheet in Centre County. The circle encloses the area supported by both, allowing 8 km around the historical mark for drafting and alignment uncertainty."
+  },
+  {
+    "name": "Miller Caves (Centre County, PA)",
+    "lat": 40.720778,
+    "lon": -77.875,
+    "radius_m": 11250,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 70",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=72",
+        "source_id": "pa-nss15-centre-154",
+        "locator": "Miller Caves, printed p. 70 (archive PDF p. 72).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 154, Centre County (archive PDF p. 75).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · historical access",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=7",
+        "source_id": "pcc-long-2012-7",
+        "locator": "Miller #1 Cave, Centre County, PDF p. 7. The list records “Permission each time” for this entry (1/16/1997).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Allensville, PA 1935",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Allensville_167931_1935_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a44bbe4b00f54eb3f4e4d",
+        "locator": "Historical sheet corresponding to the bulletin heading.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Centre County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742027%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42027",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey groups natural passages in a sink. One chamber was used in a Pennsylvania State College cheese-storage experiment. The 2012 conservancy list recorded permission for each visit for Miller No. 1. Current entry permission is unverified.",
+    "uncertainty_method": "The circle encloses the part of the historical Allensville map sheet in Centre County."
+  },
+  {
+    "name": "Oak Hall Cave (Centre County, PA)",
+    "lat": 40.793959,
+    "lon": -77.802502,
+    "radius_m": 3400,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 72",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=74",
+        "source_id": "pa-nss15-centre-175",
+        "locator": "Oak Hall Cave, printed p. 72 (archive PDF p. 74).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 175, Centre County (archive PDF p. 75).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · historical access",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=20",
+        "source_id": "pcc-long-2012-20",
+        "locator": "Oak Hall Cave, Centre County, PDF p. 20. The list records “Permission each time” for this entry (1/8/1982).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Bellefonte, PA 1908",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Bellefonte_170273_1908_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a44d2e4b00f54eb3f5104",
+        "locator": "Historical sheet corresponding to the bulletin heading.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Centre County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742027%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42027",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Oak Hall · USGS place reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1182758&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1182758",
+        "locator": "Named community used by the bulletin.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes a low stream passage beneath a road and a quarry. The 2012 conservancy list recorded permission for each visit. Current entry permission is unverified.",
+    "uncertainty_method": "The circle encloses the part of the historical map area in Centre County within 3.2 km of Oak Hall. The distance allowance accounts for the historic description and the extent of the settlement."
+  },
+  {
+    "name": "Penn's Cave (Centre County, PA)",
+    "lat": 40.88,
+    "lon": -77.61,
+    "radius_m": 1300,
+    "kind": "Cave",
+    "access": "Tour",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 47",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=49",
+        "source_id": "pa-nss15-centre-184",
+        "locator": "Penn's Cave, printed p. 47 (archive PDF p. 49).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Entry 184, Centre County (archive PDF p. 76).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · historical access",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=4",
+        "source_id": "pcc-long-2012-4",
+        "locator": "Penns Cave, Centre County, PDF p. 4. The list records “Permission each time” for this entry (8/4/1991).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Penn's Cave · Visitor address",
+        "url": "https://www.pennscave.com/questions/contact",
+        "source_id": "pa-nss15-centre-184-operator-0",
+        "locator": "Visitor address published by the tour operator.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Penn's Cave · Guided visits and schedule",
+        "url": "https://www.pennscave.com/tours-features/cave-tour",
+        "source_id": "pa-nss15-centre-184-operator-1",
+        "locator": "Guided visits and schedule published by the tour operator.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "U.S. Census · public tour address",
+        "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=222+Penns+Cave+Road%2C+Centre+Hall%2C+PA+16828&benchmark=Public_AR_Current&format=json",
+        "source_id": "pa-nss15-centre-184-geocoder",
+        "locator": "Street-address match for the public tour venue.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Nittany Grotto · bat advisory",
+        "url": "https://mar.caves.org/moratorium.htm",
+        "source_id": "pa-mar-bat-advisory",
+        "locator": "Regional voluntary advisory for independent caving, September 1 through May 1. Follow the operator’s tour schedule.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes an underground stream at the head of Penn Creek. The operator offers guided boat tours on the published schedule.",
+    "uncertainty_method": "The circle covers the public tour address with a 1 km allowance. Its center is rounded to 0.01 degrees. The bulletin independently places the cave near Centre Hall."
+  },
+  {
+    "name": "Penns Shelter Cave (Centre County, PA)",
+    "lat": 40.875,
+    "lon": -77.625,
+    "radius_m": 17700,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 72",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=74",
+        "source_id": "pa-nss15-centre-185",
+        "locator": "Penns Shelter Cave, printed p. 72 (archive PDF p. 74).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Entry 185, Centre County (archive PDF p. 76).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Centre Hall, PA 1924",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Centre%20Hall_172715_1924_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4504e4b00f54eb3f563b",
+        "locator": "Historical sheet corresponding to the bulletin heading.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Centre County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742027%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42027",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Penn’s Cave · managed boat tour",
+        "url": "https://www.pennscave.com/tours-features/cave-tour",
+        "source_id": "penns-boat-tour",
+        "locator": "The operator describes its main cavern tour. Separate shelter cave access is unverified.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General landowner permission guidance.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin documents a separate winding passage near the Penn's Cave boat tour. The tour operator lists only its managed route. Current entry permission is unverified.",
+    "uncertainty_method": "The circle encloses the part of the historical Centre Hall map sheet in Centre County."
+  },
+  {
+    "name": "Pleasant Gap Caves (Centre County, PA)",
+    "lat": 40.868126,
+    "lon": -77.729201,
+    "radius_m": 3800,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 73",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=77",
+        "source_id": "pa-nss15-centre-189",
+        "locator": "Pleasant Gap Caves, printed p. 73 (archive PDF p. 77).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Entry 189, Centre County (archive PDF p. 76).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Centre Hall, PA 1924",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Centre%20Hall_172715_1924_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4504e4b00f54eb3f563b",
+        "locator": "Historical sheet corresponding to the bulletin heading.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Centre County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742027%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42027",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pleasant Gap · USGS place reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1184007&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1184007",
+        "locator": "Named community used by the bulletin.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General landowner permission guidance.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes several natural passages exposed in a former quarry, including connected rooms in Mammoth Cave. The group includes historical openings whose survival is unknown. Current entry permission is unverified.",
+    "uncertainty_method": "The circle encloses the part of the historical map area in Centre County within 3.2 km of Pleasant Gap. The distance allowance accounts for the historic description and the extent of the settlement."
+  },
+  {
+    "name": "Porterfield Fissure (Centre County, PA)",
+    "lat": 40.899277,
+    "lon": -77.375,
+    "radius_m": 15600,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 73",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=77",
+        "source_id": "pa-nss15-centre-191",
+        "locator": "Porterfield Fissure, printed p. 73 (archive PDF p. 77).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Entry 191, Centre County (archive PDF p. 76).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Millheim, PA 1941",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Millheim_171604_1941_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a45f4e4b00f54eb3f6f78",
+        "locator": "Historical sheet corresponding to the bulletin heading.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Centre County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742027%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42027",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General landowner permission guidance.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes a natural fissure descending to a horizontal passage. Current entry permission is unverified.",
+    "uncertainty_method": "The circle encloses the part of the historical Millheim map sheet in Centre County."
+  },
+  {
+    "name": "Rock Cave (Centre County, PA)",
+    "lat": 40.857,
+    "lon": -77.823,
+    "radius_m": 8250,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 73",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=77",
+        "source_id": "pa-nss15-centre-204",
+        "locator": "Rock Cave, printed p. 73 (archive PDF p. 77).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered cave map and index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Entry 204, Centre County (archive PDF p. 76).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Bellefonte, PA 1908",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Bellefonte_170273_1908_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a44d2e4b00f54eb3f5104",
+        "locator": "Historical sheet corresponding to the bulletin heading.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Centre County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742027%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42027",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General landowner permission guidance.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes a short limestone fissure on Spring Creek that tapers toward the rear. Current entry permission is unverified.",
+    "uncertainty_method": "The numbered mark on the 1953 statewide map agrees with the Bellefonte sheet in Centre County. The circle encloses the area supported by both, allowing 8 km around the historical mark for drafting and alignment uncertainty."
+  },
+  {
+    "name": "Smullton Caves (Centre County, PA)",
+    "lat": 40.887692,
+    "lon": -77.427309,
+    "radius_m": 11700,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 75",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=79",
+        "source_id": "pa-nss15-centre-229",
+        "locator": "Smullton Caves, printed p. 75 (archive PDF p. 79).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Entry 229, Centre County (archive PDF p. 76).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Millheim, PA 1941",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Millheim_171604_1941_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a45f4e4b00f54eb3f6f78",
+        "locator": "Historical sheet corresponding to the bulletin heading.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Centre County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742027%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42027",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Millheim · USGS place reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1181264&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1181264",
+        "locator": "Named community used by the bulletin.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General landowner permission guidance.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes a dry keyhole-shaped passage and a separate water passage in the same area. Current entry permission is unverified.",
+    "uncertainty_method": "The circle encloses the part of the historical map area in Centre County within 10.2 km of Millheim. The distance allowance accounts for the historic description and the extent of the settlement."
+  },
+  {
+    "name": "Woodward Cave (Centre County, PA)",
+    "lat": 40.89,
+    "lon": -77.39,
+    "radius_m": 1300,
+    "kind": "Cave",
+    "access": "Tour",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 49",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=51",
+        "source_id": "pa-nss15-centre-268",
+        "locator": "Woodward Cave, printed p. 49 (archive PDF p. 51).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Entry 268, Centre County (archive PDF p. 76).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · historical access",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=2",
+        "source_id": "pcc-long-2012-2",
+        "locator": "Woodward Cave, Centre County, PDF p. 2. The list records “Permission each time” for this entry (12/11/1997).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Woodward Cave · Visitor address",
+        "url": "https://woodwardcave.com/contact-us/",
+        "source_id": "pa-nss15-centre-268-operator-0",
+        "locator": "Visitor address published by the tour operator.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Woodward Cave · Guided visits and schedule",
+        "url": "https://woodwardcave.com/cave-tours/",
+        "source_id": "pa-nss15-centre-268-operator-1",
+        "locator": "Guided visits and schedule published by the tour operator.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "U.S. Census · public tour address",
+        "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=147+Woodward+Cave+Dr%2C+Woodward%2C+PA+16882&benchmark=Public_AR_Current&format=json",
+        "source_id": "pa-nss15-centre-268-geocoder",
+        "locator": "Street-address match for the public tour venue.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Nittany Grotto · bat advisory",
+        "url": "https://mar.caves.org/moratorium.htm",
+        "source_id": "pa-mar-bat-advisory",
+        "locator": "Regional voluntary advisory for independent caving, September 1 through May 1. Follow the operator’s tour schedule.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Woodward Cave · winter closure",
+        "url": "https://woodwardcave.com/about/",
+        "source_id": "woodward-winter",
+        "locator": "The operator closes the cave for winter bat hibernation.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes a commercial limestone cave. The operator offers seasonal guided tours and closes the cave for winter bat hibernation.",
+    "uncertainty_method": "The circle covers the public tour address with a 1 km allowance. Its center is rounded to 0.01 degrees. The bulletin independently places the cave near Woodward."
+  }
+]

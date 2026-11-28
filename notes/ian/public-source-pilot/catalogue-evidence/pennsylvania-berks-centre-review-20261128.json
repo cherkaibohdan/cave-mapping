@@ -1,0 +1,1270 @@
+{
+  "lead_decisions": [
+    {
+      "lead": 11,
+      "county": "Berks",
+      "index_name": "Bally (Henry) Cave",
+      "body_name": "Bally (Henry) Cave",
+      "printed_page": 57,
+      "pdf_page": 59,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=59",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Bally Cave",
+      "historical_access": "No caving",
+      "access_pdf_page": 22,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=22",
+      "decision": "held",
+      "reason": "The 2012 conservancy list records no caving."
+    },
+    {
+      "lead": 19,
+      "county": "Berks",
+      "index_name": "Bertolet Cave",
+      "body_name": "Bertolet Cave",
+      "printed_page": 58,
+      "pdf_page": 60,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=60",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "used_numbered_map": true,
+      "decision": "mapped",
+      "radius_m": 8250,
+      "access": "Unknown",
+      "radius_before_plate_check_m": 17750
+    },
+    {
+      "lead": 43,
+      "county": "Berks",
+      "index_name": "Centerport (Mohrysville) Cave",
+      "body_name": "Centerport (Mohrsville) Cave",
+      "printed_page": 58,
+      "pdf_page": 60,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=60",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "mapped",
+      "radius_m": 3850,
+      "access": "Unknown",
+      "radius_before_plate_check_m": 3850
+    },
+    {
+      "lead": 53,
+      "county": "Berks",
+      "index_name": "Coon (Slate) Cave",
+      "body_name": "Coon (Slate) Cave",
+      "printed_page": 58,
+      "pdf_page": 60,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=60",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Coon Cave",
+      "historical_access": "Permission each time",
+      "access_pdf_page": 25,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=25",
+      "decision": "mapped",
+      "radius_m": 8850,
+      "access": "Unknown",
+      "radius_before_plate_check_m": 8850
+    },
+    {
+      "lead": 59,
+      "county": "Berks",
+      "index_name": "CRYSTAL CAVE",
+      "body_name": "Crystal Cave",
+      "printed_page": 41,
+      "pdf_page": 43,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=43",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Crystal Cave",
+      "historical_access": "Permission each time",
+      "access_pdf_page": 4,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=4",
+      "decision": "mapped",
+      "radius_m": 1450,
+      "access": "Tour",
+      "radius_before_plate_check_m": 1450
+    },
+    {
+      "lead": 67,
+      "county": "Berks",
+      "index_name": "Dietrich Cave",
+      "body_name": "Dietrich Cave",
+      "printed_page": 58,
+      "pdf_page": 60,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=60",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Dietrich Cave",
+      "historical_access": "No caving",
+      "access_pdf_page": 30,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=30",
+      "additional_access_source": "https://www.kutztownhistory.com/whats-new/cavesalongthesaucony",
+      "decision": "held",
+      "reason": "The conservancy records no caving and the local historical society reports closure."
+    },
+    {
+      "lead": 71,
+      "county": "Berks",
+      "index_name": "Dragon Cave",
+      "body_name": "Dragon Cave",
+      "printed_page": 59,
+      "pdf_page": 61,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=61",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Dragon Cave",
+      "historical_access": "No caving",
+      "access_pdf_page": 10,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=10",
+      "additional_access_source": "https://www.kutztownhistory.com/whats-new/cavesalongthesaucony",
+      "decision": "held",
+      "reason": "The conservancy and local historical society report closure. The historical society distinguishes it from Dreibelbis Cave."
+    },
+    {
+      "lead": 73,
+      "county": "Berks",
+      "index_name": "Dreibills Cave",
+      "body_name": "Dreibelbis Cave",
+      "printed_page": 59,
+      "pdf_page": 61,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=61",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Dreibelbis Cave",
+      "historical_access": "Permission each time",
+      "access_pdf_page": 7,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=7",
+      "additional_access_source": "https://www.kutztownhistory.com/whats-new/cavesalongthesaucony",
+      "decision": "held",
+      "reason": "The historical society identifies this as a distinct gated cave and reports closure. No current reopening was verified."
+    },
+    {
+      "lead": 97,
+      "county": "Berks",
+      "index_name": "Greshville Cave",
+      "body_name": "Greshville Cave",
+      "printed_page": 60,
+      "pdf_page": 62,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=62",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Greshville Cave",
+      "historical_access": "Unknown",
+      "access_pdf_page": 19,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=19",
+      "used_numbered_map": true,
+      "decision": "mapped",
+      "radius_m": 8250,
+      "access": "Unknown",
+      "radius_before_plate_check_m": 17000
+    },
+    {
+      "lead": 110,
+      "county": "Berks",
+      "index_name": "Hobo Cave",
+      "body_name": "Hobo Cave",
+      "printed_page": 60,
+      "pdf_page": 62,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=62",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Hobo Cave",
+      "historical_access": "No caving",
+      "access_pdf_page": 23,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=23",
+      "decision": "held",
+      "reason": "The later conservancy list records no caving."
+    },
+    {
+      "lead": 113,
+      "county": "Berks",
+      "index_name": "Host Cave",
+      "body_name": "Host Cave",
+      "printed_page": 61,
+      "pdf_page": 63,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=63",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "mapped",
+      "radius_m": 3400,
+      "access": "Unknown",
+      "radius_before_plate_check_m": 3400
+    },
+    {
+      "lead": 152,
+      "county": "Berks",
+      "index_name": "Merkle Cave",
+      "body_name": "Merkle Cave",
+      "printed_page": 61,
+      "pdf_page": 63,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=63",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Merkle Cave",
+      "historical_access": "No caving",
+      "access_pdf_page": 9,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=9",
+      "additional_access_source": "https://www.kutztownhistory.com/whats-new/cavesalongthesaucony",
+      "decision": "held",
+      "reason": "The entrance was deliberately filled. The conservancy and historical society both record closure."
+    },
+    {
+      "lead": 158,
+      "county": "Berks",
+      "index_name": "Montello Cave",
+      "body_name": "Montello Cave",
+      "printed_page": 62,
+      "pdf_page": 64,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=64",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Montello Cave",
+      "historical_access": "No caving",
+      "access_pdf_page": 21,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=21",
+      "decision": "held",
+      "reason": "The conservancy list records no caving."
+    },
+    {
+      "lead": 159,
+      "county": "Berks",
+      "index_name": "Morgan Cave",
+      "body_name": "Morgan Cave",
+      "printed_page": 62,
+      "pdf_page": 64,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=64",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "used_numbered_map": true,
+      "decision": "mapped",
+      "radius_m": 7300,
+      "access": "Unknown",
+      "radius_before_plate_check_m": 12550
+    },
+    {
+      "lead": 172,
+      "county": "Berks",
+      "index_name": "Noecker Cave",
+      "body_name": "Noecker Cave",
+      "printed_page": 62,
+      "pdf_page": 64,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=64",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Noecker Cave",
+      "historical_access": "No caving",
+      "access_pdf_page": 8,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=8",
+      "decision": "held",
+      "reason": "The entrance was deliberately filled. The conservancy list records no caving."
+    },
+    {
+      "lead": 177,
+      "county": "Berks",
+      "index_name": "ONYX CAVE",
+      "body_name": "Onyx Cave",
+      "printed_page": 46,
+      "pdf_page": 48,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=48",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "conservancy_name": "Onyx Cave",
+      "historical_access": "Permission each time",
+      "access_pdf_page": 5,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=5",
+      "additional_access_source": "https://www.kutztownhistory.com/whats-new/cavesalongthesaucony",
+      "decision": "held",
+      "reason": "The historical society reports the former commercial cave closed. No current operator or reopening was verified."
+    },
+    {
+      "lead": 187,
+      "county": "Berks",
+      "index_name": "Pimple Grove Cave",
+      "body_name": "Picnic Grove Cave",
+      "printed_page": 62,
+      "pdf_page": 64,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=64",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "mapped",
+      "radius_m": 17750,
+      "access": "Unknown",
+      "radius_before_plate_check_m": 17750
+    },
+    {
+      "lead": 188,
+      "county": "Berks",
+      "index_name": "Pinnacle Cave",
+      "body_name": "Pinnacle Caves",
+      "printed_page": 63,
+      "pdf_page": 65,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=65",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "conservancy_name": "Pinnacle Cave",
+      "historical_access": "Blanket permission",
+      "access_pdf_page": 17,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=17",
+      "used_numbered_map": true,
+      "decision": "mapped",
+      "radius_m": 8250,
+      "access": "Unknown",
+      "radius_before_plate_check_m": 14700
+    },
+    {
+      "lead": 190,
+      "county": "Berks",
+      "index_name": "Poplar Neck",
+      "body_name": "Poplar Neck",
+      "printed_page": 63,
+      "pdf_page": 65,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=65",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "held",
+      "reason": "The two principal features are excavated archaeological rock shelters."
+    },
+    {
+      "lead": 214,
+      "county": "Berks",
+      "index_name": "Schoenfeld Cave",
+      "body_name": "Schoenfeld Cave",
+      "printed_page": 63,
+      "pdf_page": 65,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=65",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "map_check": "Mark outside the independently supported area; kept description bounds.",
+      "decision": "mapped",
+      "radius_m": 17000,
+      "access": "Unknown",
+      "radius_before_plate_check_m": 17000
+    },
+    {
+      "lead": 215,
+      "county": "Berks",
+      "index_name": "Schofler Cave",
+      "body_name": "Schofer Cave",
+      "printed_page": 63,
+      "pdf_page": 65,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=65",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "conservancy_name": "Schofer Cave",
+      "historical_access": "No caving",
+      "access_pdf_page": 9,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=9",
+      "additional_access_source": "https://www.kutztownhistory.com/whats-new/cavesalongthesaucony",
+      "decision": "held",
+      "reason": "The conservancy list records no caving and the local historical society reports a caged entrance."
+    },
+    {
+      "lead": 218,
+      "county": "Berks",
+      "index_name": "Seaman (Phillips) Cave",
+      "body_name": "Seaman (Phillips) Cave",
+      "printed_page": 64,
+      "pdf_page": 66,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=66",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "conservancy_name": "Seamans Cave",
+      "historical_access": "No caving",
+      "access_pdf_page": 23,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=23",
+      "decision": "held",
+      "reason": "The conservancy list records no caving."
+    },
+    {
+      "lead": 224,
+      "county": "Berks",
+      "index_name": "Shearer Cave",
+      "body_name": "Shearer Cave",
+      "printed_page": 65,
+      "pdf_page": 67,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=67",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "conservancy_name": "Shearer Cave",
+      "historical_access": "No caving",
+      "access_pdf_page": 24,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=24",
+      "decision": "held",
+      "reason": "The survey found the cave closed again in 1953. The conservancy list records no caving."
+    },
+    {
+      "lead": 227,
+      "county": "Berks",
+      "index_name": "Sinking Spring Cave",
+      "body_name": "Sinking Spring Cave",
+      "printed_page": 65,
+      "pdf_page": 67,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=67",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "held",
+      "reason": "The survey reported the entrance obstructed for decades. No reopening was verified."
+    },
+    {
+      "lead": 231,
+      "county": "Berks",
+      "index_name": "South Temple Cave",
+      "body_name": "South Temple Cave",
+      "printed_page": 65,
+      "pdf_page": 67,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=67",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "conservancy_name": "South Temple Cave",
+      "historical_access": "No caving",
+      "access_pdf_page": 6,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=6",
+      "decision": "held",
+      "reason": "The conservancy list records no caving."
+    },
+    {
+      "lead": 237,
+      "county": "Berks",
+      "index_name": "Stone City Hill",
+      "body_name": "Stone Cave Hill",
+      "printed_page": 65,
+      "pdf_page": 67,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=67",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "held",
+      "reason": "The bulletin identifies this feature as a shallow rock shelter."
+    },
+    {
+      "lead": 248,
+      "county": "Berks",
+      "index_name": "Tuckerton Cave",
+      "body_name": "Tuckerton Cave",
+      "printed_page": 65,
+      "pdf_page": 67,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=67",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "mapped",
+      "radius_m": 17750,
+      "access": "Unknown",
+      "radius_before_plate_check_m": 17750
+    },
+    {
+      "lead": 260,
+      "county": "Berks",
+      "index_name": "West Reading Caves",
+      "body_name": "West Reading Caves",
+      "printed_page": 66,
+      "pdf_page": 68,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=68",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "held",
+      "reason": "Both documented openings on fenced utility property were closed by the time of the survey."
+    },
+    {
+      "lead": 25,
+      "county": "Centre",
+      "index_name": "Boalsburg Cave",
+      "body_name": "Boalsburg Cave",
+      "printed_page": 69,
+      "pdf_page": 71,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=71",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Boalsburg Cave",
+      "historical_access": "Unknown",
+      "access_pdf_page": 12,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=12",
+      "used_numbered_map": true,
+      "decision": "mapped",
+      "radius_m": 8250,
+      "access": "Unknown",
+      "radius_before_plate_check_m": 17700
+    },
+    {
+      "lead": 36,
+      "county": "Centre",
+      "index_name": "Bruckerhoff Cave",
+      "body_name": "Bruckerhoff Cave",
+      "printed_page": 69,
+      "pdf_page": 71,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=71",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Bruckerhoff Cave",
+      "historical_access": "Permission each time",
+      "access_pdf_page": 15,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=15",
+      "decision": "mapped",
+      "radius_m": 17700,
+      "access": "Unknown",
+      "radius_before_plate_check_m": 17700
+    },
+    {
+      "lead": 39,
+      "county": "Centre",
+      "index_name": "Buffalo Run Cave",
+      "body_name": "Buffalo Run Cave",
+      "printed_page": 69,
+      "pdf_page": 71,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=71",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Buffalo Run Cave",
+      "historical_access": "Unknown",
+      "access_pdf_page": 19,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=19",
+      "decision": "mapped",
+      "radius_m": 17700,
+      "access": "Unknown",
+      "radius_before_plate_check_m": 17700
+    },
+    {
+      "lead": 64,
+      "county": "Centre",
+      "index_name": "Deer Bone Cave",
+      "body_name": "Deer Bone Cave",
+      "printed_page": 70,
+      "pdf_page": 72,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=72",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Deerbone Cave",
+      "historical_access": "Unknown",
+      "access_pdf_page": 7,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=7",
+      "used_numbered_map": true,
+      "decision": "mapped",
+      "radius_m": 8200,
+      "access": "Unknown",
+      "radius_before_plate_check_m": 17700
+    },
+    {
+      "lead": 91,
+      "county": "Centre",
+      "index_name": "Fry Cave",
+      "body_name": "Fry Cave",
+      "printed_page": 70,
+      "pdf_page": 72,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=72",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "mapped",
+      "radius_m": 11250,
+      "access": "Unknown",
+      "radius_before_plate_check_m": 11250
+    },
+    {
+      "lead": 145,
+      "county": "Centre",
+      "index_name": "Madisonburg Cave",
+      "body_name": "Madisonburg Cave",
+      "printed_page": 70,
+      "pdf_page": 72,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=72",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Madisonburg Cave",
+      "historical_access": "Permission each time",
+      "access_pdf_page": 20,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=20",
+      "used_numbered_map": true,
+      "decision": "mapped",
+      "radius_m": 8250,
+      "access": "Unknown",
+      "radius_before_plate_check_m": 17700
+    },
+    {
+      "lead": 154,
+      "county": "Centre",
+      "index_name": "Miller Caves",
+      "body_name": "Miller Caves",
+      "printed_page": 70,
+      "pdf_page": 72,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=72",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Miller #1 Cave",
+      "historical_access": "Permission each time",
+      "access_pdf_page": 7,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=7",
+      "decision": "mapped",
+      "radius_m": 11250,
+      "access": "Unknown",
+      "radius_before_plate_check_m": 11250
+    },
+    {
+      "lead": 155,
+      "county": "Centre",
+      "index_name": "Millheim Cave",
+      "body_name": "Millheim Cave",
+      "printed_page": 70,
+      "pdf_page": 72,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=72",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Millheim Cave",
+      "historical_access": "No caving",
+      "access_pdf_page": 16,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=16",
+      "decision": "held",
+      "reason": "The survey describes unstable roof blocks. The conservancy list records no caving."
+    },
+    {
+      "lead": 157,
+      "county": "Centre",
+      "index_name": "Mine Cave",
+      "body_name": "Mine Cave",
+      "printed_page": 71,
+      "pdf_page": 73,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=73",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Mine Cave",
+      "historical_access": "No caving",
+      "access_pdf_page": 18,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=18",
+      "decision": "held",
+      "reason": "A natural cave beside a mine is confirmed, but the conservancy list records no caving."
+    },
+    {
+      "lead": 173,
+      "county": "Centre",
+      "index_name": "Noll Cave",
+      "body_name": "Noll Cave",
+      "printed_page": 71,
+      "pdf_page": 73,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=73",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Noll Cave",
+      "historical_access": "No caving",
+      "access_pdf_page": 10,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=10",
+      "decision": "held",
+      "reason": "The conservancy list records no caving."
+    },
+    {
+      "lead": 175,
+      "county": "Centre",
+      "index_name": "Oak Hall Cave",
+      "body_name": "Oak Hall Cave",
+      "printed_page": 72,
+      "pdf_page": 74,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=74",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Oak Hall Cave",
+      "historical_access": "Permission each time",
+      "access_pdf_page": 20,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=20",
+      "decision": "mapped",
+      "radius_m": 3400,
+      "access": "Unknown",
+      "radius_before_plate_check_m": 3400
+    },
+    {
+      "lead": 184,
+      "county": "Centre",
+      "index_name": "PENN'S CAVE",
+      "body_name": "Penn's Cave",
+      "printed_page": 47,
+      "pdf_page": 49,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=49",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "conservancy_name": "Penns Cave",
+      "historical_access": "Permission each time",
+      "access_pdf_page": 4,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=4",
+      "decision": "mapped",
+      "radius_m": 1300,
+      "access": "Tour",
+      "radius_before_plate_check_m": 1300
+    },
+    {
+      "lead": 185,
+      "county": "Centre",
+      "index_name": "Penns Shelter Cave",
+      "body_name": "Penns Shelter Cave",
+      "printed_page": 72,
+      "pdf_page": 74,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=74",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "mapped",
+      "radius_m": 17700,
+      "access": "Unknown",
+      "radius_before_plate_check_m": 17700
+    },
+    {
+      "lead": 189,
+      "county": "Centre",
+      "index_name": "Pleasant Gap Caves",
+      "body_name": "Pleasant Gap Caves",
+      "printed_page": 73,
+      "pdf_page": 77,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=77",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "mapped",
+      "radius_m": 3800,
+      "access": "Unknown",
+      "radius_before_plate_check_m": 3800
+    },
+    {
+      "lead": 191,
+      "county": "Centre",
+      "index_name": "Porterfield Fissure",
+      "body_name": "Porterfield Fissure",
+      "printed_page": 73,
+      "pdf_page": 77,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=77",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "mapped",
+      "radius_m": 15600,
+      "access": "Unknown",
+      "radius_before_plate_check_m": 15600
+    },
+    {
+      "lead": 204,
+      "county": "Centre",
+      "index_name": "Rock Cave",
+      "body_name": "Rock Cave",
+      "printed_page": 73,
+      "pdf_page": 77,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=77",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "used_numbered_map": true,
+      "decision": "mapped",
+      "radius_m": 8250,
+      "access": "Unknown",
+      "radius_before_plate_check_m": 17700
+    },
+    {
+      "lead": 205,
+      "county": "Centre",
+      "index_name": "Rockview Cave",
+      "body_name": "Rockview Cave",
+      "printed_page": 74,
+      "pdf_page": 78,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=78",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "conservancy_name": "Rockview Cave",
+      "historical_access": "No caving",
+      "access_pdf_page": 12,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=12",
+      "decision": "held",
+      "reason": "The conservancy list records no caving."
+    },
+    {
+      "lead": 207,
+      "county": "Centre",
+      "index_name": "Rossman Caves",
+      "body_name": "Rossman Caves",
+      "printed_page": 74,
+      "pdf_page": 78,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=78",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "conservancy_name": "Rossman #1 Cave",
+      "historical_access": "No caving",
+      "access_pdf_page": 18,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=18",
+      "decision": "held",
+      "reason": "The survey groups two nearby openings on the same farm. The conservancy records no caving for No. 1. Permission for No. 2 was not verified separately."
+    },
+    {
+      "lead": 222,
+      "county": "Centre",
+      "index_name": "Sharer Cave",
+      "body_name": "Sharer Cave",
+      "printed_page": 75,
+      "pdf_page": 79,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=79",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "conservancy_name": "Sharer Cave",
+      "historical_access": "No caving",
+      "access_pdf_page": 4,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=4",
+      "additional_access_source": "https://mar.caves.org/moratorium.htm",
+      "decision": "held",
+      "reason": "The conservancy list records no caving. The regional bat advisory also identifies this site."
+    },
+    {
+      "lead": 229,
+      "county": "Centre",
+      "index_name": "Smithton Caves",
+      "body_name": "Smullton Caves",
+      "printed_page": 75,
+      "pdf_page": 79,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=79",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "mapped",
+      "radius_m": 11700,
+      "access": "Unknown",
+      "radius_before_plate_check_m": 11700
+    },
+    {
+      "lead": 233,
+      "county": "Centre",
+      "index_name": "Spring Mills Cave",
+      "body_name": "Spring Mills Cave",
+      "printed_page": 75,
+      "pdf_page": 79,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=79",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "conservancy_name": "Spring Mills #1 Cave",
+      "historical_access": "No caving",
+      "access_pdf_page": 27,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=27",
+      "decision": "held",
+      "reason": "The conservancy records no caving for the named No. 1 site. No independent evidence distinguishes a separate accessible site here."
+    },
+    {
+      "lead": 239,
+      "county": "Centre",
+      "index_name": "Stover Cave",
+      "body_name": "Stover Cave",
+      "printed_page": 76,
+      "pdf_page": 80,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=80",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "conservancy_name": "Stover #1 Cave",
+      "historical_access": "Permission each time",
+      "access_pdf_page": 20,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=20",
+      "additional_access_source": "https://mar.caves.org/moratorium.htm",
+      "decision": "held",
+      "reason": "The named cave is on the regional bat advisory. The dated permission record does not establish a current managed visit."
+    },
+    {
+      "lead": 252,
+      "county": "Centre",
+      "index_name": "Veiled Lady Cave",
+      "body_name": "Veiled Lady Cave",
+      "printed_page": 77,
+      "pdf_page": 81,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=81",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "conservancy_name": "Veiled Lady Cave",
+      "historical_access": "No caving",
+      "access_pdf_page": 5,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=5",
+      "decision": "held",
+      "reason": "The conservancy list records no caving. The former commercial operation ended after flooding."
+    },
+    {
+      "lead": 253,
+      "county": "Centre",
+      "index_name": "Waddle Cave",
+      "body_name": "Waddle Cave",
+      "printed_page": 78,
+      "pdf_page": 82,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=82",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "held",
+      "reason": "The account is secondhand and reports that a landslide closed the opening."
+    },
+    {
+      "lead": 261,
+      "county": "Centre",
+      "index_name": "White Rock Quarry Cave",
+      "body_name": "White Rock Quarry Cave",
+      "printed_page": 78,
+      "pdf_page": 82,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=82",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "held",
+      "reason": "The survey locates this cave inside an operating quarry in 1952. Its survival and present operator access could not be verified."
+    },
+    {
+      "lead": 268,
+      "county": "Centre",
+      "index_name": "WOODWARD CAVE",
+      "body_name": "Woodward Cave",
+      "printed_page": 49,
+      "pdf_page": 51,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=51",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "conservancy_name": "Woodward Cave",
+      "historical_access": "Permission each time",
+      "access_pdf_page": 2,
+      "access_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=2",
+      "decision": "mapped",
+      "radius_m": 1300,
+      "access": "Tour",
+      "radius_before_plate_check_m": 1300
+    }
+  ],
+  "summary": {
+    "counts": {
+      "Berks held": 17,
+      "Berks mapped": 11,
+      "Centre mapped": 15,
+      "Centre held": 11
+    },
+    "records": 26,
+    "boundary_vertices": 15277,
+    "geometries": 23,
+    "plate_circles": 8,
+    "access": {
+      "Unknown": 23,
+      "Tour": 3
+    },
+    "radius_range_m": [
+      1300,
+      17750
+    ]
+  },
+  "foldout_validation": {
+    "transform": [
+      [
+        0.004281932006156383,
+        -3.434978843312357e-05
+      ],
+      [
+        -9.200376959561662e-06,
+        -0.003283346059637593
+      ],
+      [
+        -78.49364867739199,
+        42.496214821287985
+      ]
+    ],
+    "max_junction_loo_km": 3.8876335791746555,
+    "max_venue_holdout_km": 1.8157035145638714,
+    "controls": 17,
+    "venue_checks": 3,
+    "junction_checks": [
+      {
+        "counties": "Berks/Lancaster/Lebanon",
+        "error_km": 0.36
+      },
+      {
+        "counties": "Berks/Lebanon/Schuylkill",
+        "error_km": 1.02
+      },
+      {
+        "counties": "Berks/Lehigh/Schuylkill",
+        "error_km": 0.84
+      },
+      {
+        "counties": "Berks/Chester/Montgomery",
+        "error_km": 0.94
+      },
+      {
+        "counties": "Berks/Chester/Lancaster",
+        "error_km": 0.48
+      },
+      {
+        "counties": "Centre/Clearfield/Clinton",
+        "error_km": 0.4
+      },
+      {
+        "counties": "Centre/Clinton/Union",
+        "error_km": 1.35
+      },
+      {
+        "counties": "Centre/Huntingdon/Mifflin",
+        "error_km": 3.89
+      },
+      {
+        "counties": "Centre/Mifflin/Union",
+        "error_km": 0.45
+      },
+      {
+        "counties": "Clinton/Lycoming/Union",
+        "error_km": 1.2
+      },
+      {
+        "counties": "Mifflin/Snyder/Union",
+        "error_km": 0.15
+      },
+      {
+        "counties": "Juniata/Mifflin/Snyder",
+        "error_km": 1.02
+      },
+      {
+        "counties": "Dauphin/Lebanon/Schuylkill",
+        "error_km": 0.58
+      },
+      {
+        "counties": "Dauphin/Northumberland/Schuylkill",
+        "error_km": 0.71
+      },
+      {
+        "counties": "Columbia/Northumberland/Schuylkill",
+        "error_km": 0.79
+      },
+      {
+        "counties": "Columbia/Luzerne/Schuylkill",
+        "error_km": 1.38
+      },
+      {
+        "counties": "Carbon/Luzerne/Schuylkill",
+        "error_km": 0.94
+      }
+    ],
+    "venue_errors_km": [
+      1.82,
+      1.73,
+      0.94
+    ],
+    "archive_pdf_page": 76,
+    "bulletin_sha256": "a2aa9c732d572a21e577b9de1162199cc35e5978444179f611a3b3ed65c6ac75",
+    "county_source": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1",
+    "note": "Pixels use a 1.6× PDFium render of archived page 76, origin top left. Control pairs are positions in the two-times inspection crop; convert each pair to plate pixels as ((x+150)/2,(y+660)/2). Fit is affine in longitude and latitude. An 8 km allowance covers the largest leave-one-junction-out residual plus a drafting margin. The three public tour addresses were excluded from fitting. Errors concern map alignment only.",
+    "control_pixels_inspection_crop": {
+      "Berks/Lancaster/Lebanon": [
+        946,
+        658
+      ],
+      "Berks/Lebanon/Schuylkill": [
+        817,
+        548
+      ],
+      "Berks/Lehigh/Schuylkill": [
+        1064,
+        435
+      ],
+      "Berks/Chester/Montgomery": [
+        1163,
+        698
+      ],
+      "Berks/Chester/Lancaster": [
+        1075,
+        764
+      ],
+      "Centre/Clearfield/Clinton": [
+        66,
+        156
+      ],
+      "Centre/Clinton/Union": [
+        487,
+        222
+      ],
+      "Centre/Huntingdon/Mifflin": [
+        216,
+        409
+      ],
+      "Centre/Mifflin/Union": [
+        382,
+        339
+      ],
+      "Clinton/Lycoming/Union": [
+        487,
+        200
+      ],
+      "Mifflin/Snyder/Union": [
+        384,
+        363
+      ],
+      "Juniata/Mifflin/Snyder": [
+        420,
+        433
+      ],
+      "Dauphin/Lebanon/Schuylkill": [
+        769,
+        515
+      ],
+      "Dauphin/Northumberland/Schuylkill": [
+        693,
+        450
+      ],
+      "Columbia/Northumberland/Schuylkill": [
+        837,
+        381
+      ],
+      "Columbia/Luzerne/Schuylkill": [
+        914,
+        270
+      ],
+      "Carbon/Luzerne/Schuylkill": [
+        1015,
+        290
+      ]
+    },
+    "candidate_mark_pixels": {
+      "19": [
+        635.9,
+        649.5
+      ],
+      "97": [
+        657.5,
+        657.4
+      ],
+      "159": [
+        612.6,
+        706.5
+      ],
+      "188": [
+        603,
+        566
+      ],
+      "214": [
+        640.6,
+        604.5
+      ],
+      "25": [
+        163.5,
+        519.7
+      ],
+      "64": [
+        202.2,
+        485
+      ],
+      "145": [
+        229.6,
+        472.4
+      ],
+      "204": [
+        157.7,
+        497.5
+      ]
+    },
+    "baseline_median_m_for_eight": 17700,
+    "refined_median_m_for_eight": 8250
+  },
+  "live_check": {
+    "result": "passed",
+    "public_circles": 4683,
+    "mushpot_radius_m": 250,
+    "reviewed_batch_records_matched": 26,
+    "compact_bytes": 2131435,
+    "full_bytes": 9181718,
+    "source_map_retained": true,
+    "closed_access_retained": true,
+    "catalogue_entries": 540016,
+    "email_recovery_configured": false,
+    "code_recovery_available": true,
+    "workflow": "not requested"
+  },
+  "external_source_checks": [
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1171466&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1181264&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1182758&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1184007&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1203846&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1217410&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://crystalcavepa.com/home/",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://crystalcavepa.com/hours/",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=147+Woodward+Cave+Dr%2C+Woodward%2C+PA+16882&benchmark=Public_AR_Current&format=json",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=222+Penns+Cave+Road%2C+Centre+Hall%2C+PA+16828&benchmark=Public_AR_Current&format=json",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=963+Crystal+Cave+Road%2C+Kutztown%2C+PA+19530&benchmark=Public_AR_Current&format=json",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://mar.caves.org/caveaccess.htm",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://mar.caves.org/moratorium.htm",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Allensville_167931_1935_62500_geo.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Bellefonte_170273_1908_62500_geo.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Boyertown_169810_1902_62500_geo.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Centre%20Hall_172715_1924_62500_geo.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Hamburg_170710_1909_62500_geo.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Honey%20Brook_171852_1905_62500_geo.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Millheim_171604_1941_62500_geo.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Reading_169984_1894_62500_geo.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Wernersville_170085_1902_62500_geo.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742011%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742027%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://woodwardcave.com/about/",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://woodwardcave.com/cave-tours/",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://woodwardcave.com/contact-us/",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://www.pennscave.com/questions/contact",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://www.pennscave.com/tours-features/cave-tour",
+      "status": 200,
+      "verified": true
+    }
+  ],
+  "release": {
+    "before": 4657,
+    "added": 26,
+    "after": 4683,
+    "prior_records_unchanged": true,
+    "repeat_import_added": 0,
+    "import_tests_passed": 5,
+    "map_tests_passed": 15
+  }
+}

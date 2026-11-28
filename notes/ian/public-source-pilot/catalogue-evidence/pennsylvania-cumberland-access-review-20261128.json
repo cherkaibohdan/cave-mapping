@@ -1,0 +1,92 @@
+{
+  "created": "2026-11-28",
+  "scope": "Join of the 15 observations in outputs/us-first-pass/context/pa-pcc-cumberland-access.json (name, recorded access, PDF page in the 2012 PCC list) to the 23 Cumberland leads of the 1953 index. Read-only; no web calls; no map edits.",
+  "caveats": [
+    "Dated statuses from a 2012 list do not establish present permission. The recorded values are copied as given and are not translated into Terra's access values.",
+    "The observation rows carry no county field. I relied on the file being the Cumberland extract, so county agreement is assumed from the file name and unverified for each row; the PCC list's own county column should be checked.",
+    "The values 'No caving', 'Permission each time' and 'Unknown' have no definitions in the file (for example, whether 'No caving' is an owner request, a conservation closure or something else).",
+    "The 1953 index and the 2012 list are different documents; a name match shows the same name, not proof of the same cave, and some names changed or were split between them."
+  ],
+  "method": "Matched by normalised name, then by alias and spelling; a row was attached only when the name was identical, or differed by an obvious one-letter variant and I say so. Names that differ by a word, combine two index rows, or name a group member are reported as ambiguous and not attached.",
+  "totals": {
+    "observations": 15,
+    "attached_exact_name": 9,
+    "attached_spelling_variant": 1,
+    "attached_group_member_to_group_row": 1,
+    "ambiguous_not_attached": 2,
+    "no_index_counterpart": 2,
+    "check_observations": "9+1+1+2+2 = 15",
+    "index_rows": 23,
+    "index_rows_with_an_attached_observation": 11,
+    "index_rows_named_by_an_ambiguous_observation": 3,
+    "index_rows_with_no_observation": 9,
+    "check_index_rows": "11+3+9 = 23"
+  },
+  "attached": {
+    "columns": ["numbered_lead", "index_name", "index_printed_page", "scan_pdf_page_1953", "pcc_name", "recorded_access_as_given", "pcc_pdf_page_2012", "attach_class", "notes"],
+    "data": [
+      [26, "Boiling Springs Caves", 80, 84, "Boiling Springs #1 Cave", "Unknown", 26, "group_member_attached_to_group_row", "The index row is a plural group; '#1' is one member. The recorded value belongs to that member only, not to the group, and other members are not covered."],
+      [28, "Bowmansdale Cave", 80, 84, "Bomansdale Cave", "Unknown", 8, "spelling_variant", "One letter missing (Bomansdale versus Bowmansdale); alphabetical slot in the PCC list is consistent with a B name. Probable typo, unverified."],
+      [40, "Carnegie Cave", 80, 84, "Carnegie Cave", "Unknown", 4, "exact_name", ""],
+      [47, "Cleversburg Sink", 82, 86, "Cleversburg Sink", "Permission each time", 2, "exact_name", "Recorded as requiring permission each time (2012); a sink-type name, so cave status is unverified."],
+      [51, "Conodoguinet Cave", 82, 86, "Conodoguinet Cave", "Unknown", 12, "exact_name", "Not attached to Conodoguinet Rock House (n52), a separate index row."],
+      [58, "Craighead Cave", 83, 87, "Craighead Cave", "Unknown", 22, "exact_name", ""],
+      [124, "Kelly Farm Cave", 84, 88, "Kelly Farm Cave", "No caving", 24, "exact_name", ""],
+      [181, "Parker Cave", 85, 89, "Parker Cave", "No caving", 18, "exact_name", ""],
+      [183, "Peiper Cave", 85, 89, "Peiper Cave", "No caving", 2, "exact_name", ""],
+      [223, "Sharp Farm Cave", 86, 90, "Sharp Farm Cave", "Unknown", 17, "exact_name", ""],
+      [244, "Thrush Farm Cave", 86, 90, "Thrush Farm Cave", "Unknown", 18, "exact_name", ""]
+    ]
+  },
+  "ambiguous_not_attached": [
+    {
+      "pcc_name": "Hershey-Coy Cave",
+      "recorded_access_as_given": "Permission each time",
+      "pcc_pdf_page_2012": 2,
+      "candidate_index_rows": [
+        {"numbered_lead": 104, "index_name": "Hershey Cave", "scan_pdf_page_1953": 87},
+        {"numbered_lead": 57, "index_name": "Coy Cave", "scan_pdf_page_1953": 87}
+      ],
+      "issue": "The 2012 name joins two separate 1953 index names. It may be one cave with a double name, or a merge of two entries. The 1953 scan also has a 'HUBER COYS CAVE' figure label on PDF 87 (see the Cumberland scan review), which could be another form of the same name. Not attached to either row; unresolved."
+    },
+    {
+      "pcc_name": "Walnut Ridge Cave",
+      "recorded_access_as_given": "Unknown",
+      "pcc_pdf_page_2012": 7,
+      "candidate_index_rows": [
+        {"numbered_lead": 255, "index_name": "Walnut Bottom Cave", "scan_pdf_page_1953": 90}
+      ],
+      "issue": "'Ridge' versus 'Bottom' is a different word, not a spelling error. It could be the same cave under another name or a different cave. Not attached."
+    }
+  ],
+  "no_index_counterpart": [
+    {"pcc_name": "Quarry Hill Cave", "recorded_access_as_given": "No caving", "pcc_pdf_page_2012": 1, "note": "No Cumberland row with this name in the 1953 index; not a 1953 lead as far as the 23 rows show. Could be a later or renamed cave."},
+    {"pcc_name": "Part-Time Cave", "recorded_access_as_given": "Unknown", "pcc_pdf_page_2012": 14, "note": "No Cumberland row with this name; same caveat."}
+  ],
+  "index_rows_with_no_observation": [
+    {"numbered_lead": 44, "index_name": "Centreville Cave"},
+    {"numbered_lead": 48, "index_name": "Cochlin Farm Cave"},
+    {"numbered_lead": 52, "index_name": "Conodoguinet Rock House"},
+    {"numbered_lead": 66, "index_name": "Devil's Den"},
+    {"numbered_lead": 132, "index_name": "Lemonstone Cave (scan heading reads Lemoyne Cave)"},
+    {"numbered_lead": 151, "index_name": "Mechanicsburg Cave"},
+    {"numbered_lead": 203, "index_name": "Robber Lewis Rocks"},
+    {"numbered_lead": 234, "index_name": "Springdale Farm Cave (scan heading reads Springside Farm Cave)"},
+    {"numbered_lead": 238, "index_name": "Stoughstown Cave"}
+  ],
+  "index_rows_named_by_an_ambiguous_observation": [
+    {"numbered_lead": 57, "index_name": "Coy Cave", "via": "Hershey-Coy Cave"},
+    {"numbered_lead": 104, "index_name": "Hershey Cave", "via": "Hershey-Coy Cave"},
+    {"numbered_lead": 255, "index_name": "Walnut Bottom Cave", "via": "Walnut Ridge Cave"}
+  ],
+  "recorded_value_counts_attached_rows": {
+    "No caving": 3,
+    "Permission each time": 1,
+    "Unknown": 7,
+    "check": "3+1+7 = 11 attached observations",
+    "note": "These are counts of dated, unexplained labels. They are not a count of closed or open caves and should not be shown as access on the map."
+  },
+  "relation_to_the_scan_review": "The three leads that were position-only in the first Cumberland scan review (Conodoguinet Rock House, Devil's Den, Robber Lewis Rocks) are now confirmed headings on PDF 86, 87 and 89. None of the three has a 2012 observation.",
+  "checks_not_run": "Code, PCC list reading and spatial checks NOT RUN by Claude.",
+  "published": 0
+}

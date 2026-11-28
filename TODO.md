@@ -98,6 +98,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Send verified technical results to Codex for `docs/04-plan-for-schatten.md` after the concierge run (blocked on Ian's inputs)
 
 ## Codex
+- [x] 2026-11-28 Published 26 Berks and Centre cave records. Claude reconciled 23 Cumberland leads and checked historical access. [Release](docs/terra_berks_centre_survey_20261128.md)
 - [x] 2026-11-28 Reviewed 29 Franklin leads and published 24. Claude reconciled 54 Berks and Centre leads with the scan. [Franklin release](docs/terra_franklin_survey_20261128.md)
 - [ ] Validate the next map-linked expedition feature with explorers and assess repeat use before building sharing or landscape analysis; platform pricing and later dates remain undecided (docs/27).
 - [ ] Replace September 29 model assumptions with observed delivery/sales time, actual expenses and independent buyer responses; current recommendation is bounded validation, not commercial launch (docs/26).
