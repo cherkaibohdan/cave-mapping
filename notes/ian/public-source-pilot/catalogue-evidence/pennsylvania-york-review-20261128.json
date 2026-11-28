@@ -1,0 +1,185 @@
+{
+  "survey": "Caves of Pennsylvania, NSS Bulletin 15 (1953), York County",
+  "review_date": "2026-11-28",
+  "summary": {
+    "reviewed": 8,
+    "published": 5,
+    "held": 3,
+    "distinct_geometries": 4,
+    "radius_range_m": [
+      3950,
+      6000
+    ]
+  },
+  "lead_decisions": [
+    {
+      "lead": 27,
+      "survey_heading": "BOOTLEGGER SINK",
+      "printed_page": 135,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=139",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "held",
+      "reason": "The county identifies Bootlegger Sink as gated with no access. The conservancy also lists no caving.",
+      "additional_sources": [
+        "https://www.ycpc.org/DocumentCenter/View/285/Environmental-Resources-Inventory-PDF#page=85",
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=23"
+      ]
+    },
+    {
+      "lead": 60,
+      "survey_heading": "CRYSTAL PIT CAVE",
+      "printed_page": 135,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=139",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "held",
+      "reason": "The county natural areas inventory identifies this cave as habitat for a rare cave isopod.",
+      "additional_sources": [
+        "https://www.ycpc.org/DocumentCenter/View/307/Natural-Areas-Inventory-PDF#page=127",
+        "https://www.ycpc.org/DocumentCenter/View/285/Environmental-Resources-Inventory-PDF#page=87"
+      ]
+    },
+    {
+      "lead": 79,
+      "survey_heading": "EAST YORK CAVE",
+      "printed_page": 135,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=139",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "mapped",
+      "name": "East York Cave (York County, PA)",
+      "radius_m": 3950,
+      "access": "Unknown"
+    },
+    {
+      "lead": 83,
+      "survey_heading": "EMIG CAVE",
+      "printed_page": 135,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=139",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "mapped",
+      "name": "Emig Cave (York County, PA)",
+      "radius_m": 5300,
+      "access": "Unknown"
+    },
+    {
+      "lead": 136,
+      "survey_heading": "LISBURN CAVE",
+      "printed_page": 136,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=140",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "mapped",
+      "name": "Lisburn Cave (York County, PA)",
+      "radius_m": 5900,
+      "access": "Unknown"
+    },
+    {
+      "lead": 174,
+      "survey_heading": "NORTH YORK CAVE",
+      "printed_page": 137,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=141",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "held",
+      "reason": "The county identifies two invertebrates of conservation concern at North York Cave, including a rare cave amphipod.",
+      "additional_sources": [
+        "https://www.ycpc.org/DocumentCenter/View/307/Natural-Areas-Inventory-PDF#page=131",
+        "https://www.ycpc.org/DocumentCenter/View/285/Environmental-Resources-Inventory-PDF#page=87"
+      ]
+    },
+    {
+      "lead": 263,
+      "survey_heading": "WILLIAMS GROVE CAVE",
+      "printed_page": 137,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=141",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "mapped",
+      "name": "Williams Grove Cave (York County, PA)",
+      "radius_m": 6000,
+      "access": "Unknown"
+    },
+    {
+      "lead": 271,
+      "survey_heading": "YELLOW BREECHES CAVE",
+      "printed_page": 137,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=141",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "mapped",
+      "name": "Yellow Breeches Cave (York County, PA)",
+      "radius_m": 5900,
+      "access": "Unknown"
+    }
+  ],
+  "published_source_link_checks": [
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1173273&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1174222&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1179448&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1193701&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://www.ycpc.org/DocumentCenter/View/285/Environmental-Resources-Inventory-PDF",
+      "status": 200,
+      "verified": true
+    }
+  ],
+  "release": {
+    "previous": 4735,
+    "added": 5,
+    "total": 4740,
+    "previous_public_documents_preserved": 4735,
+    "new_on_retry": 0
+  },
+  "tests": {
+    "import_tests_passed": 5,
+    "map_ui_tests_passed": 15,
+    "public_detail_ids_verified": {
+      "East York Cave (York County, PA)": "08660bb880cd009136db01d0",
+      "Emig Cave (York County, PA)": "22245f76c2dbeb65757dd9e0",
+      "Lisburn Cave (York County, PA)": "a15e2895890e1132a92c0a4c",
+      "Williams Grove Cave (York County, PA)": "a2dad1060e61bcef3ab053b1",
+      "Yellow Breeches Cave (York County, PA)": "e858b2c9c56c765eec6e8b37"
+    }
+  },
+  "guest_check": {
+    "result": "passed",
+    "public_circles": 4740,
+    "mushpot_radius_m": 250,
+    "reviewed_batch_records_matched": 5,
+    "compact_bytes": 2154503,
+    "full_bytes": 9330879,
+    "source_map_retained": true,
+    "closed_access_retained": true,
+    "catalogue_entries": 540016,
+    "email_recovery_configured": false,
+    "code_recovery_available": true,
+    "workflow": "not requested"
+  },
+  "next_county": {
+    "county": "Lancaster",
+    "headings_located": 8,
+    "published": 0,
+    "wind_description_pdf_page": 113
+  }
+}

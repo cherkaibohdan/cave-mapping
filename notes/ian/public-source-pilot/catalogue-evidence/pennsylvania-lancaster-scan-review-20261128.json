@@ -1,0 +1,91 @@
+{
+  "created": "2026-11-28",
+  "scope": "All 8 Lancaster County leads in context/pennsylvania-b15-index.json (printed index pages as transcribed) checked against context/pa-lancaster-headings.json (extracted headings by physical PDF page 103-115). Read-only; no web calls. No coordinates, access or publication.",
+  "limits": [
+    "The scan gives headings, quadrangle lines, figure labels and 'REDACTED' placeholders only. I read no entry text, so each lead's status (named description, report, destroyed, artificial) is unverified pending body check.",
+    "A matched heading shows a printed entry exists; it does not establish a mappable cave, a located entrance or present access.",
+    "OCR damage may remain in headings; where the index and scan differ I keep both spellings.",
+    "I did not see printed footers for these pages. Physical PDF pages are the scan's page keys.",
+    "Quadrangle sheet scale and edition for the 1953 printing are unverified.",
+    "Figure credits name surveyors; I have not copied personal names."
+  ],
+  "line_classes_used": {
+    "clear_heading": "a cave name on the page where the entry starts",
+    "cross_reference_heading": "a heading of the form 'COLD CAVE (See Wind Cave)': an alias pointer, not an entry",
+    "figure_label": "a name repeated with 'LANCASTER COUNTY' and a survey credit or caption such as 'OPENING TO', 'OPENING TO SURFACE' or ENTRANCE: a cave map or photograph",
+    "county_or_page_header": "'LANCASTER COUNTY' alone, 'BULLETIN NUMBER 15, DECEMBER 1953', 'NATIONAL SPELEOLOGICAL SOCIETY'",
+    "adjacent_entry": "an entry from a neighbouring county on the same page"
+  },
+  "section_extent": {
+    "lancaster_county_section": "PDF 111-113 for the body headings (map figures follow on 112 and 114). The LANCASTER COUNTY label first appears on PDF 111 after a JUNIATA COUNTY label and before the alias heading COLD CAVE (See Wind Cave); the last Lancaster body heading, WIND (COLD) CAVE, is on PDF 113, and its map is on PDF 114, where a LAWRENCE COUNTY label follows.",
+    "page_split": "Gable and Lampeter on PDF 111; Mount Joy, Pequea Church, Red Hill and Refton on PDF 112; Silver Hill and Wind (Cold) on PDF 113."
+  },
+  "page_offset_finding": {
+    "lancaster_county": "+4 for seven of the eight leads (index 107-109 on PDF 111-113); the exception is Wind (Cold) Cave, indexed at 100 but on PDF 113.",
+    "caution": "Observation within this county; each row keeps its own scan page. +4 continues the run seen in late Centre, Cumberland, Mifflin, Huntingdon, Perry, Westmoreland, Snyder and York."
+  },
+  "wind_cave_page_discrepancy": {
+    "index_name": "Wind (Cold) Cave",
+    "numbered_lead": 264,
+    "index_printed_page": 100,
+    "scan_heading": "WIND (COLD) CAVE",
+    "scan_heading_pdf_page": 113,
+    "scan_map_pdf_page": 114,
+    "pdf_minus_index": 13,
+    "what_the_scan_shows": [
+      "The body heading WIND (COLD) CAVE is on PDF 113 directly after SILVER HILL CAVE, which is indexed at 109. At +4, PDF 113 is printed 109, the same printed page as Silver Hill.",
+      "At +4, index page 100 would be PDF 104. PDF 104 carries the Fulton and Huntingdon entries INDIAN CAVES, LONG QUARRY CAVE, BARD CAVES and CURFMAN CAVE and has no Wind heading.",
+      "A WIND CAVE map label with 'LANCASTER COUNTY', a survey credit and the captions 'OPENING TO SURFACE' and a foot-drop figure is on PDF 114.",
+      "An alias heading 'COLD CAVE (See Wind Cave)' is on PDF 111, where the Lancaster alphabetical run would place a C heading."
+    ],
+    "reading": "The index page 100 looks like a transcription or misprint error; the entry's body is on PDF 113 (printed 109 at +4) and its map on PDF 114 (printed 110). That is an inference from order and the +4 offset, not read footers, and I make no claim about the true index digit or the cause.",
+    "earlier_flag": "My first 272-row index review (pennsylvania-b15-review.json) listed this row (Lancaster, printed 100, inside the Huntingdon page block) as out of sequence; the scan now resolves it as an index page error for the same entry, not a different entry."
+  },
+  "totals": {
+    "leads": 8,
+    "exact_name_clear_heading": 6,
+    "name_variant_clear_heading": 1,
+    "exact_name_with_page_discrepancy": 1,
+    "heading_name_not_extracted": 0,
+    "not_found": 0,
+    "check": "6+1+1 = 8",
+    "page_discrepancies_with_local_offset": 1,
+    "page_discrepancy_detail": "Wind (Cold) Cave only.",
+    "leads_with_a_figure_label": 2,
+    "cross_reference_headings": 1,
+    "quadrangle_lines": "Middletown 2 (Mount Joy, Red Hill), Honeybrook 2 (Pequea Church, Silver Hill), Quarryville 1 (Refton), none extracted 3 (Gable, Lampeter, Wind) = 8"
+  },
+  "rows": [
+    {"n": 1, "numbered_lead": 92, "index_name": "Gable Cave", "index_printed_page": 107, "verified_heading": "GABLE CAVE", "scan_pdf_page": 111, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": null, "figure_label_pdf_page": 112, "ambiguities": ["no quadrangle line was extracted for it", "a second GABLE CAVE with 'LANCASTER COUNTY', 'OPENING TO' and a survey caption on PDF 112 is a map, not a second entry", "common surname: do not match on the name alone"]},
+    {"n": 2, "numbered_lead": 130, "index_name": "Lampeter Cave", "index_printed_page": 107, "verified_heading": "LAMPETER CAVE", "scan_pdf_page": 111, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": null, "ambiguities": ["no quadrangle line was extracted for it", "the heading follows a map label for Strangford Cave (Indiana County), which is not a Lancaster lead"]},
+    {"n": 3, "numbered_lead": 162, "index_name": "Mt. Joy Caves", "index_printed_page": 108, "verified_heading": "MOUNT JOY CAVES", "scan_pdf_page": 112, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Middletown", "ambiguities": ["abbreviation only: the index writes Mt., the scan Mount", "plural group name: one cave or several is unresolved"]},
+    {"n": 4, "numbered_lead": 186, "index_name": "Pequ(a) Church Caves", "index_printed_page": 108, "verified_heading": "PEQUEA CHURCH CAVES", "scan_pdf_page": 112, "pdf_minus_index": 4, "match_class": "name_variant", "quadrangle": "Honeybrook", "ambiguities": ["the index shows a bracketed letter, Pequ(a), which the scan resolves as Pequea; the bracket may be an OCR or transcription artifact, unresolved which is printed", "plural group name"]},
+    {"n": 5, "numbered_lead": 196, "index_name": "Red Hill Cave", "index_printed_page": 108, "verified_heading": "RED HILL CAVE", "scan_pdf_page": 112, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Middletown", "ambiguities": ["generic name: do not match on it alone"]},
+    {"n": 6, "numbered_lead": 200, "index_name": "Refton Cave", "index_printed_page": 108, "verified_heading": "REFTON CAVE (OCR 'REFTON <:AVE')", "scan_pdf_page": 112, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Quarryville", "ambiguities": ["OCR damage in the last word only; the first word matches"]},
+    {"n": 7, "numbered_lead": 226, "index_name": "Silver Hill Cave", "index_printed_page": 109, "verified_heading": "SILVER HILL CAVE", "scan_pdf_page": 113, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Honeybrook", "ambiguities": []},
+    {"n": 8, "numbered_lead": 264, "index_name": "Wind (Cold) Cave", "index_printed_page": 100, "verified_heading": "WIND (COLD) CAVE", "scan_pdf_page": 113, "pdf_minus_index": 13, "match_class": "exact_name_page_discrepancy", "quadrangle": null, "figure_label_pdf_page": 114, "ambiguities": ["see wind_cave_page_discrepancy", "no quadrangle line was extracted for it", "the index alias Cold appears on PDF 111 as a cross-reference heading 'COLD CAVE (See Wind Cave)', which is not a separate entry", "the scan's own Lancaster alias and the index alias agree"]}
+  ],
+  "figures_headers_and_cross_references_not_counted_as_entries": [
+    "COLD CAVE (See Wind Cave) (PDF 111): cross-reference heading for lead 264",
+    "ENTRANCE captions (PDF 111)",
+    "GABLE CAVE + LANCASTER COUNTY + 'OPENING TO' + survey caption (PDF 112): the Gable map",
+    "WIND CAVE + LANCASTER COUNTY + 'OPENING TO SURFACE' + foot-drop + survey credit (PDF 114): the Wind Cave map",
+    "STRANGFORD CAVE + INDIANA COUNTY + survey credit (PDF 111): the Strangford map (Indiana County)",
+    "Running headers 'NATIONAL SPELEOLOGICAL SOCIETY' and 'BULLETIN NUMBER 15, DECEMBER 1953'"
+  ],
+  "adjacent_entries_not_counted_as_lancaster_leads": [
+    "PDF 103-105: Franklin entries (WELSH RUN CAVE, WORLEYTOWN CAVE, ZIMMERMAN CAVE) and Fulton and Huntingdon entries (INDIAN CAVES, LONG QUARRY CAVE, BARD CAVES, CURFMAN CAVE, FLEMING CAVES): these are in the extract because index 100 at +4 would point to PDF 104; none is a Lancaster lead.",
+    "PDF 110-111: TIPPERY CAVE and TIPPERY CAVE No. 2 (Huntingdon), the end of the Huntingdon section, then OTHER CAVES, INDIANA COUNTY and STRANG FORD CAVE; a JUNIATA COUNTY label precedes the Lancaster label on PDF 111.",
+    "PDF 114: LAWRENCE COUNTY label, HARLANSBURG CAVE (Mercer Quadrangle) and ROSE POINT CAVE. ROSE POINT matches Lawrence lead 206 (index 110, +4). HARLANSBURG CAVE has no Lawrence row of that name; Lawrence lead 102 is indexed as 'Harbaugh Cave' (index 110, +4), a possible name variant outside Lancaster, unresolved.",
+    "PDF 115: LEBANON COUNTY, KEENER CAVE, KREIDER CAVE (index 'Kreidler Cave', lead 129, a possible spelling variant), LIGHT'S FORT (lead 133)."
+  ],
+  "remaining_tasks": [
+    "Read the printed footers on PDF 111-113 to confirm +4 and settle where Wind (Cold) Cave starts (PDF 113 versus the index's 100).",
+    "Find the quadrangle lines for Gable, Lampeter and Wind (Cold) Cave.",
+    "Settle Pequea versus Pequ(a) against the printed index.",
+    "Read bodies to classify each lead as named description, report, destroyed or artificial.",
+    "Check the Middletown, Honeybrook and Quarryville sheet scale and edition for the 1953 printing."
+  ],
+  "checks_not_run": "Code, body-text reading, footer reading and spatial checks NOT RUN by Claude.",
+  "published": 0
+}

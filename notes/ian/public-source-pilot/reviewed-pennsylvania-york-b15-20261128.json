@@ -1,0 +1,291 @@
+[
+  {
+    "name": "East York Cave (York County, PA)",
+    "lat": 39.95,
+    "lon": -76.71,
+    "radius_m": 3950,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The bulletin describes two connected limestone crawlways. The county records the cave in Spring Garden Township. Current entry permission is unverified. York County discourages entry and advises obtaining permission for private property.",
+    "uncertainty_method": "The bulletin places the cave 1.4 miles southeast of the square in York. The estimate uses the USGS town reference, allows 45 degrees either side of that bearing and 2 km for the historic origin and distance. The circle includes the shift to a 0.01-degree grid point in York County.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 135",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=139",
+        "source_id": "pa-nss15-york-79",
+        "locator": "East York Cave, PDF p. 139.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "York County entry 79.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "York County · cave inventory",
+        "url": "https://www.ycpc.org/DocumentCenter/View/285/Environmental-Resources-Inventory-PDF#page=87",
+        "source_id": "york-eri-87",
+        "locator": "Named site description on printed p. 81.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "York County · cave access guidance",
+        "url": "https://www.ycpc.org/DocumentCenter/View/285/Environmental-Resources-Inventory-PDF#page=85",
+        "source_id": "york-eri-guidance",
+        "locator": "Printed p. 79. Property permission and county guidance on entry.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "York · USGS community reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1193701&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1193701",
+        "locator": "Town reference used for the regional estimate.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Emig Cave (York County, PA)",
+    "lat": 40.02,
+    "lon": -76.73,
+    "radius_m": 5300,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The survey describes a dolomite passage ending in a pool. The county lists the site as Emigs Cave near Emigsville. The conservancy recorded access as unknown in 1983. Current entry permission is unverified. York County discourages entry and advises obtaining permission for private property.",
+    "uncertainty_method": "The bulletin identifies the Middletown quadrangle and the county places Emigs Cave near Emigsville. The estimate allows 5 km around the named town because the redacted description gives no distance. The circle includes the shift to a 0.01-degree grid point in York County.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 135",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=139",
+        "source_id": "pa-nss15-york-83",
+        "locator": "Emig Cave, PDF p. 139.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "York County entry 83.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "York County · cave inventory",
+        "url": "https://www.ycpc.org/DocumentCenter/View/285/Environmental-Resources-Inventory-PDF#page=87",
+        "source_id": "york-eri-87",
+        "locator": "Named site description on printed p. 81.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "York County · cave access guidance",
+        "url": "https://www.ycpc.org/DocumentCenter/View/285/Environmental-Resources-Inventory-PDF#page=85",
+        "source_id": "york-eri-guidance",
+        "locator": "Printed p. 79. Property permission and county guidance on entry.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Emigsville · USGS community reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1174222&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1174222",
+        "locator": "Town reference used for the regional estimate.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · historical access",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=16",
+        "source_id": "pcc-long-2012-16",
+        "locator": "Emig Cave, York County. Dated inventory records access as unknown.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin description continued",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=140",
+        "source_id": "pa-nss15-york-83-cont",
+        "locator": "Printed p. 136, PDF p. 140.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Lisburn Cave (York County, PA)",
+    "lat": 40.16,
+    "lon": -76.91,
+    "radius_m": 5900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The bulletin includes a survey of interconnected passages on the York County side of Yellow Breeches Creek. The county identifies the cave in Fairview Township. The conservancy recorded access as unknown in 2001. Current entry permission is unverified. York County discourages entry and advises obtaining permission for private property.",
+    "uncertainty_method": "The bulletin places this cave on the York County side of the creek at Lisburn. The estimate uses a broad 5 km allowance around the town reference. The circle includes the shift to a 0.01-degree grid point in York County.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 136",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=140",
+        "source_id": "pa-nss15-york-136",
+        "locator": "Lisburn Cave, PDF p. 140.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "York County entry 136.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "York County · cave inventory",
+        "url": "https://www.ycpc.org/DocumentCenter/View/285/Environmental-Resources-Inventory-PDF#page=87",
+        "source_id": "york-eri-87",
+        "locator": "Named site description on printed p. 81.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "York County · cave access guidance",
+        "url": "https://www.ycpc.org/DocumentCenter/View/285/Environmental-Resources-Inventory-PDF#page=85",
+        "source_id": "york-eri-guidance",
+        "locator": "Printed p. 79. Property permission and county guidance on entry.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Lisburn · USGS community reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1179448&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1179448",
+        "locator": "Town reference used for the regional estimate.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · historical access",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=8",
+        "source_id": "pcc-long-2012-8",
+        "locator": "Lisburn Cave, York County. Dated inventory records access as unknown.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Williams Grove Cave (York County, PA)",
+    "lat": 40.14,
+    "lon": -77.03,
+    "radius_m": 6000,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The survey documents a natural dolomite passage exposed by quarrying. It reports an unstable ceiling in a second opening. The county lists the site as Williams Grove Caves. Current entry permission is unverified. York County discourages entry and advises obtaining permission for private property.",
+    "uncertainty_method": "The bulletin places the cave 2.5 miles north of Dillsburg. The estimate uses the USGS town reference, allows 45 degrees either side of that bearing and 2 km for the historic origin and distance. The circle includes the shift to a 0.01-degree grid point in York County.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 137",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=141",
+        "source_id": "pa-nss15-york-263",
+        "locator": "Williams Grove Cave, PDF p. 141.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "York County entry 263.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "York County · cave inventory",
+        "url": "https://www.ycpc.org/DocumentCenter/View/285/Environmental-Resources-Inventory-PDF#page=89",
+        "source_id": "york-eri-89",
+        "locator": "Named site description on printed p. 83.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "York County · cave access guidance",
+        "url": "https://www.ycpc.org/DocumentCenter/View/285/Environmental-Resources-Inventory-PDF#page=85",
+        "source_id": "york-eri-guidance",
+        "locator": "Printed p. 79. Property permission and county guidance on entry.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Dillsburg · USGS community reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1173273&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1173273",
+        "locator": "Town reference used for the regional estimate.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Yellow Breeches Cave (York County, PA)",
+    "lat": 40.16,
+    "lon": -76.91,
+    "radius_m": 5900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The bulletin describes a limestone fissure with a crawlable passage. The nearby rock shelter is a separate feature and has not been counted as another cave. Current entry permission is unverified. York County discourages entry and advises obtaining permission for private property.",
+    "uncertainty_method": "The bulletin places the fissure north of Lisburn, and the county identifies the creek in Fairview Township. Its redacted account supplies no usable distance. This record shares the broad 5 km town allowance used for Lisburn Cave. The circle includes the shift to a 0.01-degree grid point in York County.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 137",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=141",
+        "source_id": "pa-nss15-york-271",
+        "locator": "Yellow Breeches Cave, PDF p. 141.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "York County entry 271.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "York County · cave inventory",
+        "url": "https://www.ycpc.org/DocumentCenter/View/285/Environmental-Resources-Inventory-PDF#page=89",
+        "source_id": "york-eri-89",
+        "locator": "Named site description on printed p. 83.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "York County · cave access guidance",
+        "url": "https://www.ycpc.org/DocumentCenter/View/285/Environmental-Resources-Inventory-PDF#page=85",
+        "source_id": "york-eri-guidance",
+        "locator": "Printed p. 79. Property permission and county guidance on entry.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Lisburn · USGS community reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1179448&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1179448",
+        "locator": "Town reference used for the regional estimate.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ]
+  }
+]

@@ -98,6 +98,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Send verified technical results to Codex for `docs/04-plan-for-schatten.md` after the concierge run (blocked on Ian's inputs)
 
 ## Codex
+- [x] 2026-11-28 Published five York circles. All eight Lancaster bulletin headings are identified. [Release](docs/terra_york_survey_20261128.md)
 - [x] 2026-11-28 Published three Snyder circles. All eight York bulletin pages are identified. [Release](docs/terra_snyder_survey_20261128.md)
 - [x] 2026-11-28 Published six Westmoreland caves. All eight Snyder leads now have bulletin pages for review. [Release](docs/terra_westmoreland_survey_20261128.md)
 - [x] 2026-11-28 Published six Perry circles. Claude matched all 11 Westmoreland leads to bulletin pages. [Release](docs/terra_perry_survey_20261128.md)
