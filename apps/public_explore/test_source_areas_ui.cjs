@@ -147,6 +147,17 @@ test("compact pagination keeps later inventories searchable beyond the old 2000 
   assert.equal(f.layers[0].items.filter(item => item.kind === "circle").length, 1);
 });
 
+test("a dense survey leaves other visible regions represented at the drawing limit", async () => {
+  const dense = Array.from({length: 800}, (_, index) => site({
+    id: "cell-" + index, lat: 39 + index / 10000, lon: -86,
+  }));
+  const remote = site({id: "distant", lat: 19.4, lon: -155.2});
+  const f = await fixture({sites: [...dense, remote]});
+  const circles = f.layers[0].items.filter(item => item.kind === "circle");
+  assert.equal(circles.length, 750);
+  assert.ok(circles.some(item => item.coordinates[1] === remote.lon));
+});
+
 test("selected circles survive map movement and disappear when leaving source detail", async () => {
   const f = await fixture();
   f.location.hash = "#/source/source-a";

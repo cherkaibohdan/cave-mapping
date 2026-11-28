@@ -5,7 +5,7 @@ A platform for underground explorers. The private mapping prototype produces edi
 **Open the current files:** [Start Here](START_HERE.md) or the grouped [Open Project](<Open Project>) folder. The index points to the presentation, reviewed financial model, live website, private maps and project tasks.
 
 Founders: Ian (caver / surveyor, domain + network), Bohdan (technical). Advisor: Prof. Schatten.
-The live map has 3,052 reviewed source-record circles as of November 28, 2026. The class backup contains the first 3,040. The latest [12 U.S. cave areas](notes/ian/public-source-pilot/reviewed-us-cave-areas-20261128.json) include access notes, original sources and the basis for each radius.
+The live map has 4,466 source-backed areas as of November 28, 2026. The class backup contains the first 3,040. The latest [U.S. survey release](docs/terra_us_survey_areas_20261128.md) adds historical cave areas in Pennsylvania and cave-entrance density cells in Indiana.
 Claude acts as an active cofounder: proposes, drafts, builds, pushes back.
 
 Project home: [private GitHub repository](https://github.com/cherkaibohdan/cave-mapping), branch `main`.

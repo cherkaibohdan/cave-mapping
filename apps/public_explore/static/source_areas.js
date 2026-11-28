@@ -156,10 +156,37 @@
     if (!visible && map.hasLayer(areasLayer)) map.removeLayer(areasLayer);
     areasLayer.clearLayers();
     if (visible) {
-      drawAreaGroups(currentFilters().filter(insideView).filter(area => area.id !== opened?.site.id || T.view() !== "source").slice(0, 750));
+      const candidates = currentFilters().filter(insideView).filter(area => area.id !== opened?.site.id || T.view() !== "source");
+      drawAreaGroups(visibleSample(candidates));
     }
     if (!["source", "new-area"].includes(T.view())) hide();
     renderList();
+  }
+
+  function visibleSample(candidates) {
+    const limit = 750;
+    if (candidates.length <= limit) return candidates;
+    const bounds = map.getBounds();
+    const west = bounds.getWest(), south = bounds.getSouth();
+    const width = Math.max(0.000001, bounds.getEast() - west);
+    const height = Math.max(0.000001, bounds.getNorth() - south);
+    const buckets = new Map();
+    for (const area of candidates) {
+      const column = Math.max(0, Math.min(19, Math.floor(20 * (area.lon - west) / width)));
+      const row = Math.max(0, Math.min(11, Math.floor(12 * (area.lat - south) / height)));
+      const key = row * 20 + column;
+      if (!buckets.has(key)) buckets.set(key, []);
+      buckets.get(key).push(area);
+    }
+    const sample = [];
+    // Include each occupied part of the view before drawing more from a dense survey.
+    for (let index = 0; sample.length < limit; index++) {
+      for (const bucket of buckets.values()) {
+        if (index < bucket.length) sample.push(bucket[index]);
+        if (sample.length === limit) break;
+      }
+    }
+    return sample;
   }
 
   async function load() {
