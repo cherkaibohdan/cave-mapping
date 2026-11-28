@@ -1,0 +1,296 @@
+[
+  {
+    "name": "Arnt Cave (Perry County, PA)",
+    "lat": 40.47,
+    "lon": -77.34,
+    "radius_m": 3800,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The survey describes limestone galleries exposed by quarrying. The conservancy’s 2012 list recorded permission for each visit. Current entry permission is unverified.",
+    "uncertainty_method": "The bulletin gives 1.1 miles northeast of Ickesburg. The circle uses the USGS town reference, allows 45 degrees either side of that direction and adds 2 km for uncertainty in the starting point and stated distance. The center is rounded to 0.01 degrees.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 126",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=130",
+        "source_id": "pa-nss15-perry-6",
+        "locator": "ARNT CAVE, PDF p. 130.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 6, Perry County.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · 2012 inventory",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=13",
+        "source_id": "pcc-long-2012-13",
+        "locator": "Arnt Cave, Perry County. The underlying record dates to 1983.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Ickesburg · USGS community reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1177678&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1177678",
+        "locator": "Town reference used for the historical estimate.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General guidance on arranging landowner permission.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Blain Cave (Perry County, PA)",
+    "lat": 40.34,
+    "lon": -77.52,
+    "radius_m": 2850,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The authors traced a narrow limestone fissure. A larger maze was reported but unverified. Current entry permission is unverified.",
+    "uncertainty_method": "The bulletin gives 0.4 miles northwest of Blain. The circle uses the USGS town reference, allows 45 degrees either side of that direction and adds 2 km for uncertainty in the starting point and stated distance. The center is rounded to 0.01 degrees.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 126",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=130",
+        "source_id": "pa-nss15-perry-20",
+        "locator": "BLAIN CAVE, PDF p. 130.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 20, Perry County.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Blain · USGS community reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1169780&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1169780",
+        "locator": "Town reference used for the historical estimate.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General guidance on arranging landowner permission.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Ickesburg Cave (Perry County, PA)",
+    "lat": 40.46,
+    "lon": -77.34,
+    "radius_m": 3150,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The bulletin describes two rooms connected through limestone and reports slabs falling from the ceiling. Current entry permission is unverified.",
+    "uncertainty_method": "The bulletin gives 0.5 miles east of Ickesburg. The circle uses the USGS town reference, allows 45 degrees either side of that direction and adds 2 km for uncertainty in the starting point and stated distance. The center is rounded to 0.01 degrees.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 126",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=130",
+        "source_id": "pa-nss15-perry-114",
+        "locator": "ICKESBURG CAVE, PDF p. 130.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 114, Perry County.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Ickesburg Cave · description continued",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=131",
+        "source_id": "pa-nss15-perry-114-cont",
+        "locator": "Printed p. 127, PDF p. 131.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Ickesburg · USGS community reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1177678&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1177678",
+        "locator": "Town reference used for the historical estimate.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General guidance on arranging landowner permission.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Route 22 Cave (Perry County, PA)",
+    "lat": 40.48,
+    "lon": -77.05,
+    "radius_m": 4150,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The survey describes a small cave on the Juniata River. Public access to the river does not establish access to the cave. Current entry permission is unverified.",
+    "uncertainty_method": "The bulletin places the cave 6.3 miles downstream of Newport bridge. The water-trail guide puts Newport near river mile 12, giving about mile 5.7. The circle is centered near mile 6 and allows two additional miles for rounded river markers and the historic reference.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 127",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=131",
+        "source_id": "pa-nss15-perry-208",
+        "locator": "ROUTE 22 CAVE, PDF p. 131.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Entry 208, Perry County.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Newport · USGS community reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1213994&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1213994",
+        "locator": "Town reference used for the historical estimate.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Lower Juniata River Water Trail · river miles",
+        "url": "https://pfbc.pa.gov/watertrails/juniata/juniata_lower/juniata_lower_guide_map.pdf#page=2",
+        "source_id": "pa-juniata-river-miles",
+        "locator": "Access-site table, PDF p. 2. Newport is at mile 12 and Green Valley at mile 6. These are river references.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General guidance on arranging landowner permission.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Schull Cave (Perry County, PA)",
+    "lat": 40.46,
+    "lon": -77.34,
+    "radius_m": 3050,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The authors saw formations in a limestone passage and reported dangerously loose rock above the entrance. Current conditions are unknown. Current entry permission is unverified.",
+    "uncertainty_method": "The bulletin gives 0.5 miles northeast of Ickesburg. The circle uses the USGS town reference, allows 45 degrees either side of that direction and adds 2 km for uncertainty in the starting point and stated distance. The center is rounded to 0.01 degrees.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 127",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=131",
+        "source_id": "pa-nss15-perry-216",
+        "locator": "SCHULL CAVE, PDF p. 131.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Entry 216, Perry County.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Ickesburg · USGS community reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1177678&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1177678",
+        "locator": "Town reference used for the historical estimate.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General guidance on arranging landowner permission.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Wallace Cave (Perry County, PA)",
+    "lat": 40.33,
+    "lon": -77.5,
+    "radius_m": 4050,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The survey describes a short natural sandstone crawl that stayed within reach of daylight. Current entry permission is unverified.",
+    "uncertainty_method": "The bulletin gives 1.2 miles southeast of Blain. The circle uses the USGS town reference, allows 45 degrees either side of that direction and adds 2 km for uncertainty in the starting point and stated distance. The center is rounded to 0.01 degrees.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 127",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=131",
+        "source_id": "pa-nss15-perry-254",
+        "locator": "WALLACE CAVE, PDF p. 131.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Entry 254, Perry County.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Blain · USGS community reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1169780&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1169780",
+        "locator": "Town reference used for the historical estimate.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General guidance on arranging landowner permission.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  }
+]

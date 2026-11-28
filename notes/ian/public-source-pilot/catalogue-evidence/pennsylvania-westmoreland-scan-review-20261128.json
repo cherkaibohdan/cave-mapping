@@ -1,0 +1,66 @@
+{
+  "created": "2026-11-28",
+  "scope": "All 11 Westmoreland County numbered leads in context/pennsylvania-b15-index.json (printed index pages as transcribed) checked against context/pa-westmoreland-headings.json (extracted headings by physical PDF page 135-140). Read-only; no web calls. No access claims, coordinates or publication.",
+  "limits": [
+    "The scan gives headings, quadrangle lines, figure labels and 'REDACTED' placeholders only. I read no entry text, so each lead's status (named description, report, destroyed, artificial) is unverified pending body check.",
+    "A matched heading shows a printed entry exists; it does not establish a mappable cave, a located entrance or present access.",
+    "OCR damage may remain in headings; where the index and scan differ I keep both spellings.",
+    "I did not see printed footers for these pages. Physical PDF pages are the scan's page keys.",
+    "Quadrangle sheet scale and edition for the 1953 printing are unverified.",
+    "Figure credits name surveyors; I have not copied personal names."
+  ],
+  "line_classes_used": {
+    "body_heading": "a cave name on the page where the entry starts, followed by a quadrangle line",
+    "figure_label": "a name repeated with 'WESTMORELAND COUNTY' and a survey credit, or a 'SINK' / 'FEET' caption (a cave map)",
+    "county_or_page_header": "'WESTMORELAND COUNTY' alone, 'BULLETIN NUMBER 15, DECEMBER 1953', 'NATIONAL SPELEOLOGICAL SOCIETY'",
+    "adjacent_entry": "an entry from a neighbouring county on the same page"
+  },
+  "section_extent": {
+    "westmoreland_county_section": "PDF 136-139. The WESTMORELAND COUNTY label first appears on PDF 136 after the Union entries MIFFLINBURG CAVES and WINFIELD CAVE and an OTHER CAVES paragraph; the last Westmoreland heading, TORRANCE CAVE, is on PDF 139, followed by the YORK COUNTY label and BOOTLEGGER SINK.",
+    "page_split": "Bear Cave on PDF 136 (index 132); Con and Coon on PDF 137 (index 133); Copperhead, Evac, Greenbrier, Lemon Hole, Loyalhanna, Rattlesnake and Rudder on PDF 138 (index 134); Torrance on PDF 139 (index 135). This matches the index's own page split exactly."
+  },
+  "page_offset_finding": {
+    "westmoreland_county": "+4 for all 11 leads, with no exceptions (printed 132-135 on PDF 136-139)",
+    "caution": "Observation within this county; each row keeps its own scan page. +4 continues the run seen in late Centre, Cumberland, Mifflin, Huntingdon and Perry."
+  },
+  "order_check": "The heading order on the scan (Bear, Con, Coon, Copperhead, Evac, Greenbrier, Lemon Hole, Loyalhanna, Rattlesnake, Rudder, Torrance) is identical to the index order for the 11 leads.",
+  "totals": {
+    "leads": 11,
+    "exact_name_body_heading": 10,
+    "name_variant_body_heading": 1,
+    "heading_name_not_extracted": 0,
+    "not_found": 0,
+    "check": "10+1 = 11",
+    "page_discrepancies_with_local_offset": 0,
+    "leads_with_a_figure_label_on_a_nearby_page": 1,
+    "quadrangle_lines": "New Florence 9 (Bear, Con, Coon, Copperhead, Evac, Lemon Hole, Rattlesnake, Rudder, Torrance), Latrobe 2 (Greenbrier, Loyalhanna) = 11"
+  },
+  "rows": [
+    {"n": 1, "numbered_lead": 16, "index_name": "Bear Cave", "index_printed_page": 132, "verified_heading": "BEAR CAVE", "scan_pdf_page": 136, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "New Florence", "ambiguities": ["first Westmoreland heading, directly after the WESTMORELAND COUNTY label", "homonym: Bear Cave in Perry County (lead 15) is a different lead; do not match on the name alone"]},
+    {"n": 2, "numbered_lead": 50, "index_name": "Con Cave", "index_printed_page": 133, "verified_heading": "CON CAVE", "scan_pdf_page": 137, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "New Florence", "ambiguities": ["very short name that differs from the next heading (Coon) by one letter; both appear as separate headings on PDF 137, so I read it as a distinct entry, not a dropped letter, but the body is unread", "the index's 'Coon (Slate) Cave' (Berks, lead 53) is a different lead"]},
+    {"n": 3, "numbered_lead": 54, "index_name": "Coon Cave", "index_printed_page": 133, "verified_heading": "COON CAVE", "scan_pdf_page": 137, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "New Florence (OCR-spaced in the scan)", "ambiguities": ["homonym of Coon (Slate) Cave in Berks; do not match on the name alone"]},
+    {"n": 4, "numbered_lead": 55, "index_name": "Copperhead Cave", "index_printed_page": 134, "verified_heading": "COPPERHEAD CAVE", "scan_pdf_page": 138, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "New Florence", "ambiguities": []},
+    {"n": 5, "numbered_lead": 84, "index_name": "Evac Cave", "index_printed_page": 134, "verified_heading": "EVAC CAVE", "scan_pdf_page": 138, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "New Florence", "ambiguities": ["short name; spelling is the same in the index and the scan, but what it denotes is unverified"]},
+    {"n": 6, "numbered_lead": 96, "index_name": "Greenbrier Cave", "index_printed_page": 134, "verified_heading": "GREENBRIER CAVE", "scan_pdf_page": 138, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Latrobe", "ambiguities": ["common place name (also West Virginia and other states); do not match on the name alone"]},
+    {"n": 7, "numbered_lead": 131, "index_name": "Lemon Hole", "index_printed_page": 134, "verified_heading": "LEMON HOLE", "scan_pdf_page": 138, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "New Florence", "figure_label_pdf_page": 139, "ambiguities": ["name has no cave word: type of feature unverified", "a second LEMON HOLE plus 'WESTMORELAND COUNTY', 'SURVEYED 7-53 BY', 'SINK' and 'FEET' on PDF 139 is a map or section drawing, not a second entry"]},
+    {"n": 8, "numbered_lead": 144, "index_name": "Loylhanna Caverns", "index_printed_page": 134, "verified_heading": "LOYALHANNA CAVES", "scan_pdf_page": 138, "pdf_minus_index": 4, "match_class": "name_variant", "quadrangle": "Latrobe", "ambiguities": ["spelling variant: index Loylhanna Caverns, heading Loyalhanna Caves; both the second word (Caverns versus Caves) and the first (Loylhanna versus Loyalhanna) differ; unresolved which is printed", "two 'Latrobe Quadrangle' lines follow this heading in the scan: either one heading with a repeated line or a second, unnamed heading; unresolved", "the heading is plural; one cave or a group is unresolved"]},
+    {"n": 9, "numbered_lead": 194, "index_name": "Rattlesnake Cave", "index_printed_page": 134, "verified_heading": "RATTLESNAKE CAVE", "scan_pdf_page": 138, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "New Florence", "ambiguities": ["common name: do not match on it alone"]},
+    {"n": 10, "numbered_lead": 209, "index_name": "Rudder Cave", "index_printed_page": 134, "verified_heading": "RUDDER CAVE", "scan_pdf_page": 138, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "New Florence", "ambiguities": []},
+    {"n": 11, "numbered_lead": 247, "index_name": "Torrance Cave", "index_printed_page": 135, "verified_heading": "TORRANCE CAVE", "scan_pdf_page": 139, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "New Florence", "ambiguities": ["last Westmoreland heading; a YORK COUNTY label and BOOTLEGGER SINK follow on the same page"]}
+  ],
+  "adjacent_entries_and_headers_not_counted_as_westmoreland_leads": [
+    "PDF 135: UNION COUNTY label, BLUE HILL CAVE (Sunbury Quadrangle) and DALES CAVE, then a Dales Cave map with level labels and a survey credit. They match Union leads 22 and 62 (index 131, +4).",
+    "PDF 136: MIFFLINBURG CAVES and WINFIELD CAVE and an OTHER CAVES paragraph, the end of the Union section; they match Union leads 153 and 265 (index 132, +4).",
+    "PDF 139-140: YORK COUNTY label, BOOTLEGGER SINK (Middletown), CRYSTAL PIT CAVE (McCalla Ferry), EAST YORK CAVE (York), EMIG CAVE (Middletown) and, on PDF 140, LISBURN CAVE (New Cumberland) with an ENTRANCE caption and a map credit. The first four match York leads 27, 60, 79 and 83 (index 135, +4). LISBURN CAVE has no York index row of that name; the York index has 'Lizard Cave' (lead 136, index 136, which would be PDF 140 at +4), so Lisburn/Lizard is a possible name variant outside Westmoreland, unresolved.",
+    "Running headers 'NATIONAL SPELEOLOGICAL SOCIETY' and 'BULLETIN NUMBER 15, DECEMBER 1953'."
+  ],
+  "remaining_tasks": [
+    "Read the printed footers on PDF 136-139 to confirm +4.",
+    "Settle Loylhanna/Loyalhanna Caverns/Caves and decide whether the second 'Latrobe Quadrangle' line on PDF 138 is a repeated line or another heading.",
+    "Read bodies to classify each lead as named description, report, destroyed or artificial; Lemon Hole and Evac Cave are the name-flagged rows.",
+    "Check the New Florence and Latrobe sheet scale and edition for the 1953 printing.",
+    "Outside Westmoreland: settle Lisburn versus Lizard in York."
+  ],
+  "checks_not_run": "Code, body-text reading, footer reading and spatial checks NOT RUN by Claude.",
+  "published": 0
+}

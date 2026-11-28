@@ -1,0 +1,199 @@
+{
+  "survey": "Caves of Pennsylvania, NSS Bulletin 15 (1953), Perry County",
+  "review_date": "2026-11-28",
+  "summary": {
+    "reviewed": 11,
+    "published": 6,
+    "held": 5,
+    "distinct_circles": 6,
+    "radius_range_m": [
+      2850,
+      4150
+    ]
+  },
+  "lead_decisions": [
+    {
+      "lead": 6,
+      "survey_heading": "ARNT CAVE",
+      "printed_page": 126,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=130",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "mapped",
+      "name": "Arnt Cave (Perry County, PA)",
+      "radius_m": 3800,
+      "access": "Unknown"
+    },
+    {
+      "lead": 15,
+      "survey_heading": "BEAR CAVE",
+      "printed_page": 126,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=130",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "held",
+      "reason": "The survey documents a sandstone overhang and an adjacent cliff fissure. Only the first few feet of the fissure were enterable. Retained as a shelter record in the review."
+    },
+    {
+      "lead": 20,
+      "survey_heading": "BLAIN CAVE",
+      "printed_page": 126,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=130",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "mapped",
+      "name": "Blain Cave (Perry County, PA)",
+      "radius_m": 2850,
+      "access": "Unknown"
+    },
+    {
+      "lead": 93,
+      "survey_heading": "GIRTY'S",
+      "printed_page": 126,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=130",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "held",
+      "reason": "The bulletin explicitly reports that highway widening destroyed the cave in 1951."
+    },
+    {
+      "lead": 114,
+      "survey_heading": "ICKESBURG CAVE",
+      "printed_page": 126,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=130",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "mapped",
+      "name": "Ickesburg Cave (Perry County, PA)",
+      "radius_m": 3150,
+      "access": "Unknown"
+    },
+    {
+      "lead": 193,
+      "survey_heading": "QUILLIAMS ROCK CAVE",
+      "printed_page": 127,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=131",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "held",
+      "reason": "The bulletin repeats a report of fissures explored by scouts. No independent survey or description verifying a cave passage was located."
+    },
+    {
+      "lead": 208,
+      "survey_heading": "ROUTE 22 CAVE",
+      "printed_page": 127,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=131",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "mapped",
+      "name": "Route 22 Cave (Perry County, PA)",
+      "radius_m": 4150,
+      "access": "Unknown"
+    },
+    {
+      "lead": 216,
+      "survey_heading": "SCHULL CAVE",
+      "printed_page": 127,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=131",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "mapped",
+      "name": "Schull Cave (Perry County, PA)",
+      "radius_m": 3050,
+      "access": "Unknown"
+    },
+    {
+      "lead": 254,
+      "survey_heading": "WALLACE CAVE",
+      "printed_page": 127,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=131",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "mapped",
+      "name": "Wallace Cave (Perry County, PA)",
+      "radius_m": 4050,
+      "access": "Unknown"
+    },
+    {
+      "lead": 259,
+      "survey_heading": "WENTZ CAVE",
+      "printed_page": 127,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=131",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "held",
+      "reason": "The authors describe a short creek-bank opening and explicitly question its natural cave origin. The reported continuation was not verified."
+    },
+    {
+      "lead": 269,
+      "survey_heading": "WOOMER CAVE",
+      "printed_page": 127,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=131",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "held",
+      "reason": "Woomer (Womer’s Cave) was reopened and gated after the 1953 survey. The subsequent history records the owners closing the cave to general visits, with limited grotto investigations. No later owner-authorized public access was verified.",
+      "additional_sources": [
+        {
+          "url": "https://caves.org/wp-content/uploads/Publications/journal-of-spelean-history/143.pdf",
+          "locator": "Journal of Spelean History 143, pp. 30–31 (reopening and gate) and 35 (owners’ closure)."
+        },
+        {
+          "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=2",
+          "locator": "Womers Cave, Perry County, dated inventory. The underlying entry was last updated in 1983."
+        }
+      ]
+    }
+  ],
+  "published_source_link_checks": [
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1169780&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1177678&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1213994&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://mar.caves.org/caveaccess.htm",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://pfbc.pa.gov/watertrails/juniata/juniata_lower/juniata_lower_guide_map.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf",
+      "status": 200,
+      "verified": true
+    }
+  ],
+  "release": {
+    "previous": 4720,
+    "added": 6,
+    "total": 4726,
+    "previous_public_documents_preserved": 4720,
+    "new_on_retry": 0
+  },
+  "tests": {
+    "import_tests_passed": 5,
+    "map_ui_tests_passed": 15
+  },
+  "guest_check": {
+    "result": "passed",
+    "public_circles": 4726,
+    "mushpot_radius_m": 250,
+    "reviewed_batch_records_matched": 6,
+    "compact_bytes": 2148200,
+    "full_bytes": 9294903,
+    "source_map_retained": true,
+    "closed_access_retained": true,
+    "catalogue_entries": 540016,
+    "email_recovery_configured": false,
+    "code_recovery_available": true,
+    "workflow": "not requested"
+  }
+}
