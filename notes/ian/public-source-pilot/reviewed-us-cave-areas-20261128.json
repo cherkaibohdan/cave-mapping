@@ -1,0 +1,494 @@
+[
+  {
+    "lat": 32.176925,
+    "lon": -104.4412555556,
+    "radius_m": 250,
+    "name": "Carlsbad Cavern natural entrance",
+    "kind": "Cave",
+    "access": "Permit",
+    "uncertainty_method": "Centered on the named feature in the NPS Places register. Terra draws a 250 m planning circle. Positional accuracy is unknown.",
+    "summary": "Timed entry reservation and an entrance pass are required to hike into the cavern. See NPS for hours and ticket availability. Access reviewed November 28, 2026.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "NPS: Natural Entrance to Carlsbad Cavern",
+        "url": "https://www.nps.gov/places/cavern-natural-entrance.htm",
+        "kind": "government",
+        "source_id": "nps-place-DD2B928C-576F-48E8-81F4-FC26DDA0B3CA",
+        "locator": "Natural Entrance to Carlsbad Cavern | NPS Places record DD2B928C-576F-48E8-81F4-FC26DDA0B3CA",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Places: published map coordinates",
+        "url": "https://developer.nps.gov/api/v1/places?parkCode=cave&limit=500&api_key=DEMO_KEY",
+        "kind": "government",
+        "source_id": "nps-geometry-DD2B928C-576F-48E8-81F4-FC26DDA0B3CA",
+        "locator": "Natural Entrance to Carlsbad Cavern | DD2B928C-576F-48E8-81F4-FC26DDA0B3CA",
+        "excerpt": "NPS Places lists Natural Entrance to Carlsbad Cavern at 32.176925, -104.4412555556. The record does not specify positional accuracy."
+      },
+      {
+        "title": "NPS: Carlsbad Caverns operating hours and seasons",
+        "url": "https://www.nps.gov/cave/planyourvisit/hours.htm",
+        "kind": "government",
+        "source_id": "us-operator-nps-cave-hours",
+        "locator": "Operating Hours & Seasons; timed entry tickets; closures",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 43.55791705427679,
+    "lon": -103.47913093723973,
+    "radius_m": 250,
+    "name": "Wind Cave natural entrance viewpoint",
+    "kind": "Cave",
+    "access": "Viewpoint",
+    "uncertainty_method": "Centered on the named feature in the NPS Places register. Terra draws a 250 m planning circle. Positional accuracy is unknown.",
+    "summary": "The surface trail leads to the viewing stop. The natural opening is too small to enter. The underground Natural Entrance Tour route is closed for winter 2026–27; NPS lists other guided tours separately. Access reviewed November 28, 2026.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "NPS: Stop #1: Pahasapa Limestone",
+        "url": "https://www.nps.gov/places/pahasapa-limestone.htm",
+        "kind": "government",
+        "source_id": "nps-place-598C5130-7BE5-4DDC-AFCB-C6C9B0196E5D",
+        "locator": "Stop #1: Pahasapa Limestone | NPS Places record 598C5130-7BE5-4DDC-AFCB-C6C9B0196E5D",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Places: published map coordinates",
+        "url": "https://developer.nps.gov/api/v1/places?parkCode=wica&limit=500&api_key=DEMO_KEY",
+        "kind": "government",
+        "source_id": "nps-geometry-598C5130-7BE5-4DDC-AFCB-C6C9B0196E5D",
+        "locator": "Stop #1: Pahasapa Limestone | 598C5130-7BE5-4DDC-AFCB-C6C9B0196E5D",
+        "excerpt": "NPS Places lists Stop #1: Pahasapa Limestone at 43.55791705427679, -103.47913093723973. The record does not specify positional accuracy."
+      },
+      {
+        "title": "NPS: Wind Cave guided tours",
+        "url": "https://www.nps.gov/wica/planyourvisit/guidedtours.htm",
+        "kind": "government",
+        "source_id": "us-operator-nps-wica-guidedtours",
+        "locator": "Guided Tours; Key access requirements",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS: Visit the natural entrance",
+        "url": "https://www.nps.gov/thingstodo/wind-cave-natural-entrance.htm",
+        "kind": "government",
+        "source_id": "nps-wind-cave-natural-entrance",
+        "locator": "NPS: Visit the natural entrance",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS: Wind Cave alerts",
+        "url": "https://www.nps.gov/wica/planyourvisit/conditions.htm",
+        "kind": "government",
+        "source_id": "nps-alert-973BDD5B-01D0-43BB-8940-53035FAB205F",
+        "locator": "Natural Entrance Tour Route Closes For Season October 1, 2026",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 43.733720347268026,
+    "lon": -103.8433849811554,
+    "radius_m": 250,
+    "name": "Jewel Cave historic entrance",
+    "kind": "Cave",
+    "access": "Closed",
+    "uncertainty_method": "Centered on the named feature in the NPS Places register. Terra draws a 250 m planning circle. Positional accuracy is unknown.",
+    "summary": "The historic area gate closes seasonally from late September through late May. Historic Lantern Tours ended for the 2026 season. Other tours use a different part of the monument. Access reviewed November 28, 2026.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "NPS: Historic Entrance",
+        "url": "https://www.nps.gov/places/historic-entrance.htm",
+        "kind": "government",
+        "source_id": "nps-place-33C15AFB-B3E4-4A94-ADFC-139CF83BE59C",
+        "locator": "Historic Entrance | NPS Places record 33C15AFB-B3E4-4A94-ADFC-139CF83BE59C",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Places: published map coordinates",
+        "url": "https://developer.nps.gov/api/v1/places?parkCode=jeca&limit=500&api_key=DEMO_KEY",
+        "kind": "government",
+        "source_id": "nps-geometry-33C15AFB-B3E4-4A94-ADFC-139CF83BE59C",
+        "locator": "Historic Entrance | 33C15AFB-B3E4-4A94-ADFC-139CF83BE59C",
+        "excerpt": "NPS Places lists Historic Entrance at 43.733720347268026, -103.8433849811554. The record does not specify positional accuracy."
+      },
+      {
+        "title": "NPS: Jewel Cave guided tours",
+        "url": "https://www.nps.gov/jeca/planyourvisit/guidedtours.htm",
+        "kind": "government",
+        "source_id": "us-operator-nps-jeca-guidedtours",
+        "locator": "Guided Tours; tours offered; ticket information",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS: Historic area season and tour schedule",
+        "url": "https://www.nps.gov/jeca/planyourvisit/hours.htm",
+        "kind": "government",
+        "source_id": "nps-hours",
+        "locator": "NPS: Historic area season and tour schedule",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 39.00593299605679,
+    "lon": -114.22062635421753,
+    "radius_m": 250,
+    "name": "Lehman Caves natural entrance viewpoint",
+    "kind": "Cave",
+    "access": "Viewpoint",
+    "uncertainty_method": "Centered on the named feature in the NPS Places register. Terra draws a 250 m planning circle. Positional accuracy is unknown.",
+    "summary": "Stop 7 on the Mountain View Nature Trail overlooks the grated natural opening. Cave entry is on a ranger-led tour through a separate entrance. Access reviewed November 28, 2026.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "NPS: The Natural Entrance (Stop 7)",
+        "url": "https://www.nps.gov/places/the-natural-entrance-stop-7.htm",
+        "kind": "government",
+        "source_id": "nps-place-0393A68A-6C0F-4F44-835D-2E80B763A3B8",
+        "locator": "The Natural Entrance (Stop 7) | NPS Places record 0393A68A-6C0F-4F44-835D-2E80B763A3B8",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Places: published map coordinates",
+        "url": "https://developer.nps.gov/api/v1/places?parkCode=grba&limit=500&api_key=DEMO_KEY",
+        "kind": "government",
+        "source_id": "nps-geometry-0393A68A-6C0F-4F44-835D-2E80B763A3B8",
+        "locator": "The Natural Entrance (Stop 7) | 0393A68A-6C0F-4F44-835D-2E80B763A3B8",
+        "excerpt": "NPS Places lists The Natural Entrance (Stop 7) at 39.00593299605679, -114.22062635421753. The record does not specify positional accuracy."
+      },
+      {
+        "title": "NPS: Lehman Caves tours",
+        "url": "https://www.nps.gov/grba/planyourvisit/lehman-caves-tours.htm",
+        "kind": "government",
+        "source_id": "us-operator-nps-grba-lehman-tours",
+        "locator": "Lehman Caves Tours; where tours start; ticketing",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 19.413630022413177,
+    "lon": -155.23844055241804,
+    "radius_m": 250,
+    "name": "Nāhuku (Thurston Lava Tube)",
+    "kind": "Lava tube",
+    "access": "Trail",
+    "uncertainty_method": "Centered on the park’s public GIS point for this feature. Terra draws a 250 m planning circle. Positional accuracy is unknown.",
+    "summary": "The park trail leads through the lava tube. NPS lists lighting from 8 a.m. to 8 p.m. Check park conditions before visiting. Access reviewed November 28, 2026.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "NPS public visitor GIS: Nāhuku Lava Tube",
+        "url": "https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0/query?where=OBJECTID%3D20455&outFields=%2A&outSR=4326&f=json",
+        "kind": "government",
+        "source_id": "nps-visitor-20455",
+        "locator": "OBJECTID=20455; UNITCODE=HAVO; POITYPE=Point of Interest",
+        "excerpt": "The operator publishes 19.413630022413177, -155.23844055241804 for this site. The original publisher does not give a positional accuracy."
+      },
+      {
+        "title": "NPS: Day Hike - Nāhuku (Thurston Lava Tube)",
+        "url": "https://www.nps.gov/havo/planyourvisit/day-hike-nahuku.htm",
+        "kind": "government",
+        "source_id": "us-operator-nps-havo-nahuku",
+        "locator": "Day Hike - Nāhuku; lighting, parking, bridge",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 33.22742761168896,
+    "lon": -108.26709736123357,
+    "radius_m": 250,
+    "name": "Gila Cliff Dwellings cave complex",
+    "kind": "Heritage site",
+    "access": "Trail",
+    "uncertainty_method": "Centered on the park’s public GIS point for this feature. Terra draws a 250 m planning circle. Positional accuracy is unknown.",
+    "summary": "The park loop visits natural cliff caves containing Mogollon dwellings. Stay on the signed trail and keep out of closed rooms. Check NPS for hours and holiday closures. Access reviewed November 28, 2026.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "NPS public visitor GIS: Cliff Dwellings",
+        "url": "https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0/query?where=OBJECTID%3D698&outFields=%2A&outSR=4326&f=json",
+        "kind": "government",
+        "source_id": "nps-visitor-698",
+        "locator": "OBJECTID=698; UNITCODE=GICL; POITYPE=Point of Interest",
+        "excerpt": "The operator publishes 33.22742761168896, -108.26709736123357 for this site. The original publisher does not give a positional accuracy."
+      },
+      {
+        "title": "NPS: Gila Cliff Dwellings operating hours and seasons",
+        "url": "https://www.nps.gov/gicl/planyourvisit/hours.htm",
+        "kind": "government",
+        "source_id": "us-operator-nps-gicl-hours",
+        "locator": "Operating Hours & Seasons",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS: Hike to the Cliff Dwellings",
+        "url": "https://www.nps.gov/gicl/planyourvisit/hike-to-the-cliff-dwellings.htm",
+        "kind": "government",
+        "source_id": "us-operator-nps-gicl-hike",
+        "locator": "Trail details; rules",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 38.054592,
+    "lon": -92.58354,
+    "radius_m": 250,
+    "name": "Ozark Caverns tour area",
+    "kind": "Cave",
+    "access": "Closed",
+    "uncertainty_method": "Centered on the coordinates Missouri State Parks publishes on the cave tour location page. Coordinate datum is unspecified; decimal degrees are displayed as WGS84. The visitor center is also close to this mapped point. Terra draws a 250 m planning circle. Positional accuracy is unknown.",
+    "summary": "Missouri State Parks suspends regular guided tours September 16 through May 14. The location page lists the seasonal schedule and group arrangements. Access reviewed November 28, 2026.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Missouri State Parks: Ozark Caverns",
+        "url": "https://mostateparks.com/key-location/ozark-caverns",
+        "kind": "government",
+        "source_id": "mostateparks-key-location-ozark-caverns",
+        "locator": "Key location page; coordinates; hours and seasons; alerts",
+        "excerpt": "The operator publishes 38.054592, -92.58354 for this site. The original publisher does not give a positional accuracy."
+      },
+      {
+        "title": "Missouri State Parks: Cave Tours, Lake of the Ozarks State Park",
+        "url": "https://mostateparks.com/park/lake-ozarks/cave-tours",
+        "kind": "government",
+        "source_id": "mostateparks-lake-ozarks-cave-tours",
+        "locator": "Cave Tours page",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 38.227305,
+    "lon": -91.084295,
+    "radius_m": 250,
+    "name": "Fisher Cave tour area",
+    "kind": "Cave",
+    "access": "Closed",
+    "uncertainty_method": "Centered on the coordinates Missouri State Parks publishes on the cave tour location page. Coordinate datum is unspecified; decimal degrees are displayed as WGS84. Terra draws a 250 m planning circle. Positional accuracy is unknown.",
+    "summary": "Missouri State Parks lists regular tours as closed September 14, 2026 through May 14, 2027. Ticketing is at the building near the cave entrance. Access reviewed November 28, 2026.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Missouri State Parks: Fisher Cave",
+        "url": "https://mostateparks.com/key-location/fisher-cave",
+        "kind": "government",
+        "source_id": "mostateparks-key-location-fisher-cave",
+        "locator": "Key location page; coordinates; 2026 tour schedule; advisories",
+        "excerpt": "The operator publishes 38.227305, -91.084295 for this site. The original publisher does not give a positional accuracy."
+      }
+    ]
+  },
+  {
+    "lat": 36.50339545619422,
+    "lon": -121.1982357501438,
+    "radius_m": 750,
+    "name": "Balconies Cave",
+    "kind": "Cave",
+    "access": "Trail",
+    "uncertainty_method": "The NPS place and the named OpenStreetMap cave point differ by about 460 m. Centered on NPS, the 750 m planning radius covers both points plus a 250 m allowance, rounded up to 50 m. Source accuracy is unknown.",
+    "summary": "The park listed Balconies Cave as open on November 2, 2026. Flooding and rockfall can close the trail; check the linked cave status before visiting. Access reviewed November 28, 2026.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "NPS: Balconies Cave",
+        "url": "https://www.nps.gov/places/balconies-cave.htm",
+        "kind": "government",
+        "source_id": "nps-places-balconies-cave",
+        "locator": "Place page last updated Oct 19, 2026",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS: Status of the Caves, Pinnacles",
+        "url": "https://www.nps.gov/pinn/planyourvisit/cavestatus.htm",
+        "kind": "government",
+        "source_id": "nps-pinn-cave-status",
+        "locator": "Status of the Caves, updated Nov 2, 2026",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Places API: Balconies Cave",
+        "url": "https://developer.nps.gov/api/v1/places?parkCode=pinn&limit=500&api_key=DEMO_KEY",
+        "kind": "government",
+        "source_id": "DAE7B3D3-0CAF-42C9-9E21-BFC06BCF781E",
+        "locator": "place id DAE7B3D3-0CAF-42C9-9E21-BFC06BCF781E; isOpenToPublic=1; isMapPinHidden=0",
+        "excerpt": "NPS place record DAE7B3D3-0CAF-42C9-9E21-BFC06BCF781E gives 36.50339545619422, -121.1982357501438."
+      },
+      {
+        "title": "Map cross-check · © OpenStreetMap contributors",
+        "url": "https://www.openstreetmap.org/node/393381901",
+        "kind": "organization",
+        "source_id": "osm-node-393381901",
+        "locator": "Balconies Caves",
+        "excerpt": ""
+      },
+      {
+        "title": "OpenStreetMap attribution and data license",
+        "url": "https://www.openstreetmap.org/copyright",
+        "kind": "organization",
+        "source_id": "osm-odbl",
+        "locator": "Open Database License",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 36.47417878336497,
+    "lon": -121.18641972599107,
+    "radius_m": 250,
+    "name": "Bear Gulch Caves",
+    "kind": "Cave",
+    "access": "Trail",
+    "uncertainty_method": "Centered on the NPS Places record. Terra uses a 250 m planning radius. The named OpenStreetMap cave point is about 30 m away. Source accuracy is unknown.",
+    "summary": "Lower cave open; upper cave closed on the November 2, 2026 park update. The upper section has seasonal bat protections. Check both sections on the park status page. Access reviewed November 28, 2026.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "NPS: Bear Gulch Caves",
+        "url": "https://www.nps.gov/places/bear-gulch-caves.htm",
+        "kind": "government",
+        "source_id": "nps-places-bear-gulch-caves",
+        "locator": "Place page last updated Oct 19, 2026",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS: Status of the Caves, Pinnacles",
+        "url": "https://www.nps.gov/pinn/planyourvisit/cavestatus.htm",
+        "kind": "government",
+        "source_id": "nps-pinn-cave-status",
+        "locator": "Status of the Caves, updated Nov 2, 2026",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Places API: Bear Gulch Caves",
+        "url": "https://developer.nps.gov/api/v1/places?parkCode=pinn&limit=500&api_key=DEMO_KEY",
+        "kind": "government",
+        "source_id": "262572B7-470D-43D2-A702-2D99E483E9BE",
+        "locator": "place id 262572B7-470D-43D2-A702-2D99E483E9BE; isOpenToPublic=1; isMapPinHidden=0",
+        "excerpt": "NPS place record 262572B7-470D-43D2-A702-2D99E483E9BE gives 36.47417878336497, -121.18641972599107."
+      },
+      {
+        "title": "Map cross-check · © OpenStreetMap contributors",
+        "url": "https://www.openstreetmap.org/node/6403365800",
+        "kind": "organization",
+        "source_id": "osm-node-6403365800",
+        "locator": "Bear Gulch Lower Cave",
+        "excerpt": ""
+      },
+      {
+        "title": "OpenStreetMap attribution and data license",
+        "url": "https://www.openstreetmap.org/copyright",
+        "kind": "organization",
+        "source_id": "osm-odbl",
+        "locator": "Open Database License",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 36.585476,
+    "lon": -118.827025,
+    "radius_m": 1100,
+    "name": "Crystal Cave approach",
+    "kind": "Cave",
+    "access": "Closed",
+    "uncertainty_method": "Centered on the NPS trailhead. The park gives a half-mile surface walk to the cave. Terra adds a 250 m allowance and rounds up to 1,100 m. The named OpenStreetMap cave point falls inside the circle. Source accuracy is unknown.",
+    "summary": "The last public tours ran September 7, 2026. The road closed the next day for repairs. Check the operator’s schedule for reopening. Access reviewed November 28, 2026.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "NPS: Crystal Cave",
+        "url": "https://www.nps.gov/places/000/crystal-cave.htm",
+        "kind": "government",
+        "source_id": "nps-places-crystal-cave",
+        "locator": "Place page last updated April 22, 2025",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Places API: Crystal Cave Parking & Trailhead",
+        "url": "https://developer.nps.gov/api/v1/places?parkCode=seki&q=cave&limit=50&api_key=DEMO_KEY",
+        "kind": "government",
+        "source_id": "2829FEDD-9BC1-452F-8D4F-51D0E53600EE",
+        "locator": "place id 2829FEDD-9BC1-452F-8D4F-51D0E53600EE; latLong 36.585476,-118.827025; isOpenToPublic=1; isMapPinHidden=0",
+        "excerpt": "NPS place record 2829FEDD-9BC1-452F-8D4F-51D0E53600EE gives 36.585476, -118.827025."
+      },
+      {
+        "title": "Map cross-check · © OpenStreetMap contributors",
+        "url": "https://www.openstreetmap.org/node/696792182",
+        "kind": "organization",
+        "source_id": "osm-node-696792182",
+        "locator": "Crystal Cave",
+        "excerpt": ""
+      },
+      {
+        "title": "OpenStreetMap attribution and data license",
+        "url": "https://www.openstreetmap.org/copyright",
+        "kind": "organization",
+        "source_id": "osm-odbl",
+        "locator": "Open Database License",
+        "excerpt": ""
+      },
+      {
+        "title": "Sequoia Parks Conservancy: Crystal Cave tours",
+        "url": "https://sequoiaparksconservancy.org/crystal-cave/",
+        "kind": "organization",
+        "source_id": "spc-crystal-2026",
+        "locator": "2026 season and road closure",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 37.37817167228422,
+    "lon": -91.49449459038061,
+    "radius_m": 650,
+    "name": "Devils Well viewpoint",
+    "kind": "Cave",
+    "access": "Viewpoint",
+    "uncertainty_method": "The NPS place and the named OpenStreetMap cave point differ by about 380 m. Centered on NPS, the 650 m planning radius covers both points plus a 250 m allowance, rounded up to 50 m. Source accuracy is unknown.",
+    "summary": "The park describes a daylight viewing platform above an underground lake. Follow the signed approach. Same-day opening is unconfirmed. Access reviewed November 28, 2026.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "NPS: Devils Well",
+        "url": "https://www.nps.gov/places/devils-well.htm",
+        "kind": "government",
+        "source_id": "nps-places-devils-well",
+        "locator": "Place page last updated March 18, 2021",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Places API: Devils Well",
+        "url": "https://developer.nps.gov/api/v1/places?parkCode=ozar&limit=500&api_key=DEMO_KEY",
+        "kind": "government",
+        "source_id": "0936DD20-1077-486D-B472-CD75AC4B72B4",
+        "locator": "place id 0936DD20-1077-486D-B472-CD75AC4B72B4; isOpenToPublic=1; isMapPinHidden=0",
+        "excerpt": "NPS place record 0936DD20-1077-486D-B472-CD75AC4B72B4 gives 37.37817167228422, -91.49449459038061."
+      },
+      {
+        "title": "Map cross-check · © OpenStreetMap contributors",
+        "url": "https://www.openstreetmap.org/node/12187437401",
+        "kind": "organization",
+        "source_id": "osm-node-12187437401",
+        "locator": "Devils Well",
+        "excerpt": ""
+      },
+      {
+        "title": "OpenStreetMap attribution and data license",
+        "url": "https://www.openstreetmap.org/copyright",
+        "kind": "organization",
+        "source_id": "osm-odbl",
+        "locator": "Open Database License",
+        "excerpt": ""
+      }
+    ]
+  }
+]
