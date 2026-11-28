@@ -1,0 +1,392 @@
+[
+  {
+    "name": "Bard Caves (Huntingdon County, PA)",
+    "lat": 40.19332,
+    "lon": -77.95327,
+    "radius_m": 7650,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "A group of limestone openings on former farmland. The survey found a short passage near the kiln and recorded the main farm opening as filled. The 2012 list recorded permission per visit for Bard No. 1 only. Current entry permission is unverified.",
+    "uncertainty_method": "The bulletin places the group southwest of Three Springs. A 6.5 km allowance around the town covers the stated distance and the additional openings. The circle encloses the overlap with the historical Orbisonia sheet and county.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 100",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=104",
+        "source_id": "pa-nss15-huntingdon-12",
+        "locator": "Bard Caves, printed p. 100 (PDF p. 104).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 12, Huntingdon County (PDF p. 75).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Huntingdon County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742061%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42061",
+        "locator": "Census TIGERweb.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Orbisonia, PA 1939",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Orbisonia_171431_1939_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4624e4b00f54eb3f7550",
+        "locator": "Historical sheet named in the bulletin.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Three Springs · USGS town reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1189544&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1189544",
+        "locator": "Community named in the bulletin.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · 2012 inventory",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=10",
+        "source_id": "pcc-long-2012-10",
+        "locator": "Bard #1 Cave, Huntingdon County. Recorded status: Permission each time. Applies only to the numbered member.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General landowner permission guidance.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Horsebone Cave (Huntingdon County, PA)",
+    "lat": 40.64254,
+    "lon": -78.10273,
+    "radius_m": 8200,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The survey describes three branches in limestone. The conservancy listed access as unknown. Current entry permission is unverified.",
+    "uncertainty_method": "Mark 112 on the statewide survey agrees with the Tyrone sheet and county. The circle encloses their overlap with an 8 km allowance around the mark for drafting and alignment.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 103",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=107",
+        "source_id": "pa-nss15-huntingdon-112",
+        "locator": "Horsebone Cave, printed p. 103 (PDF p. 107).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 112, Huntingdon County (PDF p. 75).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Huntingdon County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742061%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42061",
+        "locator": "Census TIGERweb.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS · Tyrone quadrangle (1923)",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Tyrone_170055_1923_62500_geo.pdf",
+        "source_id": "usgs-tyrone-170055",
+        "locator": "Historical 15-minute quadrangle named in the bulletin.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered cave map",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-plate-76",
+        "locator": "Huntingdon County, mark 112.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · 2012 inventory",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=10",
+        "source_id": "pcc-long-2012-10",
+        "locator": "Horsebone Cave, Huntingdon County. Recorded status: Unknown.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General landowner permission guidance.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Lincoln Caverns (Huntingdon County, PA)",
+    "lat": 40.51,
+    "lon": -78.07,
+    "radius_m": 1350,
+    "kind": "Cave",
+    "access": "Tour",
+    "sensitive": false,
+    "summary": "The operator offers guided tours. Check the tour calendar for seasonal hours and reservations.",
+    "uncertainty_method": "The bulletin places the cave about three miles west of Huntingdon. The circle includes the public tour location published by the operator plus 1 km, with the center rounded to 0.01 degrees.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 44",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=46",
+        "source_id": "pa-nss15-huntingdon-135",
+        "locator": "Lincoln Caverns, printed p. 44 (PDF p. 46).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 135, Huntingdon County (PDF p. 75).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Lincoln Caverns · visitor directions",
+        "url": "https://lincolncaverns.com/contact/directions-to-lincoln-caverns/",
+        "source_id": "lincoln-pa-directions",
+        "locator": "Public tour venue and town reference.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Lincoln Caverns · hours",
+        "url": "https://lincolncaverns.com/hours/",
+        "source_id": "lincoln-pa-hours",
+        "locator": "Seasonal hours and closures.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Lincoln Caverns · tour tickets",
+        "url": "https://lincolncaverns.com/tickets/",
+        "source_id": "lincoln-pa-tickets",
+        "locator": "Operator booking page.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · 2012 inventory",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=5",
+        "source_id": "pcc-long-2012-5",
+        "locator": "Lincoln Caverns, Huntingdon County. Recorded status: Permission each time.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Park Caves (Huntingdon County, PA)",
+    "lat": 40.19509,
+    "lon": -77.97269,
+    "radius_m": 3850,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The bulletin describes two small limestone caves and a stream at Three Springs. The name comes from the historic farm. Current entry permission is unverified.",
+    "uncertainty_method": "The survey places both caves at Three Springs. The estimate allows 3.2 km around the USGS town reference. The circle encloses the overlap with the historical Orbisonia sheet and county.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 105",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=109",
+        "source_id": "pa-nss15-huntingdon-180",
+        "locator": "Park Caves, printed p. 105 (PDF p. 109).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Entry 180, Huntingdon County (PDF p. 76).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Huntingdon County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742061%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42061",
+        "locator": "Census TIGERweb.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Orbisonia, PA 1939",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Orbisonia_171431_1939_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4624e4b00f54eb3f7550",
+        "locator": "Historical sheet named in the bulletin.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Three Springs · USGS town reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1189544&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1189544",
+        "locator": "Community named in the bulletin.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General landowner permission guidance.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Tippery Cave (Huntingdon County, PA)",
+    "lat": 40.57602,
+    "lon": -78.16137,
+    "radius_m": 5150,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The survey describes two openings into a cave with a pool. The 2012 conservancy list recorded permission for each visit. Current entry permission is unverified.",
+    "uncertainty_method": "The survey places Tippery Cave in Morris Township and No. 2 about 100 yards away. Both use the township within the historic Tyrone sheet, with a margin of at least 200 m at the township edge. The separate entrances cannot be distinguished at this scale.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 106",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=110",
+        "source_id": "pa-nss15-huntingdon-245",
+        "locator": "Tippery Cave, printed p. 106 (PDF p. 110).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Entry 245, Huntingdon County (PDF p. 76).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Huntingdon County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742061%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42061",
+        "locator": "Census TIGERweb.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS · Tyrone quadrangle (1923)",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Tyrone_170055_1923_62500_geo.pdf",
+        "source_id": "usgs-tyrone-170055",
+        "locator": "Historical 15-minute quadrangle named in the bulletin.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Morris Township boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/1/query?where=GEOID%3D%274206151080%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-cousub-4206151080",
+        "locator": "Township identified for the first entry. The second entry is described nearby.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · 2012 inventory",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=14",
+        "source_id": "pcc-long-2012-14",
+        "locator": "Tippery Cave, Huntingdon County. Recorded status: Permission each time.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General landowner permission guidance.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Tippery Cave No. 2 (Huntingdon County, PA)",
+    "lat": 40.57602,
+    "lon": -78.16137,
+    "radius_m": 5150,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "A separate fissure and small chamber described near Tippery Cave. Its location estimate includes the same area. Access for the neighboring cave does not establish access here. Current entry permission is unverified.",
+    "uncertainty_method": "The survey places Tippery Cave in Morris Township and No. 2 about 100 yards away. Both use the township within the historic Tyrone sheet, with a margin of at least 200 m at the township edge. The separate entrances cannot be distinguished at this scale.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 106",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=110",
+        "source_id": "pa-nss15-huntingdon-246",
+        "locator": "Tippery Cave No. 2, printed p. 106 (PDF p. 110).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Entry 246, Huntingdon County (PDF p. 76).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Huntingdon County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742061%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42061",
+        "locator": "Census TIGERweb.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS · Tyrone quadrangle (1923)",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Tyrone_170055_1923_62500_geo.pdf",
+        "source_id": "usgs-tyrone-170055",
+        "locator": "Historical 15-minute quadrangle named in the bulletin.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Morris Township boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/1/query?where=GEOID%3D%274206151080%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-cousub-4206151080",
+        "locator": "Township identified for the first entry. The second entry is described nearby.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General landowner permission guidance.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  }
+]

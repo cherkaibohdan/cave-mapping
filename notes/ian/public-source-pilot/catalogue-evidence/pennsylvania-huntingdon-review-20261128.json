@@ -1,0 +1,435 @@
+{
+  "survey": "Caves of Pennsylvania, National Speleological Society Bulletin 15 (1953), Huntingdon County",
+  "review_date": "2026-11-28",
+  "summary": {
+    "reviewed": 17,
+    "published": 6,
+    "held": 11,
+    "distinct_areas": 5,
+    "boundary_points_checked": 2803,
+    "public_geography_checks": {
+      "lincoln_venue_m": 1356,
+      "park_group_to_three_springs_reference_m": 730
+    },
+    "radius_range_m": [
+      1350,
+      8200
+    ]
+  },
+  "lead_decisions": [
+    {
+      "lead": 12,
+      "index_transcription": "Bard Caves",
+      "survey_heading": "BARD CAVES",
+      "printed_page": 100,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=104",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_2012": [
+        {
+          "name": "Bard #1 Cave",
+          "status": "Permission each time",
+          "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=10",
+          "page": 10
+        }
+      ],
+      "decision": "mapped",
+      "name": "Bard Caves (Huntingdon County, PA)",
+      "access": "Unknown",
+      "radius_m": 7650
+    },
+    {
+      "lead": 61,
+      "index_transcription": "Curtman Cave",
+      "survey_heading": "CURFMAN CAVE",
+      "printed_page": 100,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=104",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_2012": [
+        {
+          "name": "Curfman #1 Cave",
+          "status": "Permission each time",
+          "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=20",
+          "page": 20
+        }
+      ],
+      "decision": "held",
+      "reason": "The regional bat advisory specifically lists Curfman No. 1. No current managed visitor procedure was verified.",
+      "additional_evidence": [
+        "https://mar.caves.org/moratorium.htm"
+      ]
+    },
+    {
+      "lead": 85,
+      "index_transcription": "Fleming Cavern",
+      "survey_heading": "FLEMING CAVES",
+      "printed_page": 101,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=105",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_2012": [
+        {
+          "name": "Fleming's Water Cave",
+          "status": "Permission each time",
+          "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=5",
+          "page": 5
+        },
+        {
+          "name": "Fleming's #2 Cave",
+          "status": "Permission each time",
+          "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=6",
+          "page": 6
+        }
+      ],
+      "decision": "held",
+      "reason": "The heritage inventory identifies the water cave as a winter hibernaculum. The bulletin puts the second opening immediately beside it, so a search circle for the group would direct visitors to the same habitat.",
+      "additional_evidence": [
+        "https://www.naturalheritage.state.pa.us/CNAI_PDFs/Huntingdon%20County%20NAI%202004.pdf#page=128"
+      ]
+    },
+    {
+      "lead": 87,
+      "index_transcription": "Flood Farm Cave",
+      "survey_heading": "FLOOD FARM CAVE",
+      "printed_page": 102,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=106",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_2012": [
+        {
+          "name": "Flood Farm Cave",
+          "status": "No caving",
+          "url": "https://web.archive.org/web/20250920222400id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Deep_Caves_2012-12-01.pdf#page=2",
+          "page": 2
+        }
+      ],
+      "decision": "held",
+      "reason": "The bulletin says the opening closed. The conservancy deep-cave list also recorded no caving.",
+      "additional_evidence": [
+        "https://web.archive.org/web/20250920222400id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Deep_Caves_2012-12-01.pdf#page=2"
+      ]
+    },
+    {
+      "lead": 88,
+      "index_transcription": "Fossil Cave",
+      "survey_heading": "FOSSIL CAVE",
+      "printed_page": 102,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=106",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_2012": [
+        {
+          "name": "Fossil Cave",
+          "status": "No caving",
+          "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=27",
+          "page": 27
+        }
+      ],
+      "decision": "held",
+      "reason": "The survey records winter bat use and the conservancy subsequently recorded no caving.",
+      "additional_evidence": [
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=27"
+      ]
+    },
+    {
+      "lead": 101,
+      "index_transcription": "Hall Cave",
+      "survey_heading": "HALL CAVE",
+      "printed_page": 102,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=106",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_2012": [
+        {
+          "name": "Halls Cave",
+          "status": "Permission each time",
+          "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=11",
+          "page": 11
+        }
+      ],
+      "decision": "held",
+      "reason": "The manager allows regional publicity but withholds specific locations. The county records sensitive winter habitat. No public search circle. Properly equipped visitors may ordinarily visit dawn to dusk; groups over 15 require advance written permission.",
+      "additional_evidence": [
+        "https://www.karst.org/index.php/2019/05/23/hall-cave-management-plan/",
+        "https://www.naturalheritage.state.pa.us/CNAI_PDFs/Huntingdon%20County%20NAI%202004.pdf#page=79"
+      ]
+    },
+    {
+      "lead": 105,
+      "index_transcription": "Heston Cave",
+      "survey_heading": "HESSTON CAVE",
+      "printed_page": 102,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=106",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_2012": [
+        {
+          "name": "Hesston Cave",
+          "status": "Permission each time",
+          "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=3",
+          "page": 3
+        }
+      ],
+      "decision": "held",
+      "reason": "The manager withholds specific locations and requires arrangements for gated visits. The cave closes during November and December. County inventory identifies sensitive winter habitat.",
+      "additional_evidence": [
+        "https://www.karst.org/index.php/2003/02/08/hesston-cave-management-plan-lease-presently-expired/",
+        "https://www.naturalheritage.state.pa.us/CNAI_PDFs/Huntingdon%20County%20NAI%202004.pdf#page=188"
+      ]
+    },
+    {
+      "lead": 109,
+      "index_transcription": "HISTORIC INDIAN CAVE",
+      "survey_heading": "HISTORIC II DIAN CAVE",
+      "printed_page": 42,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=44",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_2012": [
+        {
+          "name": "Indian Caverns",
+          "status": "Permission each time",
+          "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=3",
+          "page": 3
+        }
+      ],
+      "decision": "held",
+      "reason": "Former show cave acquired for bat conservation. The fishing access on Spruce Creek does not grant underground access.",
+      "additional_evidence": [
+        "https://waterlandlife.org/protected-land-improve-bat-conservation-public-fishing-access-along-spruce-creek/"
+      ]
+    },
+    {
+      "lead": 112,
+      "index_transcription": "Horsebone Cave",
+      "survey_heading": "HORSEBONE CAVE",
+      "printed_page": 103,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=107",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_2012": [
+        {
+          "name": "Horsebone Cave",
+          "status": "Unknown",
+          "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=10",
+          "page": 10
+        }
+      ],
+      "map_mark_pixel_1_6x": [
+        92.5,
+        563.6
+      ],
+      "decision": "mapped",
+      "name": "Horsebone Cave (Huntingdon County, PA)",
+      "access": "Unknown",
+      "radius_m": 8200
+    },
+    {
+      "lead": 128,
+      "index_transcription": "Koolen Cave",
+      "survey_heading": "KOOKEN CAVE",
+      "printed_page": 103,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=107",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_2012": [
+        {
+          "name": "Kooken Cave",
+          "status": "Permission each time",
+          "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=1",
+          "page": 1
+        }
+      ],
+      "decision": "held",
+      "reason": "The state geologist describes the cave as private. A field guide reports a long closure. A current owner-approved visitor process was not verified.",
+      "additional_evidence": [
+        "https://karstwaters.org/wp-content/uploads/2023/06/SP15-Field-Guides.pdf",
+        "https://paparksandforests.org/celebrate-cave-week/"
+      ]
+    },
+    {
+      "lead": 135,
+      "index_transcription": "LINCOLN CAVERNS",
+      "survey_heading": "LINCOLN CAVERNS",
+      "printed_page": 44,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=46",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_2012": [
+        {
+          "name": "Lincoln Caverns",
+          "status": "Permission each time",
+          "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=5",
+          "page": 5
+        }
+      ],
+      "decision": "mapped",
+      "name": "Lincoln Caverns (Huntingdon County, PA)",
+      "access": "Tour",
+      "radius_m": 1350
+    },
+    {
+      "lead": 147,
+      "index_transcription": "Mapleton Depot Cave",
+      "survey_heading": "MAPLETON DEPOT CAVE",
+      "printed_page": 104,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=108",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_2012": [
+        {
+          "name": "Mapleton Quarry Cave",
+          "status": "No caving",
+          "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=4",
+          "page": 4
+        }
+      ],
+      "decision": "held",
+      "reason": "The bulletin reports that quarrying destroyed the main cave. The small surviving openings do not establish that the original through passage remains.",
+      "additional_evidence": [
+        "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=109"
+      ]
+    },
+    {
+      "lead": 178,
+      "index_transcription": "Oriskany Sandstone Cave",
+      "survey_heading": "ORISKANY SANDSTONE CAVE",
+      "printed_page": 105,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=109",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "held",
+      "reason": "The surveyors saw the outer fissure only and reported the interior sealed for safety. No subsequent reopening was verified.",
+      "additional_evidence": [
+        "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=109"
+      ]
+    },
+    {
+      "lead": 180,
+      "index_transcription": "Park Cave",
+      "survey_heading": "PARK CAVES",
+      "printed_page": 105,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=109",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "mapped",
+      "name": "Park Caves (Huntingdon County, PA)",
+      "access": "Unknown",
+      "radius_m": 3850
+    },
+    {
+      "lead": 240,
+      "index_transcription": "Stover Quarry Cave",
+      "survey_heading": "STOVER QUARRY CAVE",
+      "printed_page": 105,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=109",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "held",
+      "reason": "The survey describes an operating quarry and predicts loss as the working face advances. Survival and current access could not be verified.",
+      "additional_evidence": [
+        "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=109"
+      ]
+    },
+    {
+      "lead": 245,
+      "index_transcription": "Tippery Cave",
+      "survey_heading": "TIPPERY CAVE",
+      "printed_page": 106,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=110",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "conservancy_2012": [
+        {
+          "name": "Tippery Cave",
+          "status": "Permission each time",
+          "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=14",
+          "page": 14
+        }
+      ],
+      "decision": "mapped",
+      "name": "Tippery Cave (Huntingdon County, PA)",
+      "access": "Unknown",
+      "radius_m": 5150
+    },
+    {
+      "lead": 246,
+      "index_transcription": "Tippery Cave No. 2",
+      "survey_heading": "TIPPERY CAVE No. 2",
+      "printed_page": 106,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=110",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "mapped",
+      "name": "Tippery Cave No. 2 (Huntingdon County, PA)",
+      "access": "Unknown",
+      "radius_m": 5150
+    }
+  ],
+  "published_source_link_checks": [
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1189544&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://lincolncaverns.com/contact/directions-to-lincoln-caverns/",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://lincolncaverns.com/hours/",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://lincolncaverns.com/tickets/",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://mar.caves.org/caveaccess.htm",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Orbisonia_171431_1939_62500_geo.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Tyrone_170055_1923_62500_geo.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/1/query?where=GEOID%3D%274206151080%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742061%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf",
+      "status": 200,
+      "verified": true
+    }
+  ],
+  "release": {
+    "previous": 4705,
+    "added": 6,
+    "total": 4711,
+    "previous_public_documents_preserved": 4705,
+    "new_on_retry": 0
+  },
+  "tests": {
+    "import_tests_passed": 5,
+    "map_ui_tests_passed": 15
+  },
+  "guest_check": {
+    "result": "passed",
+    "public_circles": 4711,
+    "mushpot_radius_m": 250,
+    "reviewed_batch_records_matched": 6,
+    "compact_bytes": 2142359,
+    "full_bytes": 9260198,
+    "source_map_retained": true,
+    "closed_access_retained": true,
+    "catalogue_entries": 540016,
+    "email_recovery_configured": false,
+    "code_recovery_available": true,
+    "workflow": "not requested"
+  }
+}

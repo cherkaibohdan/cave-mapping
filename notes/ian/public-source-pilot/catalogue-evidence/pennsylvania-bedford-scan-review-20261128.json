@@ -1,0 +1,80 @@
+{
+  "created": "2026-11-28",
+  "scope": "All 14 Bedford County leads in context/pennsylvania-b15-index.json (printed index pages as transcribed) checked against context/pa-bedford-headings.json (commercial page PDF 50 and county pages PDF 55-59, by physical PDF page). Read-only; no web calls. No access, coordinates or publication.",
+  "limits": [
+    "The scan gives headings, quadrangle lines, figure labels and 'REDACTED' placeholders only. I read no entry text, so each lead's status (named description, report, destroyed, artificial) is unverified pending body check.",
+    "A matched heading shows a printed entry exists; it does not establish a mappable cave, a located entrance or present access.",
+    "OCR spelling damage remains. Where the index and scan differ I keep both spellings and do not choose.",
+    "I did not see printed footers for these pages. Physical PDF pages are the scan's page keys.",
+    "Quadrangle sheet scale and edition for the 1953 printing are unverified.",
+    "Figure credits name surveyors; I have not copied personal names."
+  ],
+  "line_classes_used": {
+    "entry_heading": "a cave name on the page where the entry starts, normally followed by a quadrangle line",
+    "figure_label": "a name repeated with 'BEDFORD COUNTY' and a survey credit, or a 'CROSS SECTIONS' caption: a map or section drawing, not an entry",
+    "county_or_page_header": "'BEDFORD COUNTY' alone, 'BULLETIN NUMBER 15, DECEMBER 1953', 'NATIONAL SPELEOLOGICAL SOCIETY'",
+    "mention": "an entry belonging to a neighbouring county on the same page"
+  },
+  "section_extent": {
+    "commercial": "WONDERLAND CAVERNS on PDF 50 (printed 48); the commercial chapter as a whole is PDF 42-51",
+    "bedford_county_section": "PDF 56-59. The BEDFORD COUNTY label first appears on PDF 56 after the Armstrong entries Cove Run and Hineman; the section ends on PDF 59 with OTHER CAVES, followed by BERKS COUNTY."
+  },
+  "page_offset_finding": {
+    "commercial": "+2 (index 48 on PDF 50)",
+    "bedford_county": "+2 for all 13 county leads, with no exceptions (printed 54-57 on PDF 56-59)",
+    "caution": "Observation within this county; each row keeps its own scan page. Unlike late Centre, Cumberland, Mifflin and Huntingdon (+4), Bedford sits before the two plate pages at PDF 75-76 and shows +2, as Berks does."
+  },
+  "totals": {
+    "leads": 14,
+    "exact_name_entry_heading": 9,
+    "name_variant_entry_heading": 5,
+    "heading_name_not_extracted": 0,
+    "not_found": 0,
+    "check": "9+5 = 14",
+    "page_discrepancies_with_local_offset": 0,
+    "leads_with_a_figure_label_on_a_nearby_page": 1,
+    "quadrangle_lines": "Everett 5 (Claycomb, Donaldson, Hipple, Lockard, Mt. Dallas), Hyndman 5 (Donahoe, Morgart Farm, Saltpetre, Shaffer Farm, Weidlein), Clearville 1 (Knisley Farm), Bedford 1 (New Paris Caves), none extracted in this file 2 (Taylor, Wonderland) = 14"
+  },
+  "rows": [
+    {"n": 1, "numbered_lead": 46, "index_name": "Claycomb Sink", "index_printed_page": 54, "verified_heading": "CLAYCOMB SINK", "scan_pdf_page": 56, "pdf_minus_index": 2, "match_class": "exact_name", "quadrangle": "Everett", "ambiguity": ["sink-type name: whether a cave is unverified"]},
+    {"n": 2, "numbered_lead": 68, "index_name": "Donahoe Cave", "index_printed_page": 54, "verified_heading": "DONAHOE CAVE", "scan_pdf_page": 56, "pdf_minus_index": 2, "match_class": "exact_name", "quadrangle": "Hyndman", "ambiguity": []},
+    {"n": 3, "numbered_lead": 69, "index_name": "Donaldson Cave", "index_printed_page": 54, "verified_heading": "DONALDSON CAVE", "scan_pdf_page": 56, "pdf_minus_index": 2, "match_class": "exact_name", "quadrangle": "Everett", "ambiguity": []},
+    {"n": 4, "numbered_lead": 108, "index_name": "Hippie Cave", "index_printed_page": 54, "verified_heading": "HIPPLE CAVE", "scan_pdf_page": 56, "pdf_minus_index": 2, "match_class": "name_variant", "quadrangle": "Everett", "figure_label_pdf_page": 57, "ambiguity": ["spelling variant: index Hippie, heading Hipple; the figure label on PDF 57 also reads Hipple, which supports Hipple but does not settle the index spelling", "a second HIPPLE CAVE with BEDFORD COUNTY and a survey credit on PDF 57 is a map, not a second entry"]},
+    {"n": 5, "numbered_lead": 127, "index_name": "Kindley Farm Cave", "index_printed_page": 55, "verified_heading": "KNISLEY FARM CAVE", "scan_pdf_page": 57, "pdf_minus_index": 2, "match_class": "name_variant", "quadrangle": "Clearville", "ambiguity": ["spelling variant: index Kindley, heading Knisley (letter-level difference); unresolved which is printed"]},
+    {"n": 6, "numbered_lead": 138, "index_name": "Lockard Cave", "index_printed_page": 55, "verified_heading": "LOCKARD CAVE", "scan_pdf_page": 57, "pdf_minus_index": 2, "match_class": "exact_name", "quadrangle": "Everett", "ambiguity": []},
+    {"n": 7, "numbered_lead": 160, "index_name": "Morgart Farm Cave", "index_printed_page": 55, "verified_heading": "MORGART FARM CAVE", "scan_pdf_page": 57, "pdf_minus_index": 2, "match_class": "exact_name", "quadrangle": "Hyndman", "ambiguity": []},
+    {"n": 8, "numbered_lead": 161, "index_name": "Mt. Oquaga Cave", "index_printed_page": 55, "verified_heading": "MT. DALLAS CAVE", "scan_pdf_page": 57, "pdf_minus_index": 2, "match_class": "name_variant", "quadrangle": "Everett", "ambiguity": ["the index says Oquaga, the heading says Dallas: a different word, not a spelling slip. The pairing rests on the alphabetical slot (after Morgart Farm Cave) and the +2 page, not on the name; unresolved", "possible index transcription error or two different mountain names"]},
+    {"n": 9, "numbered_lead": 170, "index_name": "New Paris Caves", "index_printed_page": 56, "verified_heading": "NEW PARIS CAVES", "scan_pdf_page": 58, "pdf_minus_index": 2, "match_class": "exact_name", "quadrangle": "Bedford", "ambiguity": ["plural group name: one cave or several is unresolved"]},
+    {"n": 10, "numbered_lead": 213, "index_name": "Saltpetre Cave", "index_printed_page": 56, "verified_heading": "SALTPETRE CAVE", "scan_pdf_page": 58, "pdf_minus_index": 2, "match_class": "exact_name", "quadrangle": "Hyndman", "ambiguity": ["name suggests historic saltpetre mining: whether natural cave or workings is unverified"]},
+    {"n": 11, "numbered_lead": 221, "index_name": "Shaffer Farm Cave", "index_printed_page": 56, "verified_heading": "SHAFFER FARM CAVE", "scan_pdf_page": 58, "pdf_minus_index": 2, "match_class": "exact_name", "quadrangle": "Hyndman", "ambiguity": []},
+    {"n": 12, "numbered_lead": 243, "index_name": "Taylor Cave", "index_printed_page": 57, "verified_heading": "TAYLOR CAVE", "scan_pdf_page": 59, "pdf_minus_index": 2, "match_class": "exact_name", "quadrangle": null, "ambiguity": ["no quadrangle line extracted for it in this file; an earlier Berks/Centre scan extract of PDF 59 read 'Bedford Quadrangle' for Taylor Cave (unverified here)", "common surname: do not match on the name alone"]},
+    {"n": 13, "numbered_lead": 257, "index_name": "Wedlein Farm Cave", "index_printed_page": 57, "verified_heading": "WEIDLEIN FARM CAVES", "scan_pdf_page": 59, "pdf_minus_index": 2, "match_class": "name_variant", "quadrangle": "Hyndman", "ambiguity": ["spelling variant: index Wedlein, heading Weidlein (letters transposed); and singular in the index, plural in the heading (Cave versus Caves); one cave or a group is unresolved"]},
+    {"n": 14, "numbered_lead": 267, "index_name": "WONDERLAND CAVERN", "index_printed_page": 48, "verified_heading": "WONDERLAND CAVERNS", "scan_pdf_page": 50, "pdf_minus_index": 2, "match_class": "name_variant", "quadrangle": null, "ambiguity": ["capitalised commercial row; singular in the index, plural in the scan heading", "no quadrangle line for commercial entries"]}
+  ],
+  "figure_labels_and_headers_not_counted_as_entries": [
+    "HIPPLE CAVE + BEDFORD COUNTY + survey credit (PDF 57): the Hipple map",
+    "CROSS SECTIONS (PDF 57): a section-drawing caption, not assigned to any lead",
+    "Running headers 'NATIONAL SPELEOLOGICAL SOCIETY' and 'BULLETIN NUMBER 15, DECEMBER 1953'"
+  ],
+  "entries_of_neighbouring_counties_seen": [
+    "PDF 55: ALLEGHENY COUNTY (BELLROCK CAVES, DRAVOSBURG CAVE, OTHER CAVES) and ARMSTRONG COUNTY (BRADYS BEND CAVE, BUFFALO CREEK CAVE); these match Allegheny and Armstrong index rows (index 53, +2).",
+    "PDF 56: COVE RUN CAVE and HINEMAN CAVE (Kittanning) precede the BEDFORD COUNTY label. They match Armstrong leads 56 and 107. Hineman is indexed at 54 (+2), but Cove Run is indexed at 64, which is out of sequence; the scan puts its heading on PDF 56, which at +2 is printed 54, so the index page 64 looks like a transcription error (an earlier unresolved flag for Armstrong).",
+    "PDF 59: after Bedford's OTHER CAVES comes BERKS COUNTY and BALLY (HENRY) CAVE (see the Berks review)."
+  ],
+  "unresolved_variants_for_codex": [
+    "Hippie / Hipple",
+    "Kindley / Knisley",
+    "Mt. Oquaga / Mt. Dallas",
+    "Wedlein / Weidlein (and Cave / Caves)",
+    "WONDERLAND CAVERN / CAVERNS"
+  ],
+  "remaining_tasks": [
+    "Read the printed footers on PDF 56-59 (and PDF 50) to confirm +2.",
+    "Find the quadrangle line for Taylor Cave.",
+    "Settle the spelling variants against the body text, especially Mt. Oquaga versus Mt. Dallas.",
+    "Read bodies to classify each lead as named description, report, destroyed or artificial; name-flagged rows are Claycomb Sink and Saltpetre Cave.",
+    "Check the Everett, Hyndman, Clearville and Bedford sheet scale and edition for the 1953 printing."
+  ],
+  "checks_not_run": "Code, body-text reading, footer reading and spatial checks NOT RUN by Claude.",
+  "published": 0
+}
