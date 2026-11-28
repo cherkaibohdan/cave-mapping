@@ -1,0 +1,3248 @@
+[
+  {
+    "lat": 39.673964,
+    "lon": -78.812656,
+    "name": "Allegany High School Cave (Allegany County, MD)",
+    "radius_m": 7850,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey describes a short crawlway in the Wills Creek Formation. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=44",
+        "source_id": "md-mgs-es3-allegany-alleganyhighschoolcave",
+        "locator": "Allegany High School Cave, Allegany County, printed p. 36 (PDF p. 44).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Cumberland map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/129",
+        "source_id": "md-imap-quad-cumberland",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Allegany County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724001%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24001",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Cumberland map sheet and Allegany County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.673931,
+    "lon": -78.562756,
+    "name": "Atheys Cave (Allegany County, MD)",
+    "radius_m": 7850,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The 1971 survey describes this cave in Allegany County. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=44",
+        "source_id": "md-mgs-es3-allegany-atheyscave",
+        "locator": "Atheys Cave, Allegany County, printed p. 36 (PDF p. 44).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Flintstone map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/131",
+        "source_id": "md-imap-quad-flintstone",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Allegany County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724001%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24001",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Flintstone map sheet and Allegany County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.673964,
+    "lon": -78.812656,
+    "name": "Bowman's Addition Cave (Allegany County, MD)",
+    "radius_m": 7850,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey describes a small quarry cave. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=45",
+        "source_id": "md-mgs-es3-allegany-bowmansadditioncave",
+        "locator": "Bowman's Addition Cave, Allegany County, printed p. 37 (PDF p. 45).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Cumberland map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/129",
+        "source_id": "md-imap-quad-cumberland",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Allegany County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724001%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24001",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Cumberland map sheet and Allegany County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.673964,
+    "lon": -78.812656,
+    "name": "Cumberland Quarry Cave (Allegany County, MD)",
+    "radius_m": 7850,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "Two short crawlways are described in a quarry. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=46",
+        "source_id": "md-mgs-es3-allegany-cumberlandquarrycave",
+        "locator": "Cumberland Quarry Cave, Allegany County, printed p. 38 (PDF p. 46).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Cumberland map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/129",
+        "source_id": "md-imap-quad-cumberland",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Allegany County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724001%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24001",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Cumberland map sheet and Allegany County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.673931,
+    "lon": -78.562756,
+    "name": "Devils Den (Allegany County, MD)",
+    "radius_m": 7850,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The 1971 survey describes this cave in Allegany County. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=47",
+        "source_id": "md-mgs-es3-allegany-devilsden",
+        "locator": "Devils Den, Allegany County, printed p. 39 (PDF p. 47).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Flintstone map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/131",
+        "source_id": "md-imap-quad-flintstone",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Allegany County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724001%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24001",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Flintstone map sheet and Allegany County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.673976,
+    "lon": -78.687706,
+    "name": "Devils Hole Cave (Allegany County, MD)",
+    "radius_m": 7850,
+    "access": "Closed",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The regional access list records an owner-enforced closure, reported in 1987.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=48",
+        "source_id": "md-mgs-es3-allegany-devilsholecave",
+        "locator": "Devils Hole Cave, Allegany County, printed p. 40 (PDF p. 48).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Evitts Creek map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/130",
+        "source_id": "md-imap-quad-evittscreek",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Allegany County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724001%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24001",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access list (November 2026)",
+        "url": "https://var.caves.org/images/Files/VAR%20Closed%20Cave%20List%202026-11-13.pdf#page=2",
+        "source_id": "nss-var-20261113-md",
+        "locator": "Maryland entries, PDF p. 2. Individual reports have their own dates.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Evitts Creek map sheet and Allegany County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.673964,
+    "lon": -78.812656,
+    "name": "Dressmans Cave (Allegany County, MD)",
+    "radius_m": 7850,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The owner required advance permission in 1969. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=49",
+        "source_id": "md-mgs-es3-allegany-dressmanscave",
+        "locator": "Dressmans Cave, Allegany County, printed p. 41 (PDF p. 49).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Cumberland map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/129",
+        "source_id": "md-imap-quad-cumberland",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Allegany County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724001%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24001",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Cumberland map sheet and Allegany County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.562408,
+    "lon": -78.937607,
+    "name": "Fort Hill Fissure Caves (Allegany County, MD)",
+    "radius_m": 9000,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "Three fissure caves are described together. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=49",
+        "source_id": "md-mgs-es3-allegany-forthillfissurecaves",
+        "locator": "Fort Hill Fissure Caves, Allegany County, printed p. 41 (PDF p. 49).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Lonaconing map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/120",
+        "source_id": "md-imap-quad-lonaconing",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Allegany County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724001%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24001",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Lonaconing map sheet and Allegany County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.673964,
+    "lon": -78.812656,
+    "name": "Goat Cave (Allegany County, MD)",
+    "radius_m": 7850,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The 1971 survey describes this cave in Allegany County. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=50",
+        "source_id": "md-mgs-es3-allegany-goatcave",
+        "locator": "Goat Cave, Allegany County, printed p. 42 (PDF p. 50).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Cumberland map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/129",
+        "source_id": "md-imap-quad-cumberland",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Allegany County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724001%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24001",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Cumberland map sheet and Allegany County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.673976,
+    "lon": -78.687706,
+    "name": "Greises Cave (Allegany County, MD)",
+    "radius_m": 7850,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The 1971 survey describes this cave in Allegany County. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=52",
+        "source_id": "md-mgs-es3-allegany-greisescave",
+        "locator": "Greises Cave, Allegany County, printed p. 44 (PDF p. 52).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Evitts Creek map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/130",
+        "source_id": "md-imap-quad-evittscreek",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Allegany County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724001%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24001",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Evitts Creek map sheet and Allegany County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.673964,
+    "lon": -78.812656,
+    "name": "Haystack Mountain Cave (Allegany County, MD)",
+    "radius_m": 7850,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The authors classify this as a sandstone shelter cave. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=53",
+        "source_id": "md-mgs-es3-allegany-haystackmountaincave",
+        "locator": "Haystack Mountain Cave, Allegany County, printed p. 45 (PDF p. 53).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Cumberland map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/129",
+        "source_id": "md-imap-quad-cumberland",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Allegany County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724001%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24001",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Cumberland map sheet and Allegany County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.673976,
+    "lon": -78.687706,
+    "name": "Horse Cave (Allegany County, MD)",
+    "radius_m": 7850,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "Also recorded as Dead Horse Cave. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=53",
+        "source_id": "md-mgs-es3-allegany-horsecave",
+        "locator": "Horse Cave, Allegany County, printed p. 45 (PDF p. 53).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Evitts Creek map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/130",
+        "source_id": "md-imap-quad-evittscreek",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Allegany County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724001%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24001",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Evitts Creek map sheet and Allegany County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.673964,
+    "lon": -78.812656,
+    "name": "Lover's Leap Cave (Allegany County, MD)",
+    "radius_m": 7850,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The 1971 survey describes this cave in Allegany County. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=54",
+        "source_id": "md-mgs-es3-allegany-loversleapcave",
+        "locator": "Lover's Leap Cave, Allegany County, printed p. 46 (PDF p. 54).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Cumberland map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/129",
+        "source_id": "md-imap-quad-cumberland",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Allegany County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724001%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24001",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Cumberland map sheet and Allegany County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.673964,
+    "lon": -78.812656,
+    "name": "Mt. Savage Road Quarry Caves (Allegany County, MD)",
+    "radius_m": 7850,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "Several small quarry caves share this entry. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=56",
+        "source_id": "md-mgs-es3-allegany-mtsavageroadquarrycaves",
+        "locator": "Mt. Savage Road Quarry Caves, Allegany County, printed p. 48 (PDF p. 56).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Cumberland map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/129",
+        "source_id": "md-imap-quad-cumberland",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Allegany County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724001%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24001",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Cumberland map sheet and Allegany County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.562408,
+    "lon": -78.937607,
+    "name": "Rhodes Cave (Allegany County, MD)",
+    "radius_m": 9000,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey describes a fissure with an opening at either end. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=56",
+        "source_id": "md-mgs-es3-allegany-rhodescave",
+        "locator": "Rhodes Cave, Allegany County, printed p. 48 (PDF p. 56).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Lonaconing map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/120",
+        "source_id": "md-imap-quad-lonaconing",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Allegany County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724001%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24001",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Lonaconing map sheet and Allegany County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.673976,
+    "lon": -78.687706,
+    "name": "Rocky Gap Cave (Allegany County, MD)",
+    "radius_m": 7850,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The 1971 survey describes this cave in Allegany County. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=57",
+        "source_id": "md-mgs-es3-allegany-rockygapcave",
+        "locator": "Rocky Gap Cave, Allegany County, printed p. 49 (PDF p. 57).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Evitts Creek map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/130",
+        "source_id": "md-imap-quad-evittscreek",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Allegany County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724001%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24001",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Evitts Creek map sheet and Allegany County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.673976,
+    "lon": -78.687706,
+    "name": "Stegmaier Orchard Caves (Allegany County, MD)",
+    "radius_m": 7850,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey maps three caves in this group. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=57",
+        "source_id": "md-mgs-es3-allegany-stegmaierorchardcaves",
+        "locator": "Stegmaier Orchard Caves, Allegany County, printed p. 49 (PDF p. 57).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Evitts Creek map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/130",
+        "source_id": "md-imap-quad-evittscreek",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Allegany County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724001%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24001",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Evitts Creek map sheet and Allegany County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.673976,
+    "lon": -78.687706,
+    "name": "Tewell Caves (Allegany County, MD)",
+    "radius_m": 7850,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "Three openings share this entry; one was too small to enter. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=58",
+        "source_id": "md-mgs-es3-allegany-tewellcaves",
+        "locator": "Tewell Caves, Allegany County, printed p. 50 (PDF p. 58).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Evitts Creek map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/130",
+        "source_id": "md-imap-quad-evittscreek",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Allegany County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724001%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24001",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Evitts Creek map sheet and Allegany County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.673931,
+    "lon": -78.562756,
+    "name": "Twiggs Cave (Allegany County, MD)",
+    "radius_m": 7850,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The 1971 survey describes this cave in Allegany County. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=59",
+        "source_id": "md-mgs-es3-allegany-twiggscave",
+        "locator": "Twiggs Cave, Allegany County, printed p. 51 (PDF p. 59).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Flintstone map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/131",
+        "source_id": "md-imap-quad-flintstone",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Allegany County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724001%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24001",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Flintstone map sheet and Allegany County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.673964,
+    "lon": -78.812656,
+    "name": "Valley Road Quarry Caves (Allegany County, MD)",
+    "radius_m": 7850,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey describes two quarry crawlways. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=62",
+        "source_id": "md-mgs-es3-allegany-valleyroadquarrycaves",
+        "locator": "Valley Road Quarry Caves, Allegany County, printed p. 54 (PDF p. 62).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Cumberland map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/129",
+        "source_id": "md-imap-quad-cumberland",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Allegany County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724001%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24001",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Cumberland map sheet and Allegany County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.437401,
+    "lon": -76.562664,
+    "name": "Meltons Cave (Baltimore County, MD)",
+    "radius_m": 9000,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey describes a fissure cave. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=62",
+        "source_id": "md-mgs-es3-baltimore-meltonscave",
+        "locator": "Meltons Cave, Baltimore County, printed p. 54 (PDF p. 62).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Towson map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/234",
+        "source_id": "md-imap-quad-towson",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Baltimore County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724005%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24005",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Towson map sheet and Baltimore County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.562408,
+    "lon": -77.062687,
+    "name": "Argo Cave (Carroll County, MD)",
+    "radius_m": 9000,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey describes a quarry cave with a blocked passage. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=62",
+        "source_id": "md-mgs-es3-carroll-argocave",
+        "locator": "Argo Cave, Carroll County, printed p. 54 (PDF p. 62).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "New Windsor map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/239",
+        "source_id": "md-imap-quad-newwindsor",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Carroll County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724013%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24013",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the New Windsor map sheet and Carroll County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.562408,
+    "lon": -76.937733,
+    "name": "Westminster Cave (Carroll County, MD)",
+    "radius_m": 8950,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "Rockfall obstructed the rear passage at the time of the survey. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=63",
+        "source_id": "md-mgs-es3-carroll-westminstercave",
+        "locator": "Westminster Cave, Carroll County, printed p. 55 (PDF p. 63).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Westminster map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/241",
+        "source_id": "md-imap-quad-westminster",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Carroll County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724013%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24013",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Westminster map sheet and Carroll County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.312395,
+    "lon": -77.437759,
+    "name": "Buckeystown Cave (Frederick County, MD)",
+    "radius_m": 9000,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The 1971 survey describes this cave in Frederick County. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=63",
+        "source_id": "md-mgs-es3-frederick-buckeystowncave",
+        "locator": "Buckeystown Cave, Frederick County, printed p. 55 (PDF p. 63).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Buckeystown map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/174",
+        "source_id": "md-imap-quad-buckeystown",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Frederick County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724021%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24021",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Buckeystown map sheet and Frederick County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.562408,
+    "lon": -77.312588,
+    "name": "Centerville Cave (Frederick County, MD)",
+    "radius_m": 9000,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "Historical report. The field team could not relocate the cave. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=63",
+        "source_id": "md-mgs-es3-frederick-centervillecave",
+        "locator": "Centerville Cave, Frederick County, printed p. 55 (PDF p. 63).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Woodsboro map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/160",
+        "source_id": "md-imap-quad-woodsboro",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Frederick County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724021%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24021",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Woodsboro map sheet and Frederick County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.672466,
+    "lon": -77.437759,
+    "name": "Friends Creek Cave (Frederick County, MD)",
+    "radius_m": 7700,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey describes a single chamber in metabasalt. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=63",
+        "source_id": "md-mgs-es3-frederick-friendscreekcave",
+        "locator": "Friends Creek Cave, Frederick County, printed p. 55 (PDF p. 63).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Blue Ridge Summit map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/145",
+        "source_id": "md-imap-quad-blueridgesummit",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Frederick County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724021%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24021",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Blue Ridge Summit map sheet and Frederick County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.437401,
+    "lon": -77.437759,
+    "name": "Grove Quarry Cave (Frederick County, MD)",
+    "radius_m": 9000,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey credits a correspondent for the description of a sand-filled quarry chamber. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=64",
+        "source_id": "md-mgs-es3-frederick-grovequarrycave",
+        "locator": "Grove Quarry Cave, Frederick County, printed p. 56 (PDF p. 64).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Frederick map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/155",
+        "source_id": "md-imap-quad-frederick",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Frederick County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724021%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24021",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Frederick map sheet and Frederick County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.562408,
+    "lon": -77.312588,
+    "name": "LeGore Quarry-Powells Cave (Frederick County, MD)",
+    "radius_m": 9000,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey groups Powells Cave with quarry openings and records a stone-blocked entrance at Powells. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=64",
+        "source_id": "md-mgs-es3-frederick-legorequarrypowellscave",
+        "locator": "LeGore Quarry-Powells Cave, Frederick County, printed p. 56 (PDF p. 64).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Woodsboro map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/160",
+        "source_id": "md-imap-quad-woodsboro",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Frederick County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724021%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24021",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Woodsboro map sheet and Frederick County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.550087,
+    "lon": -77.187637,
+    "name": "McKinstrys Mill Cave (Frederick County, MD)",
+    "radius_m": 7950,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The 1971 survey describes this cave in Frederick County. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=65",
+        "source_id": "md-mgs-es3-frederick-mckinstrysmillcave",
+        "locator": "McKinstrys Mill Cave, Frederick County, printed p. 57 (PDF p. 65).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Union Bridge map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/21",
+        "source_id": "md-imap-quad-unionbridge",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Frederick County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724021%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24021",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Union Bridge map sheet and Frederick County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.437401,
+    "lon": -77.437759,
+    "name": "Monocacy River Cave (Frederick County, MD)",
+    "radius_m": 9000,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The 1971 survey describes this cave in Frederick County. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=65",
+        "source_id": "md-mgs-es3-frederick-monocacyrivercave",
+        "locator": "Monocacy River Cave, Frederick County, printed p. 57 (PDF p. 65).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Frederick map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/155",
+        "source_id": "md-imap-quad-frederick",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Frederick County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724021%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24021",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Frederick map sheet and Frederick County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.672466,
+    "lon": -77.437759,
+    "name": "Wolf Rock Fissure (Frederick County, MD)",
+    "radius_m": 7700,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The park describes a surface viewpoint with deep crevasses. Access to the fissure itself is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=65",
+        "source_id": "md-mgs-es3-frederick-wolfrockfissure",
+        "locator": "Wolf Rock Fissure, Frederick County, printed p. 57 (PDF p. 65).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Blue Ridge Summit map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/145",
+        "source_id": "md-imap-quad-blueridgesummit",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Frederick County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724021%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24021",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Wolf Rock visitor information",
+        "url": "https://www.nps.gov/places/000/wolf-rock.htm",
+        "source_id": "nps-cato-wolf-rock",
+        "locator": "Surface viewpoint and crevasses.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Blue Ridge Summit map sheet and Frederick County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.562408,
+    "lon": -79.429009,
+    "name": "Dead Man Cave (Garrett County, MD)",
+    "radius_m": 8550,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey found the bottom blocked by a slump in 1970. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=70",
+        "source_id": "md-mgs-es3-garrett-deadmancave",
+        "locator": "Dead Man Cave, Garrett County, printed p. 62 (PDF p. 70).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sang Run map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/152",
+        "source_id": "md-imap-quad-sangrun",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Garrett County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724023%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24023",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Sang Run map sheet and Garrett County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.562408,
+    "lon": -79.429009,
+    "name": "John Friend No. 2 Cave (Garrett County, MD)",
+    "radius_m": 8550,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "A short stretch of passage was reopened in 1970 after a nineteenth-century closure. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=72",
+        "source_id": "md-mgs-es3-garrett-johnfriendno2cave",
+        "locator": "John Friend No. 2 Cave, Garrett County, printed p. 64 (PDF p. 72).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sang Run map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/152",
+        "source_id": "md-imap-quad-sangrun",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Garrett County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724023%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24023",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Sang Run map sheet and Garrett County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.562408,
+    "lon": -79.429009,
+    "name": "Muddy Creek Falls Shelters (Garrett County, MD)",
+    "radius_m": 8550,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey describes two sandstone shelters. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=72",
+        "source_id": "md-mgs-es3-garrett-muddycreekfallsshelters",
+        "locator": "Muddy Creek Falls Shelters, Garrett County, printed p. 64 (PDF p. 72).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sang Run map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/152",
+        "source_id": "md-imap-quad-sangrun",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Garrett County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724023%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24023",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Sang Run map sheet and Garrett County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.562408,
+    "lon": -79.187733,
+    "name": "Old Salamander Cave (Garrett County, MD)",
+    "radius_m": 8950,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey describes a limestone crawlway and small chamber. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=73",
+        "source_id": "md-mgs-es3-garrett-oldsalamandercave",
+        "locator": "Old Salamander Cave, Garrett County, printed p. 65 (PDF p. 73).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Bittinger map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/135",
+        "source_id": "md-imap-quad-bittinger",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Garrett County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724023%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24023",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Bittinger map sheet and Garrett County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.562408,
+    "lon": -79.429009,
+    "name": "Shelter Cave (Garrett County, MD)",
+    "radius_m": 8550,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey describes a limestone rock shelter. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=74",
+        "source_id": "md-mgs-es3-garrett-sheltercave",
+        "locator": "Shelter Cave, Garrett County, printed p. 66 (PDF p. 74).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sang Run map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/152",
+        "source_id": "md-imap-quad-sangrun",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Garrett County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724023%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24023",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Sang Run map sheet and Garrett County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.562408,
+    "lon": -79.429009,
+    "name": "Steep Run Cave (Garrett County, MD)",
+    "radius_m": 8550,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey describes a stream cave and underground waterfall. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=75",
+        "source_id": "md-mgs-es3-garrett-steepruncave",
+        "locator": "Steep Run Cave, Garrett County, printed p. 67 (PDF p. 75).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sang Run map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/152",
+        "source_id": "md-imap-quad-sangrun",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Garrett County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724023%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24023",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Sang Run map sheet and Garrett County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.562408,
+    "lon": -79.429009,
+    "name": "Surveyors Cave (Garrett County, MD)",
+    "radius_m": 8550,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The published description comes from the cave's discoverer. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=75",
+        "source_id": "md-mgs-es3-garrett-surveyorscave",
+        "locator": "Surveyors Cave, Garrett County, printed p. 67 (PDF p. 75).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sang Run map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/152",
+        "source_id": "md-imap-quad-sangrun",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Garrett County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724023%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24023",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Sang Run map sheet and Garrett County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.562408,
+    "lon": -79.429009,
+    "name": "Weaver Cave (Garrett County, MD)",
+    "radius_m": 8550,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey describes a stream entering a narrow fissure. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=75",
+        "source_id": "md-mgs-es3-garrett-weavercave",
+        "locator": "Weaver Cave, Garrett County, printed p. 67 (PDF p. 75).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sang Run map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/152",
+        "source_id": "md-imap-quad-sangrun",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Garrett County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724023%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24023",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Sang Run map sheet and Garrett County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.437401,
+    "lon": -79.429639,
+    "name": "Woods Place Cave (Garrett County, MD)",
+    "radius_m": 8550,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "Historical report. The authors could not relocate the cave. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=76",
+        "source_id": "md-mgs-es3-garrett-woodsplacecave",
+        "locator": "Woods Place Cave, Garrett County, printed p. 68 (PDF p. 76).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Oakland map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/164",
+        "source_id": "md-imap-quad-oakland",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Garrett County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724023%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24023",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Oakland map sheet and Garrett County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.585501,
+    "lon": -77.937782,
+    "name": "Ankeney Cave (Washington County, MD)",
+    "radius_m": 7100,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "Historical report. The field team could not relocate it in 1969. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=76",
+        "source_id": "md-mgs-es3-washington-ankeneycave",
+        "locator": "Ankeney Cave, Washington County, printed p. 68 (PDF p. 76).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Hedgesville map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/163",
+        "source_id": "md-imap-quad-hedgesville",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Hedgesville map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.437401,
+    "lon": -77.68766,
+    "name": "Antietam Cave (Washington County, MD)",
+    "radius_m": 9000,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "Historical report. The field team suspected the entrance had been covered by 1969. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=77",
+        "source_id": "md-mgs-es3-washington-antietamcave",
+        "locator": "Antietam Cave, Washington County, printed p. 69 (PDF p. 77).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Keedysville map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/147",
+        "source_id": "md-imap-quad-keedysville",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Keedysville map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.562408,
+    "lon": -77.68766,
+    "name": "Antietam Creek Caves (Washington County, MD)",
+    "radius_m": 9000,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "Three creekside caves are described together. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=77",
+        "source_id": "md-mgs-es3-washington-antietamcreekcaves",
+        "locator": "Antietam Creek Caves, Washington County, printed p. 69 (PDF p. 77).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Funkstown map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/146",
+        "source_id": "md-imap-quad-funkstown",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Funkstown map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.437401,
+    "lon": -77.68766,
+    "name": "Antietam Quarry Cave (Washington County, MD)",
+    "radius_m": 9000,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The 1971 survey describes this cave in Washington County. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=77",
+        "source_id": "md-mgs-es3-washington-antietamquarrycave",
+        "locator": "Antietam Quarry Cave, Washington County, printed p. 69 (PDF p. 77).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Keedysville map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/147",
+        "source_id": "md-imap-quad-keedysville",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Keedysville map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.562408,
+    "lon": -77.812832,
+    "name": "Artz Cave (Washington County, MD)",
+    "radius_m": 9000,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "Historical report. The authors found a possible filled entrance but could not verify its identity. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=77",
+        "source_id": "md-mgs-es3-washington-artzcave",
+        "locator": "Artz Cave, Washington County, printed p. 69 (PDF p. 77).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Williamsport map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/138",
+        "source_id": "md-imap-quad-williamsport",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Williamsport map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.562408,
+    "lon": -77.68766,
+    "name": "Bowman Cave (Washington County, MD)",
+    "radius_m": 9000,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey records a branching passage with clay fill. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=78",
+        "source_id": "md-mgs-es3-washington-bowmancave",
+        "locator": "Bowman Cave, Washington County, printed p. 70 (PDF p. 78).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Funkstown map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/146",
+        "source_id": "md-imap-quad-funkstown",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Funkstown map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.672732,
+    "lon": -77.56271,
+    "name": "Busheys Cavern-Cavetown Quarry Caves (Washington County, MD)",
+    "radius_m": 7750,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "Quarrying altered the group. The survey describes collapse at Busheys and unstable remnants. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=78",
+        "source_id": "md-mgs-es3-washington-busheyscaverncavetownquarrycaves",
+        "locator": "Busheys Cavern-Cavetown Quarry Caves, Washington County, printed p. 70 (PDF p. 78).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Smithsburg map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/144",
+        "source_id": "md-imap-quad-smithsburg",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Smithsburg map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.562408,
+    "lon": -77.812832,
+    "name": "Cave-in-the-Field (Washington County, MD)",
+    "radius_m": 9000,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey describes a sinkhole cave with a seasonally water-filled passage. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=80",
+        "source_id": "md-mgs-es3-washington-caveinthefield",
+        "locator": "Cave-in-the-Field, Washington County, printed p. 72 (PDF p. 80).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Williamsport map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/138",
+        "source_id": "md-imap-quad-williamsport",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Williamsport map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.437487,
+    "lon": -77.798596,
+    "name": "C. and O. Canal Cave (Washington County, MD)",
+    "radius_m": 8300,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey identifies a cave opened by quarrying. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=80",
+        "source_id": "md-mgs-es3-washington-candocanalcave",
+        "locator": "C. and O. Canal Cave, Washington County, printed p. 72 (PDF p. 80).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Shepherdstown map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/139",
+        "source_id": "md-imap-quad-shepherdstown",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Shepherdstown map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.437401,
+    "lon": -77.68766,
+    "name": "Crystal Grottoes (Washington County, MD)",
+    "radius_m": 9000,
+    "access": "Tour",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The operator offers guided tours. Check the operator's current schedule before visiting.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=81",
+        "source_id": "md-mgs-es3-washington-crystalgrottoes",
+        "locator": "Crystal Grottoes, Washington County, printed p. 73 (PDF p. 81).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Keedysville map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/147",
+        "source_id": "md-imap-quad-keedysville",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Crystal Grottoes tour information",
+        "url": "https://www.crystalgrottoescaverns.com/index.php",
+        "source_id": "crystal-grottoes-operator",
+        "locator": "Operator's visiting information.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Keedysville map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.437401,
+    "lon": -77.68766,
+    "name": "Crystal Grottoes Quarry Caves (Washington County, MD)",
+    "radius_m": 9000,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "Two quarry caves are described separately from the nearby show cave. The tour applies only to Crystal Grottoes. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=83",
+        "source_id": "md-mgs-es3-washington-crystalgrottoesquarrycaves",
+        "locator": "Crystal Grottoes Quarry Caves, Washington County, printed p. 75 (PDF p. 83).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Keedysville map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/147",
+        "source_id": "md-imap-quad-keedysville",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Keedysville map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.437487,
+    "lon": -77.798596,
+    "name": "Dam No. 4 Cave (Washington County, MD)",
+    "radius_m": 8300,
+    "access": "Closed",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The National Park Service closes the interior beyond the installed gate.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=83",
+        "source_id": "md-mgs-es3-washington-damno4cave",
+        "locator": "Dam No. 4 Cave, Washington County, printed p. 75 (PDF p. 83).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Shepherdstown map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/139",
+        "source_id": "md-imap-quad-shepherdstown",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "National Park Service entry restriction",
+        "url": "https://www.nps.gov/choh/learn/management/superintendent-s-compendium.htm",
+        "source_id": "nps-choh-compendium-2026",
+        "locator": "2026 Superintendent's Compendium, Dam 4 gate.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Shepherdstown map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.673691,
+    "lon": -78.062733,
+    "name": "Darby Cave (Washington County, MD)",
+    "radius_m": 7800,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey describes a stream passage. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=85",
+        "source_id": "md-mgs-es3-washington-darbycave",
+        "locator": "Darby Cave, Washington County, printed p. 77 (PDF p. 85).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Cherry Run map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/136",
+        "source_id": "md-imap-quad-cherryrun",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Cherry Run map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.346669,
+    "lon": -77.700962,
+    "name": "Dargan Quarry Caves (Washington County, MD)",
+    "radius_m": 5450,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey describes natural openings in a quarry. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=85",
+        "source_id": "md-mgs-es3-washington-darganquarrycaves",
+        "locator": "Dargan Quarry Caves, Washington County, printed p. 77 (PDF p. 85).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Harpers Ferry map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/172",
+        "source_id": "md-imap-quad-harpersferry",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Harpers Ferry map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.562408,
+    "lon": -77.812832,
+    "name": "Dellingers Cave (Washington County, MD)",
+    "radius_m": 9000,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The 1971 survey describes this cave in Washington County. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=85",
+        "source_id": "md-mgs-es3-washington-dellingerscave",
+        "locator": "Dellingers Cave, Washington County, printed p. 77 (PDF p. 85).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Williamsport map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/138",
+        "source_id": "md-imap-quad-williamsport",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Williamsport map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.562408,
+    "lon": -77.68766,
+    "name": "Dog House Cave (Washington County, MD)",
+    "radius_m": 9000,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The 1971 survey describes this cave in Washington County. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=86",
+        "source_id": "md-mgs-es3-washington-doghousecave",
+        "locator": "Dog House Cave, Washington County, printed p. 78 (PDF p. 86).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Funkstown map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/146",
+        "source_id": "md-imap-quad-funkstown",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Funkstown map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.437401,
+    "lon": -77.68766,
+    "name": "Drain Ditch Cave (Washington County, MD)",
+    "radius_m": 9000,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The 1971 survey describes this cave in Washington County. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=87",
+        "source_id": "md-mgs-es3-washington-drainditchcave",
+        "locator": "Drain Ditch Cave, Washington County, printed p. 79 (PDF p. 87).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Keedysville map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/147",
+        "source_id": "md-imap-quad-keedysville",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Keedysville map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.673566,
+    "lon": -77.812832,
+    "name": "Eby Cave (Washington County, MD)",
+    "radius_m": 7800,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey describes a clay-filled crevice. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=87",
+        "source_id": "md-mgs-es3-washington-ebycave",
+        "locator": "Eby Cave, Washington County, printed p. 79 (PDF p. 87).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Mason-Dixon map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/141",
+        "source_id": "md-imap-quad-masondixon",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Mason-Dixon map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.673566,
+    "lon": -77.812832,
+    "name": "Fairview Caves (Washington County, MD)",
+    "radius_m": 7800,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey groups several openings in a low cliff. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=87",
+        "source_id": "md-mgs-es3-washington-fairviewcaves",
+        "locator": "Fairview Caves, Washington County, printed p. 79 (PDF p. 87).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Mason-Dixon map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/141",
+        "source_id": "md-imap-quad-masondixon",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Mason-Dixon map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.437401,
+    "lon": -77.68766,
+    "name": "Flooks Fissure (Washington County, MD)",
+    "radius_m": 9000,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey records a fissure subsequently filled with refuse. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=88",
+        "source_id": "md-mgs-es3-washington-flooksfissure",
+        "locator": "Flooks Fissure, Washington County, printed p. 80 (PDF p. 88).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Keedysville map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/147",
+        "source_id": "md-imap-quad-keedysville",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Keedysville map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.562408,
+    "lon": -77.68766,
+    "name": "Groundhog Cave (Washington County, MD)",
+    "radius_m": 9000,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The 1971 survey describes this cave in Washington County. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=88",
+        "source_id": "md-mgs-es3-washington-groundhogcave",
+        "locator": "Groundhog Cave, Washington County, printed p. 80 (PDF p. 88).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Funkstown map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/146",
+        "source_id": "md-imap-quad-funkstown",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Funkstown map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.562408,
+    "lon": -77.68766,
+    "name": "Grove Cave (Washington County, MD)",
+    "radius_m": 9000,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The 1971 survey describes this cave in Washington County. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=88",
+        "source_id": "md-mgs-es3-washington-grovecave",
+        "locator": "Grove Cave, Washington County, printed p. 80 (PDF p. 88).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Funkstown map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/146",
+        "source_id": "md-imap-quad-funkstown",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Funkstown map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.682632,
+    "lon": -78.187683,
+    "name": "Hepburn Cave (Washington County, MD)",
+    "radius_m": 7150,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The field team documented pollution in 1969. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=89",
+        "source_id": "md-mgs-es3-washington-hepburncave",
+        "locator": "Hepburn Cave, Washington County, printed p. 81 (PDF p. 89).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Hancock map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/134",
+        "source_id": "md-imap-quad-hancock",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Hancock map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.673076,
+    "lon": -77.68766,
+    "name": "Holmes Cave (Washington County, MD)",
+    "radius_m": 7750,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The 1971 survey describes this cave in Washington County. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=89",
+        "source_id": "md-mgs-es3-washington-holmescave",
+        "locator": "Holmes Cave, Washington County, printed p. 81 (PDF p. 89).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Hagerstown map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/142",
+        "source_id": "md-imap-quad-hagerstown",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Hagerstown map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.562408,
+    "lon": -77.68766,
+    "name": "Houpt Cave (Washington County, MD)",
+    "radius_m": 9000,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The 1971 survey describes this cave in Washington County. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=89",
+        "source_id": "md-mgs-es3-washington-houptcave",
+        "locator": "Houpt Cave, Washington County, printed p. 81 (PDF p. 89).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Funkstown map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/146",
+        "source_id": "md-imap-quad-funkstown",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Funkstown map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.562408,
+    "lon": -77.812832,
+    "name": "Howell Caves (Washington County, MD)",
+    "radius_m": 9000,
+    "access": "Closed",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The regional access list records closure of the Howell Caves in 2025.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=89",
+        "source_id": "md-mgs-es3-washington-howellcaves",
+        "locator": "Howell Caves, Washington County, printed p. 81 (PDF p. 89).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Williamsport map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/138",
+        "source_id": "md-imap-quad-williamsport",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access list (November 2026)",
+        "url": "https://var.caves.org/images/Files/VAR%20Closed%20Cave%20List%202026-11-13.pdf#page=2",
+        "source_id": "nss-var-20261113-md",
+        "locator": "Maryland entries, PDF p. 2. Individual reports have their own dates.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Williamsport map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.562408,
+    "lon": -77.588623,
+    "name": "Jugtown Cave (Washington County, MD)",
+    "radius_m": 7800,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The 1971 survey describes this cave in Washington County. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=90",
+        "source_id": "md-mgs-es3-washington-jugtowncave",
+        "locator": "Jugtown Cave, Washington County, printed p. 82 (PDF p. 90).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Myersville map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/150",
+        "source_id": "md-imap-quad-myersville",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Myersville map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.437401,
+    "lon": -77.68766,
+    "name": "Keedysville Caves (Washington County, MD)",
+    "radius_m": 9000,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey describes six small caves as one group. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=91",
+        "source_id": "md-mgs-es3-washington-keedysvillecaves",
+        "locator": "Keedysville Caves, Washington County, printed p. 83 (PDF p. 91).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Keedysville map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/147",
+        "source_id": "md-imap-quad-keedysville",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Keedysville map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.673691,
+    "lon": -78.062733,
+    "name": "Licking Creek Caves (Washington County, MD)",
+    "radius_m": 7800,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey describes a group of fissures and low crawlways. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=92",
+        "source_id": "md-mgs-es3-washington-lickingcreekcaves",
+        "locator": "Licking Creek Caves, Washington County, printed p. 84 (PDF p. 92).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Cherry Run map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/136",
+        "source_id": "md-imap-quad-cherryrun",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Cherry Run map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.562408,
+    "lon": -77.812832,
+    "name": "McMahons Mill Caves (Washington County, MD)",
+    "radius_m": 9000,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey describes two caves and distinguishes them from the nearby Howell group. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=92",
+        "source_id": "md-mgs-es3-washington-mcmahonsmillcaves",
+        "locator": "McMahons Mill Caves, Washington County, printed p. 84 (PDF p. 92).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Williamsport map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/138",
+        "source_id": "md-imap-quad-williamsport",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Williamsport map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.562408,
+    "lon": -77.68766,
+    "name": "Mt. Aetna Cave (Washington County, MD)",
+    "radius_m": 9000,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The owner sealed the entrance. The survey still found it closed in 1970. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=93",
+        "source_id": "md-mgs-es3-washington-mtaetnacave",
+        "locator": "Mt. Aetna Cave, Washington County, printed p. 85 (PDF p. 93).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Funkstown map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/146",
+        "source_id": "md-imap-quad-funkstown",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Funkstown map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.562408,
+    "lon": -77.68766,
+    "name": "Mt. Aetna Quarry Cave (Washington County, MD)",
+    "radius_m": 9000,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "This quarry passage has a separate survey entry from Mt. Aetna Cave. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=94",
+        "source_id": "md-mgs-es3-washington-mtaetnaquarrycave",
+        "locator": "Mt. Aetna Quarry Cave, Washington County, printed p. 86 (PDF p. 94).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Funkstown map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/146",
+        "source_id": "md-imap-quad-funkstown",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Funkstown map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.585501,
+    "lon": -77.937782,
+    "name": "Neck Cave (Washington County, MD)",
+    "radius_m": 7100,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The 1971 survey describes this cave in Washington County. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=95",
+        "source_id": "md-mgs-es3-washington-neckcave",
+        "locator": "Neck Cave, Washington County, printed p. 87 (PDF p. 95).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Hedgesville map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/163",
+        "source_id": "md-imap-quad-hedgesville",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Hedgesville map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.562408,
+    "lon": -77.68766,
+    "name": "Pine Hill Caves (Washington County, MD)",
+    "radius_m": 9000,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey records the owner's closure of both caves in the 1930s, still in effect in 1970. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=95",
+        "source_id": "md-mgs-es3-washington-pinehillcaves",
+        "locator": "Pine Hill Caves, Washington County, printed p. 87 (PDF p. 95).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Funkstown map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/146",
+        "source_id": "md-imap-quad-funkstown",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Funkstown map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.585501,
+    "lon": -77.937782,
+    "name": "Pinesburg Cave (Washington County, MD)",
+    "radius_m": 7100,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The 1971 survey describes this cave in Washington County. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=95",
+        "source_id": "md-mgs-es3-washington-pinesburgcave",
+        "locator": "Pinesburg Cave, Washington County, printed p. 87 (PDF p. 95).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Hedgesville map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/163",
+        "source_id": "md-imap-quad-hedgesville",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Hedgesville map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.437401,
+    "lon": -77.68766,
+    "name": "Red Hill Cave (Washington County, MD)",
+    "radius_m": 9000,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The 1971 survey describes this cave in Washington County. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=95",
+        "source_id": "md-mgs-es3-washington-redhillcave",
+        "locator": "Red Hill Cave, Washington County, printed p. 87 (PDF p. 95).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Keedysville map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/147",
+        "source_id": "md-imap-quad-keedysville",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Keedysville map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.673691,
+    "lon": -78.062733,
+    "name": "Revells Cave (Washington County, MD)",
+    "radius_m": 7800,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The 1971 survey describes this cave in Washington County. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=96",
+        "source_id": "md-mgs-es3-washington-revellscave",
+        "locator": "Revells Cave, Washington County, printed p. 88 (PDF p. 96).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Cherry Run map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/136",
+        "source_id": "md-imap-quad-cherryrun",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Cherry Run map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.437401,
+    "lon": -77.68766,
+    "name": "Rohrersville Caves (Washington County, MD)",
+    "radius_m": 9000,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey groups five caves. The regional access list records closures for Hogmaw and Column. Access to the other three is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=97",
+        "source_id": "md-mgs-es3-washington-rohrersvillecaves",
+        "locator": "Rohrersville Caves, Washington County, printed p. 89 (PDF p. 97).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Keedysville map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/147",
+        "source_id": "md-imap-quad-keedysville",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access list (November 2026)",
+        "url": "https://var.caves.org/images/Files/VAR%20Closed%20Cave%20List%202026-11-13.pdf#page=2",
+        "source_id": "nss-var-20261113-md",
+        "locator": "Maryland entries, PDF p. 2. Individual reports have their own dates.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Keedysville map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.682632,
+    "lon": -78.187683,
+    "name": "Round Top Summit Cave (Washington County, MD)",
+    "radius_m": 7150,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The 1971 survey describes this cave in Washington County. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=103",
+        "source_id": "md-mgs-es3-washington-roundtopsummitcave",
+        "locator": "Round Top Summit Cave, Washington County, printed p. 95 (PDF p. 103).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Hancock map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/134",
+        "source_id": "md-imap-quad-hancock",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Hancock map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.673566,
+    "lon": -77.812832,
+    "name": "Schetromph Cave (Washington County, MD)",
+    "radius_m": 7800,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey describes a mapped passage in limestone. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=106",
+        "source_id": "md-mgs-es3-washington-schetromphcave",
+        "locator": "Schetromph Cave, Washington County, printed p. 98 (PDF p. 106).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Mason-Dixon map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/141",
+        "source_id": "md-imap-quad-masondixon",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Mason-Dixon map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.693202,
+    "lon": -77.484707,
+    "name": "Shockeys Cave (Washington County, MD)",
+    "radius_m": 3450,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "Historical report. The authors could not verify the cave during fieldwork. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=106",
+        "source_id": "md-mgs-es3-washington-shockeyscave",
+        "locator": "Shockeys Cave, Washington County, printed p. 98 (PDF p. 106).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Blue Ridge Summit map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/145",
+        "source_id": "md-imap-quad-blueridgesummit",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Blue Ridge Summit map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.437487,
+    "lon": -77.798596,
+    "name": "Snyders Landing Caves (Washington County, MD)",
+    "radius_m": 8300,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey groups caves and rock shelters. The regional list records a closure for nearby Killiansburg Cave; access to this group is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=109",
+        "source_id": "md-mgs-es3-washington-snyderslandingcaves",
+        "locator": "Snyders Landing Caves, Washington County, printed p. 101 (PDF p. 109).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Shepherdstown map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/139",
+        "source_id": "md-imap-quad-shepherdstown",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access list (November 2026)",
+        "url": "https://var.caves.org/images/Files/VAR%20Closed%20Cave%20List%202026-11-13.pdf#page=2",
+        "source_id": "nss-var-20261113-md",
+        "locator": "Maryland entries, PDF p. 2. Individual reports have their own dates.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Shepherdstown map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.585501,
+    "lon": -77.937782,
+    "name": "Two Locks Caves (Washington County, MD)",
+    "radius_m": 7100,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The regional list records a closure for Two Lock Cave. Access to the other openings in this group is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=110",
+        "source_id": "md-mgs-es3-washington-twolockscaves",
+        "locator": "Two Locks Caves, Washington County, printed p. 102 (PDF p. 110).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Hedgesville map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/163",
+        "source_id": "md-imap-quad-hedgesville",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access list (November 2026)",
+        "url": "https://var.caves.org/images/Files/VAR%20Closed%20Cave%20List%202026-11-13.pdf#page=2",
+        "source_id": "nss-var-20261113-md",
+        "locator": "Maryland entries, PDF p. 2. Individual reports have their own dates.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Hedgesville map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.437401,
+    "lon": -77.68766,
+    "name": "Wheeler Road Crevice (Washington County, MD)",
+    "radius_m": 9000,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey describes a fissure in unstable fill. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=110",
+        "source_id": "md-mgs-es3-washington-wheelerroadcrevice",
+        "locator": "Wheeler Road Crevice, Washington County, printed p. 102 (PDF p. 110).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Keedysville map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/147",
+        "source_id": "md-imap-quad-keedysville",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Keedysville map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.673566,
+    "lon": -77.812832,
+    "name": "Wilson Cave (Washington County, MD)",
+    "radius_m": 7800,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "The survey team opened and recorded this cave in 1968. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=110",
+        "source_id": "md-mgs-es3-washington-wilsoncave",
+        "locator": "Wilson Cave, Washington County, printed p. 102 (PDF p. 110).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Mason-Dixon map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/141",
+        "source_id": "md-imap-quad-masondixon",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Mason-Dixon map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  },
+  {
+    "lat": 39.562408,
+    "lon": -77.588623,
+    "name": "Winders Caves (Washington County, MD)",
+    "radius_m": 7800,
+    "access": "Unknown",
+    "kind": "Cave",
+    "sensitive": false,
+    "summary": "Two caves are described under one survey heading. Current entry permission is unverified.",
+    "sources": [
+      {
+        "title": "Caves of Maryland (1971)",
+        "url": "https://www.mgs.md.gov/output/reports/ES/ES_3.pdf#page=111",
+        "source_id": "md-mgs-es3-washington-winderscaves",
+        "locator": "Winders Caves, Washington County, printed p. 103 (PDF p. 111).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Myersville map sheet",
+        "url": "https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0/150",
+        "source_id": "md-imap-quad-myersville",
+        "locator": "Maryland iMAP / USGS 7.5-minute quadrangle boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2724043%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-24043",
+        "locator": "U.S. Census Bureau TIGERweb, Maryland.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "uncertainty_method": "Historical search area within the Myersville map sheet and Washington County. The circle covers their intersection, rounded outward with a boundary allowance. Its center represents the area. No entrance has been plotted."
+  }
+]

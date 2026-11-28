@@ -1,0 +1,17 @@
+# Maryland survey circles
+
+On November 28, 2026, Terra published 86 named records from the 1971 *Caves of Maryland*. Each has a direct link to its entry in the state survey, a search radius and an access label. Some entries describe groups of caves. Six explicitly describe historical reports the field team could not confirm. [Live example](https://runner-instrument-mean-reported.trycloudflare.com/#/source/a5d09c2f3520d1d174c33875) · [Reviewed import](../notes/ian/public-source-pilot/reviewed-maryland-es3-20261128.json)
+
+## Location and access
+
+Claude indexed 105 survey headings. All 105 names were checked against the original PDF, including the heading page, county and map sheet. The heading links use the physical PDF page, eight higher than the printed number. Nineteen entries were held back, including mine and water-supply records, archaeological sites, closed wildlife preserves and a cave of disputed identity. The original scan and private field directions are excluded from the import. [Survey and publisher's historical note](https://www.mgs.md.gov/publications/report_pages/ES_3.html)
+
+For each published heading, the circle covers the intersection of its named county and USGS 7.5-minute map sheet. Terra centers it on the bounds of that intersection and measures the distance to the farthest polygon vertex. The radius includes a 0.6% spherical-distance allowance and 125 m for boundary differences, rounded up to 50 m. The 86 records occupy 28 shared areas with radii of 3,450 to 9,000 m. These circles describe the resolution of the public map evidence. The survey's finer location codes were omitted. [Maryland map-sheet grid](https://mdgeodata.md.gov/imap/rest/services/Location/MD_USGSTopoGrids/MapServer/0) · [Census county geometry](https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1)
+
+Eighty-two records have unknown present-day access. Three have closure listings and one has operator-confirmed tours. For a group with restrictions on only some members, the record names the affected members and leaves overall access unknown. Historical closures carry their survey dates. [November 2026 regional access list, Maryland page](https://var.caves.org/images/Files/VAR%20Closed%20Cave%20List%202026-11-13.pdf#page=2) · [National Park Service restrictions](https://www.nps.gov/choh/learn/management/superintendent-s-compendium.htm) · [Crystal Grottoes operator](https://www.crystalgrottoescaverns.com/index.php)
+
+## Verification and next sources
+
+The import was rehearsed on a database copy and backed up before publication. All 4,466 previous public records remained identical. A repeat import added zero. The public API returned all 4,552 records and matched each of the 86 additions against its radius, coordinates, access, summary, radius explanation, source IDs and links. The live Crystal Grottoes detail displayed its operator link and original PDF page 81.
+
+New Jersey Geological Survey Bulletin 70 is a 64-page PDF. Table I on PDF pages 18–20 gives cave names, quadrangles and remarks by county. Claude estimated about 150 rows, including duplicate names, destroyed features and artificial openings. Pennsylvania's 1953 NSS bulletin also contains named descriptions. Both are research leads pending entity, geometry and access checks. [New Jersey Table I](https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=18) · [Caves of Pennsylvania](https://caves.org/wp-content/uploads/Publications/Bulletin/Vol_15.pdf)
