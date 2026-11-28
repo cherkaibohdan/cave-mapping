@@ -1,0 +1,472 @@
+{
+  "lead_decisions": [
+    {
+      "lead": 1,
+      "transcribed_index_name": "Altkin Cave",
+      "verified_heading": "AITKIN CAVE",
+      "printed_page": 113,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=117",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Aitkin Cave",
+      "conservancy_status": "Permission each time",
+      "conservancy_pdf": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=2",
+      "conservancy_list_year": 2012,
+      "decision": "held",
+      "reason": "Documented winter bat colony and named regional bat advisory.",
+      "review_source": "https://mar.caves.org/moratorium.htm",
+      "verified_printed_index_name": "Aitkin Cave"
+    },
+    {
+      "lead": 2,
+      "transcribed_index_name": "ALEXANDER CAVERNS",
+      "verified_heading": "ALEXANDER CA VERNSl",
+      "printed_page": 40,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=42",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Alexander Caverns",
+      "conservancy_status": "Permission each time",
+      "conservancy_pdf": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=1",
+      "conservancy_list_year": 2012,
+      "decision": "held",
+      "reason": "Former show cave. County inventory records limited access after closure, and the regional bat advisory lists it.",
+      "review_source": "https://www.naturalheritage.state.pa.us/cnai_pdfs/mifflin%20county%20nhi%202007%20web.pdf#page=104"
+    },
+    {
+      "lead": 3,
+      "transcribed_index_name": "Allensville Cave",
+      "verified_heading": "ALLENSVILLE CAVE",
+      "printed_page": 115,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=119",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Allensville Cave",
+      "conservancy_status": "Permission each time",
+      "conservancy_pdf": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=3",
+      "conservancy_list_year": 2012,
+      "decision": "mapped",
+      "public_name": "Allensville Cave (Mifflin County, PA)",
+      "radius_m": 3650,
+      "access": "Unknown"
+    },
+    {
+      "lead": 13,
+      "transcribed_index_name": "Barrville Cave",
+      "verified_heading": "BARRVILLE CAVE",
+      "printed_page": 115,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=119",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Barrville Cave",
+      "conservancy_status": "No caving",
+      "conservancy_pdf": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=16",
+      "conservancy_list_year": 2012,
+      "decision": "held",
+      "reason": "Conservancy recorded no caving. Contemporary owner authorization was not located.",
+      "review_source": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=16"
+    },
+    {
+      "lead": 24,
+      "transcribed_index_name": "Blue Springs Cave",
+      "verified_heading": "BLUE SPRINGS CAVE",
+      "printed_page": 115,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=119",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Blue Springs Cave",
+      "conservancy_status": "Unknown",
+      "conservancy_pdf": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=7",
+      "conservancy_list_year": 2012,
+      "decision": "held",
+      "reason": "The county heritage inventory documents threatened wildlife at this specific cave.",
+      "review_source": "https://www.naturalheritage.state.pa.us/cnai_pdfs/mifflin%20county%20nhi%202007%20web.pdf#page=177"
+    },
+    {
+      "lead": 35,
+      "transcribed_index_name": "Brubaker (McNitt) Cave",
+      "verified_heading": "BRUBAKER (McNITT) CAVE",
+      "printed_page": 115,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=119",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Brubaker Cave",
+      "conservancy_status": "Unknown",
+      "conservancy_pdf": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=4",
+      "conservancy_list_year": 2012,
+      "decision": "mapped",
+      "public_name": "Brubaker (McNitt) Cave (Mifflin County, PA)",
+      "radius_m": 6400,
+      "access": "Unknown"
+    },
+    {
+      "lead": 76,
+      "transcribed_index_name": "Dump Cave",
+      "verified_heading": "DUMP CAVE",
+      "printed_page": 116,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=120",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "mapped",
+      "public_name": "Dump Cave (Mifflin County, PA)",
+      "radius_m": 9250,
+      "access": "Unknown"
+    },
+    {
+      "lead": 95,
+      "transcribed_index_name": "Goss Cave",
+      "verified_heading": "GOSS CAVE",
+      "printed_page": 116,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=120",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Goss Cave",
+      "conservancy_status": "Permission each time",
+      "conservancy_pdf": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=4",
+      "conservancy_list_year": 2012,
+      "decision": "held",
+      "reason": "Survey reported a filled entrance. The later conservancy list records a longer mapped cave and permission per visit, but neither present entrance condition nor owner access was verified.",
+      "review_source": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=4"
+    },
+    {
+      "lead": 106,
+      "transcribed_index_name": "Highland Park Cave",
+      "verified_heading": "HIGHLAND PARK CAVE",
+      "printed_page": 116,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=120",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "used_foldout_mark": [
+        216.8,
+        566.1
+      ],
+      "decision": "mapped",
+      "public_name": "Highland Park Cave (Mifflin County, PA)",
+      "radius_m": 9000,
+      "access": "Unknown"
+    },
+    {
+      "lead": 121,
+      "transcribed_index_name": "Johnson Cave",
+      "verified_heading": "JOHNSON CAVES",
+      "printed_page": 117,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=121",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "held",
+      "reason": "The county inventory documents rare cave fauna in these two openings.",
+      "review_source": "https://www.naturalheritage.state.pa.us/cnai_pdfs/mifflin%20county%20nhi%202007%20web.pdf#page=161",
+      "verified_printed_index_name": "Johnson Caves"
+    },
+    {
+      "lead": 134,
+      "transcribed_index_name": "Lime Sink Caves",
+      "verified_heading": "LIME SINK CAVES",
+      "printed_page": 117,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=121",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Lime Sinks",
+      "conservancy_status": "Unknown",
+      "conservancy_pdf": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=7",
+      "conservancy_list_year": 2012,
+      "plate_check": "Mark outside the historical sheet or county; used the sheet and county only.",
+      "decision": "mapped",
+      "public_name": "Lime Sink Caves (Mifflin County, PA)",
+      "radius_m": 8350,
+      "access": "Unknown"
+    },
+    {
+      "lead": 137,
+      "transcribed_index_name": "Little Indian Cave",
+      "verified_heading": "LITTLE AITKIN CAVE",
+      "printed_page": 118,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=122",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Little Aitken Cave",
+      "conservancy_status": "No caving",
+      "conservancy_pdf": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=9",
+      "conservancy_list_year": 2012,
+      "decision": "held",
+      "reason": "The survey describes a hibernaculum. The later conservancy inventory records no caving under Little Aitken Cave.",
+      "review_source": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=9",
+      "verified_printed_index_name": "Little Aitkin Cave"
+    },
+    {
+      "lead": 146,
+      "transcribed_index_name": "Maitland Cave",
+      "verified_heading": "MAITLAND CAVE",
+      "printed_page": 118,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=122",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "held",
+      "reason": "County inventory confirms this cave supports a species of concern.",
+      "review_source": "https://www.naturalheritage.state.pa.us/cnai_pdfs/mifflin%20county%20nhi%202007%20web.pdf#page=141"
+    },
+    {
+      "lead": 156,
+      "transcribed_index_name": "Millroy Caves",
+      "verified_heading": "MILROY CAVES",
+      "printed_page": 118,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=122",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Milroy Cave",
+      "conservancy_status": "Unknown",
+      "conservancy_pdf": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=2",
+      "conservancy_list_year": 2012,
+      "decision": "held",
+      "reason": "Both numbered caves are on the regional bat advisory. No current manager-approved visitor procedure was verified.",
+      "review_source": "https://mar.caves.org/moratorium.htm",
+      "verified_printed_index_name": "Milroy Caves"
+    },
+    {
+      "lead": 163,
+      "transcribed_index_name": "Mt. Rock Cave",
+      "verified_heading": "MT. ROCK CAVE",
+      "printed_page": 119,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=123",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Mount Rock Cave",
+      "conservancy_status": "Permission each time",
+      "conservancy_pdf": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=8",
+      "conservancy_list_year": 2012,
+      "decision": "held",
+      "reason": "The regional bat advisory names Mount Rock Cave and the county inventory identifies sensitive habitat.",
+      "review_source": "https://mar.caves.org/moratorium.htm"
+    },
+    {
+      "lead": 165,
+      "transcribed_index_name": "Naglney Cave",
+      "verified_heading": "NAGINEY CAVE",
+      "printed_page": 119,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=123",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "held",
+      "reason": "The survey explicitly records removal of the cave by quarrying.",
+      "review_source": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=123",
+      "verified_printed_index_name": "Naginey Cave"
+    },
+    {
+      "lead": 166,
+      "transcribed_index_name": "Nail No. 1 Cave",
+      "verified_heading": "NAIL No.1",
+      "printed_page": 120,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=124",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Nales #1 Cave",
+      "conservancy_status": "Permission each time",
+      "conservancy_pdf": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=5",
+      "conservancy_list_year": 2012,
+      "access_match": "Probable numbered spelling variant, not independently confirmed.",
+      "cluster_extent_at_1_6x": [
+        211,
+        520,
+        245,
+        546
+      ],
+      "decision": "mapped",
+      "public_name": "Nail No. 1 Cave (Mifflin County, PA)",
+      "radius_m": 12850,
+      "access": "Unknown"
+    },
+    {
+      "lead": 167,
+      "transcribed_index_name": "Nail No. 2 Cave",
+      "verified_heading": "NAIL No.2",
+      "printed_page": 120,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=124",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "conservancy_name": "Nale #2 Cave",
+      "conservancy_status": "Permission each time",
+      "conservancy_pdf": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=13",
+      "conservancy_list_year": 2012,
+      "access_match": "Probable numbered spelling variant, not independently confirmed.",
+      "cluster_extent_at_1_6x": [
+        211,
+        520,
+        245,
+        546
+      ],
+      "decision": "mapped",
+      "public_name": "Nail No. 2 Cave (Mifflin County, PA)",
+      "radius_m": 12850,
+      "access": "Unknown"
+    },
+    {
+      "lead": 198,
+      "transcribed_index_name": "Reedsville Cave",
+      "verified_heading": "REEDSVILLE CAVE",
+      "printed_page": 121,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=125",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "conservancy_name": "Reedsville Cave",
+      "conservancy_status": "Permission each time",
+      "conservancy_pdf": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=12",
+      "conservancy_list_year": 2012,
+      "decision": "held",
+      "reason": "The later county inventory reports that the entrance appeared blocked by debris.",
+      "review_source": "https://www.naturalheritage.state.pa.us/cnai_pdfs/mifflin%20county%20nhi%202007%20web.pdf#page=126"
+    },
+    {
+      "lead": 210,
+      "transcribed_index_name": "Rupert Cave",
+      "verified_heading": "RUPERT CAVE",
+      "printed_page": 121,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=125",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "conservancy_name": "Rupert Cave",
+      "conservancy_status": "Permission each time",
+      "conservancy_pdf": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=1",
+      "conservancy_list_year": 2012,
+      "used_foldout_mark": [
+        172.3,
+        599.7
+      ],
+      "decision": "mapped",
+      "public_name": "Rupert Cave (Mifflin County, PA)",
+      "radius_m": 6650,
+      "access": "Permit"
+    },
+    {
+      "lead": 219,
+      "transcribed_index_name": "Sewara Cave",
+      "verified_heading": "SEAWRA CAVE",
+      "printed_page": 122,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=126",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "conservancy_name": "Seawra Cave",
+      "conservancy_status": "No caving",
+      "conservancy_pdf": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=6",
+      "conservancy_list_year": 2012,
+      "decision": "held",
+      "reason": "The conservancy recorded no caving. The regional bat advisory also names the cave.",
+      "review_source": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=6",
+      "verified_printed_index_name": "Seawra Cave"
+    }
+  ],
+  "summary": {
+    "reviewed": 21,
+    "published": 8,
+    "held": 13,
+    "tested_boundary_vertices": 4218,
+    "distinct_circles": 7,
+    "mifflin_alignment_validation": [
+      {
+        "counties": "Centre/Huntingdon/Mifflin",
+        "error_km": 3.89
+      },
+      {
+        "counties": "Centre/Mifflin/Union",
+        "error_km": 0.45
+      },
+      {
+        "counties": "Mifflin/Snyder/Union",
+        "error_km": 0.15
+      },
+      {
+        "counties": "Juniata/Mifflin/Snyder",
+        "error_km": 1.02
+      }
+    ],
+    "numbered_marks_used": 2,
+    "radius_range_m": [
+      3650,
+      12850
+    ]
+  },
+  "location_method": {
+    "foldout": "Archive PDF p. 76. The two single marks that agreed with their historical sheet and county were used with an 8 km cartographic allowance. The Nail pair uses a buffered envelope of the crowded marks. Pixel coordinates refer to a 1.6x PDFium render of the foldout.",
+    "alignment_source": "pennsylvania-berks-centre-review-20261128.json",
+    "sheets": "The 1924 Lewistown 1:62,500 sheet is narrower than the 1943 1:125,000 edition. Where the bulletin omits the edition, use the enclosing footprint with independently supported locality evidence.",
+    "padding": "Maximum center-to-boundary distance plus 0.6 percent and 125 m, rounded up to 50 m. These estimates do not establish actual entrance error."
+  },
+  "release": {
+    "before": 4697,
+    "added": 8,
+    "after": 4705,
+    "previous_public_records_preserved": 4697,
+    "repeat_import_added": 0,
+    "map_tests_passed": 15,
+    "import_tests_passed": 5
+  },
+  "public_guest_check": {
+    "result": "passed",
+    "public_circles": 4705,
+    "mushpot_radius_m": 250,
+    "reviewed_batch_records_matched": 8,
+    "compact_bytes": 2140006,
+    "full_bytes": 9244033,
+    "source_map_retained": true,
+    "closed_access_retained": true,
+    "catalogue_entries": 540016,
+    "email_recovery_configured": false,
+    "code_recovery_available": true,
+    "workflow": "not requested"
+  },
+  "source_link_checks": [
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1168200&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1187659&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1213988&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://mar.caves.org/caveaccess.htm",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/125000/PA_Lewistown_461801_1943_125000_geo.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Allensville_167931_1935_62500_geo.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Millheim_171604_1941_62500_geo.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742087%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250924000429id_/http://mar.caves.org/breakdown_2014_vol28_no3_january.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://www.karst.org/index.php/2019/05/29/rupert-cave-management-plan/",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://www.karst.org/index.php/2023/10/09/rupert-cave-access-permit-request/",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://www.karst.org/index.php/preserves-2/",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://www.naturalheritage.state.pa.us/cnai_pdfs/mifflin%20county%20nhi%202007%20web.pdf",
+      "status": 200,
+      "verified": true
+    }
+  ]
+}

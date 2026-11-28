@@ -1,0 +1,86 @@
+{
+  "created": "2026-11-28",
+  "scope": "All 17 Huntingdon County leads in context/pennsylvania-b15-index.json (printed index pages as transcribed) checked against context/pa-huntingdon-headings.json (commercial pages PDF 42-51 and county pages PDF 104-110, by physical PDF page). Read-only; no web calls. No present access, coordinates or publication.",
+  "limits": [
+    "The scan gives headings, quadrangle lines, figure labels and 'REDACTED' placeholders only. I read no entry text, so each lead's status (named description, report, destroyed, artificial) is unverified pending body check.",
+    "A matched heading shows a printed entry exists; it does not establish a mappable cave, a located entrance or present access.",
+    "OCR spelling damage remains. Where the index and scan differ I keep both spellings and do not choose.",
+    "I did not see printed footers for these pages. Physical PDF pages are the scan's page keys.",
+    "Quadrangle sheet scale and edition for the 1953 printing are unverified.",
+    "Figure credits name surveyors; I have not copied personal names."
+  ],
+  "line_classes_used": {
+    "entry_heading": "a cave name on the page where the entry starts, normally followed by a quadrangle line",
+    "figure_label": "a name repeated with 'HUNTINGDON COUNTY' and a survey credit, or ENTRANCE/PROFILE captions: a cave map or photo, not an entry",
+    "county_or_page_header": "'HUNTINGDON COUNTY' alone, 'BULLETIN NUMBER 15, DECEMBER 1953', 'NATIONAL SPELEOLOGICAL SOCIETY'",
+    "mention": "an entry belonging to a neighbouring county on the same page"
+  },
+  "section_extent": {
+    "commercial": "PDF 44 (HISTORIC II DIAN CAVE, printed 42) and PDF 46 (LINCOLN CAVERNS, printed 44); the commercial chapter as a whole is PDF 42-51",
+    "huntingdon_county_section": "PDF 104-110. The HUNTINGDON COUNTY label first appears on PDF 104 after the end of the Fulton section (INDIAN CAVES, LONG QUARRY CAVE) and the section ends on PDF 110 with OTHER CAVES, followed by INDIANA COUNTY."
+  },
+  "page_offset_finding": {
+    "commercial": "+2 for both commercial leads (index 42 and 44 on PDF 44 and 46)",
+    "huntingdon_county": "+4 for all 15 county leads, with no exceptions (printed 100-106 on PDF 104-110)",
+    "caution": "Observation within this county; each row keeps its own scan page. +4 continues the run seen in late Centre, Cumberland and Mifflin."
+  },
+  "totals": {
+    "leads": 17,
+    "exact_name_entry_heading": 12,
+    "name_variant_entry_heading": 5,
+    "heading_name_not_extracted": 0,
+    "not_found": 0,
+    "check": "12+5 = 17",
+    "exact_name_note": "The 12 include the two commercial headings (Historic Indian Cave with OCR damage, Lincoln Caverns).",
+    "page_discrepancies_with_local_offset": 0,
+    "leads_with_a_figure_label_on_a_nearby_page": 3,
+    "quadrangle_lines": "Orbisonia 3 (Bard, Flood Farm, Park), Huntingdon 3 (Fossil, Hall, Hesston), Tyrone 5 (Horsebone, Kooken, Oriskany Sandstone, Tippery, Tippery No. 2), Mount Union 2 (Fleming, Mapleton Depot), none extracted 4 (Curfman/Curtman, Stover Quarry and the two commercial entries) = 17"
+  },
+  "rows": [
+    {"n": 1, "numbered_lead": 12, "index_name": "Bard Caves", "index_printed_page": 100, "matched_body_heading": "BARD CAVES", "scan_pdf_page": 104, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Orbisonia", "ambiguity": ["plural group name: one cave or several is unresolved"]},
+    {"n": 2, "numbered_lead": 61, "index_name": "Curtman Cave", "index_printed_page": 100, "matched_body_heading": "CURFMAN CAVE", "scan_pdf_page": 104, "pdf_minus_index": 4, "match_class": "name_variant", "quadrangle": null, "ambiguity": ["spelling variant: index Curtman, heading Curfman (t and f are easily confused in OCR); unresolved which is printed", "no quadrangle line was extracted for it; the line after it is a running header"]},
+    {"n": 3, "numbered_lead": 85, "index_name": "Fleming Cavern", "index_printed_page": 101, "matched_body_heading": "FLEMING CAVES", "scan_pdf_page": 105, "pdf_minus_index": 4, "match_class": "name_variant", "quadrangle": "Mount Union", "figure_label_pdf_page": 105, "ambiguity": ["three forms: index 'Fleming Cavern', heading 'FLEMING CAVES' and a figure label 'FLEMINGS CAVE' (with HUNTINGDON COUNTY and a survey credit) on the same page; whether 'Cavern', 'Caves' or 'Flemings Cave' is printed, and whether the entry is one cave or a group, is unresolved", "the ENTRANCE caption on PDF 105 belongs to a figure, not a heading; I do not assign it to this lead"]},
+    {"n": 4, "numbered_lead": 87, "index_name": "Flood Farm Cave", "index_printed_page": 102, "matched_body_heading": "FLOOD FARM CAVE", "scan_pdf_page": 106, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Orbisonia", "ambiguity": []},
+    {"n": 5, "numbered_lead": 88, "index_name": "Fossil Cave", "index_printed_page": 102, "matched_body_heading": "FOSSIL CAVE", "scan_pdf_page": 106, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Huntingdon", "ambiguity": ["generic name: do not match on it alone against Fossil Cave entries elsewhere"]},
+    {"n": 6, "numbered_lead": 101, "index_name": "Hall Cave", "index_printed_page": 102, "matched_body_heading": "HALL CAVE", "scan_pdf_page": 106, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Huntingdon", "ambiguity": ["common surname: do not match on the name alone"]},
+    {"n": 7, "numbered_lead": 105, "index_name": "Heston Cave", "index_printed_page": 102, "matched_body_heading": "HESSTON CAVE", "scan_pdf_page": 106, "pdf_minus_index": 4, "match_class": "name_variant", "quadrangle": "Huntingdon", "figure_label_pdf_page": 107, "ambiguity": ["spelling variant: index Heston, heading Hesston; the figure label on PDF 107 also reads Hesston, which supports Hesston but does not settle the printed index spelling", "the figure on PDF 107 is a map, not a second entry"]},
+    {"n": 8, "numbered_lead": 109, "index_name": "HISTORIC INDIAN CAVE", "index_printed_page": 42, "matched_body_heading": "HISTORIC II DIAN CAVE (OCR damage)", "scan_pdf_page": 44, "pdf_minus_index": 2, "match_class": "exact_name", "quadrangle": null, "ambiguity": ["capitalised commercial row; heading garbled by OCR ('II DIAN' for 'INDIAN')", "name shares the word Indian with many unrelated entries (Indian Cave, Indian Caves, Indian Echo Cave); do not match on it alone"]},
+    {"n": 9, "numbered_lead": 112, "index_name": "Horsebone Cave", "index_printed_page": 103, "matched_body_heading": "HORSEBONE CAVE", "scan_pdf_page": 107, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Tyrone", "ambiguity": []},
+    {"n": 10, "numbered_lead": 128, "index_name": "Koolen Cave", "index_printed_page": 103, "matched_body_heading": "KOOKEN CAVE", "scan_pdf_page": 107, "pdf_minus_index": 4, "match_class": "name_variant", "quadrangle": "Tyrone", "figure_label_pdf_page": 108, "ambiguity": ["spelling variant: index Koolen, heading Kooken; the figure label on PDF 108 also reads Kooken, which supports Kooken, but the index spelling is unresolved", "an earlier search-result contents list included an article titled for a Kooken cave; I did not verify it, so this entry may cross-refer to a longer treatment elsewhere in the volume", "the figure on PDF 108 is a map, not a second entry; a 'PROFILE OF ENTRANCE SHAFT' caption on the same page is not assigned to this lead or to Mapleton Depot Cave"]},
+    {"n": 11, "numbered_lead": 135, "index_name": "LINCOLN CAVERNS", "index_printed_page": 44, "matched_body_heading": "LINCOLN CAVERNS", "scan_pdf_page": 46, "pdf_minus_index": 2, "match_class": "exact_name", "quadrangle": null, "ambiguity": ["capitalised commercial row; a stray 'LI :-; COLN CAVER' line on PDF 75 in another extract is a map caption, not a second entry", "common name: do not match on it alone against other Lincoln caves or caverns"]},
+    {"n": 12, "numbered_lead": 147, "index_name": "Mapleton Depot Cave", "index_printed_page": 104, "matched_body_heading": "MAPLETON DEPOT CAVE", "scan_pdf_page": 108, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Mount Union", "ambiguity": ["the 'PROFILE OF ENTRANCE SHAFT' caption on the same page is unassigned"]},
+    {"n": 13, "numbered_lead": 178, "index_name": "Oriskany Sandstone Cave", "index_printed_page": 105, "matched_body_heading": "ORISKANY SANDSTONE CAVE", "scan_pdf_page": 109, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Tyrone", "ambiguity": ["name describes a rock type; whether a natural cave is unverified"]},
+    {"n": 14, "numbered_lead": 180, "index_name": "Park Cave", "index_printed_page": 105, "matched_body_heading": "PARK CAVES", "scan_pdf_page": 109, "pdf_minus_index": 4, "match_class": "name_variant", "quadrangle": "Orbisonia", "ambiguity": ["singular in the index, plural in the heading: one cave or a group is unresolved", "generic name: do not match on it alone"]},
+    {"n": 15, "numbered_lead": 240, "index_name": "Stover Quarry Cave", "index_printed_page": 105, "matched_body_heading": "STOVER QUARRY CAVE", "scan_pdf_page": 109, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": null, "ambiguity": ["no quadrangle line was extracted for it", "quarry-type name: natural or artificial is unverified", "not Stover Cave in Centre County (lead 239)"]},
+    {"n": 16, "numbered_lead": 245, "index_name": "Tippery Cave", "index_printed_page": 106, "matched_body_heading": "TIPPERY CAVE", "scan_pdf_page": 110, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Tyrone", "ambiguity": ["numbered pair with lead 246: one cave or two is unresolved"]},
+    {"n": 17, "numbered_lead": 246, "index_name": "Tippery Cave No. 2", "index_printed_page": 106, "matched_body_heading": "TIPPERY CAVE No. 2", "scan_pdf_page": 110, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Tyrone", "ambiguity": ["separate body heading from lead 245; numbered pair"]}
+  ],
+  "figure_labels_and_headers_not_counted_as_entries": [
+    "ENTRANCE (PDF 105): figure caption",
+    "FLEMINGS CAVE + HUNTINGDON COUNTY + survey credit (PDF 105): the Fleming map",
+    "HESSTON CAVE + HUNTINGDON COUNTY + survey credit (PDF 107): the Hesston map",
+    "PROFILE OF / ENTRANCE SHAFT and KOOKEN / HUNTINGDON / COUNTY (PDF 108): captions; the first is unassigned",
+    "Running headers 'NATIONAL SPELEOLOGICAL SOCIETY' and 'BULLETIN NUMBER 15, DECEMBER 1953'"
+  ],
+  "entries_of_neighbouring_counties_seen": [
+    "PDF 104: FULTON COUNTY label, INDIAN CAVES and LONG QUARRY CAVE (both Needmore); they match Fulton index rows (leads 119 and 142, each index 100, +4), not Huntingdon.",
+    "PDF 110: OTHER CAVES (the Huntingdon section's closing paragraph), then INDIANA COUNTY and STRANG FORD CAVE (New Florence); it matches Indiana lead 241 (index 'Strangford Cave', 106, +4) with a spelling difference, not Huntingdon."
+  ],
+  "unresolved_variants_for_codex": [
+    "Curtman / Curfman",
+    "Fleming Cavern / Fleming Caves / Flemings Cave",
+    "Heston / Hesston",
+    "Koolen / Kooken",
+    "Park Cave / Park Caves",
+    "and, outside Huntingdon, Strangford / Strang Ford"
+  ],
+  "remaining_tasks": [
+    "Read the printed footers on PDF 104-110 to confirm +4, and on PDF 44 and 46 to confirm +2.",
+    "Find the quadrangle line for Curfman/Curtman, Stover Quarry and the two commercial entries.",
+    "Settle the spelling variants against the body text.",
+    "Read bodies to classify each lead as named description, report, destroyed or artificial; name-flagged rows are Oriskany Sandstone Cave and Stover Quarry Cave.",
+    "Check the Orbisonia, Huntingdon, Tyrone and Mount Union sheet scale and edition for the 1953 printing."
+  ],
+  "checks_not_run": "Code, body-text reading, footer reading and spatial checks NOT RUN by Claude.",
+  "published": 0
+}
