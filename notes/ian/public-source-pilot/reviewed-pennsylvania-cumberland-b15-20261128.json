@@ -1,0 +1,960 @@
+[
+  {
+    "name": "Boiling Springs Caves (Cumberland County, PA)",
+    "lat": 40.14913,
+    "lon": -77.12609,
+    "radius_m": 3550,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 80",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=84",
+        "source_id": "pa-nss15-cumberland-26",
+        "locator": "Boiling Springs Caves, printed p. 80 (PDF p. 84).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 26, Cumberland County (PDF p. 75).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Carlisle, PA 1904",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Carlisle_169847_1904_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a44f7e4b00f54eb3f54c9",
+        "locator": "Historical sheet identified by the bulletin.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Cumberland County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42041",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Boiling Springs · USGS place reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1192176&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1192176",
+        "locator": "Named community in the description.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Yellow Breeches Creek Watershed Assessment",
+        "url": "https://www.cumberlandcountypa.gov/DocumentCenter/View/2328/Watershed_Assessment#page=27",
+        "source_id": "yellow-breeches-27",
+        "locator": "Geological features, PDF p. 27.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · 2012 list",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=26",
+        "source_id": "pcc-long-2012-26",
+        "locator": "Boiling Springs #1 Cave, Cumberland County, PDF p. 26. Recorded status: Unknown.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General landowner permission guidance.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes three natural caves in a former quarry. This circle covers the group. The conservancy listed access as unknown for cave No. 1. Current entry permission is unverified.",
+    "uncertainty_method": "The bulletin places the cave at Boiling Springs. The circle includes the USGS settlement reference points with a 3.2 km allowance in Cumberland County."
+  },
+  {
+    "name": "Bowmansdale Cave (Cumberland County, PA)",
+    "lat": 40.17229,
+    "lon": -76.97803,
+    "radius_m": 3800,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 80",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=84",
+        "source_id": "pa-nss15-cumberland-28",
+        "locator": "Bowmansdale Cave, printed p. 80 (PDF p. 84).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 28, Cumberland County (PDF p. 75).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for New Cumberland, PA 1906",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_New%20Cumberland_169874_1906_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4606e4b00f54eb3f7193",
+        "locator": "Historical sheet identified by the bulletin.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Cumberland County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42041",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Bowmansdale · USGS place reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1170073&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1170073",
+        "locator": "Named community in the description.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Yellow Breeches Creek Watershed Assessment",
+        "url": "https://www.cumberlandcountypa.gov/DocumentCenter/View/2328/Watershed_Assessment#page=28",
+        "source_id": "yellow-breeches-28",
+        "locator": "Geological features, PDF p. 28.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · 2012 list",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=8",
+        "source_id": "pcc-long-2012-8",
+        "locator": "Bomansdale Cave, Cumberland County, PDF p. 8. Recorded status: Unknown. Probable spelling variant.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General landowner permission guidance.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey records a natural limestone fissure and a rock blockage in 1951. The county later listed the cave. The condition of the entrance is unverified. Current entry permission is unverified.",
+    "uncertainty_method": "The bulletin places the cave at Bowmansdale. The circle includes the USGS settlement reference points with a 3.2 km allowance in Cumberland County."
+  },
+  {
+    "name": "Carnegie Cave (Cumberland County, PA)",
+    "lat": 40.0643,
+    "lon": -77.43919,
+    "radius_m": 8750,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 80",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=84",
+        "source_id": "pa-nss15-cumberland-40",
+        "locator": "Carnegie Cave, printed p. 80 (PDF p. 84).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 40, Cumberland County (PDF p. 75).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Newville, PA 1919",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Newville_169896_1919_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4614e4b00f54eb3f7364",
+        "locator": "Historical sheet identified by the bulletin.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Cumberland County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42041",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered cave map",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-plate-76",
+        "locator": "Cumberland County, PDF p. 76.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County Grotto · Carnegie Cave rules",
+        "url": "https://www.franklincountygrotto.com/project/carnegie-cave/",
+        "source_id": "fcg-carnegie-access",
+        "locator": "Parking, registration, equipment and current contact.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · 2012 list",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=4",
+        "source_id": "pcc-long-2012-4",
+        "locator": "Carnegie Cave, Cumberland County, PDF p. 4. Recorded status: Unknown.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey maps branching limestone passages. Franklin County Grotto requires registration inside the cave and publishes parking and equipment rules. Check the linked guidelines before a visit.",
+    "uncertainty_method": "The circle covers the part of the Newville sheet in Cumberland County consistent with the numbered survey mark. An 8 km allowance accounts for drafting and map alignment."
+  },
+  {
+    "name": "Centreville Cave (Cumberland County, PA)",
+    "lat": 40.10969,
+    "lon": -77.33771,
+    "radius_m": 8650,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 81",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=85",
+        "source_id": "pa-nss15-cumberland-44",
+        "locator": "Centreville Cave, printed p. 81 (PDF p. 85).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 44, Cumberland County (PDF p. 75).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Newville, PA 1919",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Newville_169896_1919_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4614e4b00f54eb3f7364",
+        "locator": "Historical sheet identified by the bulletin.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Cumberland County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42041",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered cave map",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-plate-76",
+        "locator": "Cumberland County, PDF p. 76.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Yellow Breeches Creek Watershed Assessment",
+        "url": "https://www.cumberlandcountypa.gov/DocumentCenter/View/2328/Watershed_Assessment#page=28",
+        "source_id": "yellow-breeches-28",
+        "locator": "Geological features, PDF p. 28.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General landowner permission guidance.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a limestone room and winding passage. The county watershed assessment also lists it under the spelling Centerville Cave. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the part of the Newville sheet in Cumberland County consistent with the numbered survey mark. An 8 km allowance accounts for drafting and map alignment."
+  },
+  {
+    "name": "Cleversburg Sink (Cumberland County, PA)",
+    "lat": 40.04238,
+    "lon": -77.46426,
+    "radius_m": 5000,
+    "kind": "Cave",
+    "access": "Permit",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 82",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=86",
+        "source_id": "pa-nss15-cumberland-47",
+        "locator": "Cleversburg Sink, printed p. 82 (PDF p. 86).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 47, Cumberland County (PDF p. 75).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Newville, PA 1919",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Newville_169896_1919_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4614e4b00f54eb3f7364",
+        "locator": "Historical sheet identified by the bulletin.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Cumberland County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42041",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Shippensburg · USGS place reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1187553&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1187553",
+        "locator": "Named community in the description.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Cleversburg · USGS place reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1171996&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1171996",
+        "locator": "Named community in the description.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Cleversburg Sink · free permit application",
+        "url": "https://www.karst.org/index.php/2023/11/21/cleversburg-sink-preserve-permit-application/",
+        "source_id": "makc-cleversburg-permit",
+        "locator": "Application for a visit.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Conservancy preserve access",
+        "url": "https://www.karst.org/index.php/preserves-2/",
+        "source_id": "makc-preserves",
+        "locator": "Gated. Free permit required. Visits depend on conditions.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "A sink leads to a cave that floods. Franklin County Grotto manages access. A free permit is required and trips depend on water conditions.",
+    "uncertainty_method": "The bulletin places the cave between Shippensburg and Cleversburg. The estimate includes the corridor between those communities with a 3.2 km allowance, within the historical sheet and county."
+  },
+  {
+    "name": "Cochlin Farm Cave (Cumberland County, PA)",
+    "lat": 40.13774,
+    "lon": -77.45881,
+    "radius_m": 4750,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 82",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=86",
+        "source_id": "pa-nss15-cumberland-48",
+        "locator": "Cochlin Farm Cave, printed p. 82 (PDF p. 86).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 48, Cumberland County (PDF p. 75).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Newville, PA 1919",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Newville_169896_1919_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4614e4b00f54eb3f7364",
+        "locator": "Historical sheet identified by the bulletin.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Cumberland County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42041",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Green Spring · USGS place reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1176114&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1176114",
+        "locator": "Named community in the description.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Oakville · USGS place reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1182850&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1182850",
+        "locator": "Named community in the description.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General landowner permission guidance.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a natural pit with three short passages and small rooms on farmland. Current entry permission is unverified.",
+    "uncertainty_method": "The bulletin places the cave between Green Spring and Oakville. The estimate includes the corridor between those communities with a 3.2 km allowance, within the historical sheet and county."
+  },
+  {
+    "name": "Hershey-Coy Cave System (Cumberland County, PA)",
+    "lat": 40.05888,
+    "lon": -77.42936,
+    "radius_m": 8850,
+    "kind": "Cave",
+    "access": "Permission",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 83",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=87",
+        "source_id": "pa-nss15-cumberland-57",
+        "locator": "Coy Cave, printed p. 83 (PDF p. 87). Both original entries begin on this page.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entries 57 and 104, Cumberland County (PDF p. 75).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Newville, PA 1919",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Newville_169896_1919_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4614e4b00f54eb3f7364",
+        "locator": "Historical sheet identified by the bulletin.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Cumberland County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42041",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered cave map",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-plate-76",
+        "locator": "Cumberland County, PDF p. 76.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional society · survey history",
+        "url": "https://mar.caves.org/bernard_smeltzer.htm",
+        "source_id": "mar-hershey-coy",
+        "locator": "Confirms that Hershey and Huber Coy caves were connected.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Messiah University · caving access",
+        "url": "https://www.messiah.edu/outdoors-club/caving/",
+        "source_id": "messiah-hershey-coy",
+        "locator": "Hershey Coy Cave System, landowner permission required.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · 2012 list",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=2",
+        "source_id": "pcc-long-2012-2",
+        "locator": "Hershey-Coy Cave, Cumberland County, PDF p. 2. Recorded status: Permission each time.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "Hershey Cave and Huber Coy Cave were mapped separately in 1953 and later connected. Messiah University reports that visits to the system require landowner permission.",
+    "uncertainty_method": "The circle covers the part of the Newville sheet in Cumberland County consistent with the full cluster of closely spaced survey marks. An 8 km allowance accounts for drafting and map alignment."
+  },
+  {
+    "name": "Craighead Cave (Cumberland County, PA)",
+    "lat": 40.13792,
+    "lon": -77.16115,
+    "radius_m": 8600,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 83",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=87",
+        "source_id": "pa-nss15-cumberland-58",
+        "locator": "Craighead Cave, printed p. 83 (PDF p. 87).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 58, Cumberland County (PDF p. 75).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Carlisle, PA 1904",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Carlisle_169847_1904_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a44f7e4b00f54eb3f54c9",
+        "locator": "Historical sheet identified by the bulletin.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Cumberland County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42041",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered cave map",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-plate-76",
+        "locator": "Cumberland County, PDF p. 76.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Yellow Breeches Creek Watershed Assessment",
+        "url": "https://www.cumberlandcountypa.gov/DocumentCenter/View/2328/Watershed_Assessment#page=28",
+        "source_id": "yellow-breeches-28",
+        "locator": "Geological features, PDF p. 28.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · 2012 list",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=22",
+        "source_id": "pcc-long-2012-22",
+        "locator": "Craighead Cave, Cumberland County, PDF p. 22. Recorded status: Unknown.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General landowner permission guidance.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "Also called Bear Hole, this cave has short passages that flood. The county watershed assessment independently identifies the same cave. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the part of the Carlisle sheet in Cumberland County consistent with the numbered survey mark. An 8 km allowance accounts for drafting and map alignment."
+  },
+  {
+    "name": "Lemoyne Cave (Cumberland County, PA)",
+    "lat": 40.24525,
+    "lon": -76.90181,
+    "radius_m": 4150,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 84",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=88",
+        "source_id": "pa-nss15-cumberland-132",
+        "locator": "Lemoyne Cave, printed p. 84 (PDF p. 88).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 132, Cumberland County (PDF p. 75).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for New Cumberland, PA 1906",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_New%20Cumberland_169874_1906_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4606e4b00f54eb3f7193",
+        "locator": "Historical sheet identified by the bulletin.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Cumberland County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42041",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Lemoyne · USGS place reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1179193&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1179193",
+        "locator": "Named community in the description.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General landowner permission guidance.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes a descending natural fissure at Lemoyne. Both the printed index and the description give this spelling. Current entry permission is unverified.",
+    "uncertainty_method": "The bulletin places the cave at Lemoyne. The circle includes the USGS settlement reference points with a 3.2 km allowance in Cumberland County."
+  },
+  {
+    "name": "Mechanicsburg Cave (Cumberland County, PA)",
+    "lat": 40.21301,
+    "lon": -77.0029,
+    "radius_m": 3900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 85",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=89",
+        "source_id": "pa-nss15-cumberland-151",
+        "locator": "Mechanicsburg Cave, printed p. 85 (PDF p. 89).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 151, Cumberland County (PDF p. 75).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Carlisle, PA 1904",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Carlisle_169847_1904_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a44f7e4b00f54eb3f54c9",
+        "locator": "Historical sheet identified by the bulletin.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Cumberland County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42041",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Mechanicsburg · USGS place reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1180844&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1180844",
+        "locator": "Named community in the description.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General landowner permission guidance.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a natural room once used for cooling milk. Its account of a longer passage was unverified. Current entry permission is unverified.",
+    "uncertainty_method": "The bulletin places the cave at Mechanicsburg. The circle includes the USGS settlement reference points with a 3.2 km allowance in Cumberland County."
+  },
+  {
+    "name": "Sharp Farm Cave (Cumberland County, PA)",
+    "lat": 40.15418,
+    "lon": -77.41971,
+    "radius_m": 9050,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 86",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=90",
+        "source_id": "pa-nss15-cumberland-223",
+        "locator": "Sharp Farm Cave, printed p. 86 (PDF p. 90).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered cave map and index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Entry 223, Cumberland County (PDF p. 76).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Newville, PA 1919",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Newville_169896_1919_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4614e4b00f54eb3f7364",
+        "locator": "Historical sheet identified by the bulletin.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Cumberland County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42041",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · 2012 list",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=17",
+        "source_id": "pcc-long-2012-17",
+        "locator": "Sharp Farm Cave, Cumberland County, PDF p. 17. Recorded status: Unknown.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General landowner permission guidance.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes water-filled passages and a second level in folded limestone on farmland. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the part of the Newville sheet in Cumberland County consistent with the numbered survey mark. An 8 km allowance accounts for drafting and map alignment."
+  },
+  {
+    "name": "Springside Farm Cave (Cumberland County, PA)",
+    "lat": 40.17315,
+    "lon": -77.3986,
+    "radius_m": 6700,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 86",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=90",
+        "source_id": "pa-nss15-cumberland-234",
+        "locator": "Springside Farm Cave, printed p. 86 (PDF p. 90).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered cave map and index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Entry 234, Cumberland County (PDF p. 76).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Newville, PA 1919",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Newville_169896_1919_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4614e4b00f54eb3f7364",
+        "locator": "Historical sheet identified by the bulletin.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Cumberland County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42041",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin · neighboring cave description",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=89",
+        "source_id": "pa-nss15-newville-89",
+        "locator": "Read with the Springside description on the following page.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Newville · USGS place reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1182431&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1182431",
+        "locator": "Community reference for the two descriptions.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General landowner permission guidance.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes one room with loose rock blocking side passages. The printed index and the description both say Springside. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the part of the Newville sheet in Cumberland County consistent with the full cluster of closely spaced survey marks. An 8 km allowance accounts for drafting and map alignment. The neighboring Parker entry places both caves near Newville. The estimate allows 6.5 km around the town for the two descriptions combined."
+  },
+  {
+    "name": "Stoughstown Cave (Cumberland County, PA)",
+    "lat": 40.12629,
+    "lon": -77.40563,
+    "radius_m": 9950,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 86",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=90",
+        "source_id": "pa-nss15-cumberland-238",
+        "locator": "Stoughstown Cave, printed p. 86 (PDF p. 90).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered cave map and index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Entry 238, Cumberland County (PDF p. 76).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Newville, PA 1919",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Newville_169896_1919_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4614e4b00f54eb3f7364",
+        "locator": "Historical sheet identified by the bulletin.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Cumberland County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42041",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General landowner permission guidance.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes a short fissure cave. The suggested continuation was too narrow for the surveyors to verify. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the part of the Newville sheet in Cumberland County consistent with the full cluster of closely spaced survey marks. An 8 km allowance accounts for drafting and map alignment."
+  },
+  {
+    "name": "Thrush Farm Cave (Cumberland County, PA)",
+    "lat": 40.12516,
+    "lon": -77.37669,
+    "radius_m": 8200,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 86",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=90",
+        "source_id": "pa-nss15-cumberland-244",
+        "locator": "Thrush Farm Cave, printed p. 86 (PDF p. 90).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered cave map and index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Entry 244, Cumberland County (PDF p. 76).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Newville, PA 1919",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Newville_169896_1919_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4614e4b00f54eb3f7364",
+        "locator": "Historical sheet identified by the bulletin.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Cumberland County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42041",
+        "locator": "Census TIGERweb boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · 2012 list",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=18",
+        "source_id": "pcc-long-2012-18",
+        "locator": "Thrush Farm Cave, Cumberland County, PDF p. 18. Recorded status: Unknown.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General landowner permission guidance.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a limestone sink with several openings into a room and a lower passage on farmland. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the part of the Newville sheet in Cumberland County consistent with the numbered survey mark. An 8 km allowance accounts for drafting and map alignment."
+  }
+]

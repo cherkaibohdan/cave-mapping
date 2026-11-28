@@ -1,0 +1,554 @@
+{
+  "lead_decisions": [
+    {
+      "lead": 26,
+      "printed_index_name": "Boiling Springs Caves",
+      "heading": "BOILING SPRINGS CAVES",
+      "printed_page": 80,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=84",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "historical_access": "Unknown",
+      "access_list_name": "Boiling Springs #1 Cave",
+      "access_list_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=26",
+      "decision": "mapped",
+      "public_name": "Boiling Springs Caves (Cumberland County, PA)",
+      "access": "Unknown",
+      "radius_m": 3550
+    },
+    {
+      "lead": 28,
+      "printed_index_name": "Bowmansdale Cave",
+      "heading": "BOWMANSDALE CAVE",
+      "printed_page": 80,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=84",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "historical_access": "Unknown",
+      "access_list_name": "Bomansdale Cave",
+      "access_list_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=8",
+      "decision": "mapped",
+      "public_name": "Bowmansdale Cave (Cumberland County, PA)",
+      "access": "Unknown",
+      "radius_m": 3800
+    },
+    {
+      "lead": 40,
+      "printed_index_name": "Carnegie Cave",
+      "heading": "CARNEGIE CAVE",
+      "printed_page": 80,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=84",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "historical_access": "Unknown",
+      "access_list_name": "Carnegie Cave",
+      "access_list_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=4",
+      "plate_pixel_extent_at_1_6x": [
+        [
+          240.1,
+          740.5
+        ]
+      ],
+      "decision": "mapped",
+      "public_name": "Carnegie Cave (Cumberland County, PA)",
+      "access": "Unknown",
+      "radius_m": 8750
+    },
+    {
+      "lead": 44,
+      "printed_index_name": "Centreville Cave",
+      "heading": "CENTREVILLE CAVE",
+      "printed_page": 81,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=85",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "plate_pixel_extent_at_1_6x": [
+        [
+          273,
+          724
+        ]
+      ],
+      "decision": "mapped",
+      "public_name": "Centreville Cave (Cumberland County, PA)",
+      "access": "Unknown",
+      "radius_m": 8650
+    },
+    {
+      "lead": 47,
+      "printed_index_name": "Cleversburg Sink",
+      "heading": "CLEVERSBURG SINK",
+      "printed_page": 82,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=86",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "historical_access": "Permission each time",
+      "access_list_name": "Cleversburg Sink",
+      "access_list_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=2",
+      "decision": "mapped",
+      "public_name": "Cleversburg Sink (Cumberland County, PA)",
+      "access": "Permit",
+      "radius_m": 5000
+    },
+    {
+      "lead": 48,
+      "printed_index_name": "Cochlin Farm Cave",
+      "heading": "COCHLIN FARM CAVE",
+      "printed_page": 82,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=86",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "mapped",
+      "public_name": "Cochlin Farm Cave (Cumberland County, PA)",
+      "access": "Unknown",
+      "radius_m": 4750
+    },
+    {
+      "lead": 51,
+      "printed_index_name": "Conodoguinet Cave",
+      "heading": "CONODOGUINET CAVE",
+      "printed_page": 82,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=86",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "historical_access": "Unknown",
+      "access_list_name": "Conodoguinet Cave",
+      "access_list_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=12",
+      "decision": "held",
+      "reason": "The state natural heritage inventory identifies sensitive cave habitat here.",
+      "corroboration": "https://www.naturalheritage.state.pa.us/cnhi/cnhi/Cave%20Hill%20Nature%20Center.pdf"
+    },
+    {
+      "lead": 52,
+      "printed_index_name": "Conodoguinet Rock House",
+      "heading": "CONODOGUINET ROCK HOUSE",
+      "printed_page": 82,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=86",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "held",
+      "reason": "The bulletin identifies an archaeological rock shelter.",
+      "corroboration": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=87"
+    },
+    {
+      "lead": 57,
+      "printed_index_name": "Coy Cave",
+      "heading": "COY CAVE",
+      "printed_page": 83,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=87",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "historical_access": "Permission each time",
+      "access_list_name": "Hershey-Coy Cave",
+      "access_list_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=2",
+      "plate_pixel_extent_at_1_6x": [
+        [
+          240.1,
+          743.8
+        ],
+        [
+          244.7,
+          746.5
+        ]
+      ],
+      "decision": "mapped",
+      "public_name": "Hershey-Coy Cave System (Cumberland County, PA)",
+      "access": "Permission",
+      "radius_m": 8850
+    },
+    {
+      "lead": 58,
+      "printed_index_name": "Craighead Cave",
+      "heading": "CRAIGHEAD CAVE",
+      "printed_page": 83,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=87",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "historical_access": "Unknown",
+      "access_list_name": "Craighead Cave",
+      "access_list_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=22",
+      "plate_pixel_extent_at_1_6x": [
+        [
+          311.5,
+          715
+        ]
+      ],
+      "decision": "mapped",
+      "public_name": "Craighead Cave (Cumberland County, PA)",
+      "access": "Unknown",
+      "radius_m": 8600
+    },
+    {
+      "lead": 66,
+      "printed_index_name": "Devil's Den",
+      "heading": "DEVIL'S DEN",
+      "printed_page": 83,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=87",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "held",
+      "reason": "The authors describe a flooded passage and raise a possible connection with Cleversburg Sink. Separate system and independent access are unresolved.",
+      "corroboration": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=87"
+    },
+    {
+      "lead": 104,
+      "printed_index_name": "Hershey Cave",
+      "heading": "HERSHEY CAVE",
+      "printed_page": 83,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=87",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "combined",
+      "published_under": 57,
+      "corroboration": "https://mar.caves.org/bernard_smeltzer.htm",
+      "reason": "The regional society confirms the connection to Huber Coy Cave."
+    },
+    {
+      "lead": 124,
+      "printed_index_name": "Kelly Farm Cave",
+      "heading": "KELLY FARM CAVE",
+      "printed_page": 84,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=88",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "historical_access": "No caving",
+      "access_list_name": "Kelly Farm Cave",
+      "access_list_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=24",
+      "decision": "held",
+      "reason": "The entrance collapsed. The conservancy subsequently listed no caving.",
+      "corroboration": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=24"
+    },
+    {
+      "lead": 132,
+      "printed_index_name": "Lemoyne Cave",
+      "heading": "LEMOYNE CAVE",
+      "printed_page": 84,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=88",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "transcription_correction": "Lemonstone Cave corrected against the printed index image.",
+      "decision": "mapped",
+      "public_name": "Lemoyne Cave (Cumberland County, PA)",
+      "access": "Unknown",
+      "radius_m": 4150
+    },
+    {
+      "lead": 151,
+      "printed_index_name": "Mechanicsburg Cave",
+      "heading": "MECHANICSBURG CAVE",
+      "printed_page": 85,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=89",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "mapped",
+      "public_name": "Mechanicsburg Cave (Cumberland County, PA)",
+      "access": "Unknown",
+      "radius_m": 3900
+    },
+    {
+      "lead": 181,
+      "printed_index_name": "Parker Cave",
+      "heading": "PARKER CAVE",
+      "printed_page": 85,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=89",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "historical_access": "No caving",
+      "access_list_name": "Parker Cave",
+      "access_list_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=18",
+      "decision": "held",
+      "reason": "The conservancy recorded no caving. No later manager invitation was verified.",
+      "corroboration": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=18"
+    },
+    {
+      "lead": 183,
+      "printed_index_name": "Peiper Cave",
+      "heading": "PEIPER CAVE",
+      "printed_page": 85,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=89",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "historical_access": "No caving",
+      "access_list_name": "Peiper Cave",
+      "access_list_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=2",
+      "decision": "held",
+      "reason": "Gated private cave. The conservancy listed no caving and no current owner authorization was verified.",
+      "corroboration": "https://www.gardnerlibrary.org/journal/history-and-geology-shippensburg-area-caves"
+    },
+    {
+      "lead": 203,
+      "printed_index_name": "Robber Lewis Rocks",
+      "heading": "ROBBER LEWIS ROCKS",
+      "printed_page": 85,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=89",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "held",
+      "reason": "The bulletin explicitly describes a jointed sandstone outcrop with surface canyons.",
+      "corroboration": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=90"
+    },
+    {
+      "lead": 223,
+      "printed_index_name": "Sharp Farm Cave",
+      "heading": "SHARP FARM CAVE",
+      "printed_page": 86,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=90",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "historical_access": "Unknown",
+      "access_list_name": "Sharp Farm Cave",
+      "access_list_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=17",
+      "plate_pixel_extent_at_1_6x": [
+        [
+          249.1,
+          710.7
+        ]
+      ],
+      "decision": "mapped",
+      "public_name": "Sharp Farm Cave (Cumberland County, PA)",
+      "access": "Unknown",
+      "radius_m": 9050
+    },
+    {
+      "lead": 234,
+      "printed_index_name": "Springside Farm Cave",
+      "heading": "SPRINGSIDE FARM CAVE",
+      "printed_page": 86,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=90",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "transcription_correction": "Springdale Farm Cave corrected against the printed index image.",
+      "plate_pixel_extent_at_1_6x": [
+        [
+          247,
+          707
+        ],
+        [
+          262,
+          722
+        ]
+      ],
+      "decision": "mapped",
+      "public_name": "Springside Farm Cave (Cumberland County, PA)",
+      "access": "Unknown",
+      "radius_m": 6700
+    },
+    {
+      "lead": 238,
+      "printed_index_name": "Stoughstown Cave",
+      "heading": "STOUGHSTOWN CAVE",
+      "printed_page": 86,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=90",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "plate_pixel_extent_at_1_6x": [
+        [
+          251.1,
+          717.3
+        ],
+        [
+          255.7,
+          721.0
+        ]
+      ],
+      "decision": "mapped",
+      "public_name": "Stoughstown Cave (Cumberland County, PA)",
+      "access": "Unknown",
+      "radius_m": 9950
+    },
+    {
+      "lead": 244,
+      "printed_index_name": "Thrush Farm Cave",
+      "heading": "THRUSH FARM CAVE",
+      "printed_page": 86,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=90",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "historical_access": "Unknown",
+      "access_list_name": "Thrush Farm Cave",
+      "access_list_url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=18",
+      "plate_pixel_extent_at_1_6x": [
+        [
+          262.4,
+          719.4
+        ]
+      ],
+      "decision": "mapped",
+      "public_name": "Thrush Farm Cave (Cumberland County, PA)",
+      "access": "Unknown",
+      "radius_m": 8200
+    },
+    {
+      "lead": 255,
+      "printed_index_name": "Walnut Bottom Cave",
+      "heading": "WALNUT BOTTOM CAVE",
+      "printed_page": 86,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=90",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "held",
+      "reason": "The survey describes a filled cave and an obstructed entrance on its last inspection.",
+      "corroboration": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=91"
+    }
+  ],
+  "summary": {
+    "decisions": {
+      "mapped": 14,
+      "held": 8,
+      "combined": 1
+    },
+    "access": {
+      "Unknown": 12,
+      "Permit": 1,
+      "Permission": 1
+    },
+    "boundary_vertices": 8137,
+    "local_plate_checks_km": {
+      "Franklin/Perry": 0.9,
+      "Adams/York": 0.96,
+      "Adams/Franklin": 1.21,
+      "Dauphin/Perry": 0.86
+    },
+    "radius_range_m": [
+      3550,
+      9950
+    ]
+  },
+  "map_method": {
+    "foldout_pdf_page": 76,
+    "coordinates": "Pixels in the 1.6× render, from top left. Two positions enclose the full mark cluster.",
+    "local_holdout_pixels": {
+      "Cumberland/Franklin/Perry": [
+        208.5,
+        699.4
+      ],
+      "Cumberland/Adams/York": [
+        320.8,
+        736.6
+      ],
+      "Cumberland/Adams/Franklin": [
+        242.6,
+        772
+      ],
+      "Cumberland/Dauphin/Perry": [
+        372.2,
+        657.4
+      ]
+    },
+    "transform_source": "pennsylvania-berks-centre-review-20261128.json",
+    "plate_allowance_m": 8000,
+    "town_allowance_m": 3200,
+    "geometry": "Bounded areas are enclosed in circles with 0.6 percent and 125 m outward padding, then rounded up to 50 m. Co-located or ambiguous marks share an enclosing area. Named settlements on old sheet edges use the full settlement allowance."
+  },
+  "release": {
+    "before": 4683,
+    "added": 14,
+    "after": 4697,
+    "prior_public_records_unchanged": 4683,
+    "repeat_import_added": 0,
+    "import_tests_passed": 5,
+    "map_tests_passed": 15
+  },
+  "live_check": {
+    "result": "passed",
+    "public_circles": 4697,
+    "mushpot_radius_m": 250,
+    "reviewed_batch_records_matched": 14,
+    "compact_bytes": 2136930,
+    "full_bytes": 9221144,
+    "source_map_retained": true,
+    "closed_access_retained": true,
+    "catalogue_entries": 540016,
+    "email_recovery_configured": false,
+    "code_recovery_available": true,
+    "workflow": "not requested"
+  },
+  "source_checks": [
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1170073&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1171996&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1176114&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1179193&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1180844&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1182431&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1182850&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1187553&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1192176&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://mar.caves.org/bernard_smeltzer.htm",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://mar.caves.org/caveaccess.htm",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Carlisle_169847_1904_62500_geo.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_New%20Cumberland_169874_1906_62500_geo.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Newville_169896_1919_62500_geo.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://www.cumberlandcountypa.gov/DocumentCenter/View/2328/Watershed_Assessment",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://www.franklincountygrotto.com/project/carnegie-cave/",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://www.karst.org/index.php/2023/11/21/cleversburg-sink-preserve-permit-application/",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://www.karst.org/index.php/preserves-2/",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://www.messiah.edu/outdoors-club/caving/",
+      "status": 200,
+      "verified": true
+    }
+  ]
+}

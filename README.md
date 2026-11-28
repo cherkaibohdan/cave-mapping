@@ -5,7 +5,7 @@ A platform for underground explorers. The private mapping prototype produces edi
 **Open the current files:** [Start Here](START_HERE.md) or the grouped [Open Project](<Open Project>) folder. The index points to the presentation, reviewed financial model, live website, private maps and project tasks.
 
 Founders: Ian (caver / surveyor, domain + network), Bohdan (technical). Advisor: Prof. Schatten.
-The live map has 4,683 source-backed records as of November 28, 2026. The class backup contains the first 3,040. The [Berks and Centre release](docs/terra_berks_centre_survey_20261128.md) adds 26 named records. The [Franklin County release](docs/terra_franklin_survey_20261128.md) adds 24 named records. The [New Jersey release](docs/terra_new_jersey_survey_20261128.md) adds 81 records following the [Maryland survey release](docs/terra_maryland_survey_20261128.md).
+The live map has 4,697 source-backed records as of November 28, 2026. The class backup contains the first 3,040. The [Cumberland release](docs/terra_cumberland_survey_20261128.md) adds 14 named circles. The [Berks and Centre release](docs/terra_berks_centre_survey_20261128.md) adds 26 named records. The [Franklin County release](docs/terra_franklin_survey_20261128.md) adds 24 named records. The [New Jersey release](docs/terra_new_jersey_survey_20261128.md) adds 81 records following the [Maryland survey release](docs/terra_maryland_survey_20261128.md).
 Claude acts as an active cofounder: proposes, drafts, builds, pushes back.
 
 Project home: [private GitHub repository](https://github.com/cherkaibohdan/cave-mapping), branch `main`.

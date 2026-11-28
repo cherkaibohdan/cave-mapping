@@ -1,0 +1,92 @@
+{
+  "created": "2026-11-28",
+  "revision_note": "Corrected version. Codex supplied direct article text for the four headings my first version had as not extracted: ALEXANDER CA VERNSl (PDF 42, commercial), BRUBAKER (McNITT) CAVE (PDF 119), NAIL No.1 and NAIL No.2 (PDF 124, separate body entries). Those four rows, the totals and the remarks that depended on 'not extracted' are corrected below; all other results are unchanged.",
+  "scope": "All 21 Mifflin County leads in context/pennsylvania-b15-index.json (printed index pages as transcribed) crosschecked against context/pa-mifflin-headings.json (original-bulletin headings by physical PDF page, including the commercial chapter). Read-only; no web calls. No coordinates, private locations, access assumptions or publication.",
+  "limits": [
+    "The scan gives headings, quadrangle lines, figure labels and 'REDACTED' placeholders only. I read no entry text, so each lead's status (named description, report, destroyed, artificial) is unverified pending body check.",
+    "A matched heading shows a printed entry exists; it does not establish a mappable cave, a located entrance or present access.",
+    "OCR spelling damage remains. Where the index and the scan differ I list both spellings and do not choose.",
+    "I did not see printed footers for these pages. Physical PDF pages are the scan's page keys.",
+    "Quadrangle sheet scale and edition for the 1953 printing are unverified."
+  ],
+  "line_classes_used": {
+    "entry_heading": "a cave name followed by a quadrangle line on the page where the entry starts",
+    "figure_label": "a name repeated with 'MIFFLIN COUNTY', 'SURVEYED ... BY' or 'NATIONAL SPELEOLOGICAL SOCIETY' lines, which marks a cave map, not an entry",
+    "county_or_page_header": "'MIFFLIN COUNTY' alone, 'BULLETIN NUMBER 15, DECEMBER 1953', 'NATIONAL SPELEOLOGICAL SOCIETY'",
+    "mention": "a cave name that belongs to another county or a neighbouring entry (for example HARTMAN CAVE under MONROE COUNTY on PDF 126)"
+  },
+  "section_extent": {
+    "commercial_chapter": "PDF 42-51 (BAKER CAVERNS 42, CRYSTAL CAVE 43, HISTORIC INDIAN CAVE 44, INDIAN ECHO CAVE 45, LINCOLN CAVERNS 46, LOST RIVER CAVERNS 47, ONYX CAVE 48, PENN'S CAVE 49, WONDERLAND CAVERNS 50, WOODWARD CAVE 51); the ALEXANDER CAVERNS heading, missing from the scan extract, is on PDF 42 per Codex's direct article text (OCR form 'ALEXANDER CA VERNSl')",
+    "mifflin_county_section": "PDF 117-126. The MIFFLIN COUNTY label first appears on PDF 117 after the tail of the Lycoming section (Elimsport, Muncy Hill, Twin Hills, Williamsport and Milton quadrangle lines); Monroe County starts on PDF 126 with HARTMAN CAVE."
+  },
+  "page_offset_finding": {
+    "commercial": "+2 for all eleven commercial headings (printed 40-49 on PDF 42-51; Alexander Caverns and Baker Caverns both begin on printed 40, PDF 42)",
+    "mifflin_county": "+4 for every Mifflin lead that has a heading, with no exceptions (printed 113-122 on PDF 117-126).",
+    "caution": "Observation within this county only; each row keeps its own scan page. The +4 continues the run seen in late Centre and Cumberland."
+  },
+  "totals": {
+    "leads": 21,
+    "exact_name_entry_heading": 15,
+    "name_variant_entry_heading": 6,
+    "heading_name_not_extracted": 0,
+    "not_found": 0,
+    "check": "15+6 = 21",
+    "exact_name_note": "The 15 include the four corrected rows: Alexander Caverns (OCR 'CA VERNSl'), Brubaker (McNitt) Cave, Nail No. 1 Cave and Nail No. 2 Cave.",
+    "leads_with_a_figure_label_on_a_nearby_page": 4,
+    "figure_labels_ignored_as_entries": 4,
+    "page_discrepancies_with_local_offset": 0,
+    "changed_since_first_version": "From 11 exact / 6 variant / 4 not extracted to 15 / 6 / 0. The four leads moved to exact on Codex's direct article text, not on the scan extract."
+  },
+  "rows": [
+    {"n": 1, "numbered_lead": 1, "index_name": "Altkin Cave", "index_printed_page": 113, "crosschecked_heading": "AITKIN CAVE", "scan_pdf_page": 117, "pdf_minus_index": 4, "heading_class": "entry_heading", "quadrangle": "Lewistown", "figure_label_pdf_page": 118, "uncertainty": "spelling variant: index Altkin, heading Aitkin (l and i are easily confused in OCR); unresolved which is printed", "identity_flags": ["name_variant", "related name Little Aitkin Cave (lead 137) shares the stem; separate lead", "a figure on PDF 118 repeats the name with MIFFLIN COUNTY and a survey credit; it is a map, not a second entry"]},
+    {"n": 2, "numbered_lead": 2, "index_name": "ALEXANDER CAVERNS", "index_printed_page": 40, "crosschecked_heading": "ALEXANDER CA VERNSl (OCR form of ALEXANDER CAVERNS)", "scan_pdf_page": 42, "pdf_minus_index": 2, "heading_class": "entry_heading", "quadrangle": null, "heading_source": "Codex's direct article text; the scan extract for PDF 42 had only BAKER CAVER NS and a running header", "uncertainty": "heading is garbled by OCR (spacing and a trailing 'l'); the commercial entry carries a press-time footnote about a historical closure, which is a dated 1953 remark and says nothing about today (I did not read the footnote itself)", "identity_flags": ["exact_name", "commercial_block_row", "historical_closure_footnote_at_press_time", "county label 'Mifflin' comes from the index, not the commercial chapter", "do not match on the name alone to any Alexander Cavern elsewhere"]},
+    {"n": 3, "numbered_lead": 3, "index_name": "Allensville Cave", "index_printed_page": 115, "crosschecked_heading": "ALLENSVILLE CAVE", "scan_pdf_page": 119, "pdf_minus_index": 4, "heading_class": "entry_heading", "quadrangle": "Allensville", "uncertainty": "name matches; quadrangle name is the same as the place name, so a sheet check is needed", "identity_flags": ["exact_name"]},
+    {"n": 4, "numbered_lead": 13, "index_name": "Barrville Cave", "index_printed_page": 115, "crosschecked_heading": "BARRVILLE CAVE", "scan_pdf_page": 119, "pdf_minus_index": 4, "heading_class": "entry_heading", "quadrangle": "Lewistown", "uncertainty": "none beyond the general limits", "identity_flags": ["exact_name"]},
+    {"n": 5, "numbered_lead": 24, "index_name": "Blue Springs Cave", "index_printed_page": 115, "crosschecked_heading": "BLUE SPRINGS CAVE", "scan_pdf_page": 119, "pdf_minus_index": 4, "heading_class": "entry_heading", "quadrangle": "Mt. Union", "uncertainty": "none beyond the general limits", "identity_flags": ["exact_name", "homonym: Blue Spring Cave in Franklin County (lead 23) is a different entry"]},
+    {"n": 6, "numbered_lead": 35, "index_name": "Brubaker (McNitt) Cave", "index_printed_page": 115, "crosschecked_heading": "BRUBAKER (McNITT) CAVE", "scan_pdf_page": 119, "pdf_minus_index": 4, "heading_class": "entry_heading", "quadrangle": "Lewistown (the Lewistown line at the end of PDF 119, after Blue Springs)", "heading_source": "Codex's direct article text; the scan extract had only an unnamed Lewistown line here", "figure_label_pdf_page": 120, "uncertainty": "none beyond the general limits; the alias (McNitt) is part of the heading", "identity_flags": ["exact_name", "alias_in_heading", "a figure on PDF 120 repeats the name with MIFFLIN COUNTY and a survey credit; it is a map, not a second entry"]},
+    {"n": 7, "numbered_lead": 76, "index_name": "Dump Cave", "index_printed_page": 116, "crosschecked_heading": "DUMP CAVE", "scan_pdf_page": 120, "pdf_minus_index": 4, "heading_class": "entry_heading", "quadrangle": "Lewistown", "uncertainty": "name suggests a dump site: whether natural or artificial is unverified", "identity_flags": ["exact_name", "generic name"]},
+    {"n": 8, "numbered_lead": 95, "index_name": "Goss Cave", "index_printed_page": 116, "crosschecked_heading": "GOSS CAVE", "scan_pdf_page": 120, "pdf_minus_index": 4, "heading_class": "entry_heading", "quadrangle": "Lewistown", "uncertainty": "none beyond the general limits", "identity_flags": ["exact_name"]},
+    {"n": 9, "numbered_lead": 106, "index_name": "Highland Park Cave", "index_printed_page": 116, "crosschecked_heading": "HIGHLAND PARK CAVE", "scan_pdf_page": 120, "pdf_minus_index": 4, "heading_class": "entry_heading", "quadrangle": "Lewistown", "uncertainty": "none beyond the general limits", "identity_flags": ["exact_name"]},
+    {"n": 10, "numbered_lead": 121, "index_name": "Johnson Cave", "index_printed_page": 117, "crosschecked_heading": "JOHNSON CAVES", "scan_pdf_page": 121, "pdf_minus_index": 4, "heading_class": "entry_heading", "quadrangle": "East Waterford", "uncertainty": "singular in the index, plural in the heading: one cave or a group is unresolved", "identity_flags": ["name_variant", "possible_group_name", "common surname: do not match on the name alone"]},
+    {"n": 11, "numbered_lead": 134, "index_name": "Lime Sink Caves", "index_printed_page": 117, "crosschecked_heading": "LIME SINK CAVES", "scan_pdf_page": 121, "pdf_minus_index": 4, "heading_class": "entry_heading", "quadrangle": "Milheim (spelled with one l in this line; the Centre section spells Millheim)", "uncertainty": "plural group name; quadrangle spelling differs from the Centre section and is unresolved", "identity_flags": ["exact_name", "plural_group", "sink-type name"]},
+    {"n": 12, "numbered_lead": 137, "index_name": "Little Indian Cave", "index_printed_page": 118, "crosschecked_heading": "LITTLE AITKIN CAVE", "scan_pdf_page": 122, "pdf_minus_index": 4, "heading_class": "entry_heading", "quadrangle": "Lewistown", "uncertainty": "the index says Indian, the heading says Aitkin: a different word, not a spelling slip. The pairing rests on the alphabetical slot (after Lime Sink Caves) and the +4 page, not on the name; unresolved", "identity_flags": ["name_variant_different_word", "stem shared with Altkin/Aitkin Cave (lead 1)", "other Indian Cave entries exist in other counties"]},
+    {"n": 13, "numbered_lead": 146, "index_name": "Maitland Cave", "index_printed_page": 118, "crosschecked_heading": "MAITLAND CAVE", "scan_pdf_page": 122, "pdf_minus_index": 4, "heading_class": "entry_heading", "quadrangle": "Lewistown", "uncertainty": "none beyond the general limits; a stray 'J. A.' fragment follows (text, not a heading)", "identity_flags": ["exact_name"]},
+    {"n": 14, "numbered_lead": 156, "index_name": "Millroy Caves", "index_printed_page": 118, "crosschecked_heading": "MILROY CAVES", "scan_pdf_page": 122, "pdf_minus_index": 4, "heading_class": "entry_heading", "quadrangle": "Lewistown", "uncertainty": "spelling variant: index Millroy, heading Milroy; unresolved", "identity_flags": ["name_variant", "plural_group"]},
+    {"n": 15, "numbered_lead": 163, "index_name": "Mt. Rock Cave", "index_printed_page": 119, "crosschecked_heading": "MT. ROCK CAVE", "scan_pdf_page": 123, "pdf_minus_index": 4, "heading_class": "entry_heading", "quadrangle": "Lewistown", "uncertainty": "fragments 'ENT', 'MIL', 'RANCE' on the same page are a split figure caption (ENTRANCE), not a heading", "identity_flags": ["exact_name"]},
+    {"n": 16, "numbered_lead": 165, "index_name": "Naglney Cave", "index_printed_page": 119, "crosschecked_heading": "NAGINEY CAVE", "scan_pdf_page": 123, "pdf_minus_index": 4, "heading_class": "entry_heading", "quadrangle": "Lewistown", "uncertainty": "spelling variant: index Naglney, heading Naginey (g-l versus g-i); unresolved", "identity_flags": ["name_variant"]},
+    {"n": 17, "numbered_lead": 166, "index_name": "Nail No. 1 Cave", "index_printed_page": 120, "crosschecked_heading": "NAIL No.1", "scan_pdf_page": 124, "pdf_minus_index": 4, "heading_class": "entry_heading", "quadrangle": "Lewistown", "heading_source": "Codex's direct article text; the scan extract had only two unnamed Lewistown lines on PDF 124", "uncertainty": "the heading reads 'NAIL No.1' without the word Cave; a '45 FT. SHAFT' figure and survey credit on the same page are not assigned to either Nail entry", "identity_flags": ["exact_name", "separate_body_entry_from_lead_167", "numbered_series_with_lead_167"]},
+    {"n": 18, "numbered_lead": 167, "index_name": "Nail No. 2 Cave", "index_printed_page": 120, "crosschecked_heading": "NAIL No.2", "scan_pdf_page": 124, "pdf_minus_index": 4, "heading_class": "entry_heading", "quadrangle": "Lewistown", "heading_source": "Codex's direct article text", "uncertainty": "the heading reads 'NAIL No.2' without the word Cave; the two nameless Lewistown lines in the scan extract are now explained by the two Nail headings", "identity_flags": ["exact_name", "separate_body_entry_from_lead_166", "numbered_series_with_lead_166"]},
+    {"n": 19, "numbered_lead": 198, "index_name": "Reedsville Cave", "index_printed_page": 121, "crosschecked_heading": "REEDSVILLE CAVE", "scan_pdf_page": 125, "pdf_minus_index": 4, "heading_class": "entry_heading", "quadrangle": "Lewistown", "uncertainty": "none beyond the general limits", "identity_flags": ["exact_name"]},
+    {"n": 20, "numbered_lead": 210, "index_name": "Rupert Cave", "index_printed_page": 121, "crosschecked_heading": "RUPERT CAVE", "scan_pdf_page": 125, "pdf_minus_index": 4, "heading_class": "entry_heading", "quadrangle": null, "figure_label_pdf_page": 125, "uncertainty": "the name appears twice on PDF 125, as a heading and again with MIFFLIN COUNTY (a figure label); no quadrangle line was extracted for it", "identity_flags": ["exact_name", "figure_label_on_same_page"]},
+    {"n": 21, "numbered_lead": 219, "index_name": "Sewara Cave", "index_printed_page": 122, "crosschecked_heading": "SEAWRA CAVE", "scan_pdf_page": 126, "pdf_minus_index": 4, "heading_class": "entry_heading", "quadrangle": "Mifflintown", "figure_label_pdf_page": 126, "uncertainty": "spelling variant: index Sewara, heading Seawra (letters transposed); unresolved. A second SEAWRA CAVE with MIFFLIN COUNTY and a survey credit on the same page is a figure label", "identity_flags": ["name_variant", "figure_label_on_same_page"]}
+  ],
+  "figure_labels_and_headers_not_counted_as_entries": [
+    "AITKIN / MIFFLIN / CAVE / COUNTY with a survey credit (PDF 118): the Aitkin map",
+    "BRUBAKER CAVE + MIFFLIN COUNTY + survey credit (PDF 120): the Brubaker map; it names the cave but is not an entry heading",
+    "ENTRANCE and split fragments (PDF 120, 123): figure captions",
+    "'45 FT. SHAFT' + MIFFLIN COUNTY + survey credit (PDF 124): a map, cave not named",
+    "RUPERT CAVE + MIFFLIN COUNTY (PDF 125) and SEAWRA CAVE + MIFFLIN COUNTY + survey credit (PDF 126): figure labels",
+    "Running headers 'NATIONAL SPELEOLOGICAL SOCIETY' and 'BULLETIN NUMBER 15, DECEMBER 1953' on many pages"
+  ],
+  "mentions_outside_the_mifflin_leads": [
+    "ELIMSPORT CAVE, MUNCY HILL CAVE and TWIN HILLS CAVE on PDF 117 are the end of the Lycoming section (Williamsport and Milton quadrangle lines), not Mifflin; Muncy Hill and Twin Hills match Lycoming index rows, Elimsport does not match a Lycoming index row I checked (the index has Ellensport Cave, lead 82)",
+    "HARTMAN CAVE (PDF 126) starts the Monroe section; it matches the Monroe index row (lead 103) and is not a Mifflin lead"
+  ],
+  "unresolved_variants_for_codex": [
+    "Altkin / Aitkin and the related Little Aitkin (lead 137, index 'Little Indian')",
+    "Johnson Cave / Johnson Caves",
+    "Millroy / Milroy",
+    "Naglney / Naginey",
+    "Sewara / Seawra",
+    "Lime Sink's quadrangle 'Milheim' versus 'Millheim'",
+    "Elimsport (scan, Lycoming) versus Ellensport (index): outside Mifflin but noticed in passing"
+  ],
+  "remaining_tasks": [
+    "Read the printed footers on PDF 117-126 to confirm +4 for each page, and PDF 42 for the commercial chapter's +2.",
+    "Settle the spelling variants above against the body text.",
+    "Read bodies to classify each lead as named description, report, destroyed or artificial; Dump Cave and the sink-type Lime Sink Caves are the name-flagged ones. Read the Alexander Caverns press-time closure footnote on PDF 42 as a dated 1953 remark only.",
+    "Check the Lewistown, Mt. Union, East Waterford, Allensville, Mifflintown and Milheim sheet scale and edition for the 1953 printing."
+  ],
+  "checks_not_run": "Code, body-text reading, footer reading and spatial checks NOT RUN by Claude.",
+  "published": 0
+}
