@@ -1,0 +1,135 @@
+{
+  "created": "2026-11-28",
+  "version": "final: reconciled with Codex's independent footer observations (see independent_footer_observations)",
+  "scope": "All 54 Berks (28) and Centre (26) index rows resolved against outputs/us-first-pass/context/pa-scan-berks-centre-pdf-pages.json (headings with physical PDF page numbers, including the commercial block). Index rows from outputs/us-first-pass/context/pennsylvania-b15-index.json. Read-only; no web calls.",
+  "provenance_note": "The 'index_printed_page' column keeps the originally transcribed index pages from the NSS insert exactly as transcribed, including seven values now shown to be wrong. They are kept as provenance, not corrected in place. The corrected printed pages for those seven rows are in independent_footer_observations.",
+  "headline_caveat": "A matched body heading establishes that a printed entry exists, not that the cave is mappable, located, still present or open. Nothing here gives access, positions or radii.",
+  "independent_footer_observations": {
+    "source": "Codex checked the actual archived-PDF pages and their printed footers; I did not see the footers myself and take these as reported.",
+    "rows": [
+      {"lead": "Berks 11 Bally (Henry) Cave", "heading_pdf_page": 59, "printed_footer_page": 57, "index_printed_page_as_transcribed": 67, "agrees_with_scan_pdf_page": true},
+      {"lead": "Berks 187 Pimple Grove Cave (heading reads Picnic Grove Cave)", "heading_pdf_page": 64, "printed_footer_page": 62, "index_printed_page_as_transcribed": 82, "agrees_with_scan_pdf_page": true},
+      {"lead": "Berks 188 Pinnacle Cave (heading reads Pinnacle Caves)", "heading_pdf_page": 65, "printed_footer_page": 63, "index_printed_page_as_transcribed": 83, "agrees_with_scan_pdf_page": true},
+      {"lead": "Berks 190 Poplar Neck", "heading_pdf_page": 65, "printed_footer_page": 63, "index_printed_page_as_transcribed": 83, "agrees_with_scan_pdf_page": "new: the heading POPLAR NECK, followed by 'Reading Quadrangle' and a description, is on PDF 65; my scan-based review had it not found", "note": "The Hamburg quadrangle line under Pinnacle Caves and the Reading line under Poplar Neck are therefore two separate headings, not one."},
+      {"lead": "Centre 25 Boalsburg Cave", "heading_pdf_page": 71, "printed_footer_page": 69, "index_printed_page_as_transcribed": 90, "agrees_with_scan_pdf_page": true},
+      {"lead": "Centre 36 Bruckerhoff Cave", "heading_pdf_page": 71, "printed_footer_page": 69, "index_printed_page_as_transcribed": 89, "agrees_with_scan_pdf_page": true},
+      {"lead": "Centre 39 Buffalo Run Cave", "heading_pdf_page": 71, "printed_footer_page": 69, "index_printed_page_as_transcribed": 90, "agrees_with_scan_pdf_page": true}
+    ],
+    "what_this_settles": "All seven transcribed index pages were wrong for these rows; the printed footers confirm +2 for them. This supports using the scan's physical PDF page, with the footer as the printed page, and shows the index insert's transcription is unreliable for a minority of rows.",
+    "what_it_does_not_settle": [
+      "The cause of each index error. Pimple 82 to 62, Pinnacle 83 to 63, Poplar Neck 83 to 63 and Bruckerhoff 89 to 69 each differ from the true page by one digit, but Bally 67 to 57 and Boalsburg/Buffalo Run 90 to 69 do not fit a simple 6/8 slip. I make no claim about cause.",
+      "Dragon Cave (index 58, heading on PDF 61, printed 59 at +2) was not part of the footer check and stays an unresolved one-page discrepancy.",
+      "The spelling of Picnic Grove versus Pimple Grove: the heading on PDF 64 (printed 62) sits in the alphabetical slot of the index's Pimple Grove row (index 82, true 62), which is why I pair them, but the match rests on slot and page, not on the name. Both spellings are kept and the match is a variant, unresolved; the same applies to the other five variants listed below."
+    ]
+  },
+  "method": "For each row I took the first heading occurrence that carries a quadrangle line (the body heading) and ignored later repeats that carry a county label or a figure caption. 'pdf_minus_index' is plain arithmetic (scan PDF page minus the index's printed page); it is a diagnostic, not an assumed offset.",
+  "limits": [
+    "The scan lists headings and quadrangle lines only, not body text, so statuses (named description, report, destroyed, artificial) remain unverified pending body check.",
+    "OCR spelling errors remain in the scan (for example SMULLTON, DREIBELBIS/DREIBILBIS, spaced letters). Where two spellings disagree I list both and do not choose.",
+    "Quadrangle names are as the scan shows them; sheet scale and edition for 1953 are unverified. Where the scan dropped the quadrangle name the cell is null.",
+    "No entrance directions, positions, access or radii are included.",
+    "A matched body heading does not establish a mappable cave or present access. Entries may be reports, destroyed or artificial features, and a 1953 survey says nothing about today."
+  ],
+  "offset_finding": {
+    "summary": "The difference between physical PDF page and the index's printed page is NOT constant across the two counties.",
+    "observed": [
+      "Commercial block: printed 40-49 sits on PDF 42-51 (+2 for all four Berks and Centre commercial rows).",
+      "Berks block: +2 for 23 of 28 rows by simple arithmetic; the five exceptions are Dragon (+3) and four rows (Bally, Pimple Grove, Pinnacle, Poplar Neck) whose transcribed index pages are wrong. Codex's footer check shows those four are in fact also +2 (printed 57, 62, 63, 63 on PDF 59, 64, 65, 65), so Dragon is the only Berks row whose page still disagrees.",
+      "Centre rows on PDF 72-74: +2 (Deer Bone through Penns Shelter).",
+      "PDF 75 and 76 are inserted plate pages (a Lincoln Caverns map heading on 75 and a commercial/undeveloped legend map on 76).",
+      "Centre rows on PDF 77-82 (Pleasant Gap through White Rock Quarry): +4 for all 11 rows plus Smithton, a self-consistent shift of 2 pages after the plates."
+    ],
+    "implication": "Do not apply a single offset. Treat each row's scan page as the physical page and the index page only as a cross-check. The shift from +2 to +4 is consistent with the two plate pages not being counted in the printed numbering, but that explanation is an inference."
+  },
+  "physical_blocks": {
+    "commercial": "PDF 42-51 (Baker Cavern 42, Crystal 43, Historic Indian 44, Indian Echo 45, Lincoln 46, Lost River 47, Onyx 48, Penn's 49, Wonderland 50, Woodward 51)",
+    "berks": "PDF 59-68 (the county label BERKS COUNTY appears at 59 and again on figure pages 61-68)",
+    "centre": "PDF 71-82 (CENTRE COUNTY label at 71)",
+    "neighbouring_counties_seen": "Blair 69-70, Bucks 70-71 (Dean 70, Durham 71), Clarion 83 (two INDIAN CAVE headings, each with Foxburg)"
+  },
+  "summary_counts": {
+    "berks": {"rows": 28, "exact_name_page_consistent": 20, "name_variant_page_consistent": 3, "exact_name_one_page_discrepancy": 1, "index_page_wrong_heading_reconciled": 4, "not_found_in_scan": 0, "check": "20+3+1+4 = 28", "reconciled_rows": "Bally (exact name), Pimple Grove (name variant, unresolved), Pinnacle (plural variant), Poplar Neck (now found)"},
+    "centre": {"rows": 26, "exact_name_page_consistent_at_plus_2": 11, "exact_name_page_consistent_at_plus_4_after_plates": 11, "name_variant_page_consistent_at_plus_4": 1, "index_page_wrong_heading_reconciled": 3, "check": "11+11+1+3 = 26", "reconciled_rows": "Boalsburg, Bruckerhoff, Buffalo Run (all exact names)"},
+    "all_54": {"heading_found": 54, "not_found_in_scan": 0, "index_page_wrong_heading_reconciled": 7, "name_variants_unresolved": 5, "name_variant_list": "Dreibills/Dreibilbis/Dreibelbis, Schofler/Schofer, Stone City Hill/Stone Cave Hill, Smithton/Smullton, Pimple Grove/Picnic Grove", "other_spelling_note": "Pinnacle Cave (index) versus Pinnacle Caves (heading) is a singular/plural difference only; Mohrysville versus Mohrsville is an alias spelling inside a matched heading.", "changed_since_first_version": "Poplar Neck moved from not found to found, so the totals changed from 53 found/1 not found to 54 found/0; 'page_conflict' rows are renamed 'index_page_wrong_heading_reconciled' and now number 7 instead of 6."}
+  },
+  "classification_codes": {
+    "exact_page_consistent": "heading name matches the index; scan page minus index page equals the local offset (+2 for Berks and early Centre, +4 for late Centre)",
+    "variant_page_consistent": "heading spelled differently from the index (scan or index OCR); page fits the local offset",
+    "exact_offset_off_by_one": "name matches; page differs from the local offset by one",
+    "index_page_wrong_heading_reconciled": "heading found; the transcribed index page conflicts with the scan page, and Codex's footer check confirmed the scan page and a printed page at +2 (see independent_footer_observations). Replaces the first version's 'page_conflict' label.",
+    "not_found": "no heading for this name in the scan (no row has this class in the final version)"
+  },
+  "rows": {
+    "columns": ["county", "numbered_lead", "expected_name_from_index", "index_printed_page", "scan_heading", "scan_pdf_page", "pdf_minus_index", "classification", "caveats"],
+    "data": [
+      ["Berks", 11, "Bally (Henry) Cave", 67, "BALLY (HENRY) CAVE", 59, -8, "index_page_wrong_heading_reconciled", "First Berks heading (Boyertown Quadrangle). Footer check: starts on PDF 59, printed 57; the transcribed index page 67 is wrong. A cross-reference heading 'HENRY CAVE (See Bally Cave)' is on PDF 62."],
+      ["Berks", 19, "Bertolet Cave", 58, "BERTOLET CAVE", 60, 2, "exact_page_consistent", "Reading Quadrangle."],
+      ["Berks", 43, "Centerport (Mohrysville) Cave", 58, "CENTERPORT (MOHRSVILLE) CAVE", 60, 2, "exact_page_consistent", "Quadrangle name lost in the scan (the line reads 'Quadrangle'). Cross-reference heading 'MOHRSVILLE CAVE' on PDF 64. Index spells the alias Mohrysville, the scan Mohrsville."],
+      ["Berks", 53, "Coon (Slate) Cave", 58, "COON (SLATE) CAVE", 60, 2, "exact_page_consistent", "Wernersville Quadrangle. Cross-reference 'SLATE CAVE (See Coon Cave)' on PDF 67. Not the Westmoreland Coon Cave (n54)."],
+      ["Berks", 59, "CRYSTAL CAVE", 41, "CR YST AL CAVE", 43, 2, "exact_page_consistent", "Commercial block; OCR letter spacing in the scan. Not Crystal Pit Cave (York)."],
+      ["Berks", 67, "Dietrich Cave", 58, "DIETRICH CAVE", 60, 2, "exact_page_consistent", "Reading Quadrangle."],
+      ["Berks", 71, "Dragon Cave", 58, "DRAGON CAVE", 61, 3, "exact_offset_off_by_one", "Hamburg Quadrangle. Index 58 would be PDF 60; the heading is on PDF 61, the same physical page as Dreibills (index 59). Either the index page is off by one or the heading sits near a page break."],
+      ["Berks", 73, "Dreibills Cave", 59, "DREIBILBIS CAVE", 61, 2, "variant_page_consistent", "Hamburg Quadrangle. The scan has two spellings on PDF 61 (DREIBILBIS and DREIBELBIS) and the index has Dreibills; three forms, spelling unresolved."],
+      ["Berks", 97, "Greshville Cave", 60, "GRESHVILLE CAVE", 62, 2, "exact_page_consistent", "Boyertown Quadrangle."],
+      ["Berks", 110, "Hobo Cave", 60, "HOBO CAVE", 62, 2, "exact_page_consistent", "Wernersville Quadrangle; a second HOBO CAVE line on PDF 62 is a figure label."],
+      ["Berks", 113, "Host Cave", 61, "HOST CAVE", 63, 2, "exact_page_consistent", "Wernersville Quadrangle (OCR-spaced in the scan)."],
+      ["Berks", 152, "Merkle Cave", 61, "MERKLE CAVE", 63, 2, "exact_page_consistent", "No quadrangle line in the scan; a second MERKLE CAVE line plus 'BERKS COUNTY' on PDF 63 is a figure label."],
+      ["Berks", 158, "Montello Cave", 62, "MONTELLO CAVE", 64, 2, "exact_page_consistent", "Quadrangle line not captured."],
+      ["Berks", 159, "Morgan Cave", 62, "MORGAN CAVE", 64, 2, "exact_page_consistent", "Quadrangle line not captured in this scan (an earlier extract gave Honeybrook; check the sheet coverage)."],
+      ["Berks", 172, "Noecker Cave", 62, "NOECKER CAVE", 64, 2, "exact_page_consistent", "Quadrangle line not captured."],
+      ["Berks", 177, "ONYX CAVE", 46, "ONYX CAVE", 48, 2, "exact_page_consistent", "Commercial block."],
+      ["Berks", 187, "Pimple Grove Cave", 82, "PICNIC GROVE CAVE", 64, -18, "index_page_wrong_heading_reconciled", "UNRESOLVED NAME VARIANT: the heading reads Picnic Grove, the index Pimple Grove. The pairing rests on the alphabetical slot and the page, not on the name; both spellings are kept. Footer check: starts on PDF 64, printed 62; the transcribed index page 82 is wrong."],
+      ["Berks", 188, "Pinnacle Cave", 83, "PINNACLE CAVES", 65, -18, "index_page_wrong_heading_reconciled", "Singular in the index, plural in the heading. Footer check: starts on PDF 65, printed 63; transcribed page 83 is wrong. It shares PDF 65 with Poplar Neck; the Hamburg quadrangle line belongs to Pinnacle Caves."],
+      ["Berks", 190, "Poplar Neck", 83, "POPLAR NECK", 65, -18, "index_page_wrong_heading_reconciled", "Found on Codex's check (my scan-based review had missed it): heading POPLAR NECK followed by 'Reading Quadrangle' and a description, PDF 65, printed 63; transcribed page 83 is wrong. The name has no cave word, so the entry's type is unverified."],
+      ["Berks", 214, "Schoenfeld Cave", 63, "SCHOENFELD CAVE", 65, 2, "exact_page_consistent", "Boyertown Quadrangle."],
+      ["Berks", 215, "Schofler Cave", 63, "SCHOFER CAVE", 65, 2, "variant_page_consistent", "Hamburg Quadrangle. Extra SCHOFER CAVE and 'BERKS COUNTY' lines on PDF 66 are the cave map. Spelling unresolved (Schofler versus Schofer)."],
+      ["Berks", 218, "Seaman (Phillips) Cave", 64, "SEAMAN (PHILLIPS) CAVE", 66, 2, "exact_page_consistent", "Wernersville Quadrangle. Cross-reference 'PHILLIPS CAVE (See Seaman Cave)' on PDF 64."],
+      ["Berks", 224, "Shearer Cave", 65, "SHEARER CAVE", 67, 2, "exact_page_consistent", "Reading Quadrangle."],
+      ["Berks", 227, "Sinking Spring Cave", 65, "SINKING SPRING CAVE", 67, 2, "exact_page_consistent", "Wernersville Quadrangle."],
+      ["Berks", 231, "South Temple Cave", 65, "SOUTH TEMPLE CAVE", 67, 2, "exact_page_consistent", "Reading Quadrangle; a second SOUTH TEMPLE CAVE line on PDF 68 is a figure label."],
+      ["Berks", 237, "Stone City Hill", 65, "STONE CAVE HILL", 67, 2, "variant_page_consistent", "Boyertown Quadrangle. Index lacks a cave word; scan has 'Cave'; unresolved which is printed."],
+      ["Berks", 248, "Tuckerton Cave", 65, "TUCKERTON CAVE", 67, 2, "exact_page_consistent", "Reading Quadrangle."],
+      ["Berks", 260, "West Reading Caves", 66, "WEST READING CAVES", 68, 2, "exact_page_consistent", "Reading Quadrangle (OCR-spaced); leading stray apostrophe in the scan."],
+      ["Centre", 25, "Boalsburg Cave", 90, "BOALSBURG CAVE", 71, -19, "index_page_wrong_heading_reconciled", "First Centre heading (Bellefonte Quadrangle), on the same PDF page as Durham Cave (Bucks, index 69). Footer check: PDF 71, printed 69; transcribed page 90 is wrong."],
+      ["Centre", 36, "Bruckerhoff Cave", 89, "BRUCKERHOFF CAVE", 71, -18, "index_page_wrong_heading_reconciled", "Centre Hall Quadrangle; same page as Boalsburg. Footer check: PDF 71, printed 69; transcribed page 89 is wrong."],
+      ["Centre", 39, "Buffalo Run Cave", 90, "BUFFALO RUN CAVE", 71, -19, "index_page_wrong_heading_reconciled", "Bellefonte Quadrangle; same page as Boalsburg. Footer check: PDF 71, printed 69; transcribed page 90 is wrong."],
+      ["Centre", 64, "Deer Bone Cave", 70, "DEER BONE CAVE", 72, 2, "exact_page_consistent", "Centre Hall Quadrangle."],
+      ["Centre", 91, "Fry Cave", 70, "FRY CAVE", 72, 2, "exact_page_consistent", "Allensville Quadrangle."],
+      ["Centre", 145, "Madisonburg Cave", 70, "MADISONBURG CAVE", 72, 2, "exact_page_consistent", "Centre Hall Quadrangle."],
+      ["Centre", 154, "Miller Caves", 70, "MILLER CAVES", 72, 2, "exact_page_consistent", "Allensville Quadrangle. This is the heading that the earlier extract had lost."],
+      ["Centre", 155, "Millheim Cave", 70, "MILLHEIM CAVE", 72, 2, "exact_page_consistent", "Millheim Quadrangle; a second line with 'CENTRE COUNTY' on PDF 73 is a cave map."],
+      ["Centre", 157, "Mine Cave", 71, "MINE CAVE", 73, 2, "exact_page_consistent", "Centre Hall Quadrangle. Mine-type name: whether natural is unverified."],
+      ["Centre", 173, "Noll Cave", 71, "NOLL CAVE", 73, 2, "exact_page_consistent", "Centre Hall Quadrangle. A later NOLL CAVE plus 'CENTRE COUNTY' on PDF 77 is a figure label, not the body."],
+      ["Centre", 175, "Oak Hall Cave", 72, "OAK HALL CAVE", 74, 2, "exact_page_consistent", "Bellefonte Quadrangle."],
+      ["Centre", 184, "PENN'S CAVE", 47, "PENN'S CAVE", 49, 2, "exact_page_consistent", "Commercial block. Not Penns Shelter Cave."],
+      ["Centre", 185, "Penns Shelter Cave", 72, "PENNS SHELTER CAVE", 74, 2, "exact_page_consistent", "Centre Hall Quadrangle. Shelter-type name. Followed by two plate pages (PDF 75-76)."],
+      ["Centre", 189, "Pleasant Gap Caves", 73, "PLEASANT GAP CAVES", 77, 4, "exact_page_consistent", "Centre Hall Quadrangle. Offset is +4 here, after plates on PDF 75-76. Plural group name."],
+      ["Centre", 191, "Porterfield Fissure", 73, "PORTERFIELD FISSURE", 77, 4, "exact_page_consistent", "Millheim Quadrangle. Fissure, not a cave word."],
+      ["Centre", 204, "Rock Cave", 73, "ROCK CAVE", 77, 4, "exact_page_consistent", "Quadrangle line falls on the next page in the scan; heading is at the foot of PDF 77."],
+      ["Centre", 205, "Rockview Cave", 74, "ROCKVIEW CAVE", 78, 4, "exact_page_consistent", "Bellefonte Quadrangle."],
+      ["Centre", 207, "Rossman Caves", 74, "ROSSMAN CAVES", 78, 4, "exact_page_consistent", "Centre Hall Quadrangle. A second ROSSMAN CAVES plus 'CENTRE COUNTY' on PDF 78 is the cave map. Plural group name. The earlier extract found only the diagram caption; the body heading is now confirmed."],
+      ["Centre", 222, "Sharer Cave", 75, "SHARER CAVE", 79, 4, "exact_page_consistent", "Centre Hall Quadrangle."],
+      ["Centre", 229, "Smithton Caves", 75, "SMULLTON CAVES", 79, 4, "variant_page_consistent", "Millheim Quadrangle. OCR spelling error probable (SMULLTON); unresolved. Plural group name."],
+      ["Centre", 233, "Spring Mills Cave", 75, "SPRING MILLS CAVE", 79, 4, "exact_page_consistent", "Centre Hall Quadrangle."],
+      ["Centre", 239, "Stover Cave", 76, "STOVER CAVE", 80, 4, "exact_page_consistent", "Millheim Quadrangle; a second STOVER CAVE plus 'CENTRE COUNTY' on PDF 81 and a 'PROFILE THROUGH CENTER OF CAVE' line on PDF 80 are figure labels."],
+      ["Centre", 252, "Veiled Lady Cave", 77, "VEILED LADY CAVE", 81, 4, "exact_page_consistent", "Centre Hall Quadrangle; a second line on PDF 82 is a figure label."],
+      ["Centre", 253, "Waddle Cave", 78, "WADDLE CAVE", 82, 4, "exact_page_consistent", "Bellefonte Quadrangle (spaced letters in the scan). Scan order puts Waddle before White Rock Quarry, as the index does; the earlier extract had them reversed."],
+      ["Centre", 261, "White Rock Quarry Cave", 78, "WHITE ROCK QUARRY CAVE", 82, 4, "exact_page_consistent", "Quadrangle line not captured. Quarry-type name: whether natural is unverified."],
+      ["Centre", 268, "WOODWARD CAVE", 49, "' '''OODWARD CAVE", 51, 2, "exact_page_consistent", "Commercial block; heavy OCR damage to the heading, so the match rests on position and the rest of the name."]
+    ]
+  },
+  "resolved_from_earlier_review": [
+    "Miller Caves, Pleasant Gap Caves, Porterfield Fissure, Rossman Caves and Smithton Caves (Centre) and Pinnacle (Berks) and West Reading Caves (Berks) now have named scan headings; the earlier gaps were extraction losses.",
+    "Poplar Neck is now found (PDF 65, printed 63) on Codex's page check; my first version said not found, and the Hamburg and Reading quadrangle lines on PDF 65 belong to two separate headings.",
+    "The six index-page conflicts plus Poplar Neck are confirmed by printed footers (Bally 57, Picnic Grove 62, Pinnacle 63, Poplar Neck 63, Boalsburg, Bruckerhoff and Buffalo Run 69). My earlier 6/8 digit-slip hypothesis is not asserted: it fits some rows only.",
+    "Centre order: the scan agrees with the index on Waddle before White Rock Quarry."
+  ],
+  "remaining_tasks": [
+    "Settle Dragon Cave's one-page discrepancy (index 58, heading PDF 61) with the printed footer.",
+    "Settle the spelling variants: Dreibills/Dreibilbis/Dreibelbis, Schofler/Schofer, Stone City Hill/Stone Cave Hill, Smithton/Smullton, Pimple/Picnic Grove, Mohrysville/Mohrsville.",
+    "Read the bodies to classify each row as named description, report, destroyed or artificial; the name-flagged rows are Mine Cave, Porterfield Fissure, Penns Shelter Cave, White Rock Quarry Cave, Stone City Hill and Poplar Neck.",
+    "Check quadrangle sheets (scale and edition) for the 1953 printing."
+  ],
+  "checks_not_run": "Code, body-text reading and spatial checks NOT RUN by Claude.",
+  "published": 0
+}

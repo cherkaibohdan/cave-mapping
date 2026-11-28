@@ -1,0 +1,1202 @@
+[
+  {
+    "name": "Auchenbaugh Cave (Franklin County, PA)",
+    "lat": 40.125,
+    "lon": -77.625,
+    "radius_m": 17750,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 91",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=95",
+        "source_id": "pa-nss15-franklin-7",
+        "locator": "Auchenbaugh Cave, printed p. 91 (archived PDF p. 95).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Shippensburg, PA 1923",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Shippensburg_170017_1923_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4692e4b00f54eb3f7ce2",
+        "locator": "Historical map sheet covering all same-name pre-1954 editions in the local USGS catalogue.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742055%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42055",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · access record",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=9",
+        "source_id": "pcc-2012-long-list",
+        "locator": "Aughenbaugh Cave, Franklin County, PDF p. 9. The 2012 list recorded access as unknown.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey mapped a network of narrow limestone passages. The site was on a farm in 1952. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Shippensburg historical map sheet within Franklin County."
+  },
+  {
+    "name": "Baker Caverns (Black-Coffey Caverns) (Franklin County, PA)",
+    "lat": 39.875,
+    "lon": -77.875,
+    "radius_m": 18300,
+    "kind": "Cave",
+    "access": "Permission",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 40",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=42",
+        "source_id": "pa-nss15-franklin-8",
+        "locator": "Baker Caverns (Black-Coffey Caverns), printed p. 40 (archived PDF p. 42).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Mercersburg, PA 1900",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Mercersburg_461839_1900_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a45e1e4b00f54eb3f6d71",
+        "locator": "Historical map sheet covering all same-name pre-1954 editions in the local USGS catalogue.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742055%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42055",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 91",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=95",
+        "source_id": "pa-nss15-franklin-9",
+        "locator": "Baker Cave No. 2 and its relation to Baker Caverns, printed p. 91 (archived PDF p. 95).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "National Speleological Society · former and current names",
+        "url": "https://caves.org/wp-content/uploads/p/reports/2107/AVP-2107.pdf",
+        "source_id": "nss-avp-2107",
+        "locator": "2021 report identifying Black-Coffey Caverns as the former Baker Caverns.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Black-Coffey Caverns · reservations",
+        "url": "https://www.explorefranklincountypa.com/event/caroling-orchestra-in-the-cave-black-coffey-caverns-greencastle/2026-12-10/",
+        "source_id": "franklin-tourism-black-coffey",
+        "locator": "The county tourism bureau links to the operator for its December 2026 events.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The former show cave is now called Black-Coffey Caverns. The county tourism bureau lists reserved events here. Arrange a visit through the operator.",
+    "uncertainty_method": "The circle covers the Mercersburg historical map sheet within Franklin County. The survey places the neighboring Baker Cave No. 2 on this sheet. An extra 500 m covers the reported separation."
+  },
+  {
+    "name": "Baker Cave No. 2 (Franklin County, PA)",
+    "lat": 39.875,
+    "lon": -77.875,
+    "radius_m": 17800,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 91",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=95",
+        "source_id": "pa-nss15-franklin-9",
+        "locator": "Baker Cave No. 2, printed p. 91 (archived PDF p. 95).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Mercersburg, PA 1900",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Mercersburg_461839_1900_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a45e1e4b00f54eb3f6d71",
+        "locator": "Historical map sheet covering all same-name pre-1954 editions in the local USGS catalogue.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742055%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42055",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · access record",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=20",
+        "source_id": "pcc-2012-long-list",
+        "locator": "Baker #2 Cave, Franklin County, PDF p. 20. The 2012 list recorded access as unknown.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey documents a natural limestone passage exposed by a roof collapse. This is a separate cave from the tour venue. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Mercersburg historical map sheet within Franklin County."
+  },
+  {
+    "name": "Breckbiel Cave (Franklin County, PA)",
+    "lat": 39.875,
+    "lon": -77.875,
+    "radius_m": 17800,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 91",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=95",
+        "source_id": "pa-nss15-franklin-33",
+        "locator": "Breckbiel Cave, printed p. 91 (archived PDF p. 95).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Mercersburg, PA 1900",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Mercersburg_461839_1900_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a45e1e4b00f54eb3f6d71",
+        "locator": "Historical map sheet covering all same-name pre-1954 editions in the local USGS catalogue.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742055%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42055",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County Grotto · access inquiries",
+        "url": "https://www.franklincountygrotto.com/caves/",
+        "source_id": "franklin-grotto-access",
+        "locator": "Regional access contact. No site-specific entry permission verified.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a limestone fissure with an underground stream on what was then farmland. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Mercersburg historical map sheet within Franklin County."
+  },
+  {
+    "name": "Buchanan Cave (Franklin County, PA)",
+    "lat": 39.875,
+    "lon": -77.875,
+    "radius_m": 17800,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 92",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=96",
+        "source_id": "pa-nss15-franklin-37",
+        "locator": "Buchanan Cave, printed p. 92 (archived PDF p. 96).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Mercersburg, PA 1900",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Mercersburg_461839_1900_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a45e1e4b00f54eb3f6d71",
+        "locator": "Historical map sheet covering all same-name pre-1954 editions in the local USGS catalogue.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742055%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42055",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · access record",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=15",
+        "source_id": "pcc-2012-long-list",
+        "locator": "Buchanan Cave, Franklin County, PDF p. 15. The 2012 list recorded access as unknown.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "A grotto mapped this cave in 1950. The survey describes a small limestone cave on land that was privately leased. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Mercersburg historical map sheet within Franklin County."
+  },
+  {
+    "name": "Deerdorff Cave (Franklin County, PA)",
+    "lat": 39.979394,
+    "lon": -77.608325,
+    "radius_m": 4550,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 92",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=96",
+        "source_id": "pa-nss15-franklin-65",
+        "locator": "Deerdorff Cave, printed p. 92 (archived PDF p. 96).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Chambersburg, PA 1902",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Chambersburg_167672_1902_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4505e4b00f54eb3f5650",
+        "locator": "Historical map sheet covering all same-name pre-1954 editions in the local USGS catalogue.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742055%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42055",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Green Village · USGS place reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1176129&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1176129",
+        "locator": "Named community used by the survey.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County Grotto · access inquiries",
+        "url": "https://www.franklincountygrotto.com/caves/",
+        "source_id": "franklin-grotto-access",
+        "locator": "Regional access contact. No site-specific entry permission verified.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "Several sinks are described together. At least one led into a room and passage in limestone on farmland. Current entry permission is unverified.",
+    "uncertainty_method": "The search area is the part of the historic Chambersburg sheet in Franklin County within 3.8 km of Green Village. The town-distance estimate includes a broad allowance for the old description and the extent of the settlement."
+  },
+  {
+    "name": "Duffield Cave (Franklin County, PA)",
+    "lat": 39.883711,
+    "lon": -77.575826,
+    "radius_m": 4400,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 93",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=97",
+        "source_id": "pa-nss15-franklin-74",
+        "locator": "Duffield Cave, printed p. 93 (archived PDF p. 97).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Chambersburg, PA 1902",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Chambersburg_167672_1902_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4505e4b00f54eb3f5650",
+        "locator": "Historical map sheet covering all same-name pre-1954 editions in the local USGS catalogue.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742055%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42055",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Duffield · USGS place reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1173577&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1173577",
+        "locator": "Named community used by the survey.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · access record",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=6",
+        "source_id": "pcc-2012-long-list",
+        "locator": "Duffield Cave, Franklin County, PDF p. 6. The 2012 list recorded access as unknown.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey includes a plan of a natural fissure cave exposed in a former limestone quarry. Current entry permission is unverified.",
+    "uncertainty_method": "The search area is the part of the historic Chambersburg sheet in Franklin County within 4.2 km of Duffield. The town-distance estimate includes a broad allowance for the old description and the extent of the settlement."
+  },
+  {
+    "name": "Goods Cave (Franklin County, PA)",
+    "lat": 39.875,
+    "lon": -77.625,
+    "radius_m": 17800,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 93",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=97",
+        "source_id": "pa-nss15-franklin-94",
+        "locator": "Goods Cave, printed p. 93 (archived PDF p. 97).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Chambersburg, PA 1902",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Chambersburg_167672_1902_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4505e4b00f54eb3f5650",
+        "locator": "Historical map sheet covering all same-name pre-1954 editions in the local USGS catalogue.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742055%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42055",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · access record",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=9",
+        "source_id": "pcc-2012-long-list",
+        "locator": "Goods Cave, Franklin County, PDF p. 9. The 2012 list recorded access as unknown.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin maps parallel limestone passages and a series of pits beneath former farmland. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Chambersburg historical map sheet within Franklin County."
+  },
+  {
+    "name": "Keefer Cave (Franklin County, PA)",
+    "lat": 39.770709,
+    "lon": -78.03395,
+    "radius_m": 3900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 94",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=98",
+        "source_id": "pa-nss15-franklin-122",
+        "locator": "Keefer Cave, printed p. 94 (archived PDF p. 98).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Needmore, PA 1935",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Needmore_171708_1935_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4602e4b00f54eb3f7113",
+        "locator": "Historical map sheet covering all same-name pre-1954 editions in the local USGS catalogue.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742055%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42055",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sylvan · USGS place reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1189212&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1189212",
+        "locator": "Named community used by the survey.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County Grotto · access inquiries",
+        "url": "https://www.franklincountygrotto.com/caves/",
+        "source_id": "franklin-grotto-access",
+        "locator": "Regional access contact. No site-specific entry permission verified.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a small natural room with a pool feeding a spring. It was on a farm at the time. Current entry permission is unverified.",
+    "uncertainty_method": "The search area is the part of the historic Needmore sheet in Franklin County within 4.2 km of Sylvan. The town-distance estimate includes a broad allowance for the old description and the extent of the settlement."
+  },
+  {
+    "name": "Kelly Hole (Franklin County, PA)",
+    "lat": 39.842305,
+    "lon": -77.882178,
+    "radius_m": 14500,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 94",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=98",
+        "source_id": "pa-nss15-franklin-125",
+        "locator": "Kelly Hole, printed p. 94 (archived PDF p. 98).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Mercersburg, PA 1900",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Mercersburg_461839_1900_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a45e1e4b00f54eb3f6d71",
+        "locator": "Historical map sheet covering all same-name pre-1954 editions in the local USGS catalogue.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742055%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42055",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Mercersburg · USGS place reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1180935&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1180935",
+        "locator": "Named community used by the survey.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County Grotto · access inquiries",
+        "url": "https://www.franklincountygrotto.com/caves/",
+        "source_id": "franklin-grotto-access",
+        "locator": "Regional access contact. No site-specific entry permission verified.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey documents a limestone room with two short passages and a pool on private property. Current entry permission is unverified.",
+    "uncertainty_method": "The search area is the part of the historic Mercersburg sheet in Franklin County within 11.9 km of Mercersburg. The town-distance estimate includes a broad allowance for the old description and the extent of the settlement."
+  },
+  {
+    "name": "Martin Cave (Franklin County, PA)",
+    "lat": 39.941715,
+    "lon": -77.825322,
+    "radius_m": 9350,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 94",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=98",
+        "source_id": "pa-nss15-franklin-148",
+        "locator": "Martin Cave, printed p. 94 (archived PDF p. 98).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Mercersburg, PA 1900",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Mercersburg_461839_1900_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a45e1e4b00f54eb3f6d71",
+        "locator": "Historical map sheet covering all same-name pre-1954 editions in the local USGS catalogue.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742055%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42055",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Edenville · USGS place reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1173996&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1173996",
+        "locator": "Named community used by the survey.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · access record",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=21",
+        "source_id": "pcc-2012-long-list",
+        "locator": "Martin Cave, Franklin County, PDF p. 21. The 2012 list recorded access as unknown.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes a short cave in faulted limestone on what was then farmland. Current entry permission is unverified.",
+    "uncertainty_method": "The search area is the part of the historic Mercersburg sheet in Franklin County within 8.2 km of Edenville. The town-distance estimate includes a broad allowance for the old description and the extent of the settlement."
+  },
+  {
+    "name": "Nicewander Cave (Franklin County, PA)",
+    "lat": 39.917599,
+    "lon": -77.804547,
+    "radius_m": 5900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 94",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=98",
+        "source_id": "pa-nss15-franklin-171",
+        "locator": "Nicewander Cave, printed p. 94 (archived PDF p. 98).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Mercersburg, PA 1900",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Mercersburg_461839_1900_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a45e1e4b00f54eb3f6d71",
+        "locator": "Historical map sheet covering all same-name pre-1954 editions in the local USGS catalogue.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742055%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42055",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Saint Thomas · USGS place reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1214007&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1214007",
+        "locator": "Named community used by the survey.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · access record",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=16",
+        "source_id": "pcc-2012-long-list",
+        "locator": "Nicewander Cave, Franklin County, PDF p. 16. The 2012 list recorded access as unknown.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "A survey plan documents a straight limestone passage with pools beneath what was then farmland. Current entry permission is unverified.",
+    "uncertainty_method": "The search area is the part of the historic Mercersburg sheet in Franklin County within 5.2 km of Saint Thomas. The town-distance estimate includes a broad allowance for the old description and the extent of the settlement."
+  },
+  {
+    "name": "Overcash Caves (Franklin County, PA)",
+    "lat": 39.875,
+    "lon": -77.875,
+    "radius_m": 17800,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 94",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=98",
+        "source_id": "pa-nss15-franklin-179",
+        "locator": "Overcash Caves, printed p. 94 (archived PDF p. 98).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Mercersburg, PA 1900",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Mercersburg_461839_1900_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a45e1e4b00f54eb3f6d71",
+        "locator": "Historical map sheet covering all same-name pre-1954 editions in the local USGS catalogue.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742055%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42055",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County Grotto · access inquiries",
+        "url": "https://www.franklincountygrotto.com/caves/",
+        "source_id": "franklin-grotto-access",
+        "locator": "Regional access contact. No site-specific entry permission verified.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "One record covers the four caves described together. The survey reports that water in the larger cave could rise rapidly with creek levels. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Mercersburg historical map sheet within Franklin County."
+  },
+  {
+    "name": "Red Bridge Cave (Franklin County, PA)",
+    "lat": 39.875,
+    "lon": -77.625,
+    "radius_m": 17800,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 96",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=100",
+        "source_id": "pa-nss15-franklin-195",
+        "locator": "Red Bridge Cave, printed p. 96 (archived PDF p. 100).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Chambersburg, PA 1902",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Chambersburg_167672_1902_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4505e4b00f54eb3f5650",
+        "locator": "Historical map sheet covering all same-name pre-1954 editions in the local USGS catalogue.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742055%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42055",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County Grotto · access inquiries",
+        "url": "https://www.franklincountygrotto.com/caves/",
+        "source_id": "franklin-grotto-access",
+        "locator": "Regional access contact. No site-specific entry permission verified.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes a natural shaft and a short passage near a railroad bridge. Access to the rail corridor is unverified. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Chambersburg historical map sheet within Franklin County."
+  },
+  {
+    "name": "St. Thomas Sinks (Franklin County, PA)",
+    "lat": 39.917599,
+    "lon": -77.804547,
+    "radius_m": 5900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 97",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=101",
+        "source_id": "pa-nss15-franklin-211",
+        "locator": "St. Thomas Sinks, printed p. 97 (archived PDF p. 101).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Mercersburg, PA 1900",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Mercersburg_461839_1900_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a45e1e4b00f54eb3f6d71",
+        "locator": "Historical map sheet covering all same-name pre-1954 editions in the local USGS catalogue.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742055%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42055",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Saint Thomas · USGS place reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1214007&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1214007",
+        "locator": "Named community used by the survey.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County Grotto · access inquiries",
+        "url": "https://www.franklincountygrotto.com/caves/",
+        "source_id": "franklin-grotto-access",
+        "locator": "Regional access contact. No site-specific entry permission verified.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey documents a chamber with two short passages among these sinks. A larger cave mentioned by a resident was unverified. Current entry permission is unverified.",
+    "uncertainty_method": "The search area is the part of the historic Mercersburg sheet in Franklin County within 5.2 km of Saint Thomas. The town-distance estimate includes a broad allowance for the old description and the extent of the settlement."
+  },
+  {
+    "name": "Scotland Cave (Franklin County, PA)",
+    "lat": 39.96871,
+    "lon": -77.587214,
+    "radius_m": 3400,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 97",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=101",
+        "source_id": "pa-nss15-franklin-217",
+        "locator": "Scotland Cave, printed p. 97 (archived PDF p. 101).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Chambersburg, PA 1902",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Chambersburg_167672_1902_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4505e4b00f54eb3f5650",
+        "locator": "Historical map sheet covering all same-name pre-1954 editions in the local USGS catalogue.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742055%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42055",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Scotland · USGS place reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1187156&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1187156",
+        "locator": "Named community used by the survey.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · access record",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=18",
+        "source_id": "pcc-2012-long-list",
+        "locator": "Scotland Cave, Franklin County, PDF p. 18. The 2012 list recorded access as unknown.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes a low chamber and a side passage affected by water on what was then farmland. Current entry permission is unverified.",
+    "uncertainty_method": "The search area is the part of the historic Chambersburg sheet in Franklin County within 3.2 km of Scotland. The town-distance estimate includes a broad allowance for the old description and the extent of the settlement."
+  },
+  {
+    "name": "Shively Cave (Franklin County, PA)",
+    "lat": 39.875,
+    "lon": -77.625,
+    "radius_m": 17800,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 97",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=101",
+        "source_id": "pa-nss15-franklin-225",
+        "locator": "Shively Cave, printed p. 97 (archived PDF p. 101).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Chambersburg, PA 1902",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Chambersburg_167672_1902_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4505e4b00f54eb3f5650",
+        "locator": "Historical map sheet covering all same-name pre-1954 editions in the local USGS catalogue.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742055%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42055",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County Grotto · access inquiries",
+        "url": "https://www.franklincountygrotto.com/caves/",
+        "source_id": "franklin-grotto-access",
+        "locator": "Regional access contact. No site-specific entry permission verified.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "A natural passage in folded limestone was exposed in an old prospect on farmland. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Chambersburg historical map sheet within Franklin County."
+  },
+  {
+    "name": "Snider Cave (Franklin County, PA)",
+    "lat": 39.917599,
+    "lon": -77.812803,
+    "radius_m": 7700,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 98",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=102",
+        "source_id": "pa-nss15-franklin-230",
+        "locator": "Snider Cave, printed p. 98 (archived PDF p. 102).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Mercersburg, PA 1900",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Mercersburg_461839_1900_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a45e1e4b00f54eb3f6d71",
+        "locator": "Historical map sheet covering all same-name pre-1954 editions in the local USGS catalogue.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742055%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42055",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Saint Thomas · USGS place reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1214007&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1214007",
+        "locator": "Named community used by the survey.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County Grotto · access inquiries",
+        "url": "https://www.franklincountygrotto.com/caves/",
+        "source_id": "franklin-grotto-access",
+        "locator": "Regional access contact. No site-specific entry permission verified.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes a room and a short passage with fallen rock on private property. Current entry permission is unverified.",
+    "uncertainty_method": "The search area is the part of the historic Mercersburg sheet in Franklin County within 6.6 km of Saint Thomas. The town-distance estimate includes a broad allowance for the old description and the extent of the settlement."
+  },
+  {
+    "name": "Spider Cave (Franklin County, PA)",
+    "lat": 39.977585,
+    "lon": -77.608325,
+    "radius_m": 5000,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 98",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=102",
+        "source_id": "pa-nss15-franklin-232",
+        "locator": "Spider Cave, printed p. 98 (archived PDF p. 102).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Chambersburg, PA 1902",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Chambersburg_167672_1902_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4505e4b00f54eb3f5650",
+        "locator": "Historical map sheet covering all same-name pre-1954 editions in the local USGS catalogue.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742055%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42055",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Green Village · USGS place reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1176129&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1176129",
+        "locator": "Named community used by the survey.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · access record",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=29",
+        "source_id": "pcc-2012-long-list",
+        "locator": "Spider Cave, Franklin County, PDF p. 29. The 2012 list recorded access as unknown.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin documents short connected fissures in limestone and a spider population observed in 1953. Current entry permission is unverified.",
+    "uncertainty_method": "The search area is the part of the historic Chambersburg sheet in Franklin County within 4.2 km of Green Village. The town-distance estimate includes a broad allowance for the old description and the extent of the settlement."
+  },
+  {
+    "name": "Staliper Cave (Franklin County, PA)",
+    "lat": 39.827878,
+    "lon": -77.903334,
+    "radius_m": 5200,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 98",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=102",
+        "source_id": "pa-nss15-franklin-235",
+        "locator": "Staliper Cave, printed p. 98 (archived PDF p. 102).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Mercersburg, PA 1900",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Mercersburg_461839_1900_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a45e1e4b00f54eb3f6d71",
+        "locator": "Historical map sheet covering all same-name pre-1954 editions in the local USGS catalogue.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742055%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42055",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Mercersburg · USGS place reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1180935&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1180935",
+        "locator": "Named community used by the survey.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · access record",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=28",
+        "source_id": "pcc-2012-long-list",
+        "locator": "Staliper Cave, Franklin County, PDF p. 28. The 2012 list recorded access as unknown.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a shelter with several short natural crawlways on two levels. The site was on farmland. Current entry permission is unverified.",
+    "uncertainty_method": "The search area is the part of the historic Mercersburg sheet in Franklin County within 5.0 km of Mercersburg. The town-distance estimate includes a broad allowance for the old description and the extent of the settlement."
+  },
+  {
+    "name": "Warren Point Cave (Franklin County, PA)",
+    "lat": 39.736049,
+    "lon": -78.049701,
+    "radius_m": 4700,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 98",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=102",
+        "source_id": "pa-nss15-franklin-256",
+        "locator": "Warren Point Cave, printed p. 98 (archived PDF p. 102).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Hancock, MD 1901",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/MD/62500/MD_Hancock_461512_1901_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4493e4b00f54eb3f4a25",
+        "locator": "Historical map sheet covering all same-name pre-1954 editions in the local USGS catalogue.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742055%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42055",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sylvan · USGS place reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1189212&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1189212",
+        "locator": "Named community used by the survey.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · access record",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=28",
+        "source_id": "pcc-2012-long-list",
+        "locator": "Warren Point Cave, Franklin County, PDF p. 28. The 2012 list recorded access as unknown.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes a single limestone passage with fossil mud cracks visible on the ceiling. Current entry permission is unverified.",
+    "uncertainty_method": "The search area is the part of the historic Hancock sheet in Franklin County within 8.2 km of Sylvan. The town-distance estimate includes a broad allowance for the old description and the extent of the settlement."
+  },
+  {
+    "name": "Welsh Run Cave (Franklin County, PA)",
+    "lat": 39.875,
+    "lon": -77.875,
+    "radius_m": 17800,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 98",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=102",
+        "source_id": "pa-nss15-franklin-258",
+        "locator": "Welsh Run Cave, printed p. 98 (archived PDF p. 102).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Mercersburg, PA 1900",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Mercersburg_461839_1900_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a45e1e4b00f54eb3f6d71",
+        "locator": "Historical map sheet covering all same-name pre-1954 editions in the local USGS catalogue.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742055%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42055",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · access record",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=12",
+        "source_id": "pcc-2012-long-list",
+        "locator": "Welsh Run Cave, Franklin County, PDF p. 12. The 2012 list recorded access as unknown.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The 1953 plan documents a cave with chambers and large calcite formations. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Mercersburg historical map sheet within Franklin County."
+  },
+  {
+    "name": "Worleytown Cave (Franklin County, PA)",
+    "lat": 39.875,
+    "lon": -77.875,
+    "radius_m": 17800,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 99",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=103",
+        "source_id": "pa-nss15-franklin-270",
+        "locator": "Worleytown Cave, printed p. 99 (archived PDF p. 103).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Mercersburg, PA 1900",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Mercersburg_461839_1900_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a45e1e4b00f54eb3f6d71",
+        "locator": "Historical map sheet covering all same-name pre-1954 editions in the local USGS catalogue.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742055%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42055",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County Grotto · access inquiries",
+        "url": "https://www.franklincountygrotto.com/caves/",
+        "source_id": "franklin-grotto-access",
+        "locator": "Regional access contact. No site-specific entry permission verified.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The description documents two parallel passages, one leading to a spring. The site was private property in 1953. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Mercersburg historical map sheet within Franklin County."
+  },
+  {
+    "name": "Zimmerman Cave (Franklin County, PA)",
+    "lat": 39.779701,
+    "lon": -78.03395,
+    "radius_m": 4550,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 99",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=103",
+        "source_id": "pa-nss15-franklin-272",
+        "locator": "Zimmerman Cave, printed p. 99 (archived PDF p. 103).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS 1:62500-scale Quadrangle for Needmore, PA 1935",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Needmore_171708_1935_62500_geo.pdf",
+        "source_id": "usgs-htmc-5a8a4602e4b00f54eb3f7113",
+        "locator": "Historical map sheet covering all same-name pre-1954 editions in the local USGS catalogue.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742055%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-42055",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sylvan · USGS place reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1189212&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1189212",
+        "locator": "Named community used by the survey.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · access record",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=25",
+        "source_id": "pcc-2012-long-list",
+        "locator": "Zimmerman Cave, Franklin County, PDF p. 25. The 2012 list recorded access as unknown.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin documents a natural fissure with a short side passage on what was then farmland. Current entry permission is unverified.",
+    "uncertainty_method": "The search area is the part of the historic Needmore sheet in Franklin County within 6.2 km of Sylvan. The town-distance estimate includes a broad allowance for the old description and the extent of the settlement."
+  }
+]

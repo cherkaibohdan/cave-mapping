@@ -1,0 +1,14 @@
+{
+  "result": "passed",
+  "public_circles": 4657,
+  "mushpot_radius_m": 250,
+  "reviewed_batch_records_matched": 24,
+  "compact_bytes": 2121641,
+  "full_bytes": 9117260,
+  "source_map_retained": true,
+  "closed_access_retained": true,
+  "catalogue_entries": 540016,
+  "email_recovery_configured": false,
+  "code_recovery_available": true,
+  "workflow": "not requested"
+}
