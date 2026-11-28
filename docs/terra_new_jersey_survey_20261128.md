@@ -6,7 +6,7 @@ Each record links to both the survey description and the table. Circles cover th
 
 Present-day entry permission is unverified for 80 records. Historical restrictions are dated. Twenty-one records have survey areas that overlap the Delaware Water Gap park boundary and link to the closure for caves on park land. The reserve manager requires advance arrangements and prior caving experience for guided visits to the main Crooked Swamp system. Its website can present a browser security check, so the condition is also written on the Terra record. [Park closure](https://www.nps.gov/dewa/learn/management/compendium.htm) · [Preserve manager](https://dep.nj.gov/njnlt/list-of-preserves/crooked-swamp-cave-preserve/)
 
-For the class demo, open Crooked Swamp and expand **Sources and location estimate**. The description opens at PDF page 26. Table I opens at PDF page 19. [Live Terra record](https://runner-instrument-mean-reported.trycloudflare.com/#/source/2118f6141be201a1f2935664)
+For the class demo, open Crooked Swamp and expand **Sources and location estimate**. The description is on PDF page 26 and Table I is on PDF page 19. The State Library serves the PDF as a download. If your browser downloads it, open it and enter the page number shown on the circle. [Live Terra record](https://runner-instrument-mean-reported.trycloudflare.com/#/source/2118f6141be201a1f2935664)
 
 The public map returned all 81 records with the reviewed locations, radii, access notes and links. All 4,552 previous public records were preserved. A repeat import added zero. The offline backup still contains 3,040 records.
 
