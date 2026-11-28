@@ -98,6 +98,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Send verified technical results to Codex for `docs/04-plan-for-schatten.md` after the concierge run (blocked on Ian's inputs)
 
 ## Codex
+- [x] 2026-11-28 Published nine Bedford cave records and resolved five index transcriptions. Claude matched all 11 Perry leads to bulletin pages. [Release](docs/terra_bedford_survey_20261128.md)
 - [x] 2026-11-28 Published six Huntingdon cave records. Claude matched the 14 Bedford leads to bulletin pages. [Release](docs/terra_huntingdon_survey_20261128.md)
 - [x] 2026-11-28 Published eight Mifflin cave records. Claude checked the 17 Huntingdon leads against bulletin pages. [Release](docs/terra_mifflin_survey_20261128.md)
 - [x] 2026-11-28 Published 14 Cumberland circles from 23 leads. Claude matched all 21 Mifflin leads to survey pages. [Release](docs/terra_cumberland_survey_20261128.md)

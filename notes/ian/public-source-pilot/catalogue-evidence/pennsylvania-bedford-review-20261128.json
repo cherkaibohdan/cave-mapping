@@ -1,0 +1,350 @@
+{
+  "survey": "Caves of Pennsylvania, NSS Bulletin 15 (1953), Bedford County",
+  "review_date": "2026-11-28",
+  "summary": {
+    "reviewed": 14,
+    "published": 9,
+    "held": 5,
+    "distinct_areas": 7,
+    "corrected_index_names": 5,
+    "alignment_controls": 8,
+    "max_leave_one_out_m": 2687,
+    "independent_town_comparisons_m": {
+      "Waterside": 1112,
+      "Manns Choice": 806,
+      "New Paris": 3063
+    },
+    "boundary_vertices_checked": 5080,
+    "radius_range_m": [
+      1950,
+      10200
+    ]
+  },
+  "lead_decisions": [
+    {
+      "lead": 46,
+      "transcribed_index_name": "Claycomb Sink",
+      "body_heading": "CLAYCOMB SINK",
+      "printed_page": 54,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=56",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "access_2012": {
+        "name": "Claycomb Sink",
+        "status": "Permission each time",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=31"
+      },
+      "decision": "mapped",
+      "name": "Claycomb Sink (Bedford County, PA)",
+      "access": "Unknown",
+      "radius_m": 8800
+    },
+    {
+      "lead": 68,
+      "transcribed_index_name": "Donahoe Cave",
+      "body_heading": "DONAHOE CAVE",
+      "printed_page": 54,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=56",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "access_2012": {
+        "name": "Eby #1 Cave",
+        "status": "Permission each time",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=18"
+      },
+      "decision": "mapped",
+      "name": "Donahoe Cave (Bedford County, PA)",
+      "access": "Unknown",
+      "radius_m": 8850
+    },
+    {
+      "lead": 69,
+      "transcribed_index_name": "Donaldson Cave",
+      "body_heading": "DONALDSON CAVE",
+      "printed_page": 54,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=56",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "held",
+      "reason": "The survey found the quarry entrance blocked in 1950. Small solution channels exposed in the quarry do not verify the reputed large cave beyond; no reopening verified.",
+      "additional_evidence": []
+    },
+    {
+      "lead": 108,
+      "transcribed_index_name": "Hippie Cave",
+      "body_heading": "HIPPLE CAVE",
+      "printed_page": 54,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=56",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "printed_index_name": "Hipple Cave",
+      "name_resolution": "Original numbered foldout read visually; agrees with the description heading.",
+      "access_2012": {
+        "name": "Hipple Cave",
+        "status": "Permission each time",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=5"
+      },
+      "decision": "held",
+      "reason": "Former show cave. The federal habitat plan identifies this private site as an Indiana bat hibernaculum. Historic grotto visits do not establish public access.",
+      "additional_evidence": [
+        "https://fis.fws.gov/docs/plan_documents/thcp/thcp_1235.pdf"
+      ]
+    },
+    {
+      "lead": 127,
+      "transcribed_index_name": "Kindley Farm Cave",
+      "body_heading": "KNISLEY FARM CAVE",
+      "printed_page": 55,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=57",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "printed_index_name": "Knisley Farm Cave",
+      "name_resolution": "Original numbered foldout read visually; agrees with the description heading.",
+      "decision": "held",
+      "reason": "The publisher’s print edition describes the opening as closed with trash. The extensive passages are a secondhand account. No verified reopening.",
+      "additional_evidence": [
+        "https://caves.org/wp-content/uploads/Publications/Bulletin/Vol_15.pdf"
+      ]
+    },
+    {
+      "lead": 138,
+      "transcribed_index_name": "Lockard Cave",
+      "body_heading": "LOCKARD CAVE",
+      "printed_page": 55,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=57",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "mapped",
+      "name": "Lockard Cave (Bedford County, PA)",
+      "access": "Unknown",
+      "radius_m": 8700
+    },
+    {
+      "lead": 160,
+      "transcribed_index_name": "Morgart Farm Cave",
+      "body_heading": "MORGART FARM CAVE",
+      "printed_page": 55,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=57",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "mapped",
+      "name": "Morgart Farm Cave (Bedford County, PA)",
+      "access": "Unknown",
+      "radius_m": 10200
+    },
+    {
+      "lead": 161,
+      "transcribed_index_name": "Mt. Oquaga Cave",
+      "body_heading": "MT. DALLAS CAVE",
+      "printed_page": 55,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=57",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "printed_index_name": "Mt. Dallas Cave",
+      "name_resolution": "Original numbered foldout read visually; agrees with the description heading.",
+      "access_2012": {
+        "name": "Mount Dallas Cave",
+        "status": "No caving",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=19"
+      },
+      "decision": "held",
+      "reason": "The 2012 inventory recorded no caving under Mount Dallas Cave. No current owner-authorized visitor process was verified.",
+      "additional_evidence": [
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=19"
+      ]
+    },
+    {
+      "lead": 170,
+      "transcribed_index_name": "New Paris Caves",
+      "body_heading": "NEW PARIS CAVES",
+      "printed_page": 56,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=58",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "held",
+      "reason": "Four documented shafts form a fossil locality. The excavators published their investigation of No. 4. No current managed visitor arrangement for the group was verified.",
+      "additional_evidence": [
+        "https://caves.org/wp-content/uploads/2023/11/vol-26-part-4.pdf",
+        "https://web.archive.org/web/20250920222400id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Deep_Caves_2012-12-01.pdf#page=3",
+        "https://web.archive.org/web/20250920222400id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Deep_Caves_2012-12-01.pdf#page=4"
+      ]
+    },
+    {
+      "lead": 213,
+      "transcribed_index_name": "Saltpetre Cave",
+      "body_heading": "SALTPETRE CAVE",
+      "printed_page": 56,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=58",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "mapped",
+      "name": "Saltpetre Cave (Bedford County, PA)",
+      "access": "Unknown",
+      "radius_m": 6700
+    },
+    {
+      "lead": 221,
+      "transcribed_index_name": "Shaffer Farm Cave",
+      "body_heading": "SHAFFER FARM CAVE",
+      "printed_page": 56,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=58",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "access_2012": {
+        "name": "Shaffer Farm Cave",
+        "status": "Unknown",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=24"
+      },
+      "decision": "mapped",
+      "name": "Shaffer Farm Cave (Bedford County, PA)",
+      "access": "Unknown",
+      "radius_m": 10200
+    },
+    {
+      "lead": 243,
+      "transcribed_index_name": "Taylor Cave",
+      "body_heading": "TAYLOR CAVE",
+      "printed_page": 57,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=59",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "access_2012": {
+        "name": "Taylors Well",
+        "status": "Unknown",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=19"
+      },
+      "decision": "mapped",
+      "name": "Taylor Cave (Bedford County, PA)",
+      "access": "Unknown",
+      "radius_m": 4700
+    },
+    {
+      "lead": 257,
+      "transcribed_index_name": "Wedlein Farm Cave",
+      "body_heading": "WEIDLEIN FARM CAVES",
+      "printed_page": 57,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=59",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "printed_index_name": "Weidlein Farm Caves",
+      "name_resolution": "Original numbered foldout read visually; agrees with the description heading.",
+      "decision": "mapped",
+      "name": "Weidlein Farm Caves (Bedford County, PA)",
+      "access": "Unknown",
+      "radius_m": 10200
+    },
+    {
+      "lead": 267,
+      "transcribed_index_name": "WONDERLAND CAVERN",
+      "body_heading": "WONDERLAND CAVERNS",
+      "printed_page": 48,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=50",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "printed_index_name": "Wonderland Caverns",
+      "name_resolution": "Original numbered foldout read visually; agrees with the description heading.",
+      "access_2012": {
+        "name": "Coral Caverns",
+        "status": "Permission each time",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=8"
+      },
+      "decision": "mapped",
+      "name": "Coral Caverns (Wonderland Caverns, Bedford County, PA)",
+      "access": "Tour",
+      "radius_m": 1950
+    }
+  ],
+  "published_source_link_checks": [
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1171560&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1180282&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1182354&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://elibrary.dcnr.pa.gov/PDFProvider.ashx?action=PDFStream&chksum=&docID=3617512&docName=FD02+Sweet+Root+Natural+Area+Map+2020&nativeExt=pdf&revision=0",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://mar.caves.org/caveaccess.htm",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://pabucketlist.com/exploring-coral-caverns-in-bedford-county-pa/",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Everett_172521_1900_62500_geo.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Hyndman_171892_1944_62500_geo.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://southamptontownship.wixsite.com/southampton/caves-",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742009%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://www.naturalheritage.state.pa.us/CNAI_PDFs/Bedford_CNHI_2018.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-forests/find-a-forest/buchanan/sightseeing",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://www.southamptonhistoricalsociety.com/",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://www.whitesulphursprings.org/activities/",
+      "status": 200,
+      "verified": true
+    }
+  ],
+  "release": {
+    "previous": 4711,
+    "added": 9,
+    "total": 4720,
+    "previous_public_documents_preserved": 4711,
+    "new_on_retry": 0
+  },
+  "tests": {
+    "import_tests_passed": 5,
+    "map_ui_tests_passed": 15
+  },
+  "guest_check": {
+    "result": "passed",
+    "public_circles": 4720,
+    "mushpot_radius_m": 250,
+    "reviewed_batch_records_matched": 9,
+    "compact_bytes": 2146008,
+    "full_bytes": 9282701,
+    "source_map_retained": true,
+    "closed_access_retained": true,
+    "catalogue_entries": 540016,
+    "email_recovery_configured": false,
+    "code_recovery_available": true,
+    "workflow": "not requested"
+  }
+}

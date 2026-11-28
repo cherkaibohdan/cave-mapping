@@ -1,0 +1,559 @@
+[
+  {
+    "name": "Claycomb Sink (Bedford County, PA)",
+    "lon": -78.4331,
+    "lat": 40.0951,
+    "radius_m": 8800,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The sink opens into a limestone shaft with a passage at its base. The conservancy recorded permission per visit in 2012. Current entry permission is unverified.",
+    "uncertainty_method": "The western foldout places mark 46 on the historical Everett sheet. The estimate allows 7.5 km around each map mark for alignment and drafting, clipped to the named sheet and Bedford County.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 54",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=56",
+        "source_id": "pa-nss15-bedford-46",
+        "locator": "Claycomb Sink, printed p. 54 (PDF p. 56).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered map and index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Bedford County, entry 46.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · 2012 inventory",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=31",
+        "source_id": "pcc-long-2012-31",
+        "locator": "Claycomb Sink, Bedford County. Recorded status: Permission each time.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS · historical Everett quadrangle",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Everett_172521_1900_62500_geo.pdf",
+        "source_id": "usgs-15min-everett",
+        "locator": "15-minute sheet named in the survey.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Bedford County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742009%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-42009",
+        "locator": "Census TIGERweb.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General guidance on arranging access.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Donahoe Cave (Bedford County, PA)",
+    "lon": -78.5879,
+    "lat": 39.7983,
+    "radius_m": 8850,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The survey describes a limestone chamber and smaller passages. Southampton Township identifies Donahoe as Eby’s Cave No. 1. The 2012 inventory recorded permission per visit. Current entry permission is unverified.",
+    "uncertainty_method": "The western foldout places mark 68 on the historical Hyndman sheet. The estimate allows 7.5 km around each map mark for alignment and drafting, clipped to the named sheet and Bedford County.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 54",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=56",
+        "source_id": "pa-nss15-bedford-68",
+        "locator": "Donahoe Cave, printed p. 54 (PDF p. 56).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered map and index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Bedford County, entry 68.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · 2012 inventory",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=18",
+        "source_id": "pcc-long-2012-18",
+        "locator": "Eby #1 Cave, Bedford County. Recorded status: Permission each time.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS · historical Hyndman quadrangle",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Hyndman_171892_1944_62500_geo.pdf",
+        "source_id": "usgs-15min-hyndman",
+        "locator": "15-minute sheet named in the survey.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Bedford County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742009%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-42009",
+        "locator": "Census TIGERweb.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Southampton Township · cave name history",
+        "url": "https://southamptontownship.wixsite.com/southampton/caves-",
+        "source_id": "southampton-eby-alias",
+        "locator": "Donahoe and Eby No. 1 are the same cave.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General guidance on arranging access.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Lockard Cave (Bedford County, PA)",
+    "lon": -78.4493,
+    "lat": 40.1839,
+    "radius_m": 8700,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "A short stream cave with two rooms. The survey records a sand fill at the end of the accessible passage. Current entry permission is unverified.",
+    "uncertainty_method": "The western foldout places mark 138 on the historical Everett sheet. The estimate allows 7.5 km around each map mark for alignment and drafting, clipped to the named sheet and Bedford County.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 55",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=57",
+        "source_id": "pa-nss15-bedford-138",
+        "locator": "Lockard Cave, printed p. 55 (PDF p. 57).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered map and index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Bedford County, entry 138.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS · historical Everett quadrangle",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Everett_172521_1900_62500_geo.pdf",
+        "source_id": "usgs-15min-everett",
+        "locator": "15-minute sheet named in the survey.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Bedford County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742009%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-42009",
+        "locator": "Census TIGERweb.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General guidance on arranging access.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Morgart Farm Cave (Bedford County, PA)",
+    "lon": -78.5628,
+    "lat": 39.9065,
+    "radius_m": 10200,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The survey documented a stream entering a limestone opening. The gully can fill during or after rain. Passage beyond the opening was unexamined. Current entry permission is unverified.",
+    "uncertainty_method": "Three marks are tightly grouped on the western foldout. All three records share a circle enclosing the group. The estimate allows 7.5 km around each map mark for alignment and drafting, clipped to the named sheet and Bedford County.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 55",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=57",
+        "source_id": "pa-nss15-bedford-160",
+        "locator": "Morgart Farm Cave, printed p. 55 (PDF p. 57).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered map and index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Bedford County, entry 160.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS · historical Hyndman quadrangle",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Hyndman_171892_1944_62500_geo.pdf",
+        "source_id": "usgs-15min-hyndman",
+        "locator": "15-minute sheet named in the survey.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Bedford County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742009%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-42009",
+        "locator": "Census TIGERweb.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General guidance on arranging access.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Saltpetre Cave (Bedford County, PA)",
+    "lon": -78.4892,
+    "lat": 39.8237,
+    "radius_m": 6700,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "Pennsylvania identifies this historic saltpeter cave in Buchanan State Forest. The surrounding Sweet Root Natural Area has hiking trails. Underground entry permission is unverified.",
+    "uncertainty_method": "The bulletin names the Hyndman quadrangle, and the state forest places this cave in Sweet Root gorge near Chaneysville. A 6.5 km planning radius around the town covers the gorge shown on the forest map.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 56",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=58",
+        "source_id": "pa-nss15-bedford-213",
+        "locator": "Saltpetre Cave, printed p. 56 (PDF p. 58).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Bedford County, entry 213.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Chaneysville · USGS community reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1171560&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1171560",
+        "locator": "Public town center.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Buchanan State Forest · sightseeing",
+        "url": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-forests/find-a-forest/buchanan/sightseeing",
+        "source_id": "dcnr-buchanan-sightseeing",
+        "locator": "State forest account of the historic saltpeter cave.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sweet Root Natural Area · state forest map",
+        "url": "https://elibrary.dcnr.pa.gov/PDFProvider.ashx?action=PDFStream&chksum=&docID=3617512&docName=FD02+Sweet+Root+Natural+Area+Map+2020&nativeExt=pdf&revision=0",
+        "source_id": "dcnr-sweet-root-map",
+        "locator": "Named gorge, trails and locality near Chaneysville.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Southampton Historical Society · cave hike",
+        "url": "https://www.southamptonhistoricalsociety.com/",
+        "source_id": "southampton-historical-society",
+        "locator": "Local society lists a hike to Salt Petre Cave.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General guidance on arranging access.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Shaffer Farm Cave (Bedford County, PA)",
+    "lon": -78.5628,
+    "lat": 39.9065,
+    "radius_m": 10200,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The survey describes a small branching limestone cave. The conservancy listed access as unknown in 2012. Current entry permission is unverified.",
+    "uncertainty_method": "Three marks are tightly grouped on the western foldout. All three records share a circle enclosing the group. The estimate allows 7.5 km around each map mark for alignment and drafting, clipped to the named sheet and Bedford County.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 56",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=58",
+        "source_id": "pa-nss15-bedford-221",
+        "locator": "Shaffer Farm Cave, printed p. 56 (PDF p. 58).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Bedford County, entry 221.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · 2012 inventory",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=24",
+        "source_id": "pcc-long-2012-24",
+        "locator": "Shaffer Farm Cave, Bedford County. Recorded status: Unknown.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · western cave map",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-map-west",
+        "locator": "Bedford County marks on PDF p. 75.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS · historical Hyndman quadrangle",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Hyndman_171892_1944_62500_geo.pdf",
+        "source_id": "usgs-15min-hyndman",
+        "locator": "15-minute sheet named in the survey.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Bedford County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742009%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-42009",
+        "locator": "Census TIGERweb.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General guidance on arranging access.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Taylor Cave (Bedford County, PA)",
+    "lon": -78.6447,
+    "lat": 40.1065,
+    "radius_m": 4700,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The survey records a water-filled shaft in a former quarry near New Paris. The bulletin distinguishes Taylor Cave from the separately listed New Paris fossil shafts. Current entry permission is unverified.",
+    "uncertainty_method": "The bulletin places this shaft in the New Paris area. The circle allows 4.5 km around the town for the historical quarry reference. This record covers Taylor Cave only.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 57",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=59",
+        "source_id": "pa-nss15-bedford-243",
+        "locator": "Taylor Cave, printed p. 57 (PDF p. 59).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Bedford County, entry 243.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · 2012 inventory",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=19",
+        "source_id": "pcc-long-2012-19",
+        "locator": "Taylors Well, Bedford County. Recorded status: Unknown.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "New Paris · USGS community reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1182354&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1182354",
+        "locator": "Public town center.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General guidance on arranging access.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Weidlein Farm Caves (Bedford County, PA)",
+    "lon": -78.5628,
+    "lat": 39.9065,
+    "radius_m": 10200,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The survey describes two small natural caves on the same former farm. A rockfall shortened the first passage. The second showed signs of flooding. Current entry permission is unverified.",
+    "uncertainty_method": "Three marks are tightly grouped on the western foldout. All three records share a circle enclosing the group. The estimate allows 7.5 km around each map mark for alignment and drafting, clipped to the named sheet and Bedford County.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 57",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=59",
+        "source_id": "pa-nss15-bedford-257",
+        "locator": "Weidlein Farm Caves, printed p. 57 (PDF p. 59).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Bedford County, entry 257.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · western cave map",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-map-west",
+        "locator": "Bedford County marks on PDF p. 75.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS · historical Hyndman quadrangle",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Hyndman_171892_1944_62500_geo.pdf",
+        "source_id": "usgs-15min-hyndman",
+        "locator": "15-minute sheet named in the survey.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Bedford County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742009%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-42009",
+        "locator": "Census TIGERweb.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General guidance on arranging access.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Coral Caverns (Wonderland Caverns, Bedford County, PA)",
+    "lon": -78.5911,
+    "lat": 40.0026,
+    "radius_m": 1950,
+    "kind": "Cave",
+    "access": "Tour",
+    "sensitive": false,
+    "summary": "The former Wonderland Caverns now operates as Coral Caverns. Guided visits are by appointment. The state identifies sensitive cave habitat here. Arrange a tour with the operator and stay on the guided route.",
+    "uncertainty_method": "The bulletin places the tour cave in Manns Choice. The estimate allows 1.8 km around the USGS town reference and includes the publicly advertised venue.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 48",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=50",
+        "source_id": "pa-nss15-bedford-267",
+        "locator": "Wonderland Caverns, printed p. 48 (PDF p. 50).",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Bedford County, entry 267.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · 2012 inventory",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=8",
+        "source_id": "pcc-long-2012-8",
+        "locator": "Coral Caverns, Bedford County. Recorded status: Permission each time.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Manns Choice · USGS community reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1180282&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1180282",
+        "locator": "Public town center.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Coral Caverns · photographed visitor notice",
+        "url": "https://pabucketlist.com/exploring-coral-caverns-in-bedford-county-pa/",
+        "source_id": "coral-visitor-notice",
+        "locator": "Name history and operator’s posted booking information.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Local visitor information · Coral Caverns",
+        "url": "https://www.whitesulphursprings.org/activities/",
+        "source_id": "coral-booking",
+        "locator": "Reservation guidance.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bedford County Natural Heritage Inventory (2018)",
+        "url": "https://www.naturalheritage.state.pa.us/CNAI_PDFs/Bedford_CNHI_2018.pdf#page=118",
+        "source_id": "pnhp-bedford-2018-118",
+        "locator": "Coral Caverns, visitor use and habitat concerns, PDF p. 118.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ]
+  }
+]

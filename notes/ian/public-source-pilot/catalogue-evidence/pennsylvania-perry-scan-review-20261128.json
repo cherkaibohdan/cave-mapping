@@ -1,0 +1,68 @@
+{
+  "created": "2026-11-28",
+  "scope": "All 11 Perry County numbered leads in context/pennsylvania-b15-index.json (printed index pages as transcribed) checked against context/pa-perry-headings.json (extracted headings by physical PDF page 129-132). Read-only; no web calls. No access claims, coordinates or publication.",
+  "limits": [
+    "The scan gives headings, quadrangle lines, figure labels and 'REDACTED' placeholders only. I read no entry text, so each lead's status (named description, report, destroyed, artificial) is unverified pending body check.",
+    "A matched heading shows a printed entry exists; it does not establish a mappable cave, a located entrance or present access.",
+    "OCR damage may remain in headings; where the index and scan differ I keep both spellings.",
+    "I did not see printed footers for these pages. Physical PDF pages are the scan's page keys.",
+    "Quadrangle sheet scale and edition for the 1953 printing are unverified.",
+    "Figure credits name surveyors; I have not copied personal names."
+  ],
+  "line_classes_used": {
+    "body_heading": "a cave name on the page where the entry starts, followed by a quadrangle line",
+    "figure_label": "a name repeated with a county label and a survey credit (a cave map); none of the 11 Perry leads has one in this extract",
+    "county_or_page_header": "'PERRY COUNTY', 'BULLETIN NUMBER 15, DECEMBER 1953', 'NATIONAL SPELEOLOGICAL SOCIETY'",
+    "adjacent_entry": "an entry from a neighbouring county on the same page"
+  },
+  "section_extent": {
+    "perry_county_section": "PDF 130-131. The PERRY COUNTY label first appears on PDF 130, after TURBOTVILLE CAVE (Northumberland County, Milton Quadrangle); the last Perry heading, WOOMER CAVE, is on PDF 131, followed by a PHILADELPHIA COUNTY label.",
+    "page_split": "Five Perry headings sit on PDF 130 (index 126) and six on PDF 131 (index 127), matching the index's own split exactly."
+  },
+  "page_offset_finding": {
+    "perry_county": "+4 for all 11 leads, with no exceptions (printed 126-127 on PDF 130-131)",
+    "caution": "Observation within this county; each row keeps its own scan page. +4 continues the run seen in late Centre, Cumberland, Mifflin and Huntingdon."
+  },
+  "order_check": "The heading order on the scan (Arnt, Bear, Blain, Girty's, Ickesburg, Quilliam's Rock, Route 22, Schull, Wallace, Wentz, Woomer) is identical to the index order, so the index lead sequence and the body sequence agree for every Perry row.",
+  "totals": {
+    "leads": 11,
+    "exact_name_body_heading": 11,
+    "name_variant_body_heading": 0,
+    "heading_name_not_extracted": 0,
+    "not_found": 0,
+    "check": "11 = 11",
+    "punctuation_only_differences": 2,
+    "punctuation_note": "Girty's (index uses a typographic apostrophe) and Quilliam's Rock Cave (scan heading reads QUILLIAMS ROCK CAVE without the apostrophe): treated as exact names.",
+    "page_discrepancies_with_local_offset": 0,
+    "figure_labels_for_perry_leads": 0,
+    "quadrangle_lines": "Loysville 5 (Arnt, Ickesburg, Quilliam's Rock, Schull, Woomer), East Waterford 3 (Blain, Wallace, Wentz), New Bloomfield 2 (Bear, Route 22), Millersburg 1 (Girty's) = 11"
+  },
+  "rows": [
+    {"n": 1, "numbered_lead": 6, "index_name": "Arnt Cave", "index_printed_page": 126, "verified_heading": "ARNT CAVE", "scan_pdf_page": 130, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Loysville", "ambiguities": ["first Perry heading, directly after the PERRY COUNTY label", "name resembles Arnold Cave (Snyder County, lead 5, PDF 132); they are different leads"]},
+    {"n": 2, "numbered_lead": 15, "index_name": "Bear Cave", "index_printed_page": 126, "verified_heading": "BEAR CAVE", "scan_pdf_page": 130, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "New Bloomfield", "ambiguities": ["homonym: Bear Cave in Westmoreland County (lead 16) is a different lead; do not match on the name alone"]},
+    {"n": 3, "numbered_lead": 20, "index_name": "Blain Cave", "index_printed_page": 126, "verified_heading": "BLAIN CAVE", "scan_pdf_page": 130, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "East Waterford", "ambiguities": []},
+    {"n": 4, "numbered_lead": 93, "index_name": "Girty’s", "index_printed_page": 126, "verified_heading": "GIRTY'S", "scan_pdf_page": 130, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Millersburg", "ambiguities": ["name has no cave word in the index or the heading: the type of feature is unverified", "likely a possessive for a longer name, but nothing in these extracts says so"]},
+    {"n": 5, "numbered_lead": 114, "index_name": "Ickesburg Cave", "index_printed_page": 126, "verified_heading": "ICKESBURG CAVE", "scan_pdf_page": 130, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Loysville", "ambiguities": []},
+    {"n": 6, "numbered_lead": 193, "index_name": "Quilliam's Rock Cave", "index_printed_page": 127, "verified_heading": "QUILLIAMS ROCK CAVE", "scan_pdf_page": 131, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Loysville", "ambiguities": ["apostrophe missing in the scan heading; punctuation only", "a 'Rock' name: whether a cave or shelter is unverified"]},
+    {"n": 7, "numbered_lead": 208, "index_name": "Route 22 Cave", "index_printed_page": 127, "verified_heading": "ROUTE 22 CAVE", "scan_pdf_page": 131, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "New Bloomfield", "ambiguities": ["name derives from a road number; do not match on the name alone"]},
+    {"n": 8, "numbered_lead": 216, "index_name": "Schull Cave", "index_printed_page": 127, "verified_heading": "SCHULL CAVE", "scan_pdf_page": 131, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Loysville", "ambiguities": []},
+    {"n": 9, "numbered_lead": 254, "index_name": "Wallace Cave", "index_printed_page": 127, "verified_heading": "WALLACE CAVE", "scan_pdf_page": 131, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "East Waterford", "ambiguities": ["common surname: do not match on the name alone"]},
+    {"n": 10, "numbered_lead": 259, "index_name": "Wentz Cave", "index_printed_page": 127, "verified_heading": "WENTZ CAVE", "scan_pdf_page": 131, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "East Waterford", "ambiguities": []},
+    {"n": 11, "numbered_lead": 269, "index_name": "Woomer Cave", "index_printed_page": 127, "verified_heading": "WOOMER CAVE", "scan_pdf_page": 131, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Loysville", "ambiguities": ["last Perry heading; a PHILADELPHIA COUNTY label follows on the same page"]}
+  ],
+  "adjacent_entries_and_headers_not_counted_as_perry_leads": [
+    "PDF 129: INDIAN CAVE (Easton Quadrangle), REDINGTON CAVES (Allentown) and WOLF CAVE (Allentown) are Northampton entries; they match Northampton index leads 118, 197 and 266 (index 125, +4). The extract spells the second heading REDINGTON, as the index does; the Easton and Allentown sheet names differ across the three.",
+    "PDF 130: OTHER CAVES (the closing paragraph of the Northampton section), then NORTHUMBERLAND COUNTY and TURBOTVILLE CAVE (Milton Quadrangle); it matches Northumberland lead 249 (index 126, +4).",
+    "PDF 131: PHILADELPHIA COUNTY label after WOOMER CAVE: the start of a section with no matching numbered lead among those I checked.",
+    "PDF 132: SNYDER COUNTY label, ARNOLD CAVE (Sunbury Quadrangle), BEAVERTOWN CAVE (Mifflinburg) and a second ARNOLD CAVE plus SNYDER COUNTY and a survey credit (a map label). These are Snyder entries (leads 5 and 17), not Perry.",
+    "Running headers 'NATIONAL SPELEOLOGICAL SOCIETY' and 'BULLETIN NUMBER 15, DECEMBER 1953'."
+  ],
+  "remaining_tasks": [
+    "Read the printed footers on PDF 130-131 to confirm +4.",
+    "Read bodies to classify each lead as named description, report, destroyed or artificial; the name-flagged rows are Girty's (no cave word) and Quilliam's Rock Cave.",
+    "Check whether Philadelphia County at the foot of PDF 131 has an index row (none in the 272-row index I used) and what the entry is.",
+    "Check the Loysville, East Waterford, New Bloomfield and Millersburg sheet scale and edition for the 1953 printing."
+  ],
+  "checks_not_run": "Code, body-text reading, footer reading and spatial checks NOT RUN by Claude.",
+  "published": 0
+}
