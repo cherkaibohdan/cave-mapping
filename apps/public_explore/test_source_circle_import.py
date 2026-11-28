@@ -68,3 +68,32 @@ def test_normal_import_is_private_and_keeps_original_citation(store):
     with store.connect() as db:
         record = db.execute('SELECT document FROM evidence_sites').fetchone()
         assert json.loads(record[0])['sources'][0]['source_id'] == 'test-source'
+
+
+def test_large_public_inventory_needs_independent_review_and_stays_idempotent(store):
+    documents = [circle(f'Inventory record {number}') for number in range(601)]
+    with pytest.raises(ValueError, match='account limit'):
+        import_circles(store, documents, 'author@example.test', dry_run=False)
+    with pytest.raises(ValueError, match='independent'):
+        import_circles(store, documents, 'author@example.test', 'reader@example.test',
+                       publish=True, reviewed=True, dry_run=False)
+    first = import_circles(store, documents, 'author@example.test', 'reviewer@example.test',
+                           publish=True, reviewed=True, dry_run=False)
+    assert first['new'] == 601
+    assert len(first['inserted']) == 601
+    second = import_circles(store, documents, 'author@example.test', 'reviewer@example.test',
+                            publish=True, reviewed=True, dry_run=False)
+    assert second['new'] == 0 and second['skipped_existing'] == 601
+    with store.connect() as db:
+        assert db.execute("SELECT COUNT(*) FROM evidence_sites WHERE status='public' AND reviewed_by='reviewer'").fetchone()[0] == 601
+    with pytest.raises(ValueError, match='account limit'):
+        import_circles(store, [circle('Private addition')], 'author@example.test', dry_run=False)
+
+
+def test_bulk_import_rejects_deleted_author_and_oversized_batch(store):
+    with store.connect() as db:
+        db.execute("UPDATE users SET role='deleted' WHERE id='author'")
+    with pytest.raises(ValueError, match='author account'):
+        import_circles(store, [circle()], 'author@example.test')
+    with pytest.raises(ValueError, match='5000'):
+        import_circles(store, [circle()] * 5001, 'author@example.test')

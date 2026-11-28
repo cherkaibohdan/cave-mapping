@@ -5,7 +5,7 @@ A platform for underground explorers. The private mapping prototype produces edi
 **Open the current files:** [Start Here](START_HERE.md) or the grouped [Open Project](<Open Project>) folder. The index points to the presentation, reviewed financial model, live website, private maps and project tasks.
 
 Founders: Ian (caver / surveyor, domain + network), Bohdan (technical). Advisor: Prof. Schatten.
-Current class build (revised 2026-11-28): 33 reviewed source circles and the open-data catalogue share Map, with private circle editing and account recovery/removal. Discover is deferred. See the [class release](docs/terra_circle_class_release_20261128.md).
+Current class build (revised 2026-11-28): 3,040 reviewed source-record circles and the open-data catalogue share Map, with private circle editing and account recovery/removal. Discover is deferred. See the [source expansion release](docs/terra_hundreds_release_20261128.md).
 Claude acts as an active cofounder: proposes, drafts, builds, pushes back.
 
 Project home: [private GitHub repository](https://github.com/cherkaibohdan/cave-mapping), branch `main`.
@@ -26,6 +26,7 @@ Raw scans and live pilot records remain in Box; the old Box `Shared/` mirror is 
 - `data/processed`                Outputs (gitignored)
 
 ## Status log
+- 2026-11-28: Published 3,007 additional source-record circles from Irish, French, Italian and US agency sources, bringing the total to 3,040. Preserved source links/access uncertainty, reduced map-list payload by 76%, repaired Fit map and refreshed the class backup. [Release evidence](docs/terra_hundreds_release_20261128.md).
 - 2026-11-27: Prepared the final company report, editable beta financial model and local demo backup. Deployed the reviewed discovery workflow with six sourced public visitor areas, repaired export/private-draft deletion, and verified restart/restore. The crawl finished with 568 sources and seven extracted distance clues. [Class report](docs/terra_class_final_20261127.md).
 - 2026-11-16: Started a time-boxed VPS crawl with more than 350 public seeds and added source-linked map and distance estimation to the private observation workflow. [Campaign guide](docs/terra_source_collection.md#run-a-multi-day-campaign).
 - 2026-11-16: Added direct intake from public search results. A 34-URL pilot retained 29 sources and manual review staged ten private visitor-area drafts. [Source pilot](docs/terra_source_collection.md#pilot-results).

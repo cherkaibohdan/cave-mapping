@@ -12,10 +12,13 @@ import time
 from observations import MIN_PUBLIC_RADIUS, SCHEMA, parse_site
 from store import Store
 
+MAX_REVIEWED_BATCH = 5000
+PRIVATE_ACCOUNT_LIMIT = 300
+
 
 def import_circles(store, documents, author_email, reviewer_email=None, *, publish=False, reviewed=False, dry_run=True):
-    if not isinstance(documents, list) or not documents or len(documents) > 250:
-        raise ValueError('Supply between one and 250 reviewed source circles')
+    if not isinstance(documents, list) or not documents or len(documents) > MAX_REVIEWED_BATCH:
+        raise ValueError(f'Supply between one and {MAX_REVIEWED_BATCH} reviewed source circles')
     if publish and (not reviewed or not reviewer_email):
         raise ValueError('Publication needs a completed review and a separate reviewer')
     parsed = [parse_site(document) for document in documents]
@@ -31,7 +34,7 @@ def import_circles(store, documents, author_email, reviewer_email=None, *, publi
         db.executescript(SCHEMA)
         db.execute('BEGIN IMMEDIATE')
         author = db.execute('SELECT id,role FROM users WHERE email=?', (author_email.lower(),)).fetchone()
-        if not author:
+        if not author or author['role'] == 'deleted':
             raise ValueError('The existing source author account was not found')
         reviewer = db.execute('SELECT id,role FROM users WHERE email=?', (reviewer_email.lower(),)).fetchone() if reviewer_email else None
         if publish and (not reviewer or reviewer['role'] != 'admin' or reviewer['id'] == author['id']):
@@ -41,7 +44,9 @@ def import_circles(store, documents, author_email, reviewer_email=None, *, publi
             old = json.loads(row['document'])
             existing[old['name'].casefold()] = {'id': row['id'], 'name': old['name'], 'status': row['status']}
         additions = [document for document in parsed if document['name'].casefold() not in existing]
-        if len(existing) + len(additions) > 300:
+        # Only the operator CLI's independently reviewed public import can exceed
+        # the ordinary private-account quota. Interactive creation stays capped.
+        if not publish and len(existing) + len(additions) > PRIVATE_ACCOUNT_LIMIT:
             raise ValueError('This batch would exceed the source account limit')
         result = {'dry_run': dry_run, 'reviewed': bool(reviewed), 'publish': bool(publish),
                   'candidates': len(parsed), 'new': len(additions), 'skipped_existing': len(parsed) - len(additions),

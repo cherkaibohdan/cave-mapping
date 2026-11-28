@@ -17,7 +17,7 @@ jobs:
           node-version: '22'
       - run: pip install -r apps/public_explore/requirements.txt -r apps/public_explore/requirements-test.txt
       - run: pip install laspy==2.7.0 lazrs==0.8.2 pyproj==3.8.0 pypdf==6.21.4
-      - run: python -m pytest apps/public_explore notes/ian/public-source-pilot tests/test_raw_returns.py tests/test_terra_source_collect.py tests/test_terra_uncertainty_circle.py tests/test_terra_distance_clues.py tests/test_terra_raw_rank.py tests/test_terra_source_circle_candidates.py -q
+      - run: python -m pytest apps/public_explore notes/ian/public-source-pilot tests/test_raw_returns.py tests/test_terra_source_collect.py tests/test_terra_uncertainty_circle.py tests/test_terra_distance_clues.py tests/test_terra_raw_rank.py tests/test_terra_source_circle_candidates.py scripts/test_terra_karst_inventory_circles.py tests/test_terra_registry_circles.py tests/test_terra_us_map_circles.py -q
       - run: node --test apps/public_explore/test_*.cjs
       - run: |
           for file in apps/public_explore/static/*.js apps/public_explore/sales_static/*.js apps/public_explore/raw_evidence_static/*.js apps/public_explore/observation_static/*.js; do node --check "$file"; done

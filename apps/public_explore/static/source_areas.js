@@ -178,8 +178,8 @@
     try {
       const result = [];
       let offset = 0;
-      for (let page = 0; page < 10; page += 1) {
-        const data = await api(ROOT + (offset ? "?offset=" + offset : ""));
+      for (let page = 0; page < 15; page += 1) {
+        const data = await api(ROOT + "?compact=true" + (offset ? "&offset=" + offset : ""));
         if (ticket !== requestId || user !== T.user()?.id) return;
         result.push(...data.sites);
         offset = data.next_offset;
@@ -676,7 +676,13 @@
       if (!SHOW_ON.includes(T.view())) return bounds;
       for (const area of currentFilters()) {
         if (!Number.isFinite(area.lat) || Math.abs(area.lat) > 85 || !Number.isFinite(area.lon)) continue;
-        bounds.extend(L.circle([area.lat, area.lon], {radius: area.radius_m}).getBounds());
+        // Leaflet Circle.getBounds needs an attached map. Compute a conservative
+        // geographic envelope directly so Fit map also works for offscreen areas.
+        const dy = area.radius_m / 110000;
+        const edgeLatitude = Math.min(89, Math.abs(area.lat) + dy);
+        const dx = area.radius_m / (110000 * Math.cos(edgeLatitude * Math.PI / 180));
+        bounds.extend([area.lat - dy, area.lon - dx]);
+        bounds.extend([area.lat + dy, area.lon + dx]);
       }
       return bounds;
     },

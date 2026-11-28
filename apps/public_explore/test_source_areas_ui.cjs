@@ -73,10 +73,13 @@ async function fixture({user = null, sites = [site()]} = {}) {
     return {points, extend(value) { points.push(value); return this; }, isValid: () => !!points.length};
   }
   function drawing(kind, coordinates, options) {
-    return {kind, coordinates, options, addTo(layer) { layer.items.push(this); return this; },
+    return {kind, coordinates, options, attached: false, addTo(layer) { this.attached = true; layer.items.push(this); return this; },
       bindTooltip(node) { this.tooltip = node; return this; }, on() {},
       bindPopup(node) { this.popup = node; return this; },
-      getBounds: () => ({coordinates, radius: options.radius})};
+      getBounds() {
+        if (!this.attached) throw new Error('Leaflet circles need a map before getBounds');
+        return {coordinates, radius: options.radius};
+      }};
   }
   const L = {
     layerGroup() {
@@ -125,6 +128,23 @@ test("published sources appear on the map with their uncertainty radius and filt
   f.elements.access.value = "Public";
   f.module.sync();
   assert.equal(f.layers[0].items.length, 0, "source access is not inferred from a free-text summary");
+});
+
+test("compact pagination keeps later inventories searchable beyond the old 2000 row cap", async () => {
+  const f = await fixture({sites: []});
+  f.setHandler(async url => {
+    assert.match(url, /^\/evidence-sites\?compact=true/);
+    const offset = Number(new URL("https://example.test" + url).searchParams.get("offset") || 0);
+    return {sites: Array.from({length: offset < 2000 ? 1000 : 1}, (_, index) =>
+      site({id: "inventory-" + (offset + index), name: "Record " + (offset + index),
+        lat: 40 + (offset + index) / 100000, sources: undefined})),
+      next_offset: offset < 2000 ? offset + 1000 : null};
+  });
+  await f.module.load();
+  f.elements.search.value = "Record 2000";
+  f.module.sync();
+  assert.match(content(f.elements["source-areas-list"]), /Record 2000/);
+  assert.equal(f.layers[0].items.filter(item => item.kind === "circle").length, 1);
 });
 
 test("selected circles survive map movement and disappear when leaving source detail", async () => {
@@ -181,7 +201,10 @@ test("Fit map ignores sources in Saved and only includes owned sources in My pla
   f.location.hash = "#/saved";
   assert.equal(f.module.bounds().isValid(), false);
   f.location.hash = "#/mine";
-  assert.equal(f.module.bounds().points.length, 1);
+  const envelope = f.module.bounds();
+  assert.equal(envelope.points.length, 2);
+  assert.ok(envelope.points[0][0] < 36 && envelope.points[1][0] > 36);
+  assert.ok(envelope.points[0][1] < -85 && envelope.points[1][1] > -85);
 });
 
 test("observations require a location, stay private, and retain the saved record when an upload fails", async () => {
@@ -199,7 +222,7 @@ test("observations require a location, stay private, and retain the saved record
   f.setHandler(async (url, method, payload) => {
     if (method === "POST" && url.endsWith("/observations")) return {observation: {id: "observation-a"}};
     if (url.endsWith("/files")) throw Error("Upload interrupted");
-    if (url === "/evidence-sites") return {sites: [site()], next_offset: null};
+    if (url.startsWith("/evidence-sites?")) return {sites: [site()], next_offset: null};
     return {site: site(), observations: []};
   });
   form.onsubmit({preventDefault() {}});
@@ -275,7 +298,7 @@ test("private circle edits send the displayed version and preserve every source 
   const form = walk(f.elements.detail).find(node => node.className.includes("source-area-form"));
   f.setHandler(async (url, method, payload) => {
     if (method === "PUT") return {site: {...original, ...payload, version: 8}};
-    if (url === "/evidence-sites") return {sites: [original], next_offset: null};
+    if (url.startsWith("/evidence-sites?")) return {sites: [original], next_offset: null};
     return {site: original, observations: []};
   });
   form.onsubmit({preventDefault() {}});

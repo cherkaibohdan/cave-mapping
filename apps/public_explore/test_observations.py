@@ -68,6 +68,45 @@ def public_area(owner, reviewer):
     return path
 
 
+def test_compact_inventory_pages_keep_all_public_rows_and_private_boundaries(setup):
+    app, owner, reader, reviewer, guest = setup
+    private_path = create_site(owner, name='Owner private location')
+    pending_path = create_site(owner, name='Owner pending location')
+    assert submit(owner, pending_path).status_code == 200
+    with app.state.store.connect() as db:
+        author = db.execute('SELECT owner FROM evidence_sites LIMIT 1').fetchone()[0]
+        document = json.dumps(site_payload(name='Public source inventory', access='Unknown'))
+        db.executemany('INSERT INTO evidence_sites(id,owner,document,status,created) VALUES(?,?,?,?,?)',
+                       [(f'{number:024x}', author, document, 'public', 1) for number in range(2201)])
+    ids = []
+    offset = 0
+    for expected in (1000, 1000, 201):
+        response = guest.get(ROOT, params={'compact': True, 'offset': offset})
+        assert response.status_code == 200
+        page = response.json()
+        assert len(page['sites']) == expected
+        for area in page['sites']:
+            assert 'sources' not in area and 'uncertainty_method' not in area
+            assert not area['owner'] and area['status'] == 'public'
+            assert area['access'] == 'Unknown'
+        ids.extend(area['id'] for area in page['sites'])
+        offset = page['next_offset']
+    assert offset is None and len(set(ids)) == 2201
+    assert len(guest.get(ROOT).json()['sites']) == 200
+    assert guest.get(private_path).status_code == 404
+    assert guest.get(pending_path).status_code == 404
+    detail = guest.get(ROOT + '/' + ids[0]).json()['site']
+    assert detail['sources'][0]['url'] == 'https://example.test/park.pdf'
+    assert detail['sources'][0]['excerpt'] == ''
+    owner_rows = owner.get(ROOT, params={'compact': True}).json()['sites']
+    assert {private_path.rsplit('/', 1)[1], pending_path.rsplit('/', 1)[1]} <= {row['id'] for row in owner_rows}
+    reader_rows = reader.get(ROOT, params={'compact': True}).json()['sites']
+    assert all(row['status'] == 'public' for row in reader_rows)
+    review_rows = reviewer.get(ROOT, params={'compact': True}).json()['sites']
+    assert pending_path.rsplit('/', 1)[1] in {row['id'] for row in review_rows}
+    assert private_path.rsplit('/', 1)[1] not in {row['id'] for row in review_rows}
+
+
 def create_observation(owner, path, **changes):
     response = owner.post(path + '/observations', json=visit(**changes))
     assert response.status_code == 200, response.text

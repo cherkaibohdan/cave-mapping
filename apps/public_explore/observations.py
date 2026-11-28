@@ -214,18 +214,24 @@ def register_observations(app, store, user, body, rate, max_file, user_quota, fi
         return {**result, 'source_url': source_link, 'source_title': title}
 
     @app.get('/api/evidence-sites')
-    def list_sites(request: Request, offset: int = 0):
+    def list_sites(request: Request, offset: int = 0, compact: bool = False):
         actor = user(request)
         if not 0 <= offset <= 100000:
             raise ValueError('Invalid search offset')
+        limit = 1000 if compact else 200
         with store.connect() as db:
             rows = db.execute(
                 "SELECT * FROM evidence_sites WHERE status='public' OR owner=? OR (? AND status='pending') "
-                "ORDER BY CASE status WHEN 'pending' THEN 0 WHEN 'private' THEN 1 ELSE 2 END,created DESC,id LIMIT 201 OFFSET ?",
-                (actor['id'] if actor else None, moderator(actor), offset),
+                "ORDER BY CASE status WHEN 'pending' THEN 0 WHEN 'private' THEN 1 ELSE 2 END,created DESC,id LIMIT ? OFFSET ?",
+                (actor['id'] if actor else None, moderator(actor), limit + 1, offset),
             ).fetchall()
-        return {'sites': [site_document(row, actor) for row in rows[:200]],
-                'next_offset': offset + 200 if len(rows) > 200 else None}
+        documents = [site_document(row, actor) for row in rows[:limit]]
+        if compact:
+            # Source documents and location methods are fetched on opening a
+            # detail. The map only needs these fields, even for large batches.
+            fields = ('id', 'name', 'kind', 'access', 'lat', 'lon', 'radius_m', 'summary', 'status', 'owner')
+            documents = [{key: document[key] for key in fields if key in document} for document in documents]
+        return {'sites': documents, 'next_offset': offset + limit if len(rows) > limit else None}
 
     @app.post('/api/evidence-sites')
     async def create_site(request: Request):
