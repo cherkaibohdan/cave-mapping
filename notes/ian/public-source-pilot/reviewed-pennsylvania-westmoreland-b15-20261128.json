@@ -1,0 +1,368 @@
+[
+  {
+    "name": "Coon Cave (Westmoreland County, PA)",
+    "lat": 40.36,
+    "lon": -79.15,
+    "radius_m": 8000,
+    "kind": "Cave",
+    "access": "Permission",
+    "sensitive": false,
+    "summary": "The 1953 account describes limestone passages and a stream. The gated cave is on Forbes State Forest land. The conservancy lists Memorial Day through Labor Day as the visiting season. Check gate status with the forest district or conservancy before visiting.",
+    "uncertainty_method": "The survey relates the Chestnut Ridge approach to Bolivar. The broad circle is centered on the regional approach reference, rounded to 0.01 degrees. The 8 km radius allows for the unknown distance from that reference to the cave.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 133",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=137",
+        "source_id": "pa-nss15-westmoreland-54",
+        "locator": "Coon Cave, PDF p. 137.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 54, Westmoreland County.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin description continued",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=138",
+        "source_id": "pa-nss15-westmoreland-54-cont",
+        "locator": "Printed p. 134, PDF p. 138.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bolivar · USGS community reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1169963&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1169963",
+        "locator": "Community reference for the regional estimate.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Mid-Atlantic Karst Conservancy · seasonal access",
+        "url": "https://www.karst.org/index.php/preserves-2/",
+        "source_id": "makc-preserves",
+        "locator": "Season, gate, ownership and contact in the named cave row.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Coon Cave · manager information",
+        "url": "https://www.karst.org/index.php/coon-cave/",
+        "source_id": "makc-coon-cave",
+        "locator": "Forbes State Forest ownership and seasonal gate management.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · historical access",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=1",
+        "source_id": "pcc-long-2012-1",
+        "locator": "Coon Cave, Westmoreland County. Dated inventory listing permission per visit.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Evac Cave (Westmoreland County, PA)",
+    "lat": 40.36,
+    "lon": -79.15,
+    "radius_m": 10000,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The survey describes an explored limestone passage on Chestnut Ridge. The conservancy inventory recorded permission per visit in 1997. Current permission is unverified. Nearby Coon Cave has a separate access policy.",
+    "uncertainty_method": "The survey puts Evac near Coon Cave on Chestnut Ridge but gives no distance between them. The circle uses the same general Bolivar-area reference as Coon, with a wider 10 km estimated radius.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 134",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=138",
+        "source_id": "pa-nss15-westmoreland-84",
+        "locator": "Evac Cave, PDF p. 138.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 84, Westmoreland County.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bolivar · USGS community reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1169963&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1169963",
+        "locator": "Community reference for the regional estimate.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · historical access",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=9",
+        "source_id": "pcc-long-2012-9",
+        "locator": "Evac Cave, Westmoreland County. Dated inventory listing permission per visit.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Greenbrier Cave (Westmoreland County, PA)",
+    "lat": 40.29,
+    "lon": -79.34,
+    "radius_m": 8000,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The survey describes a short stream passage in Greenbrier limestone in Loyalhanna Gorge. The gorge includes sensitive cave habitat. Current cave access and landowner permission are unverified.",
+    "uncertainty_method": "The bulletin names Kingston and Loyalhanna Gorge. An 8 km circle around the rounded USGS community reference represents the gorge at regional scale. The two documented caves share this search area.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 134",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=138",
+        "source_id": "pa-nss15-westmoreland-96",
+        "locator": "Greenbrier Cave, PDF p. 138.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 96, Westmoreland County.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Kingston · USGS community reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1178506&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1178506",
+        "locator": "Community reference for the regional estimate.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Natural Heritage Program · Loyalhanna Gorge",
+        "url": "https://www.naturalheritage.state.pa.us/cnhi/cnhi/Loyalhanna%20Gorge.pdf",
+        "source_id": "pnhp-loyalhanna-gorge",
+        "locator": "Gorge-level cave habitat and disturbance guidance.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General guidance on arranging landowner permission.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Lemon Hole (Westmoreland County, PA)",
+    "lat": 40.33,
+    "lon": -79.14,
+    "radius_m": 16500,
+    "kind": "Cave",
+    "access": "Permission",
+    "sensitive": false,
+    "summary": "The 1953 survey maps two passages. The gated cave is on Forbes State Forest land. The conservancy lists Memorial Day through Labor Day as the visiting season. Confirm gate status before visiting.",
+    "uncertainty_method": "The redacted survey identifies the historical New Florence quadrangle. The circle encloses the entire Westmoreland County portion of that 15-minute sheet, with a 1 km margin. The survey supplies no finer public distance for this estimate.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 134",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=138",
+        "source_id": "pa-nss15-westmoreland-131",
+        "locator": "Lemon Hole, PDF p. 138.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 131, Westmoreland County.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Passage survey",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=139",
+        "source_id": "pa-nss15-westmoreland-131-cont",
+        "locator": "Printed p. 135, PDF p. 139.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS historical New Florence quadrangle",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/48000/PA_New%20Florence_169879_1921_48000_geo.pdf",
+        "source_id": "usgs-new-florence-1921",
+        "locator": "15-minute sheet boundary, 1921.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Census Bureau · Westmoreland County",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742129%27&outFields=GEOID&returnGeometry=false&f=pjson",
+        "source_id": "tiger-42129",
+        "locator": "County boundary used to limit the historical sheet.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Mid-Atlantic Karst Conservancy · seasonal access",
+        "url": "https://www.karst.org/index.php/preserves-2/",
+        "source_id": "makc-preserves",
+        "locator": "Season, gate, ownership and contact in the named cave row.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Lemon Hole · manager information",
+        "url": "https://www.karst.org/index.php/lemon-hole/",
+        "source_id": "makc-lemon-hole",
+        "locator": "Forbes State Forest ownership and seasonal gate management.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · historical access",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=3",
+        "source_id": "pcc-long-2012-3",
+        "locator": "Lemon Hole, Westmoreland County. Dated inventory listing permission per visit.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Loyalhanna Caves (Westmoreland County, PA)",
+    "lat": 40.29,
+    "lon": -79.34,
+    "radius_m": 8000,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The survey describes a stream cave in Loyalhanna limestone. A separate filled crevice under the same heading was only a report. This record represents the documented passage. Current cave access and landowner permission are unverified.",
+    "uncertainty_method": "The bulletin names Kingston and Loyalhanna Gorge. An 8 km circle around the rounded USGS community reference represents the gorge at regional scale. The two documented caves share this search area.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 134",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=138",
+        "source_id": "pa-nss15-westmoreland-144",
+        "locator": "Loyalhanna Caves, PDF p. 138.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 144, Westmoreland County.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Kingston · USGS community reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1178506&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1178506",
+        "locator": "Community reference for the regional estimate.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Natural Heritage Program · Loyalhanna Gorge",
+        "url": "https://www.naturalheritage.state.pa.us/cnhi/cnhi/Loyalhanna%20Gorge.pdf",
+        "source_id": "pnhp-loyalhanna-gorge",
+        "locator": "Gorge-level cave habitat and disturbance guidance.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General guidance on arranging landowner permission.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Rudder Cave (Westmoreland County, PA)",
+    "lat": 40.32,
+    "lon": -79.11,
+    "radius_m": 13500,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The bulletin describes connected sandstone fissures west of Johnstown. It identifies the property as private in 1953. Present ownership and entry permission are unverified.",
+    "uncertainty_method": "The survey places Rudder about ten miles west of Johnstown on the New Florence sheet. The estimate allows 5 km either side of that distance and 45 degrees either side of west, then clips to Westmoreland County and the historical sheet. The enclosing circle adds 1 km.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 134",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=138",
+        "source_id": "pa-nss15-westmoreland-209",
+        "locator": "Rudder Cave, PDF p. 138.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Entry 209, Westmoreland County.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin description continued",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=139",
+        "source_id": "pa-nss15-westmoreland-209-cont",
+        "locator": "Printed p. 135, PDF p. 139.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS historical New Florence quadrangle",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/48000/PA_New%20Florence_169879_1921_48000_geo.pdf",
+        "source_id": "usgs-new-florence-1921",
+        "locator": "15-minute sheet boundary, 1921.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Census Bureau · Westmoreland County",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742129%27&outFields=GEOID&returnGeometry=false&f=pjson",
+        "source_id": "tiger-42129",
+        "locator": "County boundary used to limit the historical sheet.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Johnstown · USGS community reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1213975&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1213975",
+        "locator": "Community reference for the regional estimate.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General guidance on arranging landowner permission.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  }
+]

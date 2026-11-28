@@ -1,0 +1,81 @@
+{
+  "created": "2026-11-28",
+  "scope": "All 8 Snyder County numbered leads in context/pennsylvania-b15-index.json (printed index pages as transcribed) checked against context/pa-snyder-headings.json (extracted headings by physical PDF page 123-135). Read-only; no web calls. No access claims, coordinates or publication.",
+  "limits": [
+    "The scan gives headings, quadrangle lines, figure labels and 'REDACTED' placeholders only. I read no entry text, so each lead's status (named description, report, destroyed, artificial) is unverified pending body check.",
+    "A matched heading shows a printed entry exists; it does not establish a mappable cave, a located entrance or present access.",
+    "OCR damage may remain in headings; where the index and scan differ I keep both spellings.",
+    "I did not see printed footers for these pages. Physical PDF pages are the scan's page keys.",
+    "Quadrangle sheet scale and edition for the 1953 printing are unverified.",
+    "Figure credits name surveyors; I have not copied personal names."
+  ],
+  "line_classes_used": {
+    "body_heading": "a cave name on the page where the entry starts, followed by a quadrangle line",
+    "figure_label": "a name repeated with 'SNYDER COUNTY' and a survey credit, or short captions such as FEET or ISO: a cave map",
+    "county_or_page_header": "'SNYDER COUNTY' alone, 'BULLETIN NUMBER 15, DECEMBER 1953', 'NATIONAL SPELEOLOGICAL SOCIETY'",
+    "adjacent_entry": "an entry from a neighbouring county on the same page"
+  },
+  "section_extent": {
+    "snyder_county_section": "PDF 132-134. The SNYDER COUNTY label first appears on PDF 132 after the Perry entry WOOMER CAVE and a PHILADELPHIA COUNTY label on PDF 131; the last Snyder body heading is PAXTONVILLE CAVE on PDF 134, followed by SOMERSET COUNTY (BREASTWORK CAVE, SHAFER RUN CAVE).",
+    "page_split": "Arnold, Beavertown and the first unnamed Millerstown heading on PDF 132 (index 128); the second unnamed Millerstown line, Freeburg and Haas on PDF 133 (index 129); Paxtonville on PDF 134 (index 130)."
+  },
+  "page_offset_finding": {
+    "snyder_county": "+4 for the five leads with named headings and for the two Boyer rows by position (index 128-130, PDF 132-134), with one exception, McClure, discussed below.",
+    "caution": "Observation within this county; each row keeps its own scan page. +4 continues the run seen in late Centre, Cumberland, Mifflin, Huntingdon, Perry and Westmoreland."
+  },
+  "totals": {
+    "leads": 8,
+    "exact_name_body_heading": 5,
+    "name_variant_body_heading": 0,
+    "heading_name_not_extracted": 3,
+    "not_found": 0,
+    "check": "5+3 = 8",
+    "heading_name_not_extracted_detail": "Boyer Cave No. 1 and No. 2 (two Millerstown Quadrangle lines on PDF 132 and 133, position only) and McClure Cave (a Mifflintown Quadrangle line on PDF 133, position only, plus a map label on PDF 134).",
+    "page_discrepancies_with_local_offset": 1,
+    "page_discrepancy_detail": "McClure Cave only; see mcclure_discrepancy.",
+    "quadrangle_lines": "Sunbury 2 (Arnold, Freeburg), Mifflinburg 2 (Beavertown, Paxtonville), Millerstown 1 named (Haas) plus 2 position-only (Boyer No. 1 and No. 2), Mifflintown 1 position-only (McClure) = 8"
+  },
+  "mcclure_discrepancy": {
+    "index_name": "McClure Cave",
+    "index_printed_page": 120,
+    "problem": "Every other Snyder lead is indexed at 128-130; McClure alone is indexed at 120, which falls in the Mifflin block (printed 113-122).",
+    "what_the_scan_shows": [
+      "At +4, index 120 would be PDF 124. PDF 124 holds the Nail No. 1 and No. 2 entries (Mifflin, index 120) and a Mifflin map credit; there is no McClure line on it.",
+      "A MCCLURE CAVE label with 'SNYDER COUNTY' and a survey credit is on PDF 134; that is a map label (a figure), not a body heading, and by itself it places the cave's map in the Snyder section.",
+      "An unnamed 'Mifflintown Quadrangle' line sits on PDF 133 directly after HAAS CAVE and before PAXTONVILLE CAVE on PDF 134, which is where an alphabetical McClure heading would fall. It is the only candidate for the body heading; its name was not extracted."
+    ],
+    "reading": "The index page 120 looks like a transcription or misprint error and the entry belongs in the Snyder block. Plausibly the body heading is on PDF 133 (printed 129 at +4, the same page as Haas) and its map on PDF 134 (printed 130). Both are inferences from order and the +4 offset, not read page numbers.",
+    "what_is_not_established": "I make no claim about the true index digit or cause. The heading's name and the printed footers would settle it.",
+    "same_pattern_elsewhere": "Out-of-sequence index pages were later confirmed by footer check for Bally, Picnic Grove, Pinnacle, Poplar Neck, Boalsburg, Bruckerhoff and Buffalo Run in Berks and Centre; I do not assume McClure follows the same pattern."
+  },
+  "rows": [
+    {"n": 1, "numbered_lead": 5, "index_name": "Arnold Cave", "index_printed_page": 128, "verified_heading": "ARNOLD CAVE", "scan_pdf_page": 132, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Sunbury", "figure_label_pdf_page": 132, "ambiguities": ["first Snyder heading, directly after the SNYDER COUNTY label", "a second ARNOLD CAVE with 'SNYDER COUNTY' and a survey credit on the same page is a map, not a second entry", "name resembles Arnt Cave (Perry County, lead 6); a different lead"]},
+    {"n": 2, "numbered_lead": 17, "index_name": "Beavertown Cave", "index_printed_page": 128, "verified_heading": "BEAVERTOWN CAVE", "scan_pdf_page": 132, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Mifflinburg", "ambiguities": ["a '12R' fragment on the same page is a caption, not a heading"]},
+    {"n": 3, "numbered_lead": 29, "index_name": "Boyer Cave No. 1", "index_printed_page": 128, "verified_heading": null, "scan_pdf_page": null, "pdf_minus_index": null, "match_class": "heading_name_not_extracted", "quadrangle": "Millerstown (an unnamed line on PDF 132 after Beavertown)", "candidate_pdf_page": 132, "ambiguities": ["no heading with the Boyer name was extracted; an unnamed Millerstown Quadrangle line on PDF 132, after Beavertown and before the Arnold map label, fits the slot and the +4 page by position only", "numbered pair with lead 30; which of the two Millerstown lines belongs to which Boyer entry follows from page order but is unverified"]},
+    {"n": 4, "numbered_lead": 30, "index_name": "Boyer Cave No. 2", "index_printed_page": 129, "verified_heading": null, "scan_pdf_page": null, "pdf_minus_index": null, "match_class": "heading_name_not_extracted", "quadrangle": "Millerstown (an unnamed line at the top of PDF 133)", "candidate_pdf_page": 133, "ambiguities": ["no heading with the Boyer name was extracted; an unnamed Millerstown Quadrangle line opens PDF 133 before Freeburg, which fits the slot and the +4 page by position only", "numbered pair with lead 29"]},
+    {"n": 5, "numbered_lead": 90, "index_name": "Freeburg Cave", "index_printed_page": 129, "verified_heading": "FREEBURG CAVE", "scan_pdf_page": 133, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Sunbury", "ambiguities": ["spelling matches in index and scan; also a town name, so do not match on the name alone"]},
+    {"n": 6, "numbered_lead": 100, "index_name": "Haas Cave", "index_printed_page": 129, "verified_heading": "HAAS CAVE", "scan_pdf_page": 133, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Millerstown", "ambiguities": ["common surname: do not match on the name alone"]},
+    {"n": 7, "numbered_lead": 150, "index_name": "McClure Cave", "index_printed_page": 120, "verified_heading": null, "scan_pdf_page": null, "pdf_minus_index": null, "match_class": "heading_name_not_extracted_with_page_discrepancy", "quadrangle": "Mifflintown (an unnamed line on PDF 133 after Haas)", "candidate_pdf_page": 133, "figure_label_pdf_page": 134, "ambiguities": ["index page 120 is out of the Snyder block; see mcclure_discrepancy", "the name appears only in a map label on PDF 134 (with 'SNYDER COUNTY' and a survey credit); the body heading was not extracted", "common surname: do not match on the name alone"]},
+    {"n": 8, "numbered_lead": 182, "index_name": "Paxtonville Cave", "index_printed_page": 130, "verified_heading": "PAXTONVILLE CAVE", "scan_pdf_page": 134, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Mifflinburg", "ambiguities": ["last Snyder body heading; a SOMERSET COUNTY label follows on the same page"]}
+  ],
+  "figures_and_headers_not_counted_as_entries": [
+    "ARNOLD CAVE + SNYDER COUNTY + survey credit + FEET (PDF 132): the Arnold map",
+    "MCCLURE CAVE + SNYDER COUNTY + survey credit + ISO (PDF 134): the McClure map",
+    "'12R' and 'I' fragments (PDF 132): captions",
+    "Running headers 'NATIONAL SPELEOLOGICAL SOCIETY' and 'BULLETIN NUMBER 15, DECEMBER 1953'"
+  ],
+  "adjacent_entries_not_counted_as_snyder_leads": [
+    "PDF 123-125: MT. ROCK CAVE, NAGINEY CAVE, REEDSVILLE CAVE, RUPERT CAVE and two Lewistown lines with a Mifflin map credit are Mifflin entries (the extract includes them because they sit on the pages that index 120 would point to at +4).",
+    "PDF 131: QUILLIAMS ROCK CAVE through WOOMER CAVE are Perry entries; a PHILADELPHIA COUNTY label follows Woomer.",
+    "PDF 134: SOMERSET COUNTY label, BREASTWORK CAVE (Windber) with a 'BREASTWORK FARM.' fragment, SHAFER RUN CAVE (Somerset); they match Somerset leads 32 and 220 (index 130, +4).",
+    "PDF 135: UNION COUNTY label, BLUE HILL CAVE (Sunbury) and DALES CAVE with its level labels and a survey credit; they match Union leads 22 and 62 (index 131, +4)."
+  ],
+  "remaining_tasks": [
+    "Read the printed footers on PDF 132-134 to confirm +4, and on PDF 133-134 to settle where McClure's body heading and map fall.",
+    "Find the Boyer No. 1 and No. 2 headings and the McClure heading name on PDF 132-133.",
+    "Read bodies to classify each lead as named description, report, destroyed or artificial.",
+    "Check the Sunbury, Mifflinburg, Millerstown and Mifflintown sheet scale and edition for the 1953 printing."
+  ],
+  "checks_not_run": "Code, body-text reading, footer reading and spatial checks NOT RUN by Claude.",
+  "published": 0
+}

@@ -1,0 +1,249 @@
+{
+  "survey": "Caves of Pennsylvania, NSS Bulletin 15 (1953), Westmoreland County",
+  "review_date": "2026-11-28",
+  "summary": {
+    "reviewed": 11,
+    "published": 6,
+    "held": 5,
+    "distinct_circles": 5,
+    "radius_range_m": [
+      8000,
+      16500
+    ]
+  },
+  "lead_decisions": [
+    {
+      "lead": 16,
+      "survey_heading": "BEAR CAVE",
+      "printed_page": 132,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=136",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "held",
+      "reason": "The owners require written approval to publish specific location information. Free advance visit permits and seasonal hours are available through the preserve.",
+      "additional_sources": [
+        "https://www.karst.org/index.php/2019/05/27/bear-cave-management-plan/"
+      ]
+    },
+    {
+      "lead": 50,
+      "survey_heading": "CON CAVE",
+      "printed_page": 133,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=137",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "held",
+      "reason": "Con Cave is distinct from Coon Cave. The 2012 inventory records no caving (1997 record). No superseding access authorization was verified.",
+      "additional_sources": [
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=7"
+      ]
+    },
+    {
+      "lead": 54,
+      "survey_heading": "COON CAVE",
+      "printed_page": 133,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=137",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "mapped",
+      "name": "Coon Cave (Westmoreland County, PA)",
+      "radius_m": 8000,
+      "access": "Permission"
+    },
+    {
+      "lead": 55,
+      "survey_heading": "COPPERHEAD CAVE",
+      "printed_page": 134,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=138",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "held",
+      "reason": "The 2012 inventory records no caving (1998 record). No superseding access authorization was verified.",
+      "additional_sources": [
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=2"
+      ]
+    },
+    {
+      "lead": 84,
+      "survey_heading": "EVAC CAVE",
+      "printed_page": 134,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=138",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "mapped",
+      "name": "Evac Cave (Westmoreland County, PA)",
+      "radius_m": 10000,
+      "access": "Unknown"
+    },
+    {
+      "lead": 96,
+      "survey_heading": "GREENBRIER CAVE",
+      "printed_page": 134,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=138",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "mapped",
+      "name": "Greenbrier Cave (Westmoreland County, PA)",
+      "radius_m": 8000,
+      "access": "Unknown"
+    },
+    {
+      "lead": 131,
+      "survey_heading": "LEMON HOLE",
+      "printed_page": 134,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=138",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "mapped",
+      "name": "Lemon Hole (Westmoreland County, PA)",
+      "radius_m": 16500,
+      "access": "Permission"
+    },
+    {
+      "lead": 144,
+      "survey_heading": "LOYALHANNA CAVES",
+      "printed_page": 134,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=138",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "mapped",
+      "name": "Loyalhanna Caves (Westmoreland County, PA)",
+      "radius_m": 8000,
+      "access": "Unknown"
+    },
+    {
+      "lead": 194,
+      "survey_heading": "RATTLESNAKE CAVE",
+      "printed_page": 134,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=138",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "held",
+      "reason": "The bulletin also calls this Rattlesnake Den and describes a sink. The conservancy lists Rattlesnake Sink in Westmoreland as no caving (1997 record). The heritage program identifies Rattlesnake Cave in the Chestnut Ridge habitat.",
+      "additional_sources": [
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=22",
+        "https://www.naturalheritage.state.pa.us/cnhi/cnhi/Chestnut%20Ridge.pdf"
+      ]
+    },
+    {
+      "lead": 209,
+      "survey_heading": "RUDDER CAVE",
+      "printed_page": 134,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=138",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "mapped",
+      "name": "Rudder Cave (Westmoreland County, PA)",
+      "radius_m": 13500,
+      "access": "Unknown"
+    },
+    {
+      "lead": 247,
+      "survey_heading": "TORRANCE CAVE",
+      "printed_page": 135,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=139",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "held",
+      "reason": "The 2012 inventory records no caving at Torrance Cave (2002 record). Torrents Cave is a separate inventory entry.",
+      "additional_sources": [
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=10"
+      ]
+    }
+  ],
+  "published_source_link_checks": [
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1169963&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1178506&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1213975&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://mar.caves.org/caveaccess.htm",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/48000/PA_New%20Florence_169879_1921_48000_geo.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742129%27&outFields=GEOID&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://www.karst.org/index.php/coon-cave/",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://www.karst.org/index.php/lemon-hole/",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://www.karst.org/index.php/preserves-2/",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://www.naturalheritage.state.pa.us/cnhi/cnhi/Loyalhanna%20Gorge.pdf",
+      "status": 200,
+      "verified": true
+    }
+  ],
+  "release": {
+    "previous": 4726,
+    "added": 6,
+    "total": 4732,
+    "previous_public_documents_preserved": 4726,
+    "new_on_retry": 0
+  },
+  "tests": {
+    "import_tests_passed": 5,
+    "map_ui_tests_passed": 15,
+    "public_detail_ids_verified": {
+      "Evac Cave (Westmoreland County, PA)": "1fda7d977d2d9eacbe132bdd",
+      "Rudder Cave (Westmoreland County, PA)": "2c4473fd0b0231779ee79e1c",
+      "Lemon Hole (Westmoreland County, PA)": "336b9fd9999789cfee94350a",
+      "Greenbrier Cave (Westmoreland County, PA)": "4689c755547b673f4344e51a",
+      "Loyalhanna Caves (Westmoreland County, PA)": "899b041032361b235dac4cad",
+      "Coon Cave (Westmoreland County, PA)": "8a8f2ec86a11f6b87346eb9d"
+    }
+  },
+  "guest_check": {
+    "result": "passed",
+    "public_circles": 4732,
+    "mushpot_radius_m": 250,
+    "reviewed_batch_records_matched": 6,
+    "compact_bytes": 2150800,
+    "full_bytes": 9310319,
+    "source_map_retained": true,
+    "closed_access_retained": true,
+    "catalogue_entries": 540016,
+    "email_recovery_configured": false,
+    "code_recovery_available": true,
+    "workflow": "not requested"
+  },
+  "next_county": {
+    "county": "Snyder",
+    "claude_heading_matches": 5,
+    "independently_resolved": {
+      "boyer_no_1_pdf": 132,
+      "boyer_no_2_pdf": 133,
+      "mcclure_pdf": 133,
+      "mcclure_printed": 129
+    },
+    "published": 0
+  }
+}
