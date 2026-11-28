@@ -1,0 +1,94 @@
+{
+  "created": "2026-11-28",
+  "scope": "All 8 York County numbered leads in context/pennsylvania-b15-index.json (printed index pages as transcribed) checked against context/pa-york-headings.json (partial extracted headings by physical PDF page 138-143). Read-only; no web calls. No access claims, coordinates or publication.",
+  "limits": [
+    "The scan is a partial extract of headings, quadrangle lines, figure labels and 'REDACTED' placeholders. I read no entry text, so each lead's status (named description, report, destroyed, artificial) is unverified pending body check.",
+    "A matched heading shows a printed entry exists; it does not establish a mappable cave, a located entrance or present access.",
+    "OCR damage may remain in headings; where the index and scan differ I keep both spellings.",
+    "I did not see printed footers for these pages. Physical PDF pages are the scan's page keys.",
+    "Quadrangle sheet scale and edition for the 1953 printing are unverified.",
+    "Figure credits name surveyors; I have not copied personal names."
+  ],
+  "line_classes_used": {
+    "section_heading": "a cave name on the page where the entry starts, followed by a quadrangle line",
+    "figure_label": "a name repeated with 'YORK COUNTY' and a survey credit, or ENTRANCE and 'Fig. 30' captions (cave maps and photographs)",
+    "county_or_page_header": "'YORK COUNTY' alone, 'BULLETIN NUMBER 15, DECEMBER 1953', 'NATIONAL SPELEOLOGICAL SOCIETY'",
+    "adjacent_entry": "an entry from a neighbouring county on the same page"
+  },
+  "section_extent": {
+    "york_county_section": "PDF 139-141. The YORK COUNTY label first appears on PDF 139 after the Westmoreland entry TORRANCE CAVE; the last York heading, YELLOW BREECHES CAVE, is on PDF 141. The bibliography begins on PDF 142 (and continues on 143), so the York section is the last cave section in the bulletin's county sequence.",
+    "page_split": "Four York headings on PDF 139 (index 135), LISBURN CAVE on PDF 140 (Lizard Cave's slot, index 136), and NORTH YORK, WILLIAMS GROVE and YELLOW BREECHES on PDF 141 (indexed 136, 137 and 137)."
+  },
+  "page_offset_finding": {
+    "york_county": "+4 for seven of the eight leads (printed 135-137 on PDF 139-141); the exception is North York Cave, indexed at 136 but on PDF 141, which is +5.",
+    "north_york_discrepancy": "PDF 141 opens with NORTH YORK CAVE and also carries WILLIAMS GROVE and YELLOW BREECHES, both indexed at 137 (+4). At +4 North York would be printed 137 on the same page, so the index's 136 is one page off, or the heading sits at a page break. Unresolved; the scan page governs.",
+    "caution": "Observation within this county; each row keeps its own scan page. +4 continues the run seen in late Centre, Cumberland, Mifflin, Huntingdon, Perry, Westmoreland and Snyder."
+  },
+  "totals": {
+    "leads": 8,
+    "exact_name_section_heading": 7,
+    "name_variant_section_heading": 1,
+    "heading_name_not_extracted": 0,
+    "not_found": 0,
+    "check": "7+1 = 8",
+    "page_discrepancies_with_local_offset": 1,
+    "page_discrepancy_detail": "North York Cave only (+5 against +4).",
+    "figure_labels_for_york_leads": 1,
+    "quadrangle_lines": "Middletown 2 (Bootlegger Sink, Emig), York 2 (East York, North York), New Cumberland 2 (Lisburn/Lizard, Yellow Breeches), McCalla Ferry 1 (Crystal Pit), Carlisle 1 (Williams Grove) = 8"
+  },
+  "lisburn_versus_lizard": {
+    "index_name": "Lizard Cave",
+    "index_printed_page": 136,
+    "numbered_lead": 136,
+    "scan_heading": "LISBURN CAVE",
+    "scan_pdf_page": 140,
+    "pdf_minus_index": 4,
+    "evidence_for_pairing": [
+      "Slot: the scan's York order is Bootlegger Sink, Crystal Pit, East York, Emig, Lisburn, North York, Williams Grove, Yellow Breeches; the index's is Bootlegger Sink, Crystal Pit, East York, Emig, Lizard, North York, Williams Grove, Yellow Breeches. Lisburn and Lizard occupy the same position, and each is the only entry the other source lacks.",
+      "Page: index 136 at +4 is PDF 140, where LISBURN CAVE is.",
+      "Both names begin with Li-, which fits a misreading in one of the two transcriptions."
+    ],
+    "evidence_against_treating_as_a_spelling_variant": [
+      "The two words are not a one- or two-letter spelling variant (Lisburn versus Lizard differ after the third letter).",
+      "No scan line reads Lizard, and no index row reads Lisburn, so the pairing rests on slot and page only."
+    ],
+    "figure": "LISBURN CAVE appears again with YORK COUNTY and a survey credit on PDF 140 (OCR 'LlSBURN'); that is the cave map, not a second entry. The map label supports the scan spelling Lisburn, but it comes from the same source and does not prove the index is wrong.",
+    "status": "UNRESOLVED name variant. Both spellings are kept. The printed insert should be rechecked for the lead 136 spelling before any rename.",
+    "relation": "Noted earlier in the Westmoreland review as a possible York variant."
+  },
+  "rows": [
+    {"n": 1, "numbered_lead": 27, "index_name": "Bootlegger Sink", "index_printed_page": 135, "verified_heading": "BOOTLEGGER SINK", "scan_pdf_page": 139, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Middletown", "ambiguities": ["sink-type name with no cave word: whether a cave is unverified", "first York heading, directly after the YORK COUNTY label"]},
+    {"n": 2, "numbered_lead": 60, "index_name": "Crystal Pit Cave", "index_printed_page": 135, "verified_heading": "CRYSTAL PIT CAVE", "scan_pdf_page": 139, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "McCalla Ferry", "ambiguities": ["do not confuse with Crystal Cave in Berks (lead 59), a commercial entry; shares only the first word"]},
+    {"n": 3, "numbered_lead": 79, "index_name": "East York Cave", "index_printed_page": 135, "verified_heading": "EAST YORK CAVE", "scan_pdf_page": 139, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "York", "ambiguities": ["a line naming a commercial neighbour of the site follows the heading in the extract; it is body text, not a heading, and I have not copied it as a locator", "name pairs with North York Cave (lead 174); different leads"]},
+    {"n": 4, "numbered_lead": 83, "index_name": "Emig Cave", "index_printed_page": 135, "verified_heading": "EMIG CAVE", "scan_pdf_page": 139, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Middletown", "ambiguities": ["short surname; spelling matches in index and scan"]},
+    {"n": 5, "numbered_lead": 136, "index_name": "Lizard Cave", "index_printed_page": 136, "verified_heading": "LISBURN CAVE", "scan_pdf_page": 140, "pdf_minus_index": 4, "match_class": "name_variant_different_word", "quadrangle": "New Cumberland", "figure_label_pdf_page": 140, "ambiguities": ["Lisburn versus Lizard: see lisburn_versus_lizard; pairing rests on slot and page only", "an ENTRANCE caption and a LISBURN CAVE map label with YORK COUNTY on the same page are figures, not entries"]},
+    {"n": 6, "numbered_lead": 174, "index_name": "North York Cave", "index_printed_page": 136, "verified_heading": "NORTH YORK CAVE", "scan_pdf_page": 141, "pdf_minus_index": 5, "match_class": "exact_name_page_discrepancy", "quadrangle": "York", "ambiguities": ["scan page is one later than the +4 run; see north_york_discrepancy", "first heading on PDF 141"]},
+    {"n": 7, "numbered_lead": 263, "index_name": "Williams Grove Cave", "index_printed_page": 137, "verified_heading": "WILLIAMS GROVE CAVE", "scan_pdf_page": 141, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Carlisle", "ambiguities": ["common place name; do not match on the name alone", "quadrangle line reads Carlisle while the other York quadrangles are York, Middletown, McCalla Ferry and New Cumberland; unverified whether the sheet extends into York County"]},
+    {"n": 8, "numbered_lead": 271, "index_name": "Yellow Breeches Cave", "index_printed_page": 137, "verified_heading": "YELLOW BREECHES CAVE", "scan_pdf_page": 141, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "New Cumberland (OCR 'New. Cumberland')", "ambiguities": ["named for a creek; do not match on the name alone", "last York heading; the bibliography starts on the next page"]}
+  ],
+  "figures_and_headers_not_counted_as_entries": [
+    "ENTRANCE (PDF 140): figure caption",
+    "LISBURN CAVE (OCR 'LlSBURN') + YORK COUNTY + survey credit (PDF 140): the Lisburn map",
+    "LEMON HOLE + WESTMORELAND COUNTY + survey credit (PDF 139): a Westmoreland map on a York page",
+    "'Fig. 30 - Main room, Coon Cave, Westmoreland County' (PDF 138): a Westmoreland photograph caption",
+    "Running headers 'NATIONAL SPELEOLOGICAL SOCIETY' and 'BULLETIN NUMBER 15, DECEMBER 1953'"
+  ],
+  "adjacent_entries_not_counted_as_york_leads": [
+    "PDF 138: COPPERHEAD CAVE, EVAC CAVE, GREENBRIER CAVE, LEMON HOLE, LOYALHANNA CAVES, RATTLESNAKE CAVE and RUDDER CAVE are Westmoreland entries (see the Westmoreland review); a contributors line also appears and is not a heading.",
+    "PDF 139: TORRANCE CAVE, the last Westmoreland entry, precedes the YORK COUNTY label.",
+    "PDF 142-143: bibliography pages ('A SELECTED BIBLIOGRAPHY'); no cave entries."
+  ],
+  "other_name_differences_checked": [
+    "Bootlegger Sink, Crystal Pit Cave, East York Cave, Emig Cave, North York Cave, Williams Grove Cave and Yellow Breeches Cave: index and scan spellings agree (case aside).",
+    "Emig: the extract spells it Emig, as the index does; an earlier index transcription spelling is not at issue.",
+    "No other York name differences were found."
+  ],
+  "remaining_tasks": [
+    "Recheck the lead 136 spelling in the printed index insert (Lizard versus Lisburn).",
+    "Read the printed footers on PDF 139-141 to confirm +4 and to settle North York Cave's page (136 versus 137).",
+    "Read bodies to classify each lead as named description, report, destroyed or artificial; Bootlegger Sink is the name-flagged row.",
+    "Check the Middletown, McCalla Ferry, York, New Cumberland and Carlisle sheet scale and edition for the 1953 printing."
+  ],
+  "checks_not_run": "Code, body-text reading, footer reading and spatial checks NOT RUN by Claude.",
+  "published": 0
+}

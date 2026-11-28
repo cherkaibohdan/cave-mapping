@@ -1,0 +1,199 @@
+{
+  "survey": "Caves of Pennsylvania, NSS Bulletin 15 (1953), Snyder County",
+  "review_date": "2026-11-28",
+  "summary": {
+    "reviewed": 8,
+    "published": 3,
+    "held": 5,
+    "radius_range_m": [
+      2950,
+      6550
+    ]
+  },
+  "lead_decisions": [
+    {
+      "lead": 5,
+      "name": "Arnold Cave",
+      "printed_page": 128,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=132",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "county_inventory_url": "https://www.naturalheritage.dcnr.pa.gov/CNAI_PDFs/Snyder%20County%20NHI%202007%20WEB.pdf#page=168",
+      "additional_sources": [
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=8"
+      ],
+      "decision": "held",
+      "reason": "The county inventory identifies Arnold within the South Freeburg Cave Group, critical habitat for a species of concern. The conservancy recorded permission per visit in 2003."
+    },
+    {
+      "lead": 17,
+      "name": "Beavertown Cave",
+      "printed_page": 128,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=132",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "county_inventory_url": "https://www.naturalheritage.dcnr.pa.gov/CNAI_PDFs/Snyder%20County%20NHI%202007%20WEB.pdf#page=108",
+      "decision": "mapped",
+      "radius_m": 3750,
+      "access": "Unknown"
+    },
+    {
+      "lead": 29,
+      "name": "Boyer Cave No. 1",
+      "printed_page": 128,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=132",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "county_inventory_url": "https://www.naturalheritage.dcnr.pa.gov/CNAI_PDFs/Snyder%20County%20NHI%202007%20WEB.pdf#page=149",
+      "additional_sources": [
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=9"
+      ],
+      "decision": "held",
+      "reason": "The survey reports winter bat use. The county inventory identifies the Boyer cave group as critical habitat including a Pennsylvania threatened species. The 2012 conservancy list gives unknown access."
+    },
+    {
+      "lead": 30,
+      "name": "Boyer Cave No. 2",
+      "printed_page": 129,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=133",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "county_inventory_url": "https://www.naturalheritage.dcnr.pa.gov/CNAI_PDFs/Snyder%20County%20NHI%202007%20WEB.pdf#page=149",
+      "additional_sources": [
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=12"
+      ],
+      "decision": "held",
+      "reason": "The survey documents a second natural cave at the quarry. The county inventory identifies the group as critical habitat. The conservancy recorded no caving at No. 2 in 1990."
+    },
+    {
+      "lead": 90,
+      "name": "Freeburg Cave",
+      "printed_page": 129,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=133",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "county_inventory_url": "https://www.naturalheritage.dcnr.pa.gov/CNAI_PDFs/Snyder%20County%20NHI%202007%20WEB.pdf#page=170",
+      "additional_sources": [
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=17"
+      ],
+      "decision": "mapped",
+      "radius_m": 2950,
+      "access": "Unknown"
+    },
+    {
+      "lead": 100,
+      "name": "Haas Cave",
+      "printed_page": 129,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=133",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "county_inventory_url": "https://www.naturalheritage.dcnr.pa.gov/CNAI_PDFs/Snyder%20County%20NHI%202007%20WEB.pdf#page=181",
+      "additional_sources": [
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=22"
+      ],
+      "decision": "mapped",
+      "radius_m": 6550,
+      "access": "Unknown"
+    },
+    {
+      "lead": 150,
+      "name": "McClure Cave",
+      "printed_page": 129,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=133",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "additional_sources": [
+        "https://www.karst.org/index.php/2022/02/20/mcclure-cave-management-plan/",
+        "https://www.karst.org/index.php/preserves-2/",
+        "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=134"
+      ],
+      "decision": "held",
+      "reason": "Access is by arrangement with the preserve manager. The owner requires written consent to distribute the location and withholds directions from the general public. No public search circle. The description starts on printed p. 129 and its survey map follows on p. 130."
+    },
+    {
+      "lead": 182,
+      "name": "Paxtonville Cave",
+      "printed_page": 130,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=134",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "county_inventory_url": "https://www.naturalheritage.dcnr.pa.gov/CNAI_PDFs/Snyder%20County%20NHI%202007%20WEB.pdf#page=122",
+      "decision": "held",
+      "reason": "The county inventory reports that quarrying destroyed the known entrance in the 1960s. It speculates about other openings without confirming any. The Crosscut Ridge iron workings in the bulletin are separate."
+    }
+  ],
+  "published_source_link_checks": [
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1169071&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1175207&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1181828&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1185007&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://mar.caves.org/caveaccess.htm",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://www.naturalheritage.dcnr.pa.gov/CNAI_PDFs/Snyder%20County%20NHI%202007%20WEB.pdf",
+      "status": 200,
+      "verified": true
+    }
+  ],
+  "release": {
+    "previous": 4732,
+    "added": 3,
+    "total": 4735,
+    "previous_public_documents_preserved": 4732,
+    "new_on_retry": 0
+  },
+  "tests": {
+    "import_tests_passed": 5,
+    "map_ui_tests_passed": 15,
+    "public_detail_ids_verified": {
+      "Beavertown Cave (Snyder County, PA)": "047ddca2e6c15a68318b8320",
+      "Haas Cave (Snyder County, PA)": "43dff1ffcf9d4cb16fa75a25",
+      "Freeburg Cave (Snyder County, PA)": "6ae14c85d771f109a0301ce0"
+    }
+  },
+  "guest_check": {
+    "result": "passed",
+    "public_circles": 4735,
+    "mushpot_radius_m": 250,
+    "reviewed_batch_records_matched": 3,
+    "compact_bytes": 2151981,
+    "full_bytes": 9318024,
+    "source_map_retained": true,
+    "closed_access_retained": true,
+    "catalogue_entries": 540016,
+    "email_recovery_configured": false,
+    "code_recovery_available": true,
+    "workflow": "not requested"
+  },
+  "next_county": {
+    "county": "York",
+    "headings_located": 8,
+    "published": 0,
+    "original_foldout_verified": {
+      "index_pdf_page": 75,
+      "entry_136": "Lisburn Cave, printed p. 136 (PDF p. 140)",
+      "entry_174": "North York Cave, printed p. 137 (PDF p. 141)"
+    }
+  }
+}

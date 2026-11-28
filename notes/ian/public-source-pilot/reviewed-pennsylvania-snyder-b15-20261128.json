@@ -1,0 +1,185 @@
+[
+  {
+    "name": "Beavertown Cave (Snyder County, PA)",
+    "lat": 40.76,
+    "lon": -77.18,
+    "radius_m": 3750,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The survey describes a short limestone crawl. The county inventory later described a small cave at this site. Current entry permission is unverified.",
+    "uncertainty_method": "The bulletin places the cave about 1 mile northwest of Beavertown. The estimate uses the USGS town reference, allows 45 degrees either side of the stated bearing, and adds 2 km for uncertainty in the starting point and distance. The center is rounded to 0.01 degrees.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 128",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=132",
+        "source_id": "pa-nss15-snyder-17",
+        "locator": "Beavertown Cave, PDF p. 132.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 17, Snyder County.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Snyder County Natural Heritage Inventory · printed p. 84",
+        "url": "https://www.naturalheritage.dcnr.pa.gov/CNAI_PDFs/Snyder%20County%20NHI%202007%20WEB.pdf#page=108",
+        "source_id": "pnhp-snyder-108",
+        "locator": "2007 site description, PDF p. 108.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Beavertown · USGS community reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1169071&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1169071",
+        "locator": "Named community used to estimate the search area.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "Regional guidance on arranging permission with the landowner.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Freeburg Cave (Snyder County, PA)",
+    "lat": 40.76,
+    "lon": -76.93,
+    "radius_m": 2950,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The survey traces a winding underground passage exposed by quarrying. The county inventory lists this cave separately from the South Freeburg Cave Group. Current entry permission is unverified.",
+    "uncertainty_method": "The bulletin places the cave about 0.5 mile southeast of Freeburg. The estimate uses the USGS town reference, allows 45 degrees either side of the stated bearing, and adds 2 km for uncertainty in the starting point and distance. The center is rounded to 0.01 degrees.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 129",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=133",
+        "source_id": "pa-nss15-snyder-90",
+        "locator": "Freeburg Cave, PDF p. 133.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 90, Snyder County.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Snyder County Natural Heritage Inventory · printed p. 146",
+        "url": "https://www.naturalheritage.dcnr.pa.gov/CNAI_PDFs/Snyder%20County%20NHI%202007%20WEB.pdf#page=170",
+        "source_id": "pnhp-snyder-170",
+        "locator": "2007 site description, PDF p. 170.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Freeburg · USGS community reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1175207&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1175207",
+        "locator": "Named community used to estimate the search area.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · historical access",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=17",
+        "source_id": "pcc-long-2012-17",
+        "locator": "Freeburg Cave, access unknown in 1982.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "Regional guidance on arranging permission with the landowner.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Haas Cave (Snyder County, PA)",
+    "lat": 40.71,
+    "lon": -77.06,
+    "radius_m": 6550,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The survey describes two passages exposed in a limestone quarry. The conservancy listed this site as Haa’s Cave and recorded permission per visit in 2003. Current permission is unverified.",
+    "uncertainty_method": "The bulletin places the quarry roughly halfway between Mount Pleasant Mills and Richfield. The circle uses the rounded midpoint of the two USGS community references. It covers both town references and adds 1.5 km for the ridge and the historical road alignment.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 129",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=133",
+        "source_id": "pa-nss15-snyder-100",
+        "locator": "Haas Cave, PDF p. 133.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Entry 100, Snyder County.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Snyder County Natural Heritage Inventory · printed p. 157",
+        "url": "https://www.naturalheritage.dcnr.pa.gov/CNAI_PDFs/Snyder%20County%20NHI%202007%20WEB.pdf#page=181",
+        "source_id": "pnhp-snyder-181",
+        "locator": "2007 site description, PDF p. 181.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Mount Pleasant Mills · USGS community reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1181828&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1181828",
+        "locator": "Named community used to estimate the search area.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Richfield · USGS community reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1185007&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1185007",
+        "locator": "Named community used to estimate the search area.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · historical access",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=22",
+        "source_id": "pcc-long-2012-22",
+        "locator": "Haa’s Cave, permission per visit in 2003.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "Regional guidance on arranging permission with the landowner.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  }
+]
