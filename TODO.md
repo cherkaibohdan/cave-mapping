@@ -21,6 +21,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Delete `_claude-test.txt` from the Box folder once you've confirmed it synced
 
 ## Public exploration app — 2026-10-09
+- [x] 2026-11-28: Add 27 reviewed source circles (33 total), private circle creation/editing, access filters, saved recovery codes and account removal. Rehearse and refresh the class kit.
 - [x] 2026-11-27: Simplify to one map, defer Discover, improve karst layers and refresh the source catalogue to 540,016 visible entries. Preserve private observations/files and Bohdan's mapping work.
 - [x] 2026-11-27: Review final crawl, publish six primary-source visitor planning areas, deploy the latest workflow, repair evidence export/draft deletion, and prepare Word/financial/local-backup class artifacts.
 - [ ] December 1 rehearsal and December 3 submission. Use docs/terra_class_final_20261127.md and the final handoff folder. Actual costs, customer feedback and founder-agreement evidence remain unverified.

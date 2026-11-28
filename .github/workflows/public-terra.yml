@@ -24,10 +24,10 @@ jobs:
       - name: Start the packaged public app
         run: |
           docker build -f apps/public_explore/Dockerfile -t terra-ci .
-          container=$(docker run --rm -d -e TERRA_ORIGIN=https://terra.example.test -e TERRA_RAW_EVIDENCE=1 -e TERRA_OBSERVATIONS=1 terra-ci)
-          trap 'docker logs "$container"; docker stop "$container"' EXIT
+          container=$(docker run -d -e TERRA_ORIGIN=https://terra.example.test -e TERRA_RAW_EVIDENCE=1 -e TERRA_OBSERVATIONS=1 terra-ci)
+          trap 'docker logs "$container"; docker rm -f "$container"' EXIT
           for attempt in {1..15}; do
-            if docker exec "$container" python -c "import urllib.request as u; [u.urlopen('http://127.0.0.1:8781/'+path, timeout=3) for path in ('api/health','raw-evidence.html','observations.html')]"; then
+            if docker exec "$container" python -c "import urllib.request as u; [u.urlopen('http://127.0.0.1:8781/'+path, timeout=3) for path in ('api/health','api/session','raw-evidence.html','observations.html','account_actions.js','source_areas.js')]"; then
               exit 0
             fi
             sleep 2
