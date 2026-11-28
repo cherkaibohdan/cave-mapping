@@ -7,6 +7,8 @@
   const {map, api, el, btn, guard, link, message} = T;
   const $ = id => document.getElementById(id);
   const ROOT = "/evidence-sites";
+  const TYPES = ["Cave", "Lava tube", "Tunnel", "Storm drain", "Catacomb", "Mine", "Heritage site", "Other"];
+  const ACCESS = {Unknown: "Unknown", Tour: "Tour", Trail: "Public trail", Viewpoint: "Viewpoint", Permit: "Permit", Permission: "Permission", Closed: "Closed"};
   const STATE = {private: "Private", pending: "Pending review", public: "Public"};
   const OUTCOME = {unverified: "Unverified location", visited: "Reported visit", not_found: "Searched, not found"};
   const SOURCE_TYPES = {government: "Government source", academic: "Academic source", organization: "Organization", forum: "Community source", other: "Source"};
@@ -24,6 +26,7 @@
   let pickHandler = null;
   let truncated = false;
   let loadedUser;
+  let pendingDraft = null;
 
   function path(id, observation) {
     const base = ROOT + "/" + encodeURIComponent(id);
@@ -43,7 +46,7 @@
     return areas.filter(area =>
       (!query || [area.name, area.kind, area.summary].join(" ").toLowerCase().includes(query)) &&
       (!$("type").value || area.kind === $("type").value) &&
-      !$("access").value &&
+      (!$("access").value || (area.access || "Unknown") === $("access").value) &&
       (T.view() !== "mine" || area.owner));
   }
 
@@ -77,6 +80,41 @@
     return circle;
   }
 
+  function drawAreaGroups(candidates) {
+    const groups = new Map();
+    for (const area of candidates) {
+      if (!Number.isFinite(area.lat) || !Number.isFinite(area.lon) || !Number.isFinite(area.radius_m) || Math.abs(area.lat) > 85) continue;
+      const key = area.lat.toFixed(5) + "," + area.lon.toFixed(5);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(area);
+    }
+    for (const group of groups.values()) {
+      if (group.length === 1) {
+        drawArea(group[0], areasLayer);
+        continue;
+      }
+      const first = group[0];
+      const color = "#e6aa3c";
+      L.circle([first.lat, first.lon], {
+        radius: Math.max(...group.map(area => area.radius_m)), color, weight: 1,
+        fillOpacity: .025, interactive: false, dashArray: "4 4",
+      }).addTo(areasLayer);
+      const marker = L.circleMarker([first.lat, first.lon], {radius: 12, color, weight: 2, fillOpacity: 0}).addTo(areasLayer);
+      marker.bindTooltip(el("span", String(group.length)), {
+        permanent: true, direction: "center", className: "source-group-count", opacity: 1,
+      });
+      const popup = el("div", undefined, "source-group-popup");
+      popup.append(el("strong", group.length + " source areas"),
+        el("p", "Shared landmark; open a source for its radius.", "meta"));
+      for (const area of group) {
+        const anchor = el("a", area.name);
+        anchor.href = "#/source/" + encodeURIComponent(area.id);
+        popup.append(anchor);
+      }
+      marker.bindPopup(popup, {maxHeight: 260});
+    }
+  }
+
   function renderList() {
     const target = $("source-areas-list");
     if (!target) return;
@@ -105,6 +143,7 @@
       anchor.href = "#/source/" + encodeURIComponent(area.id);
       heading.append(anchor);
       card.append(heading, el("p", [area.kind, radiusLabel(area.radius_m) + " search radius",
+        area.access && area.access !== "Unknown" ? ACCESS[area.access] : "",
         area.status !== "public" ? STATE[area.status] : ""].filter(Boolean).join(" · ")));
       target.append(card);
     }
@@ -117,11 +156,9 @@
     if (!visible && map.hasLayer(areasLayer)) map.removeLayer(areasLayer);
     areasLayer.clearLayers();
     if (visible) {
-      for (const area of currentFilters().filter(insideView).slice(0, 750)) {
-        if (area.id !== opened?.site.id || T.view() !== "source") drawArea(area, areasLayer);
-      }
+      drawAreaGroups(currentFilters().filter(insideView).filter(area => area.id !== opened?.site.id || T.view() !== "source").slice(0, 750));
     }
-    if (T.view() !== "source") hide();
+    if (!["source", "new-area"].includes(T.view())) hide();
     renderList();
   }
 
@@ -130,6 +167,7 @@
     const user = T.user()?.id;
     if (loadedUser !== user) {
       hide();
+      if (pendingDraft?.owner !== user) pendingDraft = null;
       if (T.view() === "source") $("detail").replaceChildren(el("p", "Loading source…", "muted"));
     }
     loadedUser = user;
@@ -264,6 +302,150 @@
       }
     }
     return controls;
+  }
+
+  function beginCreate(prefill = {}) {
+    if (!T.user()) return T.requireUser({run: () => beginCreate(prefill)});
+    const value = JSON.parse(JSON.stringify(prefill));
+    for (const key of ["id", "owner", "status", "version"]) delete value[key];
+    pendingDraft = {owner: T.user().id, value};
+    if (T.view() === "new-area") showCreate();
+    else location.hash = "/new-area";
+  }
+
+  function areaForm(site, stillCurrent) {
+    const form = el("form", undefined, "source-form source-area-form");
+    const name = input("text", site.name || "", {required: true, maxLength: 140});
+    const kind = select(Object.fromEntries(TYPES.map(type => [type, type])), site.kind || "Cave");
+    const access = select(ACCESS, site.access || "Unknown");
+    const latitude = input("number", site.lat, {required: true, min: -85, max: 85, step: "any"});
+    const longitude = input("number", site.lon, {required: true, min: -180, max: 180, step: "any"});
+    const radius = input("number", site.radius_m, {required: true, min: 1, max: 50000, step: "any"});
+    const coordinates = el("div", undefined, "source-coordinate-fields");
+    coordinates.append(formField("Latitude", latitude), formField("Longitude", longitude), formField("Your search radius (m)", radius));
+    const pick = btn("Pick on map", () => {
+      if (pickHandler) {
+        map.off("click", pickHandler);
+        pickHandler = null;
+        map.getContainer().classList.remove("source-picking");
+        pick.textContent = "Pick on map";
+        status.textContent = "Location selection cancelled.";
+        return;
+      }
+      map.getContainer().classList.add("source-picking");
+      pick.textContent = "Cancel map selection";
+      status.textContent = "Click the centre of the search area.";
+      pickHandler = event => {
+        latitude.value = event.latlng.lat.toFixed(6);
+        longitude.value = event.latlng.lng.toFixed(6);
+        map.off("click", pickHandler);
+        pickHandler = null;
+        map.getContainer().classList.remove("source-picking");
+        pick.textContent = "Pick on map";
+        status.textContent = "Centre selected. Enter the search radius.";
+      };
+      map.on("click", pickHandler);
+    });
+    const method = el("textarea");
+    Object.assign(method, {value: site.uncertainty_method || "", required: true, maxLength: 800, rows: 2});
+    const summary = el("textarea");
+    Object.assign(summary, {value: site.summary || "", maxLength: 1800, rows: 2});
+    const sources = el("details", undefined, "source-extra");
+    sources.open = !site.sources?.length || site.sources.some(source => !source.title || !source.url);
+    sources.append(el("summary", "Source links"));
+    const originals = site.sources?.length ? site.sources : [{title: "", url: "", kind: "other"}];
+    const sourceFields = originals.map(original => {
+      const source = {...original};
+      const required = !site.id || !!site.sources?.length;
+      const title = input("text", source.title || "", {required, maxLength: 140});
+      const url = input("url", source.url || "", {required, maxLength: 1000});
+      const locator = input("text", source.locator || "", {maxLength: 240});
+      const fields = el("div", undefined, "source-edit-citation");
+      fields.append(formField("Source title", title), formField("Source URL", url), formField("Page or section", locator));
+      sources.append(fields);
+      return {source, title, url, locator};
+    });
+    const sensitive = input("checkbox");
+    sensitive.checked = !!site.sensitive;
+    const extra = el("details", undefined, "source-extra");
+    extra.append(el("summary", "More details"), formField("Type", kind), formField("Notes", summary),
+      formField("Access", access), formField("Sensitive location; keep private", sensitive));
+    form.append(formField("Name", name), coordinates, pick, formField("Basis for this radius", method), sources, extra);
+    const save = el("button", site.id ? "Save changes" : "Save private area", "primary");
+    save.type = "submit";
+    const status = el("p", "", "source-form-status");
+    status.setAttribute("role", "status");
+    form.append(el("p", "Saved privately. A search radius is not a confirmed entrance.", "meta"), save, status);
+    form.onsubmit = event => {
+      event.preventDefault();
+      if (!form.reportValidity() || !stillCurrent()) return;
+      guard(async () => {
+        save.disabled = true;
+        status.textContent = "";
+        try {
+          const payload = {
+            name: name.value.trim(), kind: kind.value, access: access.value,
+            lat: latitude.valueAsNumber, lon: longitude.valueAsNumber, radius_m: radius.valueAsNumber,
+            uncertainty_method: method.value.trim(), summary: summary.value.trim(), sensitive: sensitive.checked,
+            sources: sourceFields.filter(fields => fields.title.value.trim() || fields.url.value.trim()).map(fields => ({
+              ...fields.source, title: fields.title.value.trim(), url: fields.url.value.trim(), locator: fields.locator.value.trim(),
+            })),
+          };
+          if (site.id) payload.version = site.version;
+          const reply = await api(site.id ? path(site.id) : ROOT, site.id ? "PUT" : "POST", payload);
+          if (!stillCurrent()) return;
+          await load();
+          if (!stillCurrent()) return;
+          if (site.id) await show(site.id, {fit: false});
+          else location.hash = "/source/" + encodeURIComponent(reply.site.id);
+          message(site.id ? "Area updated." : "Private search area saved.");
+        } catch (failure) {
+          if (stillCurrent()) {
+            status.textContent = failure.message;
+            if (failure.status === 409 && site.id) {
+              status.append(" ", btn("Reload area", () => show(site.id, {fit: false, edit: true})));
+            }
+          }
+        } finally {
+          save.disabled = false;
+        }
+      });
+    };
+    return form;
+  }
+
+  function areaEditor(site, stillCurrent, expanded = false) {
+    if (!site.owner) return el("span");
+    const details = el("details", undefined, "source-extra source-area-editor");
+    details.open = expanded;
+    details.append(el("summary", "Edit area"));
+    if (site.status !== "private") {
+      details.append(el("p", "Make this area private before editing. Public observations will also be withdrawn; contributors keep their private records.", "meta"),
+        action("Make private and edit", async () => {
+          await api(path(site.id) + "/withdraw", "POST", {});
+          if (!stillCurrent()) return;
+          await load();
+          if (stillCurrent()) await show(site.id, {fit: false, edit: true});
+        }));
+    } else details.append(areaForm(site, stillCurrent));
+    return details;
+  }
+
+  function showCreate() {
+    hide();
+    const target = $("detail");
+    const current = T.user();
+    const prefill = pendingDraft?.owner === current?.id ? pendingDraft.value : {};
+    pendingDraft = null;
+    if (!current) {
+      target.replaceChildren(el("h2", "New search area"), btn("Sign in", () => T.requireUser({run: () => beginCreate()})));
+      return;
+    }
+    const stillCurrent = T.viewContext();
+    const top = el("div", undefined, "row");
+    top.append(el("h2", "New search area"), btn("Cancel", () => { location.hash = T.backHash(); }));
+    target.replaceChildren(top, areaForm(prefill || {}, stillCurrent));
+    document.title = "New search area — Terra";
   }
 
   function fileList(files) {
@@ -456,7 +638,7 @@
     }
     const top = el("div", undefined, "row");
     top.append(el("h2", site.name), btn("Back", () => { location.hash = T.backHash(); }));
-    target.replaceChildren(top, el("p", [site.kind, STATE[site.status],
+    target.replaceChildren(top, el("p", [site.kind, STATE[site.status], site.access && site.access !== "Unknown" ? ACCESS[site.access] : "Access unknown",
       radiusLabel(site.radius_m) + " search radius"].join(" · "), "muted"));
     if (site.summary) target.append(el("p", site.summary, "source-note"));
     const evidence = el("details", undefined, "source-extra");
@@ -474,7 +656,7 @@
       }
       evidence.append(card);
     }
-    target.append(evidence, reviewControls(site, path(site.id), site));
+    target.append(evidence, areaEditor(site, stillCurrent, options.edit), reviewControls(site, path(site.id), site));
     if (data.observations.length) {
       target.append(el("h3", "Observations"));
       for (const observation of data.observations) target.append(observationCard(site, observation));
@@ -488,7 +670,7 @@
   }
   map.on("moveend", sync);
   window.TerraSources = {
-    load, sync, renderList, show, hide,
+    load, sync, renderList, show, hide, beginCreate, showCreate,
     bounds() {
       const bounds = L.latLngBounds([]);
       if (!SHOW_ON.includes(T.view())) return bounds;

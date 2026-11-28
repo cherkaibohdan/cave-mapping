@@ -92,7 +92,7 @@ def create_app(directory=None, origin=None, mailer=None, sales_enabled=False, sa
             if request.method not in {'GET','HEAD','OPTIONS'}:
                 if request.headers.get('origin')!=allowed_origin: raise HTTPException(403,'Origin rejected')
                 rate.check(('write',request.client.host if request.client else ''),120)
-                public_write=request.url.path in {'/api/register','/api/login','/api/forgot-password','/api/reset-password','/api/setup-owner'} or bool(re.fullmatch(r'/api/acquire/[^/]+/(visit|interest)',request.url.path)) or (sales_demo and request.url.path=='/api/sales-demo/session')
+                public_write=request.url.path in {'/api/register','/api/login','/api/forgot-password','/api/reset-password','/api/recover-account','/api/setup-owner'} or bool(re.fullmatch(r'/api/acquire/[^/]+/(visit|interest)',request.url.path)) or (sales_demo and request.url.path=='/api/sales-demo/session')
                 if not public_write:
                     user=store.session(request.cookies.get('terra_session'))
                     if not user: raise HTTPException(401,'Sign in first')
@@ -139,7 +139,9 @@ def create_app(directory=None, origin=None, mailer=None, sales_enabled=False, sa
     def session(request:Request):
         current=user(request)
         result = {'user':{k:current[k] for k in ('id','email','name','role')} if current else None,
-                  'csrf':current['csrf'] if current else None,'password_reset_available':app.state.send_reset is not None}
+                  'csrf':current['csrf'] if current else None,'password_reset_available':app.state.send_reset is not None,
+                  'recovery_code_available':True,
+                  'recovery_code_configured':bool(current and app.state.recovery_code_configured(current['id']))}
         if observations_enabled:
             result['observations_available'] = True
         return result
@@ -169,7 +171,7 @@ def create_app(directory=None, origin=None, mailer=None, sales_enabled=False, sa
         with store.connect() as db: row=db.execute('SELECT * FROM users WHERE email=?',(email,)).fetchone()
         # Do comparable password work for a missing account.
         hashed=row['password'] if row else password_hash('not-a-real-password', '0'*32)
-        if not password_matches(payload.get('password'),hashed) or not row: raise HTTPException(401,'Email or password is incorrect')
+        if not password_matches(payload.get('password'),hashed) or not row or row['role']=='deleted': raise HTTPException(401,'Email or password is incorrect')
         return session_response(row['id'])
 
     @app.post('/api/forgot-password')
@@ -180,7 +182,7 @@ def create_app(directory=None, origin=None, mailer=None, sales_enabled=False, sa
         rate.check(('reset-email',email),3,900)
         if app.state.send_reset is None: raise HTTPException(503,'Password recovery is not configured')
         with store.connect() as db:
-            row=db.execute('SELECT id,email FROM users WHERE email=?',(email,)).fetchone()
+            row=db.execute("SELECT id,email FROM users WHERE email=? AND role!='deleted'",(email,)).fetchone()
             if row:
                 token=secrets.token_urlsafe(32)
                 db.execute('DELETE FROM reset_tokens WHERE user_id=? OR expires<?',(row['id'],time.time()))
@@ -201,11 +203,12 @@ def create_app(directory=None, origin=None, mailer=None, sales_enabled=False, sa
         hashed=password_hash(payload.get('password'))
         with store.connect() as db:
             db.execute('BEGIN IMMEDIATE')
-            row=db.execute('SELECT * FROM reset_tokens WHERE hash=? AND expires>?',(token_hash(token),time.time())).fetchone()
+            row=db.execute("SELECT r.* FROM reset_tokens r JOIN users u ON u.id=r.user_id WHERE r.hash=? AND r.expires>? AND u.role!='deleted'",(token_hash(token),time.time())).fetchone()
             if not row: raise HTTPException(400,'Reset link is invalid or expired')
             db.execute('UPDATE users SET password=? WHERE id=?',(hashed,row['user_id']))
             db.execute('DELETE FROM reset_tokens WHERE user_id=?',(row['user_id'],))
             db.execute('DELETE FROM sessions WHERE user_id=?',(row['user_id'],))
+            db.execute('DELETE FROM account_recovery WHERE user_id=?',(row['user_id'],))
         return session_response(row['user_id'])
     @app.post('/api/logout')
     def logout(request:Request):
@@ -218,6 +221,10 @@ def create_app(directory=None, origin=None, mailer=None, sales_enabled=False, sa
         if not password_matches(payload.get('current'),current['password']): raise HTTPException(401,'Current password is incorrect')
         hashed=password_hash(payload.get('password'))
         with store.connect() as db:
+            db.execute('BEGIN IMMEDIATE')
+            latest=db.execute('SELECT password FROM users WHERE id=?',(current['id'],)).fetchone()
+            if not latest or not secrets.compare_digest(latest['password'],current['password']):
+                raise HTTPException(401,'Account changed. Sign in again before changing the password.')
             db.execute('UPDATE users SET password=? WHERE id=?',(hashed,current['id']))
             db.execute('DELETE FROM sessions WHERE user_id=?',(current['id'],))
             db.execute('DELETE FROM reset_tokens WHERE user_id=?',(current['id'],))
@@ -505,6 +512,8 @@ def create_app(directory=None, origin=None, mailer=None, sales_enabled=False, sa
             if not row or row['email']!=ident+'@example.test':
                 raise HTTPException(404,'Exercise accounts have not been prepared')
             return session_response(row['id'])
+    from account import register_account_actions
+    register_account_actions(app,store,user,body,rate,session_response)
     app.mount('/',StaticFiles(directory=STATIC,html=True),name='static')
     return app
 

@@ -1,0 +1,1033 @@
+[
+  {
+    "lat": 41.7138403,
+    "lon": -121.5086551,
+    "radius_m": 250,
+    "name": "Mushpot Cave mapped area",
+    "kind": "Lava tube",
+    "access": "Permit",
+    "uncertainty_method": "Read from the NPS Cave Loop map using its scale, north arrow and visitor-center landmark. The search radius includes a reviewer-chosen 250 m map/landmark allowance; entrance accuracy is unverified.",
+    "summary": "NPS permit required. Check current cave closures before visiting.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "NPS Cave Loop Road map",
+        "url": "https://www.nps.gov/npgallery/GetAsset/91097165-8374-4f02-8db8-b2a9d0ded4b0",
+        "kind": "government",
+        "source_id": "review-d1eebadf13ff158b67354ba8",
+        "locator": "Page 1; north arrow, both scale bars and Mushpot marker",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Lava Beds visitor center landmark",
+        "url": "https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0/query?objectIds=33814&outFields=POINAME%2CUNITCODE%2CXYACCURACY%2CPUBLICDISPLAY&outSR=4326&f=pjson",
+        "kind": "government",
+        "source_id": "review-4c26e8b96d210b832e45e35c",
+        "locator": "Public POI 33814; published landmark position; XYACCURACY Unknown",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS caving permits and current closures",
+        "url": "https://www.nps.gov/labe/planyourvisit/caving.htm",
+        "kind": "government",
+        "source_id": "src-7254269799aba3b7ef31221e",
+        "locator": "Current Cave Closures; permit requirement; reviewed 2026-11-27",
+        "excerpt": ""
+      },
+      {
+        "title": "Mushpot Cave — NPS",
+        "url": "https://www.nps.gov/places/mushpot-cave.htm",
+        "kind": "government",
+        "source_id": "src-2200e20f1a75c4c760a7bb19",
+        "locator": "Place description; cave-specific information",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 41.7134612,
+    "lon": -121.5068326,
+    "radius_m": 250,
+    "name": "Indian Well Cave mapped area",
+    "kind": "Lava tube",
+    "access": "Permit",
+    "uncertainty_method": "Read from the NPS Cave Loop map using its scale, north arrow and visitor-center landmark. The search radius includes a reviewer-chosen 250 m map/landmark allowance; entrance accuracy is unverified.",
+    "summary": "NPS permit required. Check current cave closures before visiting.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "NPS Cave Loop Road map",
+        "url": "https://www.nps.gov/npgallery/GetAsset/91097165-8374-4f02-8db8-b2a9d0ded4b0",
+        "kind": "government",
+        "source_id": "review-d1eebadf13ff158b67354ba8",
+        "locator": "Page 1; north arrow, both scale bars and Indian Well marker",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Lava Beds visitor center landmark",
+        "url": "https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0/query?objectIds=33814&outFields=POINAME%2CUNITCODE%2CXYACCURACY%2CPUBLICDISPLAY&outSR=4326&f=pjson",
+        "kind": "government",
+        "source_id": "review-4c26e8b96d210b832e45e35c",
+        "locator": "Public POI 33814; published landmark position; XYACCURACY Unknown",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS caving permits and current closures",
+        "url": "https://www.nps.gov/labe/planyourvisit/caving.htm",
+        "kind": "government",
+        "source_id": "src-7254269799aba3b7ef31221e",
+        "locator": "Current Cave Closures; permit requirement; reviewed 2026-11-27",
+        "excerpt": ""
+      },
+      {
+        "title": "Indian Well Cave — NPS",
+        "url": "https://www.nps.gov/places/indian-well-cave.htm",
+        "kind": "government",
+        "source_id": "src-e5ff353cc74d08f5c4462785",
+        "locator": "Place description; cave-specific information",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 41.7137957,
+    "lon": -121.5094618,
+    "radius_m": 250,
+    "name": "Labyrinth Cave mapped area",
+    "kind": "Lava tube",
+    "access": "Closed",
+    "uncertainty_method": "Read from the NPS Cave Loop map using its scale, north arrow and visitor-center landmark. The search radius includes a reviewer-chosen 250 m map/landmark allowance; entrance accuracy is unverified.",
+    "summary": "NPS currently lists this cave as closed. Check the source for updates.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "NPS Cave Loop Road map",
+        "url": "https://www.nps.gov/npgallery/GetAsset/91097165-8374-4f02-8db8-b2a9d0ded4b0",
+        "kind": "government",
+        "source_id": "review-d1eebadf13ff158b67354ba8",
+        "locator": "Page 1; north arrow, both scale bars and Labyrinth marker",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Lava Beds visitor center landmark",
+        "url": "https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0/query?objectIds=33814&outFields=POINAME%2CUNITCODE%2CXYACCURACY%2CPUBLICDISPLAY&outSR=4326&f=pjson",
+        "kind": "government",
+        "source_id": "review-4c26e8b96d210b832e45e35c",
+        "locator": "Public POI 33814; published landmark position; XYACCURACY Unknown",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS caving permits and current closures",
+        "url": "https://www.nps.gov/labe/planyourvisit/caving.htm",
+        "kind": "government",
+        "source_id": "src-7254269799aba3b7ef31221e",
+        "locator": "Current Cave Closures; permit requirement; reviewed 2026-11-27",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 41.7133496,
+    "lon": -121.509671,
+    "radius_m": 250,
+    "name": "Lava Brook Cave mapped area",
+    "kind": "Lava tube",
+    "access": "Closed",
+    "uncertainty_method": "Read from the NPS Cave Loop map using its scale, north arrow and visitor-center landmark. The search radius includes a reviewer-chosen 250 m map/landmark allowance; entrance accuracy is unverified.",
+    "summary": "NPS currently lists this cave as closed. Check the source for updates.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "NPS Cave Loop Road map",
+        "url": "https://www.nps.gov/npgallery/GetAsset/91097165-8374-4f02-8db8-b2a9d0ded4b0",
+        "kind": "government",
+        "source_id": "review-d1eebadf13ff158b67354ba8",
+        "locator": "Page 1; north arrow, both scale bars and Lava Brook marker",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Lava Beds visitor center landmark",
+        "url": "https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0/query?objectIds=33814&outFields=POINAME%2CUNITCODE%2CXYACCURACY%2CPUBLICDISPLAY&outSR=4326&f=pjson",
+        "kind": "government",
+        "source_id": "review-4c26e8b96d210b832e45e35c",
+        "locator": "Public POI 33814; published landmark position; XYACCURACY Unknown",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS caving permits and current closures",
+        "url": "https://www.nps.gov/labe/planyourvisit/caving.htm",
+        "kind": "government",
+        "source_id": "src-7254269799aba3b7ef31221e",
+        "locator": "Current Cave Closures; permit requirement; reviewed 2026-11-27",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 41.7129259,
+    "lon": -121.510896,
+    "radius_m": 250,
+    "name": "Thunderbolt Cave mapped area",
+    "kind": "Lava tube",
+    "access": "Permit",
+    "uncertainty_method": "Read from the NPS Cave Loop map using its scale, north arrow and visitor-center landmark. The search radius includes a reviewer-chosen 250 m map/landmark allowance; entrance accuracy is unverified.",
+    "summary": "NPS permit required. Check current cave closures before visiting.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "NPS Cave Loop Road map",
+        "url": "https://www.nps.gov/npgallery/GetAsset/91097165-8374-4f02-8db8-b2a9d0ded4b0",
+        "kind": "government",
+        "source_id": "review-d1eebadf13ff158b67354ba8",
+        "locator": "Page 1; north arrow, both scale bars and Thunderbolt marker",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Lava Beds visitor center landmark",
+        "url": "https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0/query?objectIds=33814&outFields=POINAME%2CUNITCODE%2CXYACCURACY%2CPUBLICDISPLAY&outSR=4326&f=pjson",
+        "kind": "government",
+        "source_id": "review-4c26e8b96d210b832e45e35c",
+        "locator": "Public POI 33814; published landmark position; XYACCURACY Unknown",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS caving permits and current closures",
+        "url": "https://www.nps.gov/labe/planyourvisit/caving.htm",
+        "kind": "government",
+        "source_id": "src-7254269799aba3b7ef31221e",
+        "locator": "Current Cave Closures; permit requirement; reviewed 2026-11-27",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 41.7106956,
+    "lon": -121.5133161,
+    "radius_m": 250,
+    "name": "Golden Dome Cave mapped area",
+    "kind": "Lava tube",
+    "access": "Permit",
+    "uncertainty_method": "Read from the NPS Cave Loop map using its scale, north arrow and visitor-center landmark. The search radius includes a reviewer-chosen 250 m map/landmark allowance; entrance accuracy is unverified.",
+    "summary": "NPS permit required. Check current cave closures before visiting.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "NPS Cave Loop Road map",
+        "url": "https://www.nps.gov/npgallery/GetAsset/91097165-8374-4f02-8db8-b2a9d0ded4b0",
+        "kind": "government",
+        "source_id": "review-d1eebadf13ff158b67354ba8",
+        "locator": "Page 1; north arrow, both scale bars and Golden Dome marker",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Lava Beds visitor center landmark",
+        "url": "https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0/query?objectIds=33814&outFields=POINAME%2CUNITCODE%2CXYACCURACY%2CPUBLICDISPLAY&outSR=4326&f=pjson",
+        "kind": "government",
+        "source_id": "review-4c26e8b96d210b832e45e35c",
+        "locator": "Public POI 33814; published landmark position; XYACCURACY Unknown",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS caving permits and current closures",
+        "url": "https://www.nps.gov/labe/planyourvisit/caving.htm",
+        "kind": "government",
+        "source_id": "src-7254269799aba3b7ef31221e",
+        "locator": "Current Cave Closures; permit requirement; reviewed 2026-11-27",
+        "excerpt": ""
+      },
+      {
+        "title": "Golden Dome Cave — NPS",
+        "url": "https://www.nps.gov/places/golden-dome-cave.htm",
+        "kind": "government",
+        "source_id": "src-dd9674788c2899ffcfd1c31b",
+        "locator": "Place description; cave-specific information",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 41.7095469,
+    "lon": -121.5098801,
+    "radius_m": 400,
+    "name": "Sentinel Cave mapped area",
+    "kind": "Lava tube",
+    "access": "Closed",
+    "uncertainty_method": "Read from the NPS Cave Loop map using its scale, north arrow and visitor-center landmark. The search radius includes a reviewer-chosen 250 m map/landmark allowance; entrance accuracy is unverified. The 400 m radius covers both marked entrances and the allowance.",
+    "summary": "NPS currently lists this cave as closed. Check the source for updates.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "NPS Cave Loop Road map",
+        "url": "https://www.nps.gov/npgallery/GetAsset/91097165-8374-4f02-8db8-b2a9d0ded4b0",
+        "kind": "government",
+        "source_id": "review-d1eebadf13ff158b67354ba8",
+        "locator": "Page 1; north arrow, both scale bars and Sentinel marker",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Lava Beds visitor center landmark",
+        "url": "https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0/query?objectIds=33814&outFields=POINAME%2CUNITCODE%2CXYACCURACY%2CPUBLICDISPLAY&outSR=4326&f=pjson",
+        "kind": "government",
+        "source_id": "review-4c26e8b96d210b832e45e35c",
+        "locator": "Public POI 33814; published landmark position; XYACCURACY Unknown",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS caving permits and current closures",
+        "url": "https://www.nps.gov/labe/planyourvisit/caving.htm",
+        "kind": "government",
+        "source_id": "src-7254269799aba3b7ef31221e",
+        "locator": "Current Cave Closures; permit requirement; reviewed 2026-11-27",
+        "excerpt": ""
+      },
+      {
+        "title": "Sentinel Cave — NPS",
+        "url": "https://www.nps.gov/places/sentinel-cave.htm",
+        "kind": "government",
+        "source_id": "src-0539a2fada89d7039b1655a3",
+        "locator": "Place description; cave-specific information",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 41.7095135,
+    "lon": -121.5137344,
+    "radius_m": 250,
+    "name": "Hopkins Chocolate Cave mapped area",
+    "kind": "Lava tube",
+    "access": "Permit",
+    "uncertainty_method": "Read from the NPS Cave Loop map using its scale, north arrow and visitor-center landmark. The search radius includes a reviewer-chosen 250 m map/landmark allowance; entrance accuracy is unverified.",
+    "summary": "NPS permit required. Check current cave closures before visiting.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "NPS Cave Loop Road map",
+        "url": "https://www.nps.gov/npgallery/GetAsset/91097165-8374-4f02-8db8-b2a9d0ded4b0",
+        "kind": "government",
+        "source_id": "review-d1eebadf13ff158b67354ba8",
+        "locator": "Page 1; north arrow, both scale bars and Hopkins Chocolate marker",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Lava Beds visitor center landmark",
+        "url": "https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0/query?objectIds=33814&outFields=POINAME%2CUNITCODE%2CXYACCURACY%2CPUBLICDISPLAY&outSR=4326&f=pjson",
+        "kind": "government",
+        "source_id": "review-4c26e8b96d210b832e45e35c",
+        "locator": "Public POI 33814; published landmark position; XYACCURACY Unknown",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS caving permits and current closures",
+        "url": "https://www.nps.gov/labe/planyourvisit/caving.htm",
+        "kind": "government",
+        "source_id": "src-7254269799aba3b7ef31221e",
+        "locator": "Current Cave Closures; permit requirement; reviewed 2026-11-27",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 41.7075954,
+    "lon": -121.5140332,
+    "radius_m": 250,
+    "name": "Blue Grotto Cave mapped area",
+    "kind": "Lava tube",
+    "access": "Permit",
+    "uncertainty_method": "Read from the NPS Cave Loop map using its scale, north arrow and visitor-center landmark. The search radius includes a reviewer-chosen 250 m map/landmark allowance; entrance accuracy is unverified.",
+    "summary": "NPS permit required. Check current cave closures before visiting.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "NPS Cave Loop Road map",
+        "url": "https://www.nps.gov/npgallery/GetAsset/91097165-8374-4f02-8db8-b2a9d0ded4b0",
+        "kind": "government",
+        "source_id": "review-d1eebadf13ff158b67354ba8",
+        "locator": "Page 1; north arrow, both scale bars and Blue Grotto marker",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Lava Beds visitor center landmark",
+        "url": "https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0/query?objectIds=33814&outFields=POINAME%2CUNITCODE%2CXYACCURACY%2CPUBLICDISPLAY&outSR=4326&f=pjson",
+        "kind": "government",
+        "source_id": "review-4c26e8b96d210b832e45e35c",
+        "locator": "Public POI 33814; published landmark position; XYACCURACY Unknown",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS caving permits and current closures",
+        "url": "https://www.nps.gov/labe/planyourvisit/caving.htm",
+        "kind": "government",
+        "source_id": "src-7254269799aba3b7ef31221e",
+        "locator": "Current Cave Closures; permit requirement; reviewed 2026-11-27",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 41.7068148,
+    "lon": -121.5114935,
+    "radius_m": 250,
+    "name": "Juniper Cave mapped area",
+    "kind": "Lava tube",
+    "access": "Closed",
+    "uncertainty_method": "Read from the NPS Cave Loop map using its scale, north arrow and visitor-center landmark. The search radius includes a reviewer-chosen 250 m map/landmark allowance; entrance accuracy is unverified.",
+    "summary": "NPS currently lists this cave as closed. Check the source for updates.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "NPS Cave Loop Road map",
+        "url": "https://www.nps.gov/npgallery/GetAsset/91097165-8374-4f02-8db8-b2a9d0ded4b0",
+        "kind": "government",
+        "source_id": "review-d1eebadf13ff158b67354ba8",
+        "locator": "Page 1; north arrow, both scale bars and Juniper marker",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Lava Beds visitor center landmark",
+        "url": "https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0/query?objectIds=33814&outFields=POINAME%2CUNITCODE%2CXYACCURACY%2CPUBLICDISPLAY&outSR=4326&f=pjson",
+        "kind": "government",
+        "source_id": "review-4c26e8b96d210b832e45e35c",
+        "locator": "Public POI 33814; published landmark position; XYACCURACY Unknown",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS caving permits and current closures",
+        "url": "https://www.nps.gov/labe/planyourvisit/caving.htm",
+        "kind": "government",
+        "source_id": "src-7254269799aba3b7ef31221e",
+        "locator": "Current Cave Closures; permit requirement; reviewed 2026-11-27",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 41.7053205,
+    "lon": -121.5151984,
+    "radius_m": 250,
+    "name": "Catacombs Cave mapped area",
+    "kind": "Lava tube",
+    "access": "Permit",
+    "uncertainty_method": "Read from the NPS Cave Loop map using its scale, north arrow and visitor-center landmark. The search radius includes a reviewer-chosen 250 m map/landmark allowance; entrance accuracy is unverified.",
+    "summary": "NPS permit required. Check current cave closures before visiting.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "NPS Cave Loop Road map",
+        "url": "https://www.nps.gov/npgallery/GetAsset/91097165-8374-4f02-8db8-b2a9d0ded4b0",
+        "kind": "government",
+        "source_id": "review-d1eebadf13ff158b67354ba8",
+        "locator": "Page 1; north arrow, both scale bars and Catacombs marker",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Lava Beds visitor center landmark",
+        "url": "https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0/query?objectIds=33814&outFields=POINAME%2CUNITCODE%2CXYACCURACY%2CPUBLICDISPLAY&outSR=4326&f=pjson",
+        "kind": "government",
+        "source_id": "review-4c26e8b96d210b832e45e35c",
+        "locator": "Public POI 33814; published landmark position; XYACCURACY Unknown",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS caving permits and current closures",
+        "url": "https://www.nps.gov/labe/planyourvisit/caving.htm",
+        "kind": "government",
+        "source_id": "src-7254269799aba3b7ef31221e",
+        "locator": "Current Cave Closures; permit requirement; reviewed 2026-11-27",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 41.7044284,
+    "lon": -121.5168118,
+    "radius_m": 250,
+    "name": "Ovis Cave mapped area",
+    "kind": "Lava tube",
+    "access": "Permit",
+    "uncertainty_method": "Read from the NPS Cave Loop map using its scale, north arrow and visitor-center landmark. The search radius includes a reviewer-chosen 250 m map/landmark allowance; entrance accuracy is unverified.",
+    "summary": "NPS permit required. Check current cave closures before visiting.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "NPS Cave Loop Road map",
+        "url": "https://www.nps.gov/npgallery/GetAsset/91097165-8374-4f02-8db8-b2a9d0ded4b0",
+        "kind": "government",
+        "source_id": "review-d1eebadf13ff158b67354ba8",
+        "locator": "Page 1; north arrow, both scale bars and Ovis marker",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Lava Beds visitor center landmark",
+        "url": "https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0/query?objectIds=33814&outFields=POINAME%2CUNITCODE%2CXYACCURACY%2CPUBLICDISPLAY&outSR=4326&f=pjson",
+        "kind": "government",
+        "source_id": "review-4c26e8b96d210b832e45e35c",
+        "locator": "Public POI 33814; published landmark position; XYACCURACY Unknown",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS caving permits and current closures",
+        "url": "https://www.nps.gov/labe/planyourvisit/caving.htm",
+        "kind": "government",
+        "source_id": "src-7254269799aba3b7ef31221e",
+        "locator": "Current Cave Closures; permit requirement; reviewed 2026-11-27",
+        "excerpt": ""
+      },
+      {
+        "title": "Ovis Cave — NPS",
+        "url": "https://www.nps.gov/places/ovis-cave.htm",
+        "kind": "government",
+        "source_id": "src-25f7e4dfe264cf23cc4300da",
+        "locator": "Place description; cave-specific information",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 41.7045399,
+    "lon": -121.5161246,
+    "radius_m": 250,
+    "name": "Paradise Alleys Cave mapped area",
+    "kind": "Lava tube",
+    "access": "Permit",
+    "uncertainty_method": "Read from the NPS Cave Loop map using its scale, north arrow and visitor-center landmark. The search radius includes a reviewer-chosen 250 m map/landmark allowance; entrance accuracy is unverified.",
+    "summary": "NPS permit required. Check current cave closures before visiting.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "NPS Cave Loop Road map",
+        "url": "https://www.nps.gov/npgallery/GetAsset/91097165-8374-4f02-8db8-b2a9d0ded4b0",
+        "kind": "government",
+        "source_id": "review-d1eebadf13ff158b67354ba8",
+        "locator": "Page 1; north arrow, both scale bars and Paradise Alleys marker",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Lava Beds visitor center landmark",
+        "url": "https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0/query?objectIds=33814&outFields=POINAME%2CUNITCODE%2CXYACCURACY%2CPUBLICDISPLAY&outSR=4326&f=pjson",
+        "kind": "government",
+        "source_id": "review-4c26e8b96d210b832e45e35c",
+        "locator": "Public POI 33814; published landmark position; XYACCURACY Unknown",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS caving permits and current closures",
+        "url": "https://www.nps.gov/labe/planyourvisit/caving.htm",
+        "kind": "government",
+        "source_id": "src-7254269799aba3b7ef31221e",
+        "locator": "Current Cave Closures; permit requirement; reviewed 2026-11-27",
+        "excerpt": ""
+      },
+      {
+        "title": "Paradise Alleys Cave — NPS",
+        "url": "https://www.nps.gov/places/paradise-alleys-cave.htm",
+        "kind": "government",
+        "source_id": "src-388ee6e81a3e671d431ea703",
+        "locator": "Place description; cave-specific information",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 41.7035362,
+    "lon": -121.5154076,
+    "radius_m": 250,
+    "name": "Hercules Leg Cave mapped area",
+    "kind": "Lava tube",
+    "access": "Closed",
+    "uncertainty_method": "Read from the NPS Cave Loop map using its scale, north arrow and visitor-center landmark. The search radius includes a reviewer-chosen 250 m map/landmark allowance; entrance accuracy is unverified.",
+    "summary": "NPS currently lists this cave as closed. Check the source for updates.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "NPS Cave Loop Road map",
+        "url": "https://www.nps.gov/npgallery/GetAsset/91097165-8374-4f02-8db8-b2a9d0ded4b0",
+        "kind": "government",
+        "source_id": "review-d1eebadf13ff158b67354ba8",
+        "locator": "Page 1; north arrow, both scale bars and Hercules Leg marker",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Lava Beds visitor center landmark",
+        "url": "https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0/query?objectIds=33814&outFields=POINAME%2CUNITCODE%2CXYACCURACY%2CPUBLICDISPLAY&outSR=4326&f=pjson",
+        "kind": "government",
+        "source_id": "review-4c26e8b96d210b832e45e35c",
+        "locator": "Public POI 33814; published landmark position; XYACCURACY Unknown",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS caving permits and current closures",
+        "url": "https://www.nps.gov/labe/planyourvisit/caving.htm",
+        "kind": "government",
+        "source_id": "src-7254269799aba3b7ef31221e",
+        "locator": "Current Cave Closures; permit requirement; reviewed 2026-11-27",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 41.7030902,
+    "lon": -121.5193216,
+    "radius_m": 250,
+    "name": "Sunshine Cave mapped area",
+    "kind": "Lava tube",
+    "access": "Closed",
+    "uncertainty_method": "Read from the NPS Cave Loop map using its scale, north arrow and visitor-center landmark. The search radius includes a reviewer-chosen 250 m map/landmark allowance; entrance accuracy is unverified.",
+    "summary": "NPS currently lists this cave as closed. Check the source for updates.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "NPS Cave Loop Road map",
+        "url": "https://www.nps.gov/npgallery/GetAsset/91097165-8374-4f02-8db8-b2a9d0ded4b0",
+        "kind": "government",
+        "source_id": "review-d1eebadf13ff158b67354ba8",
+        "locator": "Page 1; north arrow, both scale bars and Sunshine marker",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Lava Beds visitor center landmark",
+        "url": "https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0/query?objectIds=33814&outFields=POINAME%2CUNITCODE%2CXYACCURACY%2CPUBLICDISPLAY&outSR=4326&f=pjson",
+        "kind": "government",
+        "source_id": "review-4c26e8b96d210b832e45e35c",
+        "locator": "Public POI 33814; published landmark position; XYACCURACY Unknown",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS caving permits and current closures",
+        "url": "https://www.nps.gov/labe/planyourvisit/caving.htm",
+        "kind": "government",
+        "source_id": "src-7254269799aba3b7ef31221e",
+        "locator": "Current Cave Closures; permit requirement; reviewed 2026-11-27",
+        "excerpt": ""
+      },
+      {
+        "title": "Sunshine Cave — NPS",
+        "url": "https://www.nps.gov/places/sunshine-cave.htm",
+        "kind": "government",
+        "source_id": "src-e19e91897da8ba5ecb15a903",
+        "locator": "Place description; cave-specific information",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 41.714197160518815,
+    "lon": -121.5097904962168,
+    "radius_m": 2850,
+    "name": "Valentine Cave route search area",
+    "kind": "Lava tube",
+    "access": "Permit",
+    "uncertainty_method": "Reported surface approach from NPS Lava Beds visitor center (public POI 33814): 1.6 mi, plus 250 m reviewer-chosen landmark allowance, rounded up to 50 m. This is a planning area; entrance accuracy is unverified. The larger allowance covers an unquantified final walk and rounded drive distance; it is a planning choice.",
+    "summary": "NPS permit required. Check current cave closures before visiting.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Valentine Cave — NPS",
+        "url": "https://www.nps.gov/places/valentine-cave.htm",
+        "kind": "government",
+        "source_id": "src-28088cfe97a4886fae360e1f",
+        "locator": "Surface approach and visitor-center distance; reviewed 2026-11-27",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Lava Beds visitor center landmark",
+        "url": "https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0/query?objectIds=33814&outFields=POINAME%2CUNITCODE%2CXYACCURACY%2CPUBLICDISPLAY&outSR=4326&f=pjson",
+        "kind": "government",
+        "source_id": "review-4c26e8b96d210b832e45e35c",
+        "locator": "Public POI 33814; published landmark position; XYACCURACY Unknown",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS caving permits and current closures",
+        "url": "https://www.nps.gov/labe/planyourvisit/caving.htm",
+        "kind": "government",
+        "source_id": "src-7254269799aba3b7ef31221e",
+        "locator": "Current Cave Closures; permit requirement; reviewed 2026-11-27",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 41.714197160518815,
+    "lon": -121.5097904962168,
+    "radius_m": 4150,
+    "name": "Skull Cave route search area",
+    "kind": "Lava tube",
+    "access": "Permit",
+    "uncertainty_method": "Reported surface approach from NPS Lava Beds visitor center (public POI 33814): 2.4 mi, plus 250 m reviewer-chosen landmark allowance, rounded up to 50 m. This is a planning area; entrance accuracy is unverified. The larger allowance covers an unquantified final walk and rounded drive distance; it is a planning choice.",
+    "summary": "NPS permit required. Check current cave closures before visiting.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Skull Cave — NPS",
+        "url": "https://www.nps.gov/places/skull-cave.htm",
+        "kind": "government",
+        "source_id": "src-ef5cff3eb406180e1395bc79",
+        "locator": "Surface approach and visitor-center distance; reviewed 2026-11-27",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Lava Beds visitor center landmark",
+        "url": "https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0/query?objectIds=33814&outFields=POINAME%2CUNITCODE%2CXYACCURACY%2CPUBLICDISPLAY&outSR=4326&f=pjson",
+        "kind": "government",
+        "source_id": "review-4c26e8b96d210b832e45e35c",
+        "locator": "Public POI 33814; published landmark position; XYACCURACY Unknown",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS caving permits and current closures",
+        "url": "https://www.nps.gov/labe/planyourvisit/caving.htm",
+        "kind": "government",
+        "source_id": "src-7254269799aba3b7ef31221e",
+        "locator": "Current Cave Closures; permit requirement; reviewed 2026-11-27",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 41.714197160518815,
+    "lon": -121.5097904962168,
+    "radius_m": 4800,
+    "name": "Merrill Cave route search area",
+    "kind": "Lava tube",
+    "access": "Permit",
+    "uncertainty_method": "Reported surface approach from NPS Lava Beds visitor center (public POI 33814): 2.8 mi, plus 250 m reviewer-chosen landmark allowance, rounded up to 50 m. This is a planning area; entrance accuracy is unverified. The larger allowance covers an unquantified final walk and rounded drive distance; it is a planning choice.",
+    "summary": "NPS permit required. Check current cave closures before visiting.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Merrill Cave — NPS",
+        "url": "https://www.nps.gov/places/merrill-cave.htm",
+        "kind": "government",
+        "source_id": "src-6fde663190e1f2f4bf614cef",
+        "locator": "Surface approach and visitor-center distance; reviewed 2026-11-27",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Lava Beds visitor center landmark",
+        "url": "https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0/query?objectIds=33814&outFields=POINAME%2CUNITCODE%2CXYACCURACY%2CPUBLICDISPLAY&outSR=4326&f=pjson",
+        "kind": "government",
+        "source_id": "review-4c26e8b96d210b832e45e35c",
+        "locator": "Public POI 33814; published landmark position; XYACCURACY Unknown",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS caving permits and current closures",
+        "url": "https://www.nps.gov/labe/planyourvisit/caving.htm",
+        "kind": "government",
+        "source_id": "src-7254269799aba3b7ef31221e",
+        "locator": "Current Cave Closures; permit requirement; reviewed 2026-11-27",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 41.714197160518815,
+    "lon": -121.5097904962168,
+    "radius_m": 5250,
+    "name": "Heppe Cave route search area",
+    "kind": "Lava tube",
+    "access": "Permit",
+    "uncertainty_method": "Reported surface approach from NPS Lava Beds visitor center (public POI 33814): 2.8 mi + 0.4 mi, plus 100 m reviewer-chosen landmark allowance, rounded up to 50 m. This is a planning area; entrance accuracy is unverified.",
+    "summary": "NPS permit required. Check current cave closures before visiting.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Heppe Cave — NPS",
+        "url": "https://www.nps.gov/places/heppe-cave.htm",
+        "kind": "government",
+        "source_id": "src-4f623b3623080589a75b379a",
+        "locator": "Surface approach and visitor-center distance; reviewed 2026-11-27",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Lava Beds visitor center landmark",
+        "url": "https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0/query?objectIds=33814&outFields=POINAME%2CUNITCODE%2CXYACCURACY%2CPUBLICDISPLAY&outSR=4326&f=pjson",
+        "kind": "government",
+        "source_id": "review-4c26e8b96d210b832e45e35c",
+        "locator": "Public POI 33814; published landmark position; XYACCURACY Unknown",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS caving permits and current closures",
+        "url": "https://www.nps.gov/labe/planyourvisit/caving.htm",
+        "kind": "government",
+        "source_id": "src-7254269799aba3b7ef31221e",
+        "locator": "Current Cave Closures; permit requirement; reviewed 2026-11-27",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 41.714197160518815,
+    "lon": -121.5097904962168,
+    "radius_m": 4650,
+    "name": "Big Painted Cave route search area",
+    "kind": "Lava tube",
+    "access": "Permit",
+    "uncertainty_method": "Reported surface approach from NPS Lava Beds visitor center (public POI 33814): 2.3 mi + 0.5 mi, plus 100 m reviewer-chosen landmark allowance, rounded up to 50 m. This is a planning area; entrance accuracy is unverified.",
+    "summary": "NPS permit required. Check current cave closures before visiting.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Big Painted Cave — NPS",
+        "url": "https://www.nps.gov/places/big-painted-cave.htm",
+        "kind": "government",
+        "source_id": "src-268165a015a4079da49698b1",
+        "locator": "Surface approach and visitor-center distance; reviewed 2026-11-27",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Lava Beds visitor center landmark",
+        "url": "https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0/query?objectIds=33814&outFields=POINAME%2CUNITCODE%2CXYACCURACY%2CPUBLICDISPLAY&outSR=4326&f=pjson",
+        "kind": "government",
+        "source_id": "review-4c26e8b96d210b832e45e35c",
+        "locator": "Public POI 33814; published landmark position; XYACCURACY Unknown",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS caving permits and current closures",
+        "url": "https://www.nps.gov/labe/planyourvisit/caving.htm",
+        "kind": "government",
+        "source_id": "src-7254269799aba3b7ef31221e",
+        "locator": "Current Cave Closures; permit requirement; reviewed 2026-11-27",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 41.714197160518815,
+    "lon": -121.5097904962168,
+    "radius_m": 4950,
+    "name": "Symbol Bridge Cave route search area",
+    "kind": "Lava tube",
+    "access": "Permit",
+    "uncertainty_method": "Reported surface approach from NPS Lava Beds visitor center (public POI 33814): 2.3 mi + 0.7 mi, plus 100 m reviewer-chosen landmark allowance, rounded up to 50 m. This is a planning area; entrance accuracy is unverified. The two NPS walk figures differ (0.5/0.7 mi); the larger is retained.",
+    "summary": "NPS permit required. Check current cave closures before visiting.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Symbol Bridge Cave — NPS",
+        "url": "https://www.nps.gov/places/symbol-bridge-cave.htm",
+        "kind": "government",
+        "source_id": "src-a9edfc28a69077bd9dc6963a",
+        "locator": "Surface approach and visitor-center distance; reviewed 2026-11-27; 0.5 mi place-page walk conflicts with 0.7 mi table walk; larger retained",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Lava Beds visitor center landmark",
+        "url": "https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0/query?objectIds=33814&outFields=POINAME%2CUNITCODE%2CXYACCURACY%2CPUBLICDISPLAY&outSR=4326&f=pjson",
+        "kind": "government",
+        "source_id": "review-4c26e8b96d210b832e45e35c",
+        "locator": "Public POI 33814; published landmark position; XYACCURACY Unknown",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS caving permits and current closures",
+        "url": "https://www.nps.gov/labe/planyourvisit/caving.htm",
+        "kind": "government",
+        "source_id": "src-7254269799aba3b7ef31221e",
+        "locator": "Current Cave Closures; permit requirement; reviewed 2026-11-27",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 41.714197160518815,
+    "lon": -121.5097904962168,
+    "radius_m": 4950,
+    "name": "Balcony Cave route search area",
+    "kind": "Lava tube",
+    "access": "Permit",
+    "uncertainty_method": "Reported surface approach from NPS Lava Beds visitor center (public POI 33814): 2.8 mi + 0.2 mi, plus 100 m reviewer-chosen landmark allowance, rounded up to 50 m. This is a planning area; entrance accuracy is unverified.",
+    "summary": "NPS permit required. Check current cave closures before visiting.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Balcony Cave — NPS",
+        "url": "https://www.nps.gov/places/balcony-cave.htm",
+        "kind": "government",
+        "source_id": "src-c0bbcb75dc6f10d4f31fcea2",
+        "locator": "Surface approach and visitor-center distance; reviewed 2026-11-27",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Lava Beds visitor center landmark",
+        "url": "https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0/query?objectIds=33814&outFields=POINAME%2CUNITCODE%2CXYACCURACY%2CPUBLICDISPLAY&outSR=4326&f=pjson",
+        "kind": "government",
+        "source_id": "review-4c26e8b96d210b832e45e35c",
+        "locator": "Public POI 33814; published landmark position; XYACCURACY Unknown",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS caving permits and current closures",
+        "url": "https://www.nps.gov/labe/planyourvisit/caving.htm",
+        "kind": "government",
+        "source_id": "src-7254269799aba3b7ef31221e",
+        "locator": "Current Cave Closures; permit requirement; reviewed 2026-11-27",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 41.714197160518815,
+    "lon": -121.5097904962168,
+    "radius_m": 4950,
+    "name": "Boulevard Cave route search area",
+    "kind": "Lava tube",
+    "access": "Permit",
+    "uncertainty_method": "Reported surface approach from NPS Lava Beds visitor center (public POI 33814): 2.8 mi + 0.2 mi, plus 100 m reviewer-chosen landmark allowance, rounded up to 50 m. This is a planning area; entrance accuracy is unverified.",
+    "summary": "NPS permit required. Check current cave closures before visiting.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Boulevard Cave — NPS",
+        "url": "https://www.nps.gov/places/boulevard-cave.htm",
+        "kind": "government",
+        "source_id": "src-fad3191da469b1690c1fd604",
+        "locator": "Surface approach and visitor-center distance; reviewed 2026-11-27",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Lava Beds visitor center landmark",
+        "url": "https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_POIs_Geographic/FeatureServer/0/query?objectIds=33814&outFields=POINAME%2CUNITCODE%2CXYACCURACY%2CPUBLICDISPLAY&outSR=4326&f=pjson",
+        "kind": "government",
+        "source_id": "review-4c26e8b96d210b832e45e35c",
+        "locator": "Public POI 33814; published landmark position; XYACCURACY Unknown",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS caving permits and current closures",
+        "url": "https://www.nps.gov/labe/planyourvisit/caving.htm",
+        "kind": "government",
+        "source_id": "src-7254269799aba3b7ef31221e",
+        "locator": "Current Cave Closures; permit requirement; reviewed 2026-11-27",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 31.346079,
+    "lon": -110.253742,
+    "radius_m": 1350,
+    "name": "Coronado Cave visitor-center search area",
+    "kind": "Cave",
+    "access": "Trail",
+    "uncertainty_method": "Reported surface approach from Coronado visitor center, NPS named shuttle start: 0.75 mi, plus 100 m reviewer-chosen landmark allowance, rounded up to 50 m. This is a planning area; entrance accuracy is unverified.",
+    "summary": "NPS describes daytime cave access without a permit. Check current conditions.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "NPS Coronado geodiversity guide",
+        "url": "https://www.nps.gov/articles/nps-geodiversity-atlas-coronado-national-memorial-arizona.htm",
+        "kind": "government",
+        "source_id": "src-8fb44ac2fdc477cf86e2aac8",
+        "locator": "Cave / Karst Features; 1.2 km (0.75 mi) north of visitor center",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Coronado visitor-center landmark",
+        "url": "https://www.nps.gov/planyourvisit/event-details.htm?id=14CFEDAA-C8E3-B5F5-5925199473BDE0C0",
+        "kind": "government",
+        "source_id": "review-ea639495dc7b71fb1134e0fe",
+        "locator": "Named shuttle-start location; 31.346079, -110.253742",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Coronado Cave access",
+        "url": "https://www.nps.gov/coro/planyourvisit/coronado-cave.htm",
+        "kind": "government",
+        "source_id": "src-6faf43928ba8a3bb336b921b",
+        "locator": "Daytime entry and no-permit rule; reviewed 2026-11-27",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 46.8834,
+    "lon": -91.0484,
+    "radius_m": 4150,
+    "name": "Mainland sea cave overlooks from Meyers Beach",
+    "kind": "Cave",
+    "access": "Trail",
+    "uncertainty_method": "Reported surface approach from NPS published Meyers Beach trailhead: 2.5 mi, plus 100 m reviewer-chosen landmark allowance, rounded up to 50 m. This is a planning area; entrance accuracy is unverified.",
+    "summary": "Shore-trail overlook approach. Lake and winter ice access require separate current-condition checks.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "NPS Meyers Beach",
+        "url": "https://www.nps.gov/places/meyers-beach.htm",
+        "kind": "government",
+        "source_id": "review-048e54c3b3de4752325e2eee",
+        "locator": "2.5-mile Lakeshore Trail approach to sea-cave views",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS Meyers Beach trailhead coordinate",
+        "url": "https://www.nps.gov/apis/learn/news/apostle-islands-ice-caves-expected-to-open-if-conditions-remain-stable.htm",
+        "kind": "government",
+        "source_id": "review-fe4d38d6769b8bcb9faab2e9",
+        "locator": "Trailhead GPS 46.8834, -91.0484; event conditions are historical, not current access",
+        "excerpt": ""
+      },
+      {
+        "title": "NPS mainland ice-cave conditions",
+        "url": "https://www.nps.gov/apis/mainland-caves-winter.htm",
+        "kind": "government",
+        "source_id": "src-d4d8f48ed606c5618524a31f",
+        "locator": "Live winter-access conditions; check before any ice approach",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 47.393,
+    "lon": -121.3928,
+    "radius_m": 650,
+    "name": "Snoqualmie Tunnel east-portal approach",
+    "kind": "Tunnel",
+    "access": "Closed",
+    "uncertainty_method": "Reported surface approach from WTA published Hyak trailhead: 0.333333 mi, plus 100 m reviewer-chosen landmark allowance, rounded up to 50 m. This is a planning area; entrance accuracy is unverified.",
+    "summary": "State Parks lists the tunnel as seasonally closed in winter. Check reopening and trail alerts.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Washington Trails Association Snoqualmie Tunnel guide",
+        "url": "https://www.wta.org/go-hiking/hikes/iron-horse-tunnel",
+        "kind": "organization",
+        "source_id": "src-98a37705aa92e308cf9357b8",
+        "locator": "Trailhead coordinates; one-third-mile surface approach to east portal",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington State Parks seasonal tunnel access",
+        "url": "https://parks.wa.gov/find-parks/state-parks/palouse-cascades-state-park-trail-central",
+        "kind": "government",
+        "source_id": "review-33c03ddd42ece30dfaf572e4",
+        "locator": "Winter Schedule; seasonal tunnel closure; reviewed 2026-11-27",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 46.108347,
+    "lon": -122.211524,
+    "radius_m": 2550,
+    "name": "Ape Cave upper-exit approach",
+    "kind": "Lava tube",
+    "access": "Closed",
+    "uncertainty_method": "Reported surface approach from USFS published Ape Cave interpretive-site landmark: 1.5 mi, plus 100 m reviewer-chosen landmark allowance, rounded up to 50 m. This is a planning area; entrance accuracy is unverified.",
+    "summary": "USFS lists winter closure until spring 2027. Check the operator for reopening and reservations.",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "USFS Ape Cave route, landmark and winter status",
+        "url": "https://www.fs.usda.gov/r06/giffordpinchot/recreation/ape-cave-interpretive-site",
+        "kind": "government",
+        "source_id": "src-cc0473dc3dffe2d773645e37",
+        "locator": "1.5-mile above-ground upper-exit return to parking; Getting There coordinates; winter closure, reviewed 2026-11-27",
+        "excerpt": ""
+      }
+    ]
+  }
+]

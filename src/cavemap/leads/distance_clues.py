@@ -39,7 +39,7 @@ SUBTERRANEAN = re.compile(r'\b(?:underground|inside|in the (?:cave|cavern|tunnel
 LOWER_BOUND = re.compile(r'(?:\bat\s+least|\b(?<!no )more\s+than|\b(?:over|longer\s+than|'
                          r'minimum\s+of|upwards?\s+of|greater\s+than)|[+≥>])'
                          r'(?:\s+an?)?(?:\s+(?:about|roughly|approximately))?$', re.I)
-PATH_WORD = r'(?:(?:paved|unpaved|marked|level|steep|winding|public|gravel)\s+){0,3}(?:trail|walk|path|hike|route)'
+PATH_WORD = r'(?:(?:paved|unpaved|marked|level|steep|winding|public|gravel)\s+){0,3}(?:trail|walk|path|hike|route|drive|driving|by\s+car)'
 PROXIMITY = [
     # "Start at the campground and hike 0.5 mile to the cave entrance."
     (rf'(?:\b(?:park|start|begin|leave|depart|starting)\s+(?:at|from)|\bfrom)\s+(?P<anchor>{SUBJECT})'

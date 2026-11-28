@@ -486,6 +486,19 @@
       btn("Save", () => saveRecord(rec), "primary"),
       btn("Add note", () => noteRecord(rec)),
     );
+    if (window.TerraSources && httpUrl(rec.source_url)) actions.append(btn("Make search area", () => {
+      window.TerraSources.beginCreate({
+        name: rec.name.slice(0, 140), kind: rec.type, access: rec.access,
+        lat: rec.lat, lon: rec.lng, radius_m: 500,
+        summary: rec.description || "",
+        uncertainty_method: "User-selected search radius around a source coordinate; the source's positional accuracy is unknown.",
+        sources: [{
+          title: (rec.source_title || rec.source || "Source").slice(0, 140), url: httpUrl(rec.source_url),
+          kind: ["usmin", "mrds", "nps", "nrcan", "brgm", "vic", "gsi"].includes(rec.source) ? "government" : "organization",
+          source_id: rec.id.slice(0, 100), locator: "Source record " + rec.id, excerpt: "",
+        }],
+      });
+    }));
     target.append(actions);
     const open = el("div", undefined, "actions");
     open.append(

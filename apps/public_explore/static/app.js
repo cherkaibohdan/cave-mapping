@@ -204,6 +204,7 @@ async function refreshSession() {
   session = await api("/session");
   $("account").textContent = session.user ? session.user.name : "Sign in";
   $("studio-link").hidden = session.user?.role !== "admin";
+  window.TerraAccount?.sync(session);
 }
 async function refresh() {
   await refreshSession();
@@ -227,6 +228,7 @@ function openAuth() {
   $("auth").showModal();
 }
 function authState() {
+  window.TerraAccount?.sync(session);
   const register = authMode === "register",
     reset = authMode === "reset";
   $("auth-email-label").hidden = reset;
@@ -250,6 +252,7 @@ function authState() {
   $("auth-password").autocomplete =
     register || reset ? "new-password" : "current-password";
   $("auth-error").textContent = "";
+  window.TerraAccount?.authMode?.(authMode);
 }
 function view() {
   return location.hash.split("/")[1] || "";
@@ -1550,6 +1553,9 @@ async function route() {
     $("sidebar").scrollTop = 0;
     requestAnimationFrame(() => map.invalidateSize());
     return;
+  } else if (v === "new-area" && window.TerraSources) {
+    $("detail").hidden = false;
+    await window.TerraSources.showCreate();
   } else {
     $("browse").hidden = false;
     renderBrowse();
@@ -1578,6 +1584,7 @@ window.TerraApp = {
   viewContext,
   view,
   user: () => session.user,
+  session: () => session,
   refresh,
   baseName: () => $("basemap").value,
   setBase(name) {
@@ -1636,6 +1643,7 @@ $("add-place").onclick = () => {
 };
 $("account").onclick = () => {
   if (!session.user) return openAuth();
+  window.TerraAccount?.sync(session);
   $("account-name").textContent =
     session.user.name + " · " + session.user.email;
   $("account-dialog").showModal();
@@ -1648,6 +1656,7 @@ $("logout").onclick = () =>
     await api("/logout", "POST");
     $("account-dialog").close();
     session = { user: null, csrf: null };
+    window.TerraAccount?.sync(session);
     places = [];
     saved = [];
     location.hash = "/";
@@ -1655,6 +1664,20 @@ $("logout").onclick = () =>
     await refresh();
     await route();
   });
+window.addEventListener("terra:account-changed", (event) => guard(async () => {
+  dirty = false;
+  $("account-dialog").close();
+  $("auth").close();
+  session = {user: null, csrf: null};
+  places = [];
+  saved = [];
+  window.TerraAccount?.sync(session);
+  location.hash = "/";
+  await route();
+  await refresh();
+  await route();
+  message(event.detail?.action === "deleted" ? "Account removed." : "Password updated.");
+}));
 $("password-form").onsubmit = (e) => {
   e.preventDefault();
   guard(async () => {

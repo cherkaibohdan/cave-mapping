@@ -79,3 +79,27 @@
 .source-picking {
   cursor: crosshair;
 }
+.source-edit-citation {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0;
+}
+.source-area-form input[type="checkbox"] {
+  width: auto;
+  justify-self: start;
+}
+.leaflet-tooltip.source-group-count {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: #e6aa3c;
+  font: 600 11px var(--ui);
+}
+.leaflet-tooltip.source-group-count::before {
+  display: none;
+}
+.source-group-popup > a {
+  display: block;
+  padding: 5px 0;
+}

@@ -11,7 +11,7 @@ from fastapi.responses import FileResponse, PlainTextResponse
 from PIL import Image, ImageOps, UnidentifiedImageError
 from starlette.concurrency import run_in_threadpool
 
-from store import coordinate, text, url
+from store import ACCESS, coordinate, text, url
 
 SITE_KINDS = {'Cave', 'Tunnel', 'Mine', 'Lava tube', 'Catacomb', 'Storm drain', 'Heritage site', 'Other'}
 SOURCE_KINDS = {'government', 'academic', 'organization', 'forum', 'other'}
@@ -23,7 +23,7 @@ SCHEMA = """
 CREATE TABLE IF NOT EXISTS evidence_sites(
     id TEXT PRIMARY KEY, owner TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     document TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'private',
-    created REAL NOT NULL, reviewed_by TEXT REFERENCES users(id)
+    created REAL NOT NULL, reviewed_by TEXT REFERENCES users(id), version INTEGER NOT NULL DEFAULT 1
 );
 CREATE INDEX IF NOT EXISTS evidence_sites_owner ON evidence_sites(owner);
 CREATE TABLE IF NOT EXISTS evidence_observations(
@@ -86,6 +86,7 @@ def parse_site(data):
     return {
         **location(data, minimum_radius=1), 'name': text(data.get('name'), 140, True),
         'kind': enum(data.get('kind'), SITE_KINDS, 'site type'),
+        'access': enum(data.get('access', 'Unknown'), ACCESS, 'access'),
         'uncertainty_method': text(data.get('uncertainty_method'), 800, True),
         'summary': text(data.get('summary', ''), 1800),
         'sensitive': boolean(data.get('sensitive', False), 'Sensitive flag'),
@@ -138,6 +139,8 @@ def public_photo_name(file_id):
 def register_observations(app, store, user, body, rate, max_file, user_quota, file_types):
     with store.connect() as db:
         db.executescript(SCHEMA)
+        if 'version' not in {column['name'] for column in db.execute('PRAGMA table_info(evidence_sites)')}:
+            db.execute('ALTER TABLE evidence_sites ADD COLUMN version INTEGER NOT NULL DEFAULT 1')
 
     def own(row, actor):
         return bool(actor and row['owner'] == actor['id'])
@@ -165,10 +168,11 @@ def register_observations(app, store, user, body, rate, max_file, user_quota, fi
 
     def site_document(row, actor):
         doc = json.loads(row['document'])
+        doc.setdefault('access', 'Unknown')
         if not own(row, actor) and not (row['status'] == 'pending' and moderator(actor)):
             for source in doc['sources']:
                 source['excerpt'] = ''
-        return {**doc, 'id': row['id'], 'status': row['status'], 'owner': own(row, actor)}
+        return {**doc, 'id': row['id'], 'status': row['status'], 'owner': own(row, actor), 'version': row['version']}
 
     def observation_document(db, row, actor):
         doc = json.loads(row['document'])
@@ -251,6 +255,39 @@ def register_observations(app, store, user, body, rate, max_file, user_quota, fi
             return {'site': site_document(row, actor),
                     'observations': [observation_document(db, observation, actor) for observation in candidates]}
 
+    @app.put('/api/evidence-sites/{site_id}')
+    async def edit_site(site_id: str, request: Request):
+        actor = user(request, True)
+        payload = await body(request)
+        version = payload.get('version')
+        if type(version) is not int or not 0 < version < 2**62:
+            raise ValueError('Reload the area before editing')
+        document = parse_site(payload)
+        with store.connect() as db:
+            db.execute('BEGIN IMMEDIATE')
+            row = site_row(db, site_id, actor)
+            require_owner(row, actor)
+            if row['version'] != version:
+                raise HTTPException(409, 'This area changed. Reload it before saving your edits.')
+            if row['status'] != 'private':
+                raise HTTPException(409, 'Make this area private before editing. Its public observations will also be withdrawn.')
+            previous = json.loads(row['document'])
+            bounds_changed = any(document[key] != previous[key] for key in ('lat', 'lon', 'radius_m'))
+            if bounds_changed and db.execute('SELECT 1 FROM evidence_observations WHERE site_id=? AND owner!=? LIMIT 1',
+                                             (site_id, actor['id'])).fetchone():
+                # A geometry-dependent response must not reveal another person's
+                # hidden observation location through repeated boundary guesses.
+                raise HTTPException(409, 'This area has other contributors. Keep its centre and radius; create a separate area for different bounds.')
+            observations = db.execute('SELECT document FROM evidence_observations WHERE site_id=? AND owner=?',
+                                      (site_id, actor['id'])).fetchall()
+            for observation in observations:
+                existing = json.loads(observation['document'])
+                if distance_m(document, existing) > document['radius_m'] + existing['radius_m']:
+                    raise HTTPException(409, 'Keep the area overlapping its existing observations. Their locations and files are preserved.')
+            db.execute('UPDATE evidence_sites SET document=?,version=version+1,reviewed_by=NULL WHERE id=?',
+                       (json.dumps(document), site_id))
+            return {'site': site_document(site_row(db, site_id, actor), actor)}
+
     def delete_private_files(files):
         for file in files:
             for path in (store.files / file['id'], public_photo_path(store, file['id'])):
@@ -304,7 +341,7 @@ def register_observations(app, store, user, body, rate, max_file, user_quota, fi
                 raise HTTPException(409, 'This search area is already submitted or public')
             if doc['sensitive'] or not doc['sources'] or doc['radius_m'] < MIN_PUBLIC_RADIUS:
                 raise HTTPException(422, f'Public search areas need a shareable source, a radius of at least {MIN_PUBLIC_RADIUS} m and no sensitive location')
-            db.execute("UPDATE evidence_sites SET status='pending' WHERE id=?", (site_id,))
+            db.execute("UPDATE evidence_sites SET status='pending',version=version+1 WHERE id=?", (site_id,))
             return {'site': site_document(site_row(db, site_id, actor), actor)}
 
     @app.get('/api/evidence-sites/{site_id}/sources/{index}/snapshot')
@@ -392,7 +429,8 @@ def register_observations(app, store, user, body, rate, max_file, user_quota, fi
                     for copy in copies:
                         copy.unlink(missing_ok=True)
                     raise
-            db.execute(f'UPDATE {table} SET status=?,reviewed_by=? WHERE id=?',
+            version_update = ',version=version+1' if table == 'evidence_sites' else ''
+            db.execute(f'UPDATE {table} SET status=?,reviewed_by=?{version_update} WHERE id=?',
                        (new_status, actor['id'], row['id']))
         return {'status': new_status}
 
@@ -433,7 +471,7 @@ def register_observations(app, store, user, body, rate, max_file, user_quota, fi
             observations = db.execute('SELECT id FROM evidence_observations WHERE site_id=?', (site_id,)).fetchall()
             clear_public_photos(db, [item['id'] for item in observations])
             db.execute("UPDATE evidence_observations SET status='private',files_requested=0 WHERE site_id=?", (site_id,))
-            db.execute("UPDATE evidence_sites SET status='private' WHERE id=?", (site_id,))
+            db.execute("UPDATE evidence_sites SET status='private',version=version+1 WHERE id=?", (site_id,))
         return {'status': 'private'}
 
     @app.post('/api/evidence-sites/{site_id}/observations/{observation_id}/withdraw')

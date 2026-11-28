@@ -196,7 +196,7 @@ class Store:
     def session(self, token):
         if not token: return None
         with self.connect() as db:
-            row=db.execute('SELECT users.*, sessions.csrf FROM sessions JOIN users ON users.id=sessions.user_id WHERE hash=? AND expires>?', (token_hash(token),time.time())).fetchone()
+            row=db.execute("SELECT users.*, sessions.csrf FROM sessions JOIN users ON users.id=sessions.user_id WHERE hash=? AND expires>? AND users.role!='deleted'", (token_hash(token),time.time())).fetchone()
         return dict(row) if row else None
 
     @staticmethod

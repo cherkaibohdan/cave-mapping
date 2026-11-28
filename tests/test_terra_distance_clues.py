@@ -26,6 +26,8 @@ def source(text, title='Example Cave north entrance', **overrides):
     ('Cave entrance lies roughly ¼ mile beyond the bridge.', 0.25, 'mi'),
     ('The cave is no more than 30 yards past the trailer parking lot.', 30, 'yd'),
     ('Distance from visitor center: 524 foot walk.', 524, 'ft'),
+    ('Distance from visitor center: 2.8 mile drive.', 2.8, 'mi'),
+    ('Distance from North Trailhead: 4.5 km by car.', 4.5, 'km'),
     ('Follow the path behind the visitor center. The walk along this path travels 0.25 miles.', 0.25, 'mi'),
 ])
 def test_extracts_a_named_anchor_and_reported_distance_without_choosing_coordinates(phrase, amount, unit):

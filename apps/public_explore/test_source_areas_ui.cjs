@@ -75,6 +75,7 @@ async function fixture({user = null, sites = [site()]} = {}) {
   function drawing(kind, coordinates, options) {
     return {kind, coordinates, options, addTo(layer) { layer.items.push(this); return this; },
       bindTooltip(node) { this.tooltip = node; return this; }, on() {},
+      bindPopup(node) { this.popup = node; return this; },
       getBounds: () => ({coordinates, radius: options.radius})};
   }
   const L = {
@@ -113,7 +114,7 @@ async function fixture({user = null, sites = [site()]} = {}) {
 }
 
 test("published sources appear on the map with their uncertainty radius and filter together", async () => {
-  const f = await fixture({sites: [site(), site({id: "other", name: "Tunnel source", kind: "Tunnel"})]});
+  const f = await fixture({sites: [site(), site({id: "other", name: "Tunnel source", kind: "Tunnel", lat: 37})]});
   assert.equal(f.layers[0].items.filter(item => item.kind === "circle").length, 2);
   assert.equal(f.layers[0].items[0].options.radius, 1800);
   assert.match(content(f.elements["source-areas-list"]), /Published survey/);
@@ -209,4 +210,103 @@ test("observations require a location, stay private, and retain the saved record
   assert.equal(write[2].radius_m, 20);
   assert.ok(!f.requests.some(([url]) => url.endsWith("/submit")), "saving never publishes or submits");
   assert.match(f.notices.join(" "), /Observation saved.*Upload interrupted/);
+});
+
+test("shared landmark sources use one count marker and links to each actual radius", async () => {
+  const f = await fixture({sites: [site(), site({id: "b", name: "Second cave", radius_m: 400}),
+    site({id: "c", name: "Third cave", radius_m: 3200})]});
+  const circles = f.layers[0].items.filter(item => item.kind === "circle");
+  assert.equal(circles.length, 1);
+  assert.equal(circles[0].options.radius, 3200);
+  const marker = f.layers[0].items.find(item => item.kind === "marker");
+  assert.equal(content(marker.tooltip).trim(), "3");
+  assert.match(content(marker.popup), /Shared landmark/);
+  const links = walk(marker.popup).filter(node => node.tagName === "a");
+  assert.equal(links.length, 3);
+  assert.equal(links[1].href, "#/source/b");
+  f.location.hash = "#/source/source-a";
+  await f.module.show("source-a");
+  assert.equal(f.layers[1].items[0].options.radius, 1800, "the selected area keeps its own radius");
+});
+
+test("the existing access filter includes known source access and treats legacy values as unknown", async () => {
+  const f = await fixture({sites: [site({access: "Permit"}), site({id: "b", lat: 37})]});
+  f.elements.access.value = "Permit";
+  f.module.sync();
+  assert.equal(f.layers[0].items.length, 2);
+  assert.equal(f.layers[0].items[0].coordinates[0], 36);
+  f.elements.access.value = "Unknown";
+  f.module.sync();
+  assert.equal(f.layers[0].items[0].coordinates[0], 37);
+});
+
+test("catalogue prefill creates a private area and retains the original source", async () => {
+  const f = await fixture({user: {id: "owner"}});
+  const original = site({id: "catalogue-id", name: "A published place", access: "Tour", radius_m: 500});
+  f.module.beginCreate(original);
+  assert.equal(f.location.hash, "/new-area");
+  f.module.showCreate();
+  const form = walk(f.elements.detail).find(node => node.tagName === "form");
+  assert.equal(form.reportValidity(), true);
+  f.setHandler(async (url, method, payload) => {
+    if (method === "POST") return {site: site({...payload, id: "created", owner: true, status: "private", version: 1})};
+    return {sites: [], next_offset: null};
+  });
+  form.onsubmit({preventDefault() {}});
+  await f.flush();
+  const write = f.requests.find(([url, method]) => url === "/evidence-sites" && method === "POST");
+  assert.equal(write[2].name, "A published place");
+  assert.equal(write[2].radius_m, 500);
+  assert.equal(write[2].sources[0].url, original.sources[0].url);
+  assert.equal(write[2].access, "Tour");
+  assert.ok(!write[2].id && !write[2].version);
+  assert.ok(!f.requests.some(([url]) => url.endsWith("/submit")));
+  assert.equal(f.location.hash, "/source/created");
+});
+
+test("private circle edits send the displayed version and preserve every source field", async () => {
+  const original = site({owner: true, status: "private", version: 7, sources: [
+    {title: "Source 1", url: "https://example.org/one", source_id: "one", kind: "government", excerpt: "Private source note", locator: "p. 1"},
+    {title: "Source 2", url: "https://example.org/two", source_id: "two", kind: "academic", excerpt: "Another note", locator: "p. 2"},
+  ]});
+  const f = await fixture({user: {id: "owner"}, sites: [original]});
+  f.location.hash = "#/source/source-a";
+  await f.module.show("source-a");
+  const form = walk(f.elements.detail).find(node => node.className.includes("source-area-form"));
+  f.setHandler(async (url, method, payload) => {
+    if (method === "PUT") return {site: {...original, ...payload, version: 8}};
+    if (url === "/evidence-sites") return {sites: [original], next_offset: null};
+    return {site: original, observations: []};
+  });
+  form.onsubmit({preventDefault() {}});
+  await f.flush();
+  const write = f.requests.find(([url, method]) => method === "PUT");
+  assert.equal(write[2].version, 7);
+  assert.deepEqual(JSON.parse(JSON.stringify(write[2].sources)), original.sources);
+});
+
+test("an account change discards a pending private circle prefill", async () => {
+  const f = await fixture({user: {id: "owner"}});
+  f.module.beginCreate(site({name: "Private pending label"}));
+  f.setUser(null);
+  await f.module.load();
+  f.setUser({id: "another"});
+  f.module.showCreate();
+  const values = walk(f.elements.detail).map(node => node.value).join(" ");
+  assert.doesNotMatch(values, /Private pending label/);
+});
+
+test("new-area map picking survives a pan and is cancelled when leaving the editor", async () => {
+  const f = await fixture({user: {id: "owner"}});
+  f.module.beginCreate(site());
+  f.module.showCreate();
+  const pick = walk(f.elements.detail).find(node => node.tagName === "button" && node.textContent === "Pick on map");
+  pick.onclick();
+  await f.flush();
+  assert.equal(typeof f.mapEvents.click, "function");
+  f.mapEvents.moveend();
+  assert.equal(typeof f.mapEvents.click, "function", "moving the map must not cancel the user's selection");
+  f.location.hash = "#/journal";
+  f.module.sync();
+  assert.equal(f.mapEvents.click, undefined);
 });
