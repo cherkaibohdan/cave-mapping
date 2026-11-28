@@ -1,0 +1,3871 @@
+[
+  {
+    "name": "Califon Cave (Hunterdon County, NJ)",
+    "lat": 40.687508,
+    "lon": -74.812502,
+    "radius_m": 8950,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=21",
+        "source_id": "nj-b70-table1-4",
+        "locator": "Califon Cave, printed p. 15 (PDF p. 21).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=18",
+        "source_id": "nj-b70-table1-p18",
+        "locator": "Hunterdon County, printed p. 12 (PDF p. 18).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Califon map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/47",
+        "source_id": "njdep-quad-47",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Hunterdon County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734019%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34019",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a limestone fissure in a quarry. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Califon map sheet inside Hunterdon County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Milford Caves (Hunterdon County, NJ)",
+    "lat": 40.594599,
+    "lon": -75.160251,
+    "radius_m": 4700,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=23",
+        "source_id": "nj-b70-table1-7",
+        "locator": "Milford Caves, printed p. 17 (PDF p. 23).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=18",
+        "source_id": "nj-b70-table1-p18",
+        "locator": "Hunterdon County, printed p. 12 (PDF p. 18).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Riegelsville map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/54",
+        "source_id": "njdep-quad-55",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Hunterdon County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734019%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34019",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes several fissure caves in conglomerate. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Riegelsville map sheet inside Hunterdon County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Mount Rose Caves (Mercer County, NJ)",
+    "lat": 40.312508,
+    "lon": -74.687502,
+    "radius_m": 8950,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=23",
+        "source_id": "nj-b70-table1-10",
+        "locator": "Mount Rose Caves, printed p. 17 (PDF p. 23).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=18",
+        "source_id": "nj-b70-table1-p18",
+        "locator": "Mercer County, printed p. 12 (PDF p. 18).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Princeton map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/75",
+        "source_id": "njdep-quad-78",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Mercer County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734021%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34021",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes small natural cavities between boulders on Mount Rose. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Princeton map sheet inside Mercer County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "High Ledge Caves (Morris County, NJ)",
+    "lat": 40.927856,
+    "lon": -74.687502,
+    "radius_m": 8100,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=23",
+        "source_id": "nj-b70-table1-12",
+        "locator": "High Ledge Caves, printed p. 17 (PDF p. 23).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=18",
+        "source_id": "nj-b70-table1-p18",
+        "locator": "Morris County, printed p. 12 (PDF p. 18).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Stanhope map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/26",
+        "source_id": "njdep-quad-26",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Morris County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734027%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34027",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a group of fissure caves in Precambrian rock. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Stanhope map sheet inside Morris County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Pines Lake Cave (Passaic County, NJ)",
+    "lat": 41.062508,
+    "lon": -74.312502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=23",
+        "source_id": "nj-b70-table1-16",
+        "locator": "Pines Lake Cave, printed p. 17 (PDF p. 23).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=18",
+        "source_id": "nj-b70-table1-p18",
+        "locator": "Passaic County, printed p. 12 (PDF p. 18).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Wanaque map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/18",
+        "source_id": "njdep-quad-18",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Passaic County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734031%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34031",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "A state geologist recorded a sloping passage in conglomerate in 1943. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Wanaque map sheet inside Passaic County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Norvin Green talus caves (Passaic County, NJ)",
+    "lat": 41.062508,
+    "lon": -74.312502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=23",
+        "source_id": "nj-b70-table1-17",
+        "locator": "Norvin Green talus caves, printed p. 17 (PDF p. 23).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=18",
+        "source_id": "nj-b70-table1-p18",
+        "locator": "Passaic County, printed p. 12 (PDF p. 18).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Wanaque map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/18",
+        "source_id": "njdep-quad-18",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Passaic County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734031%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34031",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes several small caves between boulders in Norvin Green State Forest. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Wanaque map sheet inside Passaic County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Peapack Quarry Cave No. 3 (Somerset County, NJ)",
+    "lat": 40.683769,
+    "lon": -74.677901,
+    "radius_m": 8100,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=24",
+        "source_id": "nj-b70-table1-21",
+        "locator": "Peapack Quarry Cave No. 3, printed p. 18 (PDF p. 24).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=18",
+        "source_id": "nj-b70-table1-p18",
+        "locator": "Somerset County, printed p. 12 (PDF p. 18).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Gladstone map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/48",
+        "source_id": "njdep-quad-48",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Somerset County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734035%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34035",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey maps a natural cave exposed by a quarry and records a sealed entrance. The 1976 survey listed the cave as sealed. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Gladstone map sheet inside Somerset County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Andover Pit (Sussex County, NJ)",
+    "lat": 41.062508,
+    "lon": -74.687502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=25",
+        "source_id": "nj-b70-table1-23",
+        "locator": "Andover Pit, printed p. 19 (PDF p. 25).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=18",
+        "source_id": "nj-b70-table1-p18",
+        "locator": "Sussex County, printed p. 12 (PDF p. 18).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Newton East map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/15",
+        "source_id": "njdep-quad-15",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a natural pit with an opening in the rubble at its base. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Newton East map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Arch Roof Cave (Sussex County, NJ)",
+    "lat": 41.187508,
+    "lon": -74.562502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=25",
+        "source_id": "nj-b70-table1-24",
+        "locator": "Arch Roof Cave, printed p. 19 (PDF p. 25).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=18",
+        "source_id": "nj-b70-table1-p18",
+        "locator": "Sussex County, printed p. 12 (PDF p. 18).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Hamburg map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/8",
+        "source_id": "njdep-quad-8",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a small natural cave exposed in a limestone quarry. The 1976 survey listed the cave as closed. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Hamburg map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Campbell Cave (Sussex County, NJ)",
+    "lat": 41.062508,
+    "lon": -74.812502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=26",
+        "source_id": "nj-b70-table1-31",
+        "locator": "Campbell Cave, printed p. 20 (PDF p. 26).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=18",
+        "source_id": "nj-b70-table1-p18",
+        "locator": "Sussex County, printed p. 12 (PDF p. 18).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Newton West map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/14",
+        "source_id": "njdep-quad-14",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Delaware Water Gap cave closure",
+        "url": "https://www.nps.gov/dewa/learn/management/compendium.htm",
+        "source_id": "nps-dewa-compendium",
+        "locator": "Section 1.5, park caves and mine shafts. Applies on NPS-managed land.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin maps a natural cave reached historically through an industrial well. The 1976 survey required permission. Current entry permission is unverified. Part of this area overlaps Delaware Water Gap National Recreation Area. Caves on park land are closed.",
+    "uncertainty_method": "The circle covers the Newton West map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Cranberry Lake Caves (Sussex County, NJ)",
+    "lat": 40.949589,
+    "lon": -74.687502,
+    "radius_m": 7850,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=26",
+        "source_id": "nj-b70-table1-32",
+        "locator": "Cranberry Lake Caves, printed p. 20 (PDF p. 26).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=18",
+        "source_id": "nj-b70-table1-p18",
+        "locator": "Sussex County, printed p. 12 (PDF p. 18).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Stanhope map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/26",
+        "source_id": "njdep-quad-26",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin lists four small marble caves under one description, including the numbered caves, the fissure and the fissure sink. The survey listed the cave as flooded in 1976. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Stanhope map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Crooked Swamp Cave No. 1 (Sussex County, NJ)",
+    "lat": 41.062508,
+    "lon": -74.687502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=26",
+        "source_id": "nj-b70-table1-36",
+        "locator": "Crooked Swamp Cave No. 1, printed p. 20 (PDF p. 26).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Newton East map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/15",
+        "source_id": "njdep-quad-15",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Crooked Swamp access · New Jersey Natural Lands Trust",
+        "url": "https://dep.nj.gov/njnlt/list-of-preserves/crooked-swamp-cave-preserve/",
+        "source_id": "nj-nlt-crooked-swamp",
+        "locator": "Restricted guided visits to the managed Crooked Swamp Cave.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey maps this cave separately from the connected Breathing Cave system. The 1976 survey required permission. Current entry permission is unverified. The preserve guidance covers the managed main cave.",
+    "uncertainty_method": "The circle covers the Newton East map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Crooked Swamp Cave (Breathing Cave) (Sussex County, NJ)",
+    "lat": 41.08852,
+    "lon": -74.681542,
+    "radius_m": 5700,
+    "kind": "Cave",
+    "access": "Permission",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=26",
+        "source_id": "nj-b70-table1-37",
+        "locator": "Crooked Swamp Cave (Breathing Cave), printed p. 20 (PDF p. 26).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Newton East map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/15",
+        "source_id": "njdep-quad-15",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Crooked Swamp access · New Jersey Natural Lands Trust",
+        "url": "https://dep.nj.gov/njnlt/list-of-preserves/crooked-swamp-cave-preserve/",
+        "source_id": "nj-nlt-crooked-swamp",
+        "locator": "Restricted guided visits to the managed Crooked Swamp Cave.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Lafayette Township boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/1/query?where=GEOID%3D%273403737440%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-cousub-3403737440",
+        "locator": "Township identified by the preserve manager.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey identifies Nos. 2, 3 and 7 as entrances to one connected system. The Trust requires prior caving experience and an advance arrangement with the NJ Cave Conservancy for a guided visit.",
+    "uncertainty_method": "The circle covers the Newton East map sheet inside Sussex County and Lafayette Township. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Crooked Swamp Cave No. 4 (Wolfe Cave) (Sussex County, NJ)",
+    "lat": 41.062508,
+    "lon": -74.687502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=28",
+        "source_id": "nj-b70-table1-38",
+        "locator": "Crooked Swamp Cave No. 4 (Wolfe Cave), printed p. 22 (PDF p. 28).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Newton East map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/15",
+        "source_id": "njdep-quad-15",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Crooked Swamp access · New Jersey Natural Lands Trust",
+        "url": "https://dep.nj.gov/njnlt/list-of-preserves/crooked-swamp-cave-preserve/",
+        "source_id": "nj-nlt-crooked-swamp",
+        "locator": "Restricted guided visits to the managed Crooked Swamp Cave.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes a single low passage. The 1976 survey required permission. Current entry permission is unverified. The preserve guidance covers the managed main cave.",
+    "uncertainty_method": "The circle covers the Newton East map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Crooked Swamp Cave No. 5 (Sussex County, NJ)",
+    "lat": 41.062508,
+    "lon": -74.687502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=28",
+        "source_id": "nj-b70-table1-39",
+        "locator": "Crooked Swamp Cave No. 5, printed p. 22 (PDF p. 28).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Newton East map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/15",
+        "source_id": "njdep-quad-15",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Crooked Swamp access · New Jersey Natural Lands Trust",
+        "url": "https://dep.nj.gov/njnlt/list-of-preserves/crooked-swamp-cave-preserve/",
+        "source_id": "nj-nlt-crooked-swamp",
+        "locator": "Restricted guided visits to the managed Crooked Swamp Cave.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes a fissure cave with three entrances. The 1976 survey required permission. Current entry permission is unverified. The preserve guidance covers the managed main cave.",
+    "uncertainty_method": "The circle covers the Newton East map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Crooked Swamp Cave No. 6 (Sussex County, NJ)",
+    "lat": 41.062508,
+    "lon": -74.687502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=28",
+        "source_id": "nj-b70-table1-40",
+        "locator": "Crooked Swamp Cave No. 6, printed p. 22 (PDF p. 28).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Newton East map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/15",
+        "source_id": "njdep-quad-15",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Crooked Swamp access · New Jersey Natural Lands Trust",
+        "url": "https://dep.nj.gov/njnlt/list-of-preserves/crooked-swamp-cave-preserve/",
+        "source_id": "nj-nlt-crooked-swamp",
+        "locator": "Restricted guided visits to the managed Crooked Swamp Cave.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes a bedding-plane passage and a nearby narrow fissure. The 1976 survey required permission. Current entry permission is unverified. The preserve guidance covers the managed main cave.",
+    "uncertainty_method": "The circle covers the Newton East map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Crooked Swamp Cave No. 8 (Sussex County, NJ)",
+    "lat": 41.062508,
+    "lon": -74.687502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=28",
+        "source_id": "nj-b70-table1-41",
+        "locator": "Crooked Swamp Cave No. 8, printed p. 22 (PDF p. 28).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Newton East map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/15",
+        "source_id": "njdep-quad-15",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Crooked Swamp access · New Jersey Natural Lands Trust",
+        "url": "https://dep.nj.gov/njnlt/list-of-preserves/crooked-swamp-cave-preserve/",
+        "source_id": "nj-nlt-crooked-swamp",
+        "locator": "Restricted guided visits to the managed Crooked Swamp Cave.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes a short passage above the main Crooked Swamp system. The 1976 survey required permission. Current entry permission is unverified. The preserve guidance covers the managed main cave.",
+    "uncertainty_method": "The circle covers the Newton East map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Devil's Hole (Devil's Den) (Sussex County, NJ)",
+    "lat": 41.062508,
+    "lon": -74.812502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=28",
+        "source_id": "nj-b70-table1-42",
+        "locator": "Devil's Hole (Devil's Den), printed p. 22 (PDF p. 28).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Newton West map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/14",
+        "source_id": "njdep-quad-14",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Delaware Water Gap cave closure",
+        "url": "https://www.nps.gov/dewa/learn/management/compendium.htm",
+        "source_id": "nps-dewa-compendium",
+        "locator": "Section 1.5, park caves and mine shafts. Applies on NPS-managed land.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a natural cave with an unstable ceiling. In 1976 the cave was listed as sealed and permission-controlled. Current entry permission is unverified. Part of this area overlaps Delaware Water Gap National Recreation Area. Caves on park land are closed.",
+    "uncertainty_method": "The circle covers the Newton West map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Emerald Cave (Sussex County, NJ)",
+    "lat": 41.187508,
+    "lon": -74.562502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=28",
+        "source_id": "nj-b70-table1-44",
+        "locator": "Emerald Cave, printed p. 22 (PDF p. 28).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Hamburg map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/8",
+        "source_id": "njdep-quad-8",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "Dalton describes the cave. The larger chamber in local accounts was unverified. The 1976 survey required permission. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Hamburg map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Farber's Drowned Cave (Sussex County, NJ)",
+    "lat": 41.187508,
+    "lon": -74.562502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=29",
+        "source_id": "nj-b70-table1-45",
+        "locator": "Farber's Drowned Cave, printed p. 23 (PDF p. 29).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Hamburg map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/8",
+        "source_id": "njdep-quad-8",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a submerged passage where exploration stopped at a blockage. The survey listed the cave as flooded in 1976. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Hamburg map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Fasolo's Cave (Sussex County, NJ)",
+    "lat": 41.062508,
+    "lon": -74.562502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=29",
+        "source_id": "nj-b70-table1-46",
+        "locator": "Fasolo's Cave, printed p. 23 (PDF p. 29).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/16",
+        "source_id": "njdep-quad-16",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey maps a marble cave and describes seasonal flooding near the entrance. The 1976 survey required permission. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Franklin map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Fisher's Cavelets (Sussex County, NJ)",
+    "lat": 41.062508,
+    "lon": -74.687502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=29",
+        "source_id": "nj-b70-table1-47",
+        "locator": "Fisher's Cavelets, printed p. 23 (PDF p. 29).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Newton East map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/15",
+        "source_id": "njdep-quad-15",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes several small caves in the Epler Formation. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Newton East map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Ford Dennis Cave (Sussex County, NJ)",
+    "lat": 41.287748,
+    "lon": -74.562502,
+    "radius_m": 6900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=29",
+        "source_id": "nj-b70-table1-48",
+        "locator": "Ford Dennis Cave, printed p. 23 (PDF p. 29).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Unionville map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/3",
+        "source_id": "njdep-quad-3",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "A fissure descends to a chamber in the Epler Formation. The 1976 survey required permission. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Unionville map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Ford Dennis Fissure (Sussex County, NJ)",
+    "lat": 41.287748,
+    "lon": -74.562502,
+    "radius_m": 6900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=29",
+        "source_id": "nj-b70-table1-49",
+        "locator": "Ford Dennis Fissure, printed p. 23 (PDF p. 29).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Unionville map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/3",
+        "source_id": "njdep-quad-3",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin distinguishes this small fissure passage from Ford Dennis Cave. The 1976 survey required permission. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Unionville map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Fox Den (Fasolo) (Sussex County, NJ)",
+    "lat": 41.062508,
+    "lon": -74.562502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=29",
+        "source_id": "nj-b70-table1-50",
+        "locator": "Fox Den (Fasolo), printed p. 23 (PDF p. 29).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Franklin map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/16",
+        "source_id": "njdep-quad-16",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The description places this marble cave on the Franklin sheet, beside Fasolo's Cave. Table I names the adjacent Hamburg sheet. The 1976 survey required permission. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Franklin map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Fox Den (Post) (Sussex County, NJ)",
+    "lat": 41.187508,
+    "lon": -74.687502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=29",
+        "source_id": "nj-b70-table1-51",
+        "locator": "Fox Den (Post), printed p. 23 (PDF p. 29).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Branchville map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/7",
+        "source_id": "njdep-quad-7",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey identifies this as a separate small cave in the Epler Formation. The 1976 survey required permission. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Branchville map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Francisco's Cave (Sussex County, NJ)",
+    "lat": 40.949589,
+    "lon": -74.687502,
+    "radius_m": 7850,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=29",
+        "source_id": "nj-b70-table1-52",
+        "locator": "Francisco's Cave, printed p. 23 (PDF p. 29).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Stanhope map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/26",
+        "source_id": "njdep-quad-26",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey includes a plan of the natural chamber and its flowstone. The 1976 survey listed the cave as closed. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Stanhope map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Glenwood Indian Cave (Sussex County, NJ)",
+    "lat": 41.187508,
+    "lon": -74.437502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=30",
+        "source_id": "nj-b70-table1-55",
+        "locator": "Glenwood Indian Cave, printed p. 24 (PDF p. 30).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Wawayanda map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/9",
+        "source_id": "njdep-quad-9",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin maps a network of passages in marble. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Wawayanda map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Indian House Rocks (Sussex County, NJ)",
+    "lat": 41.067119,
+    "lon": -74.933511,
+    "radius_m": 8300,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=30",
+        "source_id": "nj-b70-table1-58",
+        "locator": "Indian House Rocks, printed p. 24 (PDF p. 30).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Flatbrookville map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/13",
+        "source_id": "njdep-quad-13",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Delaware Water Gap cave closure",
+        "url": "https://www.nps.gov/dewa/learn/management/compendium.htm",
+        "source_id": "nps-dewa-compendium",
+        "locator": "Section 1.5, park caves and mine shafts. Applies on NPS-managed land.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey map distinguishes fissure passages from the shelter at the front. Current entry permission is unverified. Part of this area overlaps Delaware Water Gap National Recreation Area. Caves on park land are closed.",
+    "uncertainty_method": "The circle covers the Flatbrookville map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Inslee Cave (Sussex County, NJ)",
+    "lat": 41.062508,
+    "lon": -74.812502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=30",
+        "source_id": "nj-b70-table1-59",
+        "locator": "Inslee Cave, printed p. 24 (PDF p. 30).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Newton West map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/14",
+        "source_id": "njdep-quad-14",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Delaware Water Gap cave closure",
+        "url": "https://www.nps.gov/dewa/learn/management/compendium.htm",
+        "source_id": "nps-dewa-compendium",
+        "locator": "Section 1.5, park caves and mine shafts. Applies on NPS-managed land.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a natural cave in a limestone ledge. The 1976 survey required permission. Current entry permission is unverified. Part of this area overlaps Delaware Water Gap National Recreation Area. Caves on park land are closed.",
+    "uncertainty_method": "The circle covers the Newton West map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Kerreganot–Wormscrew Cave System (Sussex County, NJ)",
+    "lat": 41.187508,
+    "lon": -74.562502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=32",
+        "source_id": "nj-b70-table1-60",
+        "locator": "Kerreganot–Wormscrew Cave System, printed p. 26 (PDF p. 32).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Hamburg map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/8",
+        "source_id": "njdep-quad-8",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin treats the two quarry openings as one connected cave system. The 1976 survey listed the cave as closed. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Hamburg map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Mortimer's Cave (Sussex County, NJ)",
+    "lat": 41.303809,
+    "lon": -74.687502,
+    "radius_m": 8150,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=32",
+        "source_id": "nj-b70-table1-65",
+        "locator": "Mortimer's Cave, printed p. 26 (PDF p. 32).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Port Jervis South map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/2",
+        "source_id": "njdep-quad-2",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Delaware Water Gap cave closure",
+        "url": "https://www.nps.gov/dewa/learn/management/compendium.htm",
+        "source_id": "nps-dewa-compendium",
+        "locator": "Section 1.5, park caves and mine shafts. Applies on NPS-managed land.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey illustrates a shallow cave beneath a hilltop. The 1976 survey required permission. Current entry permission is unverified. Part of this area overlaps Delaware Water Gap National Recreation Area. Caves on park land are closed.",
+    "uncertainty_method": "The circle covers the Port Jervis South map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Paulison's Sinks Cave No. 1 (Sussex County, NJ)",
+    "lat": 41.187508,
+    "lon": -74.562502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=33",
+        "source_id": "nj-b70-table1-69",
+        "locator": "Paulison's Sinks Cave No. 1, printed p. 27 (PDF p. 33).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Hamburg map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/8",
+        "source_id": "njdep-quad-8",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin maps branching passages beneath a sinkhole. The 1976 survey required permission. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Hamburg map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Paulison's Sinks Cave No. 2 (Sussex County, NJ)",
+    "lat": 41.187508,
+    "lon": -74.562502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=34",
+        "source_id": "nj-b70-table1-70",
+        "locator": "Paulison's Sinks Cave No. 2, printed p. 28 (PDF p. 34).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Hamburg map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/8",
+        "source_id": "njdep-quad-8",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes an excavated natural passage and records that a storm closed its entrance. The 1976 survey required permission. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Hamburg map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Paulison's Sinks Cave No. 3 (Key Hole Cave) (Sussex County, NJ)",
+    "lat": 41.187508,
+    "lon": -74.562502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=34",
+        "source_id": "nj-b70-table1-71",
+        "locator": "Paulison's Sinks Cave No. 3 (Key Hole Cave), printed p. 28 (PDF p. 34).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Hamburg map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/8",
+        "source_id": "njdep-quad-8",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes an extensive system of passages exposed beneath glacial deposits. The 1976 survey required permission. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Hamburg map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Pipsqueak Cave (Sussex County, NJ)",
+    "lat": 41.187508,
+    "lon": -74.562502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=36",
+        "source_id": "nj-b70-table1-72",
+        "locator": "Pipsqueak Cave, printed p. 30 (PDF p. 36).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Hamburg map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/8",
+        "source_id": "njdep-quad-8",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey distinguishes this marble cave from the nearby Kerreganot–Wormscrew system. The 1976 survey listed the cave as closed. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Hamburg map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Post Cave (Sussex County, NJ)",
+    "lat": 41.187508,
+    "lon": -74.687502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=36",
+        "source_id": "nj-b70-table1-73",
+        "locator": "Post Cave, printed p. 30 (PDF p. 36).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Branchville map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/7",
+        "source_id": "njdep-quad-7",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes a small cave in a hill. The 1976 survey required permission. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Branchville map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Post Hole (Sussex County, NJ)",
+    "lat": 41.062508,
+    "lon": -74.687502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=36",
+        "source_id": "nj-b70-table1-74",
+        "locator": "Post Hole, printed p. 30 (PDF p. 36).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Newton East map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/15",
+        "source_id": "njdep-quad-15",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a sloping entrance and records Snover's Cave as a possible alias. The 1976 survey required permission. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Newton East map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Rocky Ledge Cave (Sussex County, NJ)",
+    "lat": 40.955469,
+    "lon": -74.807515,
+    "radius_m": 7100,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=36",
+        "source_id": "nj-b70-table1-75",
+        "locator": "Rocky Ledge Cave, printed p. 30 (PDF p. 36).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Tranquility map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/25",
+        "source_id": "njdep-quad-25",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a natural cave on a limestone ledge. The 1976 survey required permission. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Tranquility map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Shotwell Cave (Sussex County, NJ)",
+    "lat": 40.955469,
+    "lon": -74.807515,
+    "radius_m": 7100,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=36",
+        "source_id": "nj-b70-table1-77",
+        "locator": "Shotwell Cave, printed p. 30 (PDF p. 36).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Tranquility map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/25",
+        "source_id": "njdep-quad-25",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes a natural cave distinct from nearby Swimming Pool Cave. The 1976 survey required permission. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Tranquility map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Stillwater Cave No. 1 (Dead Man's Cave) (Sussex County, NJ)",
+    "lat": 41.062508,
+    "lon": -74.812502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=36",
+        "source_id": "nj-b70-table1-82",
+        "locator": "Stillwater Cave No. 1 (Dead Man's Cave), printed p. 30 (PDF p. 36).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Newton West map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/14",
+        "source_id": "njdep-quad-14",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Delaware Water Gap cave closure",
+        "url": "https://www.nps.gov/dewa/learn/management/compendium.htm",
+        "source_id": "nps-dewa-compendium",
+        "locator": "Section 1.5, park caves and mine shafts. Applies on NPS-managed land.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a crawlway and distinguishes it from the other Stillwater caves. Current entry permission is unverified. Part of this area overlaps Delaware Water Gap National Recreation Area. Caves on park land are closed.",
+    "uncertainty_method": "The circle covers the Newton West map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Stillwater Cave No. 2 (Devil's Cave) (Sussex County, NJ)",
+    "lat": 41.062508,
+    "lon": -74.812502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=37",
+        "source_id": "nj-b70-table1-83",
+        "locator": "Stillwater Cave No. 2 (Devil's Cave), printed p. 31 (PDF p. 37).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Newton West map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/14",
+        "source_id": "njdep-quad-14",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Delaware Water Gap cave closure",
+        "url": "https://www.nps.gov/dewa/learn/management/compendium.htm",
+        "source_id": "nps-dewa-compendium",
+        "locator": "Section 1.5, park caves and mine shafts. Applies on NPS-managed land.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes a distinct passage in the Stillwater group. Current entry permission is unverified. Part of this area overlaps Delaware Water Gap National Recreation Area. Caves on park land are closed.",
+    "uncertainty_method": "The circle covers the Newton West map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Stillwater Cave No. 3 (Talus Cave) (Sussex County, NJ)",
+    "lat": 41.062508,
+    "lon": -74.812502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=37",
+        "source_id": "nj-b70-table1-84",
+        "locator": "Stillwater Cave No. 3 (Talus Cave), printed p. 31 (PDF p. 37).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Newton West map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/14",
+        "source_id": "njdep-quad-14",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Delaware Water Gap cave closure",
+        "url": "https://www.nps.gov/dewa/learn/management/compendium.htm",
+        "source_id": "nps-dewa-compendium",
+        "locator": "Section 1.5, park caves and mine shafts. Applies on NPS-managed land.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey distinguishes this cave from the other Stillwater openings. Current entry permission is unverified. Part of this area overlaps Delaware Water Gap National Recreation Area. Caves on park land are closed.",
+    "uncertainty_method": "The circle covers the Newton West map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Stillwater Cave No. 4 (Twist Cave) (Sussex County, NJ)",
+    "lat": 41.062508,
+    "lon": -74.812502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=37",
+        "source_id": "nj-b70-table1-85",
+        "locator": "Stillwater Cave No. 4 (Twist Cave), printed p. 31 (PDF p. 37).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Newton West map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/14",
+        "source_id": "njdep-quad-14",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Delaware Water Gap cave closure",
+        "url": "https://www.nps.gov/dewa/learn/management/compendium.htm",
+        "source_id": "nps-dewa-compendium",
+        "locator": "Section 1.5, park caves and mine shafts. Applies on NPS-managed land.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a curved passage leading to a room. Current entry permission is unverified. Part of this area overlaps Delaware Water Gap National Recreation Area. Caves on park land are closed.",
+    "uncertainty_method": "The circle covers the Newton West map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Sussex County Caverns No. 1 (Sussex County, NJ)",
+    "lat": 41.062508,
+    "lon": -74.812502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=37",
+        "source_id": "nj-b70-table1-86",
+        "locator": "Sussex County Caverns No. 1, printed p. 31 (PDF p. 37).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Newton West map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/14",
+        "source_id": "njdep-quad-14",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Delaware Water Gap cave closure",
+        "url": "https://www.nps.gov/dewa/learn/management/compendium.htm",
+        "source_id": "nps-dewa-compendium",
+        "locator": "Section 1.5, park caves and mine shafts. Applies on NPS-managed land.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "A natural cave was exposed during construction in 1961. The survey describes a drainage modification. The 1976 survey listed the cave as closed. Current entry permission is unverified. Part of this area overlaps Delaware Water Gap National Recreation Area. Caves on park land are closed.",
+    "uncertainty_method": "The circle covers the Newton West map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Sussex County Caverns No. 2 (Sussex County, NJ)",
+    "lat": 41.062508,
+    "lon": -74.812502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=37",
+        "source_id": "nj-b70-table1-87",
+        "locator": "Sussex County Caverns No. 2, printed p. 31 (PDF p. 37).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Newton West map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/14",
+        "source_id": "njdep-quad-14",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Delaware Water Gap cave closure",
+        "url": "https://www.nps.gov/dewa/learn/management/compendium.htm",
+        "source_id": "nps-dewa-compendium",
+        "locator": "Section 1.5, park caves and mine shafts. Applies on NPS-managed land.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a separate decorated cave exposed later in 1961. The 1976 survey listed the cave as closed. Current entry permission is unverified. Part of this area overlaps Delaware Water Gap National Recreation Area. Caves on park land are closed.",
+    "uncertainty_method": "The circle covers the Newton West map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Swimming Pool Cave (Sussex County, NJ)",
+    "lat": 40.955469,
+    "lon": -74.807515,
+    "radius_m": 7100,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=37",
+        "source_id": "nj-b70-table1-88",
+        "locator": "Swimming Pool Cave, printed p. 31 (PDF p. 37).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Tranquility map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/25",
+        "source_id": "njdep-quad-25",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes a branching cave that normally flooded except in very dry conditions. The 1976 survey listed flooding and required permission. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Tranquility map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Tanya's Cave (Sussex County, NJ)",
+    "lat": 41.062508,
+    "lon": -74.812502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=38",
+        "source_id": "nj-b70-table1-89",
+        "locator": "Tanya's Cave, printed p. 32 (PDF p. 38).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Newton West map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/14",
+        "source_id": "njdep-quad-14",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Delaware Water Gap cave closure",
+        "url": "https://www.nps.gov/dewa/learn/management/compendium.htm",
+        "source_id": "nps-dewa-compendium",
+        "locator": "Section 1.5, park caves and mine shafts. Applies on NPS-managed land.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a small natural chamber. The 1976 survey required permission. Current entry permission is unverified. Part of this area overlaps Delaware Water Gap National Recreation Area. Caves on park land are closed.",
+    "uncertainty_method": "The circle covers the Newton West map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Terry's Pit (Sussex County, NJ)",
+    "lat": 41.062508,
+    "lon": -74.812502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=38",
+        "source_id": "nj-b70-table1-90",
+        "locator": "Terry's Pit, printed p. 32 (PDF p. 38).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Newton West map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/14",
+        "source_id": "njdep-quad-14",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Delaware Water Gap cave closure",
+        "url": "https://www.nps.gov/dewa/learn/management/compendium.htm",
+        "source_id": "nps-dewa-compendium",
+        "locator": "Section 1.5, park caves and mine shafts. Applies on NPS-managed land.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a fissure widening underground in the Ontelaunee Formation. Current entry permission is unverified. Part of this area overlaps Delaware Water Gap National Recreation Area. Caves on park land are closed.",
+    "uncertainty_method": "The circle covers the Newton West map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Tom Quick Cave (Sussex County, NJ)",
+    "lat": 41.187508,
+    "lon": -74.812502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=38",
+        "source_id": "nj-b70-table1-93",
+        "locator": "Tom Quick Cave, printed p. 32 (PDF p. 38).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Culvers Gap map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/6",
+        "source_id": "njdep-quad-6",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Delaware Water Gap cave closure",
+        "url": "https://www.nps.gov/dewa/learn/management/compendium.htm",
+        "source_id": "nps-dewa-compendium",
+        "locator": "Section 1.5, park caves and mine shafts. Applies on NPS-managed land.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a limestone joint enlarged into a passage. Current entry permission is unverified. Part of this area overlaps Delaware Water Gap National Recreation Area. Caves on park land are closed.",
+    "uncertainty_method": "The circle covers the Culvers Gap map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Van Syckle's Cave (Sussex County, NJ)",
+    "lat": 41.287748,
+    "lon": -74.562502,
+    "radius_m": 6900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=38",
+        "source_id": "nj-b70-table1-95",
+        "locator": "Van Syckle's Cave, printed p. 32 (PDF p. 38).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Unionville map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/3",
+        "source_id": "njdep-quad-3",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes interconnected crawls and small rooms reached by a stream. The 1976 survey required permission. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Unionville map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Vulture Cave (Sussex County, NJ)",
+    "lat": 41.303809,
+    "lon": -74.687502,
+    "radius_m": 8150,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=38",
+        "source_id": "nj-b70-table1-96",
+        "locator": "Vulture Cave, printed p. 32 (PDF p. 38).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=19",
+        "source_id": "nj-b70-table1-p19",
+        "locator": "Sussex County, printed p. 13 (PDF p. 19).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Port Jervis South map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/2",
+        "source_id": "njdep-quad-2",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Delaware Water Gap cave closure",
+        "url": "https://www.nps.gov/dewa/learn/management/compendium.htm",
+        "source_id": "nps-dewa-compendium",
+        "locator": "Section 1.5, park caves and mine shafts. Applies on NPS-managed land.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a limestone stream cave and includes a plan. The 1976 survey required permission. Current entry permission is unverified. Part of this area overlaps Delaware Water Gap National Recreation Area. Caves on park land are closed.",
+    "uncertainty_method": "The circle covers the Port Jervis South map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Van Horn's Ice Cave (Sussex County, NJ)",
+    "lat": 41.067119,
+    "lon": -74.933511,
+    "radius_m": 8300,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=39",
+        "source_id": "nj-b70-table1-101",
+        "locator": "Van Horn's Ice Cave, printed p. 33 (PDF p. 39).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=20",
+        "source_id": "nj-b70-table1-p20",
+        "locator": "Sussex County, printed p. 14 (PDF p. 20).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Flatbrookville map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/13",
+        "source_id": "njdep-quad-13",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Delaware Water Gap cave closure",
+        "url": "https://www.nps.gov/dewa/learn/management/compendium.htm",
+        "source_id": "nps-dewa-compendium",
+        "locator": "Section 1.5, park caves and mine shafts. Applies on NPS-managed land.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin identifies the feature as a talus cave in conglomerate. The 1976 survey required permission. Current entry permission is unverified. Part of this area overlaps Delaware Water Gap National Recreation Area. Caves on park land are closed.",
+    "uncertainty_method": "The circle covers the Flatbrookville map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Swartswood Lake Cave (Sussex County, NJ)",
+    "lat": 41.062508,
+    "lon": -74.812502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=39",
+        "source_id": "nj-b70-table1-103",
+        "locator": "Swartswood Lake Cave, printed p. 33 (PDF p. 39).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=20",
+        "source_id": "nj-b70-table1-p20",
+        "locator": "Sussex County, printed p. 14 (PDF p. 20).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Newton West map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/14",
+        "source_id": "njdep-quad-14",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Sussex County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734037%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34037",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Delaware Water Gap cave closure",
+        "url": "https://www.nps.gov/dewa/learn/management/compendium.htm",
+        "source_id": "nps-dewa-compendium",
+        "locator": "Section 1.5, park caves and mine shafts. Applies on NPS-managed land.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes a stream sink and a passage explored to a pit. Current entry permission is unverified. Part of this area overlaps Delaware Water Gap National Recreation Area. Caves on park land are closed.",
+    "uncertainty_method": "The circle covers the Newton West map sheet inside Sussex County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Bear Cave (Warren County, NJ)",
+    "lat": 40.937508,
+    "lon": -74.937502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=40",
+        "source_id": "nj-b70-table1-108",
+        "locator": "Bear Cave, printed p. 34 (PDF p. 40).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=20",
+        "source_id": "nj-b70-table1-p20",
+        "locator": "Warren County, printed p. 14 (PDF p. 20).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Blairstown map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/24",
+        "source_id": "njdep-quad-24",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Warren County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34041",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes a natural limestone passage. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Blairstown map sheet inside Warren County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Betsey Cave (Warren County, NJ)",
+    "lat": 40.937508,
+    "lon": -74.937502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=40",
+        "source_id": "nj-b70-table1-109",
+        "locator": "Betsey Cave, printed p. 34 (PDF p. 40).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=20",
+        "source_id": "nj-b70-table1-p20",
+        "locator": "Warren County, printed p. 14 (PDF p. 20).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Blairstown map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/24",
+        "source_id": "njdep-quad-24",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Warren County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34041",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes a small cave in the Epler Formation. The 1976 survey required permission. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Blairstown map sheet inside Warren County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Carpentersville Caves (Warren County, NJ)",
+    "lat": 40.687508,
+    "lon": -75.164461,
+    "radius_m": 7900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=40",
+        "source_id": "nj-b70-table1-111",
+        "locator": "Carpentersville Caves, printed p. 34 (PDF p. 40).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=20",
+        "source_id": "nj-b70-table1-p20",
+        "locator": "Warren County, printed p. 14 (PDF p. 20).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Easton map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/44",
+        "source_id": "njdep-quad-44",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Warren County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34041",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes Nos. 1 and 2 as separate natural caves exposed in one quarry. The 1976 survey required permission. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Easton map sheet inside Warren County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Davidson's Cave (Lowell Cave) (Warren County, NJ)",
+    "lat": 40.937508,
+    "lon": -75.062502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=40",
+        "source_id": "nj-b70-table1-113",
+        "locator": "Davidson's Cave (Lowell Cave), printed p. 34 (PDF p. 40).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=20",
+        "source_id": "nj-b70-table1-p20",
+        "locator": "Warren County, printed p. 14 (PDF p. 20).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Portland map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/23",
+        "source_id": "njdep-quad-23",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Warren County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34041",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Delaware Water Gap cave closure",
+        "url": "https://www.nps.gov/dewa/learn/management/compendium.htm",
+        "source_id": "nps-dewa-compendium",
+        "locator": "Section 1.5, park caves and mine shafts. Applies on NPS-managed land.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "Excavation exposed a natural fissure, chamber and low watercourse. The 1976 survey required permission. Current entry permission is unverified. Part of this area overlaps Delaware Water Gap National Recreation Area. Caves on park land are closed.",
+    "uncertainty_method": "The circle covers the Portland map sheet inside Warren County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Devil's Kitchen No. 1 (Warren County, NJ)",
+    "lat": 40.937508,
+    "lon": -74.937502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=40",
+        "source_id": "nj-b70-table1-114",
+        "locator": "Devil's Kitchen No. 1, printed p. 34 (PDF p. 40).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=20",
+        "source_id": "nj-b70-table1-p20",
+        "locator": "Warren County, printed p. 14 (PDF p. 20).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Blairstown map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/24",
+        "source_id": "njdep-quad-24",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Warren County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34041",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin maps the first of two distinct Devil's Kitchen caves. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Blairstown map sheet inside Warren County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Devil's Kitchen No. 2 (Warren County, NJ)",
+    "lat": 40.937508,
+    "lon": -74.937502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=40",
+        "source_id": "nj-b70-table1-115",
+        "locator": "Devil's Kitchen No. 2, printed p. 34 (PDF p. 40).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=20",
+        "source_id": "nj-b70-table1-p20",
+        "locator": "Warren County, printed p. 14 (PDF p. 20).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Blairstown map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/24",
+        "source_id": "njdep-quad-24",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Warren County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34041",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes and maps the second cave separately. The 1976 survey required permission. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Blairstown map sheet inside Warren County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Devil's Wheelright Shop (Warren County, NJ)",
+    "lat": 40.937508,
+    "lon": -74.937502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=41",
+        "source_id": "nj-b70-table1-116",
+        "locator": "Devil's Wheelright Shop, printed p. 35 (PDF p. 41).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=20",
+        "source_id": "nj-b70-table1-p20",
+        "locator": "Warren County, printed p. 14 (PDF p. 20).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Blairstown map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/24",
+        "source_id": "njdep-quad-24",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Warren County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34041",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a narrow natural cave in the Epler Formation. The 1976 survey required permission. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Blairstown map sheet inside Warren County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Fairly Low (Warren County, NJ)",
+    "lat": 40.937508,
+    "lon": -74.937502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=41",
+        "source_id": "nj-b70-table1-118",
+        "locator": "Fairly Low, printed p. 35 (PDF p. 41).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=20",
+        "source_id": "nj-b70-table1-p20",
+        "locator": "Warren County, printed p. 14 (PDF p. 20).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Blairstown map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/24",
+        "source_id": "njdep-quad-24",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Warren County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34041",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey maps a series of low rooms joined by crawlways. The 1976 survey required permission. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Blairstown map sheet inside Warren County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Fairy Tube (Warren County, NJ)",
+    "lat": 40.937508,
+    "lon": -74.937502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=41",
+        "source_id": "nj-b70-table1-119",
+        "locator": "Fairy Tube, printed p. 35 (PDF p. 41).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=20",
+        "source_id": "nj-b70-table1-p20",
+        "locator": "Warren County, printed p. 14 (PDF p. 20).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Blairstown map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/24",
+        "source_id": "njdep-quad-24",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Warren County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34041",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey distinguishes this small passage from neighboring Fairly Low. The 1976 survey required permission. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Blairstown map sheet inside Warren County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Foul Rift Caves (Warren County, NJ)",
+    "lat": 40.812508,
+    "lon": -75.062502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=41",
+        "source_id": "nj-b70-table1-120",
+        "locator": "Foul Rift Caves, printed p. 35 (PDF p. 41).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=20",
+        "source_id": "nj-b70-table1-p20",
+        "locator": "Warren County, printed p. 14 (PDF p. 20).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Belvidere map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/34",
+        "source_id": "njdep-quad-34",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Warren County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34041",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes two small caves under one heading. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Belvidere map sheet inside Warren County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Grouver Cave (Warren County, NJ)",
+    "lat": 40.937508,
+    "lon": -74.937502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=41",
+        "source_id": "nj-b70-table1-122",
+        "locator": "Grouver Cave, printed p. 35 (PDF p. 41).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=20",
+        "source_id": "nj-b70-table1-p20",
+        "locator": "Warren County, printed p. 14 (PDF p. 20).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Blairstown map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/24",
+        "source_id": "njdep-quad-24",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Warren County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34041",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes this cave in a sinkhole. The broad area follows the sheet and Hope locality named in the text. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Blairstown map sheet inside Warren County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Jenny Jump Fracture Cave (Warren County, NJ)",
+    "lat": 40.937508,
+    "lon": -74.937502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=42",
+        "source_id": "nj-b70-table1-127",
+        "locator": "Jenny Jump Fracture Cave, printed p. 36 (PDF p. 42).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=20",
+        "source_id": "nj-b70-table1-p20",
+        "locator": "Warren County, printed p. 14 (PDF p. 20).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Blairstown map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/24",
+        "source_id": "njdep-quad-24",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Warren County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34041",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a natural fracture cave in Jenny Jump State Forest. The survey listed it as open in 1976. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Blairstown map sheet inside Warren County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Kennedy's Mill Cave (Warren County, NJ)",
+    "lat": 40.69255,
+    "lon": -75.062502,
+    "radius_m": 8500,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=43",
+        "source_id": "nj-b70-table1-129",
+        "locator": "Kennedy's Mill Cave, printed p. 37 (PDF p. 43).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=20",
+        "source_id": "nj-b70-table1-p20",
+        "locator": "Warren County, printed p. 14 (PDF p. 20).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Bloomsbury map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/45",
+        "source_id": "njdep-quad-45",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Warren County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34041",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes a small cave near Pohatcong Creek. The 1976 survey required permission. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Bloomsbury map sheet inside Warren County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Lake Susquehanna Cave (Warren County, NJ)",
+    "lat": 40.937508,
+    "lon": -75.062502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=43",
+        "source_id": "nj-b70-table1-130",
+        "locator": "Lake Susquehanna Cave, printed p. 37 (PDF p. 43).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=20",
+        "source_id": "nj-b70-table1-p20",
+        "locator": "Warren County, printed p. 14 (PDF p. 20).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Portland map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/23",
+        "source_id": "njdep-quad-23",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Warren County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34041",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Delaware Water Gap cave closure",
+        "url": "https://www.nps.gov/dewa/learn/management/compendium.htm",
+        "source_id": "nps-dewa-compendium",
+        "locator": "Section 1.5, park caves and mine shafts. Applies on NPS-managed land.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes an observed crawlway above a spring. More extensive passages were conjectural. Current entry permission is unverified. Part of this area overlaps Delaware Water Gap National Recreation Area. Caves on park land are closed.",
+    "uncertainty_method": "The circle covers the Portland map sheet inside Warren County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Panther Ledge Cave (Warren County, NJ)",
+    "lat": 40.937508,
+    "lon": -74.822211,
+    "radius_m": 8450,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=43",
+        "source_id": "nj-b70-table1-131",
+        "locator": "Panther Ledge Cave, printed p. 37 (PDF p. 43).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=20",
+        "source_id": "nj-b70-table1-p20",
+        "locator": "Warren County, printed p. 14 (PDF p. 20).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Tranquility map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/25",
+        "source_id": "njdep-quad-25",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Warren County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34041",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes a small granite fissure cave in the Allamuchy area. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Tranquility map sheet inside Warren County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Pioneer Cave (Warren County, NJ)",
+    "lat": 41.047209,
+    "lon": -74.937502,
+    "radius_m": 7600,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=43",
+        "source_id": "nj-b70-table1-132",
+        "locator": "Pioneer Cave, printed p. 37 (PDF p. 43).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=20",
+        "source_id": "nj-b70-table1-p20",
+        "locator": "Warren County, printed p. 14 (PDF p. 20).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Flatbrookville map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/13",
+        "source_id": "njdep-quad-13",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Warren County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34041",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Delaware Water Gap cave closure",
+        "url": "https://www.nps.gov/dewa/learn/management/compendium.htm",
+        "source_id": "nps-dewa-compendium",
+        "locator": "Section 1.5, park caves and mine shafts. Applies on NPS-managed land.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey maps a fracture cave with breakdown at the end of the principal passage. Current entry permission is unverified. Part of this area overlaps Delaware Water Gap National Recreation Area. Caves on park land are closed.",
+    "uncertainty_method": "The circle covers the Flatbrookville map sheet inside Warren County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Railroad Cut Cave (Warren County, NJ)",
+    "lat": 40.937508,
+    "lon": -74.937502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=43",
+        "source_id": "nj-b70-table1-133",
+        "locator": "Railroad Cut Cave, printed p. 37 (PDF p. 43).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=20",
+        "source_id": "nj-b70-table1-p20",
+        "locator": "Warren County, printed p. 14 (PDF p. 20).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Blairstown map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/24",
+        "source_id": "njdep-quad-24",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Warren County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34041",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey documents a natural two-entrance cave exposed by a rail cutting. The 1976 survey required permission. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Blairstown map sheet inside Warren County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Sarepta Quarry Cave (Warren County, NJ)",
+    "lat": 40.812508,
+    "lon": -75.062502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=43",
+        "source_id": "nj-b70-table1-135",
+        "locator": "Sarepta Quarry Cave, printed p. 37 (PDF p. 43).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=20",
+        "source_id": "nj-b70-table1-p20",
+        "locator": "Warren County, printed p. 14 (PDF p. 20).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Belvidere map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/34",
+        "source_id": "njdep-quad-34",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Warren County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34041",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey maps a cave with an active stream and side passages. The 1976 survey required permission. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Belvidere map sheet inside Warren County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Sarepta Quarry Cave No. 2 (Warren County, NJ)",
+    "lat": 40.812508,
+    "lon": -75.062502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=44",
+        "source_id": "nj-b70-table1-136",
+        "locator": "Sarepta Quarry Cave No. 2, printed p. 38 (PDF p. 44).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=20",
+        "source_id": "nj-b70-table1-p20",
+        "locator": "Warren County, printed p. 14 (PDF p. 20).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Belvidere map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/34",
+        "source_id": "njdep-quad-34",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Warren County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34041",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes a separate short cave in dolomite in the same quarry. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Belvidere map sheet inside Warren County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Stevens Camp Cave (Warren County, NJ)",
+    "lat": 40.937508,
+    "lon": -74.937502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=44",
+        "source_id": "nj-b70-table1-137",
+        "locator": "Stevens Camp Cave, printed p. 38 (PDF p. 44).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=20",
+        "source_id": "nj-b70-table1-p20",
+        "locator": "Warren County, printed p. 14 (PDF p. 20).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Blairstown map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/24",
+        "source_id": "njdep-quad-24",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Warren County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34041",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes a small chamber reached by a vertical drop. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Blairstown map sheet inside Warren County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Vail Cave (Warren County, NJ)",
+    "lat": 40.937508,
+    "lon": -75.062502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=45",
+        "source_id": "nj-b70-table1-139",
+        "locator": "Vail Cave, printed p. 39 (PDF p. 45).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=20",
+        "source_id": "nj-b70-table1-p20",
+        "locator": "Warren County, printed p. 14 (PDF p. 20).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Portland map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/23",
+        "source_id": "njdep-quad-23",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Warren County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34041",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Delaware Water Gap cave closure",
+        "url": "https://www.nps.gov/dewa/learn/management/compendium.htm",
+        "source_id": "nps-dewa-compendium",
+        "locator": "Section 1.5, park caves and mine shafts. Applies on NPS-managed land.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes a low crawlway in the Hope area and records that the entrance was usually blocked with stone. Current entry permission is unverified. Part of this area overlaps Delaware Water Gap National Recreation Area. Caves on park land are closed.",
+    "uncertainty_method": "The circle covers the Portland map sheet inside Warren County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Waterfield Cave (Wolf Den) (Warren County, NJ)",
+    "lat": 40.937508,
+    "lon": -74.937502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=45",
+        "source_id": "nj-b70-table1-140",
+        "locator": "Waterfield Cave (Wolf Den), printed p. 39 (PDF p. 45).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=20",
+        "source_id": "nj-b70-table1-p20",
+        "locator": "Warren County, printed p. 14 (PDF p. 20).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Blairstown map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/24",
+        "source_id": "njdep-quad-24",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Warren County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34041",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes a cave with an entrance room and additional passages. The 1976 survey required permission. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Blairstown map sheet inside Warren County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Yellow Frame Caves (Warren County, NJ)",
+    "lat": 40.937508,
+    "lon": -74.822211,
+    "radius_m": 8450,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=45",
+        "source_id": "nj-b70-table1-141",
+        "locator": "Yellow Frame Caves, printed p. 39 (PDF p. 45).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=20",
+        "source_id": "nj-b70-table1-p20",
+        "locator": "Warren County, printed p. 14 (PDF p. 20).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Tranquility map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/25",
+        "source_id": "njdep-quad-25",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Warren County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34041",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey maps the main cave and describes five smaller caves on the same ridge. Table I lists Nos. 1 through 6. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Tranquility map sheet inside Warren County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Johnsonburg Cave (Warren County, NJ)",
+    "lat": 40.937508,
+    "lon": -74.937502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=46",
+        "source_id": "nj-b70-table1-149",
+        "locator": "Johnsonburg Cave, printed p. 40 (PDF p. 46).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=20",
+        "source_id": "nj-b70-table1-p20",
+        "locator": "Warren County, printed p. 14 (PDF p. 20).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Blairstown map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/24",
+        "source_id": "njdep-quad-24",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Warren County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34041",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin records a small cave opening and says its interior was unexplored. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Blairstown map sheet inside Warren County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Shiloh Cave (Warren County, NJ)",
+    "lat": 40.937508,
+    "lon": -74.937502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=46",
+        "source_id": "nj-b70-table1-150",
+        "locator": "Shiloh Cave, printed p. 40 (PDF p. 46).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=20",
+        "source_id": "nj-b70-table1-p20",
+        "locator": "Warren County, printed p. 14 (PDF p. 20).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Blairstown map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/24",
+        "source_id": "njdep-quad-24",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Warren County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34041",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The survey describes an entrance room and a passage beside a sinkhole. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Blairstown map sheet inside Warren County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Quaker Church Cave (Warren County, NJ)",
+    "lat": 40.937508,
+    "lon": -74.822211,
+    "radius_m": 8450,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=46",
+        "source_id": "nj-b70-table1-151",
+        "locator": "Quaker Church Cave, printed p. 40 (PDF p. 46).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=20",
+        "source_id": "nj-b70-table1-p20",
+        "locator": "Warren County, printed p. 14 (PDF p. 20).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Tranquility map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/25",
+        "source_id": "njdep-quad-25",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Warren County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34041",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin records a small cave in the Epler Formation near Quaker Church. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Tranquility map sheet inside Warren County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  },
+  {
+    "name": "Penwell Caves (Warren County, NJ)",
+    "lat": 40.812508,
+    "lon": -74.937502,
+    "radius_m": 8900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "sources": [
+      {
+        "title": "Caves of New Jersey (1976) · description",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=46",
+        "source_id": "nj-b70-table1-152",
+        "locator": "Penwell Caves, printed p. 40 (PDF p. 46).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of New Jersey · Table I",
+        "url": "https://dspace.njstatelib.org/server/api/core/bitstreams/2251a358-0b9e-428f-b3d1-9f1c6c134ef1/content#page=20",
+        "source_id": "nj-b70-table1-p20",
+        "locator": "Warren County, printed p. 14 (PDF p. 20).",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Washington map sheet",
+        "url": "https://mapsdep.nj.gov/arcgis/rest/services/Features/Grids/MapServer/24/35",
+        "source_id": "njdep-quad-35",
+        "locator": "New Jersey DEP quadrangle grid.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Warren County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2734041%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "census-county-34041",
+        "locator": "Census TIGERweb county boundary.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ],
+    "summary": "The bulletin describes several small natural caves in a former quarry near Penwell. Current entry permission is unverified.",
+    "uncertainty_method": "The circle covers the Washington map sheet inside Warren County. Its radius reaches the farthest boundary with an outward allowance. The center represents the historical search area."
+  }
+]

@@ -1,0 +1,1364 @@
+{
+  "source": "Caves of New Jersey (1976), Table I, PDF pages 18 through 20 in publication order.",
+  "stats": {
+    "dispositions": {
+      "held": 61,
+      "mapped": 81,
+      "grouped": 10
+    },
+    "county_counts": {
+      "Hunterdon": 2,
+      "Mercer": 1,
+      "Morris": 1,
+      "Passaic": 2,
+      "Somerset": 1,
+      "Sussex": 47,
+      "Warren": 27
+    },
+    "access": {
+      "Unknown": 80,
+      "Permission": 1
+    },
+    "shapes": 27,
+    "range_m": [
+      4700,
+      8950
+    ],
+    "tested_boundary_points": 20014,
+    "park_overlap": 21
+  },
+  "live_check": {
+    "result": "passed",
+    "public_circles": 4633,
+    "mushpot_radius_m": 250,
+    "reviewed_batch_records_matched": 81,
+    "compact_bytes": 2112853,
+    "full_bytes": 9064143,
+    "source_map_retained": true,
+    "closed_access_retained": true,
+    "catalogue_entries": 540016,
+    "email_recovery_configured": false,
+    "code_recovery_available": true,
+    "workflow": "not requested"
+  },
+  "page_checks": "The original survey and all referenced boundary records were retrieved. The park closure was checked against the compendium. The preserve site returned a browser security check on the demo connection; its access wording was verified in the indexed state page.",
+  "rows": [
+    {
+      "row": 1,
+      "table_pdf": 18,
+      "description_pdf": 21,
+      "decision": "held",
+      "reason": "Caves filled during construction."
+    },
+    {
+      "row": 2,
+      "table_pdf": 18,
+      "description_pdf": 21,
+      "decision": "held",
+      "reason": "Fissure quarried away."
+    },
+    {
+      "row": 3,
+      "table_pdf": 18,
+      "description_pdf": 21,
+      "decision": "held",
+      "reason": "Artificial excavation."
+    },
+    {
+      "row": 4,
+      "county": "Hunterdon",
+      "table_pdf": 18,
+      "description_pdf": 21,
+      "decision": "mapped",
+      "name": "Califon Cave",
+      "sheet": "Califon",
+      "radius_m": 8950
+    },
+    {
+      "row": 5,
+      "table_pdf": 18,
+      "description_pdf": 21,
+      "decision": "held",
+      "reason": "Submerged by Spruce Run Reservoir."
+    },
+    {
+      "row": 6,
+      "table_pdf": 18,
+      "description_pdf": 21,
+      "decision": "held",
+      "reason": "State wildlife surveys document an important winter bat site."
+    },
+    {
+      "row": 7,
+      "county": "Hunterdon",
+      "table_pdf": 18,
+      "description_pdf": 23,
+      "decision": "mapped",
+      "name": "Milford Caves",
+      "sheet": "Riegelsville",
+      "radius_m": 4700
+    },
+    {
+      "row": 8,
+      "table_pdf": 18,
+      "description_pdf": 22,
+      "decision": "held",
+      "reason": "Entrance sealed and already too small for entry when described."
+    },
+    {
+      "row": 9,
+      "table_pdf": 18,
+      "description_pdf": 22,
+      "decision": "held",
+      "reason": "Submerged by Spruce Run Reservoir."
+    },
+    {
+      "row": 10,
+      "county": "Mercer",
+      "table_pdf": 18,
+      "description_pdf": 23,
+      "decision": "mapped",
+      "name": "Mount Rose Caves",
+      "sheet": "Princeton",
+      "radius_m": 8950
+    },
+    {
+      "row": 11,
+      "table_pdf": 18,
+      "description_pdf": 23,
+      "decision": "held",
+      "reason": "The only evidence cited is an 1818 geographical account."
+    },
+    {
+      "row": 12,
+      "county": "Morris",
+      "table_pdf": 18,
+      "description_pdf": 23,
+      "decision": "mapped",
+      "name": "High Ledge Caves",
+      "sheet": "Stanhope",
+      "radius_m": 8100
+    },
+    {
+      "row": 13,
+      "table_pdf": 18,
+      "description_pdf": 23,
+      "decision": "held",
+      "reason": "Sinkhole filled by the time of publication."
+    },
+    {
+      "row": 14,
+      "table_pdf": 18,
+      "description_pdf": 23,
+      "decision": "held",
+      "reason": "Two surface fissures with no documented underground passage."
+    },
+    {
+      "row": 15,
+      "table_pdf": 18,
+      "description_pdf": 23,
+      "decision": "held",
+      "reason": "Quarried away."
+    },
+    {
+      "row": 16,
+      "county": "Passaic",
+      "table_pdf": 18,
+      "description_pdf": 23,
+      "decision": "mapped",
+      "name": "Pines Lake Cave",
+      "sheet": "Wanaque",
+      "radius_m": 8900
+    },
+    {
+      "row": 17,
+      "county": "Passaic",
+      "table_pdf": 18,
+      "description_pdf": 23,
+      "decision": "mapped",
+      "name": "Norvin Green talus caves",
+      "sheet": "Wanaque",
+      "radius_m": 8900
+    },
+    {
+      "row": 18,
+      "table_pdf": 18,
+      "description_pdf": 23,
+      "decision": "held",
+      "reason": "Copper mine."
+    },
+    {
+      "row": 19,
+      "table_pdf": 18,
+      "description_pdf": 23,
+      "decision": "held",
+      "reason": "Quarried away."
+    },
+    {
+      "row": 20,
+      "table_pdf": 18,
+      "description_pdf": 23,
+      "decision": "held",
+      "reason": "Quarried away."
+    },
+    {
+      "row": 21,
+      "county": "Somerset",
+      "table_pdf": 18,
+      "description_pdf": 24,
+      "decision": "mapped",
+      "name": "Peapack Quarry Cave No. 3",
+      "sheet": "Gladstone",
+      "radius_m": 8100
+    },
+    {
+      "row": 22,
+      "table_pdf": 18,
+      "description_pdf": 25,
+      "decision": "held",
+      "reason": "Commercial cave sealed before the survey; even its location in the quarry was uncertain."
+    },
+    {
+      "row": 23,
+      "county": "Sussex",
+      "table_pdf": 18,
+      "description_pdf": 25,
+      "decision": "mapped",
+      "name": "Andover Pit",
+      "sheet": "Newton East",
+      "radius_m": 8900
+    },
+    {
+      "row": 24,
+      "county": "Sussex",
+      "table_pdf": 18,
+      "description_pdf": 25,
+      "decision": "mapped",
+      "name": "Arch Roof Cave",
+      "sheet": "Hamburg",
+      "radius_m": 8900
+    },
+    {
+      "row": 25,
+      "table_pdf": 18,
+      "description_pdf": 25,
+      "decision": "held",
+      "reason": "Archaeological rock shelter."
+    },
+    {
+      "row": 26,
+      "table_pdf": 18,
+      "description_pdf": 25,
+      "decision": "held",
+      "reason": "Archaeological rock shelter."
+    },
+    {
+      "row": 27,
+      "table_pdf": 18,
+      "description_pdf": 25,
+      "decision": "held",
+      "reason": "Third shelter in the same archaeological group."
+    },
+    {
+      "row": 28,
+      "table_pdf": 18,
+      "description_pdf": 25,
+      "decision": "held",
+      "reason": "Spring."
+    },
+    {
+      "row": 29,
+      "table_pdf": 18,
+      "description_pdf": 25,
+      "decision": "held",
+      "reason": "Spring with an unconfirmed cave report."
+    },
+    {
+      "row": 30,
+      "table_pdf": 18,
+      "description_pdf": 25,
+      "decision": "held",
+      "reason": "Spring."
+    },
+    {
+      "row": 31,
+      "county": "Sussex",
+      "table_pdf": 18,
+      "description_pdf": 26,
+      "decision": "mapped",
+      "name": "Campbell Cave",
+      "sheet": "Newton West",
+      "radius_m": 8900
+    },
+    {
+      "row": 32,
+      "county": "Sussex",
+      "table_pdf": 18,
+      "description_pdf": 26,
+      "decision": "mapped",
+      "name": "Cranberry Lake Caves",
+      "sheet": "Stanhope",
+      "radius_m": 7850
+    },
+    {
+      "row": 33,
+      "county": "Sussex",
+      "table_pdf": 18,
+      "description_pdf": 26,
+      "decision": "grouped",
+      "group_row": 32
+    },
+    {
+      "row": 34,
+      "county": "Sussex",
+      "table_pdf": 18,
+      "description_pdf": 26,
+      "decision": "grouped",
+      "group_row": 32
+    },
+    {
+      "row": 35,
+      "county": "Sussex",
+      "table_pdf": 18,
+      "description_pdf": 26,
+      "decision": "grouped",
+      "group_row": 32
+    },
+    {
+      "row": 36,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 26,
+      "decision": "mapped",
+      "name": "Crooked Swamp Cave No. 1",
+      "sheet": "Newton East",
+      "radius_m": 8900
+    },
+    {
+      "row": 37,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 26,
+      "decision": "mapped",
+      "name": "Crooked Swamp Cave (Breathing Cave)",
+      "sheet": "Newton East",
+      "radius_m": 5700
+    },
+    {
+      "row": 38,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 28,
+      "decision": "mapped",
+      "name": "Crooked Swamp Cave No. 4 (Wolfe Cave)",
+      "sheet": "Newton East",
+      "radius_m": 8900
+    },
+    {
+      "row": 39,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 28,
+      "decision": "mapped",
+      "name": "Crooked Swamp Cave No. 5",
+      "sheet": "Newton East",
+      "radius_m": 8900
+    },
+    {
+      "row": 40,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 28,
+      "decision": "mapped",
+      "name": "Crooked Swamp Cave No. 6",
+      "sheet": "Newton East",
+      "radius_m": 8900
+    },
+    {
+      "row": 41,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 28,
+      "decision": "mapped",
+      "name": "Crooked Swamp Cave No. 8",
+      "sheet": "Newton East",
+      "radius_m": 8900
+    },
+    {
+      "row": 42,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 28,
+      "decision": "mapped",
+      "name": "Devil's Hole (Devil's Den)",
+      "sheet": "Newton West",
+      "radius_m": 8900
+    },
+    {
+      "row": 43,
+      "table_pdf": 19,
+      "description_pdf": 28,
+      "decision": "held",
+      "reason": "Archaeological rock shelter."
+    },
+    {
+      "row": 44,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 28,
+      "decision": "mapped",
+      "name": "Emerald Cave",
+      "sheet": "Hamburg",
+      "radius_m": 8900
+    },
+    {
+      "row": 45,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 29,
+      "decision": "mapped",
+      "name": "Farber's Drowned Cave",
+      "sheet": "Hamburg",
+      "radius_m": 8900
+    },
+    {
+      "row": 46,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 29,
+      "decision": "mapped",
+      "name": "Fasolo's Cave",
+      "sheet": "Franklin",
+      "radius_m": 8900
+    },
+    {
+      "row": 47,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 29,
+      "decision": "mapped",
+      "name": "Fisher's Cavelets",
+      "sheet": "Newton East",
+      "radius_m": 8900
+    },
+    {
+      "row": 48,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 29,
+      "decision": "mapped",
+      "name": "Ford Dennis Cave",
+      "sheet": "Unionville",
+      "radius_m": 6900
+    },
+    {
+      "row": 49,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 29,
+      "decision": "mapped",
+      "name": "Ford Dennis Fissure",
+      "sheet": "Unionville",
+      "radius_m": 6900
+    },
+    {
+      "row": 50,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 29,
+      "decision": "mapped",
+      "name": "Fox Den (Fasolo)",
+      "sheet": "Franklin",
+      "radius_m": 8900
+    },
+    {
+      "row": 51,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 29,
+      "decision": "mapped",
+      "name": "Fox Den (Post)",
+      "sheet": "Branchville",
+      "radius_m": 8900
+    },
+    {
+      "row": 52,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 29,
+      "decision": "mapped",
+      "name": "Francisco's Cave",
+      "sheet": "Stanhope",
+      "radius_m": 7850
+    },
+    {
+      "row": 53,
+      "table_pdf": 19,
+      "description_pdf": 30,
+      "decision": "held",
+      "reason": "Natural chamber destroyed during mining."
+    },
+    {
+      "row": 54,
+      "table_pdf": 19,
+      "description_pdf": 30,
+      "decision": "held",
+      "reason": "Sealed shelter with a rear passage."
+    },
+    {
+      "row": 55,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 30,
+      "decision": "mapped",
+      "name": "Glenwood Indian Cave",
+      "sheet": "Wawayanda",
+      "radius_m": 8900
+    },
+    {
+      "row": 56,
+      "table_pdf": 19,
+      "description_pdf": 30,
+      "decision": "held",
+      "reason": "Rock shelter."
+    },
+    {
+      "row": 57,
+      "table_pdf": 19,
+      "description_pdf": 30,
+      "decision": "held",
+      "reason": "Mine workings."
+    },
+    {
+      "row": 58,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 30,
+      "decision": "mapped",
+      "name": "Indian House Rocks",
+      "sheet": "Flatbrookville",
+      "radius_m": 8300
+    },
+    {
+      "row": 59,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 30,
+      "decision": "mapped",
+      "name": "Inslee Cave",
+      "sheet": "Newton West",
+      "radius_m": 8900
+    },
+    {
+      "row": 60,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 32,
+      "decision": "mapped",
+      "name": "Kerreganot–Wormscrew Cave System",
+      "sheet": "Hamburg",
+      "radius_m": 8900
+    },
+    {
+      "row": 61,
+      "table_pdf": 19,
+      "description_pdf": 32,
+      "decision": "held",
+      "reason": "Entrance blocked with fill; formerly used for domestic water."
+    },
+    {
+      "row": 62,
+      "table_pdf": 19,
+      "description_pdf": 32,
+      "decision": "held",
+      "reason": "First cave quarried away."
+    },
+    {
+      "row": 63,
+      "table_pdf": 19,
+      "description_pdf": 32,
+      "decision": "held",
+      "reason": "Second cave closed during quarry work."
+    },
+    {
+      "row": 64,
+      "table_pdf": 19,
+      "description_pdf": 32,
+      "decision": "held",
+      "reason": "Archaeological rock shelter."
+    },
+    {
+      "row": 65,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 32,
+      "decision": "mapped",
+      "name": "Mortimer's Cave",
+      "sheet": "Port Jervis South",
+      "radius_m": 8150
+    },
+    {
+      "row": 66,
+      "table_pdf": 19,
+      "description_pdf": 33,
+      "decision": "held",
+      "reason": "Archaeological shelter in a cemetery."
+    },
+    {
+      "row": 67,
+      "table_pdf": 19,
+      "description_pdf": 33,
+      "decision": "held",
+      "reason": "Archaeological cave."
+    },
+    {
+      "row": 68,
+      "table_pdf": 19,
+      "description_pdf": 33,
+      "decision": "held",
+      "reason": "Human burial remains reported."
+    },
+    {
+      "row": 69,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 33,
+      "decision": "mapped",
+      "name": "Paulison's Sinks Cave No. 1",
+      "sheet": "Hamburg",
+      "radius_m": 8900
+    },
+    {
+      "row": 70,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 34,
+      "decision": "mapped",
+      "name": "Paulison's Sinks Cave No. 2",
+      "sheet": "Hamburg",
+      "radius_m": 8900
+    },
+    {
+      "row": 71,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 34,
+      "decision": "mapped",
+      "name": "Paulison's Sinks Cave No. 3 (Key Hole Cave)",
+      "sheet": "Hamburg",
+      "radius_m": 8900
+    },
+    {
+      "row": 72,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 36,
+      "decision": "mapped",
+      "name": "Pipsqueak Cave",
+      "sheet": "Hamburg",
+      "radius_m": 8900
+    },
+    {
+      "row": 73,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 36,
+      "decision": "mapped",
+      "name": "Post Cave",
+      "sheet": "Branchville",
+      "radius_m": 8900
+    },
+    {
+      "row": 74,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 36,
+      "decision": "mapped",
+      "name": "Post Hole",
+      "sheet": "Newton East",
+      "radius_m": 8900
+    },
+    {
+      "row": 75,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 36,
+      "decision": "mapped",
+      "name": "Rocky Ledge Cave",
+      "sheet": "Tranquility",
+      "radius_m": 7100
+    },
+    {
+      "row": 76,
+      "table_pdf": 19,
+      "description_pdf": 36,
+      "decision": "held",
+      "reason": "The table and description disagree on the quadrangle, and the printed coordinates do not resolve the conflict."
+    },
+    {
+      "row": 77,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 36,
+      "decision": "mapped",
+      "name": "Shotwell Cave",
+      "sheet": "Tranquility",
+      "radius_m": 7100
+    },
+    {
+      "row": 78,
+      "table_pdf": 19,
+      "description_pdf": 36,
+      "decision": "held",
+      "reason": "Chamber destroyed during mining."
+    },
+    {
+      "row": 79,
+      "table_pdf": 19,
+      "description_pdf": 36,
+      "decision": "held",
+      "reason": "Chamber destroyed during mining."
+    },
+    {
+      "row": 80,
+      "table_pdf": 19,
+      "description_pdf": 36,
+      "decision": "held",
+      "reason": "Chamber destroyed during mining."
+    },
+    {
+      "row": 81,
+      "table_pdf": 19,
+      "description_pdf": 36,
+      "decision": "held",
+      "reason": "Chamber destroyed during mining."
+    },
+    {
+      "row": 82,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 36,
+      "decision": "mapped",
+      "name": "Stillwater Cave No. 1 (Dead Man's Cave)",
+      "sheet": "Newton West",
+      "radius_m": 8900
+    },
+    {
+      "row": 83,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 37,
+      "decision": "mapped",
+      "name": "Stillwater Cave No. 2 (Devil's Cave)",
+      "sheet": "Newton West",
+      "radius_m": 8900
+    },
+    {
+      "row": 84,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 37,
+      "decision": "mapped",
+      "name": "Stillwater Cave No. 3 (Talus Cave)",
+      "sheet": "Newton West",
+      "radius_m": 8900
+    },
+    {
+      "row": 85,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 37,
+      "decision": "mapped",
+      "name": "Stillwater Cave No. 4 (Twist Cave)",
+      "sheet": "Newton West",
+      "radius_m": 8900
+    },
+    {
+      "row": 86,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 37,
+      "decision": "mapped",
+      "name": "Sussex County Caverns No. 1",
+      "sheet": "Newton West",
+      "radius_m": 8900
+    },
+    {
+      "row": 87,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 37,
+      "decision": "mapped",
+      "name": "Sussex County Caverns No. 2",
+      "sheet": "Newton West",
+      "radius_m": 8900
+    },
+    {
+      "row": 88,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 37,
+      "decision": "mapped",
+      "name": "Swimming Pool Cave",
+      "sheet": "Tranquility",
+      "radius_m": 7100
+    },
+    {
+      "row": 89,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 38,
+      "decision": "mapped",
+      "name": "Tanya's Cave",
+      "sheet": "Newton West",
+      "radius_m": 8900
+    },
+    {
+      "row": 90,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 38,
+      "decision": "mapped",
+      "name": "Terry's Pit",
+      "sheet": "Newton West",
+      "radius_m": 8900
+    },
+    {
+      "row": 91,
+      "table_pdf": 19,
+      "description_pdf": 38,
+      "decision": "held",
+      "reason": "Rock shelter."
+    },
+    {
+      "row": 92,
+      "table_pdf": 19,
+      "description_pdf": 38,
+      "decision": "held",
+      "reason": "Rock shelter."
+    },
+    {
+      "row": 93,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 38,
+      "decision": "mapped",
+      "name": "Tom Quick Cave",
+      "sheet": "Culvers Gap",
+      "radius_m": 8900
+    },
+    {
+      "row": 94,
+      "table_pdf": 19,
+      "description_pdf": 38,
+      "decision": "held",
+      "reason": "Mine."
+    },
+    {
+      "row": 95,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 38,
+      "decision": "mapped",
+      "name": "Van Syckle's Cave",
+      "sheet": "Unionville",
+      "radius_m": 6900
+    },
+    {
+      "row": 96,
+      "county": "Sussex",
+      "table_pdf": 19,
+      "description_pdf": 38,
+      "decision": "mapped",
+      "name": "Vulture Cave",
+      "sheet": "Port Jervis South",
+      "radius_m": 8150
+    },
+    {
+      "row": 97,
+      "table_pdf": 20,
+      "description_pdf": 38,
+      "decision": "held",
+      "reason": "Archaeological rock shelter."
+    },
+    {
+      "row": 98,
+      "table_pdf": 20,
+      "description_pdf": 39,
+      "decision": "held",
+      "reason": "Rock shelter."
+    },
+    {
+      "row": 99,
+      "table_pdf": 20,
+      "description_pdf": 39,
+      "decision": "held",
+      "reason": "Archaeological rock shelter."
+    },
+    {
+      "row": 100,
+      "table_pdf": 20,
+      "description_pdf": 39,
+      "decision": "held",
+      "reason": "Five rock shelters."
+    },
+    {
+      "row": 101,
+      "county": "Sussex",
+      "table_pdf": 20,
+      "description_pdf": 39,
+      "decision": "mapped",
+      "name": "Van Horn's Ice Cave",
+      "sheet": "Flatbrookville",
+      "radius_m": 8300
+    },
+    {
+      "row": 102,
+      "table_pdf": 20,
+      "description_pdf": 39,
+      "decision": "held",
+      "reason": "Unlocated shelter report."
+    },
+    {
+      "row": 103,
+      "county": "Sussex",
+      "table_pdf": 20,
+      "description_pdf": 39,
+      "decision": "mapped",
+      "name": "Swartswood Lake Cave",
+      "sheet": "Newton West",
+      "radius_m": 8900
+    },
+    {
+      "row": 104,
+      "table_pdf": 20,
+      "description_pdf": 39,
+      "decision": "held",
+      "reason": "Blocked stream sink."
+    },
+    {
+      "row": 105,
+      "table_pdf": 20,
+      "description_pdf": 39,
+      "decision": "held",
+      "reason": "Blocked stream sink."
+    },
+    {
+      "row": 106,
+      "table_pdf": 20,
+      "description_pdf": 39,
+      "decision": "held",
+      "reason": "Sinking stream without a documented traversable passage."
+    },
+    {
+      "row": 107,
+      "table_pdf": 20,
+      "description_pdf": 40,
+      "decision": "held",
+      "reason": "Blocked stream sink and conflicting sheets."
+    },
+    {
+      "row": 108,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 40,
+      "decision": "mapped",
+      "name": "Bear Cave",
+      "sheet": "Blairstown",
+      "radius_m": 8900
+    },
+    {
+      "row": 109,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 40,
+      "decision": "mapped",
+      "name": "Betsey Cave",
+      "sheet": "Blairstown",
+      "radius_m": 8900
+    },
+    {
+      "row": 110,
+      "table_pdf": 20,
+      "description_pdf": 40,
+      "decision": "held",
+      "reason": "Destroyed fissure with human remains."
+    },
+    {
+      "row": 111,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 40,
+      "decision": "mapped",
+      "name": "Carpentersville Caves",
+      "sheet": "Easton",
+      "radius_m": 7900
+    },
+    {
+      "row": 112,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 40,
+      "decision": "grouped",
+      "group_row": 111
+    },
+    {
+      "row": 113,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 40,
+      "decision": "mapped",
+      "name": "Davidson's Cave (Lowell Cave)",
+      "sheet": "Portland",
+      "radius_m": 8900
+    },
+    {
+      "row": 114,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 40,
+      "decision": "mapped",
+      "name": "Devil's Kitchen No. 1",
+      "sheet": "Blairstown",
+      "radius_m": 8900
+    },
+    {
+      "row": 115,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 40,
+      "decision": "mapped",
+      "name": "Devil's Kitchen No. 2",
+      "sheet": "Blairstown",
+      "radius_m": 8900
+    },
+    {
+      "row": 116,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 41,
+      "decision": "mapped",
+      "name": "Devil's Wheelright Shop",
+      "sheet": "Blairstown",
+      "radius_m": 8900
+    },
+    {
+      "row": 117,
+      "table_pdf": 20,
+      "description_pdf": 41,
+      "decision": "held",
+      "reason": "Archaeological cave."
+    },
+    {
+      "row": 118,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 41,
+      "decision": "mapped",
+      "name": "Fairly Low",
+      "sheet": "Blairstown",
+      "radius_m": 8900
+    },
+    {
+      "row": 119,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 41,
+      "decision": "mapped",
+      "name": "Fairy Tube",
+      "sheet": "Blairstown",
+      "radius_m": 8900
+    },
+    {
+      "row": 120,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 41,
+      "decision": "mapped",
+      "name": "Foul Rift Caves",
+      "sheet": "Belvidere",
+      "radius_m": 8900
+    },
+    {
+      "row": 121,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 41,
+      "decision": "grouped",
+      "group_row": 120
+    },
+    {
+      "row": 122,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 41,
+      "decision": "mapped",
+      "name": "Grouver Cave",
+      "sheet": "Blairstown",
+      "radius_m": 8900
+    },
+    {
+      "row": 123,
+      "table_pdf": 20,
+      "description_pdf": 41,
+      "decision": "held",
+      "reason": "The description identifies a rock shelter."
+    },
+    {
+      "row": 124,
+      "table_pdf": 20,
+      "description_pdf": 42,
+      "decision": "held",
+      "reason": "Rock shelter."
+    },
+    {
+      "row": 125,
+      "table_pdf": 20,
+      "description_pdf": 42,
+      "decision": "held",
+      "reason": "Rock shelter."
+    },
+    {
+      "row": 126,
+      "table_pdf": 20,
+      "description_pdf": 42,
+      "decision": "held",
+      "reason": "Mixed shelter and small openings; the table and description name different quadrangles."
+    },
+    {
+      "row": 127,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 42,
+      "decision": "mapped",
+      "name": "Jenny Jump Fracture Cave",
+      "sheet": "Blairstown",
+      "radius_m": 8900
+    },
+    {
+      "row": 128,
+      "table_pdf": 20,
+      "description_pdf": 43,
+      "decision": "held",
+      "reason": "Spring with an unverified cave report."
+    },
+    {
+      "row": 129,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 43,
+      "decision": "mapped",
+      "name": "Kennedy's Mill Cave",
+      "sheet": "Bloomsbury",
+      "radius_m": 8500
+    },
+    {
+      "row": 130,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 43,
+      "decision": "mapped",
+      "name": "Lake Susquehanna Cave",
+      "sheet": "Portland",
+      "radius_m": 8900
+    },
+    {
+      "row": 131,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 43,
+      "decision": "mapped",
+      "name": "Panther Ledge Cave",
+      "sheet": "Tranquility",
+      "radius_m": 8450
+    },
+    {
+      "row": 132,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 43,
+      "decision": "mapped",
+      "name": "Pioneer Cave",
+      "sheet": "Flatbrookville",
+      "radius_m": 7600
+    },
+    {
+      "row": 133,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 43,
+      "decision": "mapped",
+      "name": "Railroad Cut Cave",
+      "sheet": "Blairstown",
+      "radius_m": 8900
+    },
+    {
+      "row": 134,
+      "table_pdf": 20,
+      "description_pdf": 46,
+      "decision": "held",
+      "reason": "Road-cut fissure too small for entry."
+    },
+    {
+      "row": 135,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 43,
+      "decision": "mapped",
+      "name": "Sarepta Quarry Cave",
+      "sheet": "Belvidere",
+      "radius_m": 8900
+    },
+    {
+      "row": 136,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 44,
+      "decision": "mapped",
+      "name": "Sarepta Quarry Cave No. 2",
+      "sheet": "Belvidere",
+      "radius_m": 8900
+    },
+    {
+      "row": 137,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 44,
+      "decision": "mapped",
+      "name": "Stevens Camp Cave",
+      "sheet": "Blairstown",
+      "radius_m": 8900
+    },
+    {
+      "row": 138,
+      "table_pdf": 20,
+      "description_pdf": 44,
+      "decision": "held",
+      "reason": "Archaeological material documented in the cave."
+    },
+    {
+      "row": 139,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 45,
+      "decision": "mapped",
+      "name": "Vail Cave",
+      "sheet": "Portland",
+      "radius_m": 8900
+    },
+    {
+      "row": 140,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 45,
+      "decision": "mapped",
+      "name": "Waterfield Cave (Wolf Den)",
+      "sheet": "Blairstown",
+      "radius_m": 8900
+    },
+    {
+      "row": 141,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 45,
+      "decision": "mapped",
+      "name": "Yellow Frame Caves",
+      "sheet": "Tranquility",
+      "radius_m": 8450
+    },
+    {
+      "row": 142,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 45,
+      "decision": "grouped",
+      "group_row": 141
+    },
+    {
+      "row": 143,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 45,
+      "decision": "grouped",
+      "group_row": 141
+    },
+    {
+      "row": 144,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 45,
+      "decision": "grouped",
+      "group_row": 141
+    },
+    {
+      "row": 145,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 45,
+      "decision": "grouped",
+      "group_row": 141
+    },
+    {
+      "row": 146,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 45,
+      "decision": "grouped",
+      "group_row": 141
+    },
+    {
+      "row": 147,
+      "table_pdf": 20,
+      "description_pdf": 46,
+      "decision": "held",
+      "reason": "Reported only; near an existing named site and identity unverified."
+    },
+    {
+      "row": 148,
+      "table_pdf": 20,
+      "description_pdf": 46,
+      "decision": "held",
+      "reason": "The survey could not locate this reported cave."
+    },
+    {
+      "row": 149,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 46,
+      "decision": "mapped",
+      "name": "Johnsonburg Cave",
+      "sheet": "Blairstown",
+      "radius_m": 8900
+    },
+    {
+      "row": 150,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 46,
+      "decision": "mapped",
+      "name": "Shiloh Cave",
+      "sheet": "Blairstown",
+      "radius_m": 8900
+    },
+    {
+      "row": 151,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 46,
+      "decision": "mapped",
+      "name": "Quaker Church Cave",
+      "sheet": "Tranquility",
+      "radius_m": 8450
+    },
+    {
+      "row": 152,
+      "county": "Warren",
+      "table_pdf": 20,
+      "description_pdf": 46,
+      "decision": "mapped",
+      "name": "Penwell Caves",
+      "sheet": "Washington",
+      "radius_m": 8900
+    }
+  ]
+}

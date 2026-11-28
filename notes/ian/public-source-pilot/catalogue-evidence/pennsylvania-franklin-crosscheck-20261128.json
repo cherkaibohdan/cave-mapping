@@ -1,0 +1,80 @@
+{
+  "created": "2026-11-28",
+  "scope": "Franklin County only. Cross-check of my 29-row queue (from outputs/us-first-pass/context/pennsylvania-b15-index.json, printed index pages) against the second extract outputs/us-first-pass/context/pennsylvania-franklin-heading-check.json (28 printed body headings with readable quadrangle names). No web calls were made.",
+  "limits": "Both inputs are transcriptions. I did not read the PDF or any description text, so which spelling is correct in each variant case is unresolved. No radii, coordinates, access or owners are given. All statuses remain unverified pending body check.",
+  "counts": {
+    "queue_rows_franklin": 29,
+    "heading_rows": 28,
+    "heading_rows_after_removing_duplicate": 27,
+    "headings_with_readable_quadrangle": 13,
+    "headings_without_quadrangle": 15,
+    "exact_or_trivial_name_matches": 23,
+    "spelling_variant_pairs": 4,
+    "matched_total": 27,
+    "queue_rows_unmatched": 2,
+    "heading_rows_unmatched": 0,
+    "check": "27 matched + 2 unmatched queue rows = 29 queue rows; 27 matched + 1 duplicate = 28 heading rows",
+    "method": "Hand comparison of names, in alphabetical order, with the printed page of each queue row (91-99)"
+  },
+  "matches": [
+    {"queue_n": 7, "queue_name": "Auchenbaugh Cave", "queue_printed_page": 91, "heading": "AUCHENBAUGH CAVE", "quadrangle": "Shippensburg", "match": "exact", "flag": "duplicate_heading"},
+    {"queue_n": 9, "queue_name": "Baker Cave No. 2", "queue_printed_page": 91, "heading": "BAKER CAVE No. 2", "quadrangle": "Mercersburg", "match": "exact"},
+    {"queue_n": 10, "queue_name": "Baker Cave No. 3", "queue_printed_page": 91, "heading": "BAKER CAVE No. 3", "quadrangle": "Mercersburg", "match": "exact"},
+    {"queue_n": 33, "queue_name": "Brecknock Cave", "queue_printed_page": 91, "heading": "BRECKBIEL CAVE", "quadrangle": "Mercersburg", "match": "spelling_variant", "flag": "name_differs_between_extracts"},
+    {"queue_n": 23, "queue_name": "Blue Spring Cave", "queue_printed_page": 92, "heading": "BLUE SPRING CAVE", "quadrangle": null, "match": "exact"},
+    {"queue_n": 37, "queue_name": "Buchanan Cave", "queue_printed_page": 92, "heading": "BUCHANAN CAVE", "quadrangle": null, "match": "exact"},
+    {"queue_n": 65, "queue_name": "Deerdorff", "queue_printed_page": 92, "heading": "DEERDORFF CAVE", "quadrangle": null, "match": "exact_with_added_word", "flag": "index_row_lacks_cave_word"},
+    {"queue_n": 74, "queue_name": "Duffield Cave", "queue_printed_page": 93, "heading": "DUFFIELD CAVE", "quadrangle": null, "match": "exact"},
+    {"queue_n": 94, "queue_name": "Goods Cave", "queue_printed_page": 93, "heading": "GOODS CAVE", "quadrangle": null, "match": "exact"},
+    {"queue_n": 122, "queue_name": "Keeler Cave", "queue_printed_page": 94, "heading": "KEEFER CAVE", "quadrangle": "Needmore", "match": "spelling_variant", "flag": "name_differs_between_extracts"},
+    {"queue_n": 125, "queue_name": "Kelly Hole", "queue_printed_page": 94, "heading": "KELLY HOLE", "quadrangle": "Mercersburg", "match": "exact", "flag": "hole_not_cave_word"},
+    {"queue_n": 148, "queue_name": "Martin Cave", "queue_printed_page": 94, "heading": "MARTIN CAVE", "quadrangle": "Mercersburg", "match": "exact"},
+    {"queue_n": 169, "queue_name": "Needy Cave", "queue_printed_page": 94, "heading": "NEEDY CAVE", "quadrangle": "Hagerstown", "match": "exact"},
+    {"queue_n": 171, "queue_name": "Nicewander Cave", "queue_printed_page": 94, "heading": "NICEWANDER CAVE", "quadrangle": "Mercersburg", "match": "exact"},
+    {"queue_n": 179, "queue_name": "Overslash Caves", "queue_printed_page": 94, "heading": "OVERCASH CAVES", "quadrangle": "Mercersburg", "match": "spelling_variant", "flag": "name_differs_between_extracts"},
+    {"queue_n": 195, "queue_name": "Red Bridge Cave", "queue_printed_page": 96, "heading": "RED BRIDGE CAVE", "quadrangle": null, "match": "exact"},
+    {"queue_n": 199, "queue_name": "Reese Cave", "queue_printed_page": 96, "heading": "REESE CAVE", "quadrangle": null, "match": "exact"},
+    {"queue_n": 201, "queue_name": "Reichard Cave", "queue_printed_page": 97, "heading": "REICHARD CAVE", "quadrangle": "Chambersburg", "match": "exact"},
+    {"queue_n": 217, "queue_name": "Scotland Cave", "queue_printed_page": 97, "heading": "SCOTLAND CAVE", "quadrangle": "Chambersburg", "match": "exact"},
+    {"queue_n": 225, "queue_name": "Shively Cave", "queue_printed_page": 97, "heading": "SHIVELY CAVE", "quadrangle": "Chambersburg", "match": "exact"},
+    {"queue_n": 230, "queue_name": "Snider Cave", "queue_printed_page": 98, "heading": "SNIDER CAVE", "quadrangle": null, "match": "exact"},
+    {"queue_n": 232, "queue_name": "Spider Cave", "queue_printed_page": 98, "heading": "SPIDER CAVE", "quadrangle": null, "match": "exact"},
+    {"queue_n": 235, "queue_name": "Staliper Cave", "queue_printed_page": 98, "heading": "STALIPER CAVE", "quadrangle": null, "match": "exact"},
+    {"queue_n": 256, "queue_name": "Warren Point Cave", "queue_printed_page": 98, "heading": "WARREN POINT CAVE", "quadrangle": null, "match": "exact"},
+    {"queue_n": 258, "queue_name": "Welsh Run Cave", "queue_printed_page": 98, "heading": "WELSH RUN CAVE", "quadrangle": null, "match": "exact"},
+    {"queue_n": 270, "queue_name": "Yellowtown Cave", "queue_printed_page": 99, "heading": "WORLEYTOWN CAVE", "quadrangle": null, "match": "spelling_variant", "flag": "name_differs_between_extracts"},
+    {"queue_n": 272, "queue_name": "Zimmerman Cave", "queue_printed_page": 99, "heading": "ZIMMERMAN CAVE", "quadrangle": null, "match": "exact"}
+  ],
+  "flags": {
+    "duplicate_heading": [
+      {"heading": "AUCHENBAUGH CAVE", "occurrences": 2, "first": "followed by 'Shippensburg Quadrangle', sits among the first four headings (Auchenbaugh, Baker No. 2, Baker No. 3, Breckbiel), all of which match index rows at printed page 91", "second": "no quadrangle; appears after the first four in the extract's order", "reading": "the second is probably a map or figure heading, as you suggested, but I cannot confirm that from the extract. Count it as one cave."}
+    ],
+    "spelling_variants_unresolved": [
+      {"index_name": "Brecknock Cave", "heading_name": "BRECKBIEL CAVE", "evidence_for_same_cave": "same position at printed page 91 among the first group; Mercersburg quadrangle", "unresolved": "which spelling is printed in the PDF"},
+      {"index_name": "Keeler Cave", "heading_name": "KEEFER CAVE", "evidence_for_same_cave": "both sort between Goods and Kelly Hole; index page 94 matches that group", "unresolved": "one of the two is a transcription slip; f and l are easily confused"},
+      {"index_name": "Overslash Caves", "heading_name": "OVERCASH CAVES", "evidence_for_same_cave": "both plural, same alphabetical slot between Nicewander and Red Bridge; index page 94", "unresolved": "which spelling is printed"},
+      {"index_name": "Yellowtown Cave", "heading_name": "WORLEYTOWN CAVE", "evidence_for_same_cave": "each extract lacks the other's name; both would sort in the W-Z tail before Zimmerman; the index puts Yellowtown at page 99 just before Zimmerman", "unresolved": "treated as one cave only because the other extract has no such name; could also be two caves, one missing from each extract"}
+    ],
+    "index_row_lacks_cave_word": ["n65 Deerdorff (index) versus DEERDORFF CAVE (heading); the earlier flag 'not_cave_word' on that row can be dropped"],
+    "unmatched_queue_rows": [
+      {"queue_n": 8, "name": "BAKER CAVERNS", "printed_page": 40, "reason": "capitalised commercial row on page 40, a different section from Franklin's undeveloped-caves block (91-99). It is expected to be absent from this section's headings. Related to Baker Cave No. 2 and No. 3 by name only; not shown to be the same cave."},
+      {"queue_n": 211, "name": "St. Thomas Sinks", "printed_page": 97, "reason": "no matching heading. Possible causes: the second extract kept only headings that contain 'Cave' or 'Hole'; the sinks are a sub-entry under another heading; or the heading was missed. Unresolved."}
+    ],
+    "misindexed_rows": "None found in Franklin: all 29 index pages fall in the 91-99 block (the commercial row at 40 is separate by design). The ten out-of-sequence rows in my earlier review are in other counties.",
+    "scope_note_on_missing_heading_page_numbers": "The heading extract has no page numbers, so page agreement between the two sources could not be tested except by the order of headings against the index pages."
+  },
+  "quadrangles_from_headings": {
+    "readable": 13,
+    "unreadable_or_absent": 15,
+    "by_name": {"Mercersburg": 7, "Chambersburg": 3, "Shippensburg": 1, "Needmore": 1, "Hagerstown": 1},
+    "mercersburg_headings": ["Baker Cave No. 2", "Baker Cave No. 3", "Breckbiel Cave", "Kelly Hole", "Martin Cave", "Nicewander Cave", "Overcash Caves"],
+    "caution": "The quadrangle names Needmore and Hagerstown are printed on the headings, but I did not verify that those sheets lie in Franklin County; a sheet can span a county or state line. The sheet scale (7.5 or 15 minute) and edition used in 1953 are UNVERIFIED for every quadrangle named here. Do not reuse a modern sheet footprint without a check against the USGS historical map index."
+  },
+  "recommended_next_steps": [
+    "Open the PDF at the Franklin block and settle the four spelling variants and whether the second Auchenbaugh heading is a map.",
+    "Look for St. Thomas Sinks and Yellowtown/Worleytown in the body.",
+    "Add quadrangle names for the 15 headings with none by reading the body headings, not by inference from neighbours."
+  ],
+  "checks_not_run": "Code, PDF reading and spatial checks NOT RUN by Claude.",
+  "published": 0
+}
