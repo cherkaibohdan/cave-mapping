@@ -1,0 +1,166 @@
+{
+  "survey": "Caves of Pennsylvania, NSS Bulletin 15 (1953), Lycoming County",
+  "review_date": "2026-11-28",
+  "summary": {
+    "reviewed": 7,
+    "published": 3,
+    "held": 4,
+    "radius_range_m": [
+      5200,
+      16600
+    ]
+  },
+  "lead_decisions": [
+    {
+      "lead": 21,
+      "survey_heading": "BLESSING MOUNTAIN WELLS",
+      "printed_page": 112,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=116",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "held",
+      "reason": "The survey describes natural rock fissures with dangerously loose blocks. The conservancy records no caving at all four wells in 2012. The regional seasonal bat list includes the wells.",
+      "additional_sources": [
+        "https://web.archive.org/web/20250920222400id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Deep_Caves_2012-12-01.pdf#page=3",
+        "https://web.archive.org/web/20250920222400id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Deep_Caves_2012-12-01.pdf#page=4",
+        "https://mar.caves.org/moratorium.htm"
+      ]
+    },
+    {
+      "lead": 70,
+      "survey_heading": "DOUGHERTY CAVE",
+      "printed_page": 112,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=116",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "held",
+      "reason": "The 1953 bulletin says the sink that opened in 1928 had been filled and plowed over. A reopened entrance was not verified.",
+      "additional_sources": []
+    },
+    {
+      "lead": 80,
+      "survey_heading": "EISWERT CAVE",
+      "printed_page": 112,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=116",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "held",
+      "reason": "The county inventory records a gated cave under Game Commission management. A published biological study identifies Eiswert No. 1 as cave sculpin habitat.",
+      "additional_sources": [
+        "https://www.naturalheritage.state.pa.us/cnai_pdfs/lycoming%20county%20nai%201993_2000.pdf",
+        "https://www.eaglehill.us/NENAonline/articles/NENA-20-1/23-Espinasa.shtml"
+      ]
+    },
+    {
+      "lead": 81,
+      "survey_heading": "EISWERT CAVE No.2",
+      "printed_page": 113,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=117",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "held",
+      "reason": "The conservancy records no caving at Eiswert No. 2. The regional seasonal bat list separately names No. 2.",
+      "additional_sources": [
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=14",
+        "https://mar.caves.org/moratorium.htm"
+      ]
+    },
+    {
+      "lead": 82,
+      "survey_heading": "ELIMSPORT CAVE",
+      "printed_page": 113,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=117",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "mapped",
+      "name": "Elimsport Cave (Lycoming County, PA)",
+      "radius_m": 5500,
+      "access": "Unknown"
+    },
+    {
+      "lead": 164,
+      "survey_heading": "MUNCY HILL CAVE",
+      "printed_page": 113,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=117",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "town_distance_cross_check": "Publisher edition of NSS Bulletin 15, printed p. 113, Muncy Hill Cave. The archived edition omits the town-distance clause.",
+      "decision": "mapped",
+      "name": "Muncy Hill Cave (Lycoming County, PA)",
+      "radius_m": 5200,
+      "access": "Unknown"
+    },
+    {
+      "lead": 250,
+      "survey_heading": "TWIN HILLS CAVE",
+      "printed_page": 113,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=117",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "mapped",
+      "name": "Twin Hills Cave (Lycoming County, PA)",
+      "radius_m": 16600,
+      "access": "Unknown"
+    }
+  ],
+  "published_source_link_checks": [
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1174099&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1214023&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://mar.caves.org/caveaccess.htm",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Milton_171620_1953_62500_geo.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742081%27&outFields=GEOID&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf",
+      "status": 200,
+      "verified": true
+    }
+  ],
+  "release": {
+    "previous": 4749,
+    "added": 3,
+    "total": 4752,
+    "previous_public_documents_preserved": 4749,
+    "new_on_retry": 0
+  },
+  "tests": {
+    "import_tests_passed": 5,
+    "map_ui_tests_passed": 15,
+    "public_detail_ids_verified": {
+      "Elimsport Cave (Lycoming County, PA)": "6c7c7ec22540be1be65c78aa",
+      "Twin Hills Cave (Lycoming County, PA)": "7f93f54dd20bcdaf47bb299f",
+      "Muncy Hill Cave (Lycoming County, PA)": "e973f0771f20b27e9f8e7b65"
+    }
+  },
+  "guest_check": {
+    "result": "passed",
+    "public_circles": 4752,
+    "mushpot_radius_m": 250,
+    "reviewed_batch_records_matched": 3,
+    "compact_bytes": 2159429,
+    "full_bytes": 9357941,
+    "source_map_retained": true,
+    "closed_access_retained": true,
+    "catalogue_entries": 540016,
+    "email_recovery_configured": false,
+    "code_recovery_available": true,
+    "workflow": "not requested"
+  },
+  "next_county": {
+    "county": "Fayette",
+    "headings_located": 5,
+    "published": 0
+  }
+}

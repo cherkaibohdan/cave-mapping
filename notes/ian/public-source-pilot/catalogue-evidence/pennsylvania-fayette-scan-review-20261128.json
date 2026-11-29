@@ -1,0 +1,65 @@
+{
+  "created": "2026-11-28",
+  "scope": "All 5 Fayette County numbered leads in context/pennsylvania-b15-index.json (printed index pages as transcribed) checked against context/pa-fayette-headings.json (extracted headings by physical PDF page 90-96). Read-only; no web calls. No coordinates or publication.",
+  "limits": [
+    "The scan gives headings, quadrangle lines, figure labels and 'REDACTED' placeholders only. I read no entry text, so each lead's status (named description, report, destroyed, artificial) is unverified pending body check.",
+    "A matched heading shows a printed entry exists; it does not establish a mappable cave, a located entrance or present access.",
+    "OCR damage may remain in headings; where the index and scan differ I keep both spellings.",
+    "I did not see printed footers for these pages. Physical PDF pages are the scan's page keys.",
+    "Quadrangle sheet scale and edition for the 1953 printing are unverified.",
+    "Figure credits name surveyors and a grotto; I have not copied personal names."
+  ],
+  "line_classes_used": {
+    "clear_heading": "a cave name on the page where the entry starts, followed by a quadrangle line",
+    "figure_label": "a name repeated with 'FAYETTE COUNTY' and a survey credit, or an ENTRANCE caption (cave maps and photographs)",
+    "cross_reference_heading": "a heading of the form 'X CAVE (See Y Cave)'; none appears in the Fayette extract",
+    "county_or_page_header": "'FAYETTE COUNTY', 'BULLETIN NUMBER 15, DECEMBER 1953', 'NATIONAL SPELEOLOGICAL SOCIETY'",
+    "adjacent_entry": "an entry from a neighbouring county on the same page"
+  },
+  "section_extent": {
+    "fayette_county_section": "PDF 92-95. The FAYETTE COUNTY label first appears on PDF 92 after the Delaware entry CASTLE ROCK on PDF 91; the last Fayette body heading, SMITH'S LADDER CAVE, is on PDF 95, followed by a FRANKLIN COUNTY label and AUCHENBAUGH CAVE.",
+    "page_split": "Barton and Dulany on PDF 92 (index 88); Ohiopyle and Rhodes on PDF 94 (index 90); Smith's Ladder on PDF 95 (index 91). PDF 93 (printed 89 at +4) holds only a Dulany map, which is consistent with no Fayette lead being indexed at 89."
+  },
+  "page_offset_finding": {
+    "fayette_county": "+4 for all 5 leads, with no exceptions (printed 88-91 on PDF 92-95)",
+    "caution": "Observation within this county; each row keeps its own scan page. +4 continues the run seen in the later counties reviewed (Centre after the plates, Cumberland, Mifflin, Huntingdon, Perry, Westmoreland, Snyder, York, Lancaster, Lycoming)."
+  },
+  "order_check": "The heading order on the scan (Barton, Dulany, Ohiopyle, Rhodes, Smith's Ladder) is identical to the index order for the 5 leads.",
+  "totals": {
+    "leads": 5,
+    "exact_name_clear_heading": 5,
+    "name_variant_clear_heading": 0,
+    "heading_name_not_extracted": 0,
+    "not_found": 0,
+    "check": "5 = 5",
+    "page_discrepancies_with_local_offset": 0,
+    "leads_with_figure_labels": 2,
+    "figure_labels_ignored_as_entries": 3,
+    "cross_reference_or_alias_headings": 0,
+    "quadrangle_lines": "Uniontown 3 (Barton, Dulany, Smith's Ladder), Confluence 1 (Ohiopyle), Masontown 1 (Rhodes) = 5"
+  },
+  "alternate_names_check": "None of the five index names carries a parenthetical alias, and the Fayette extract has no 'See' cross-reference heading. The index names agree with the scan headings letter for letter apart from case and the apostrophe in Smith's Ladder. No alternate name is recorded; none was looked for beyond the extract.",
+  "rows": [
+    {"n": 1, "numbered_lead": 14, "index_name": "Barton Cave", "index_printed_page": 88, "verified_heading": "BARTON CAVE", "scan_pdf_page": 92, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Uniontown", "ambiguities": ["first Fayette heading, directly after the FAYETTE COUNTY label", "an ENTRANCE caption follows the heading on the same page; it is a figure caption, not a second entry", "common surname: do not match on the name alone"]},
+    {"n": 2, "numbered_lead": 75, "index_name": "Dulany Cave", "index_printed_page": 88, "verified_heading": "DULANY CAVE", "scan_pdf_page": 92, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Uniontown", "figure_label_pdf_page": "92 and 93", "ambiguities": ["two further DULANY CAVE lines with 'FAYETTE COUNTY' and survey credits (one on PDF 92 dated 3-52 with a grotto credit, one on PDF 93 dated 1931) are maps of the cave, not extra entries", "two maps with different survey dates are printed for one entry; that two surveys exist is evident, but whether they cover the same part of the cave is unverified"]},
+    {"n": 3, "numbered_lead": 176, "index_name": "Ohiopyle Cave", "index_printed_page": 90, "verified_heading": "OHIOPYLE CAVE", "scan_pdf_page": 94, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Confluence", "ambiguities": ["name taken from a town; a place-name label does not locate the cave within the place", "the sheet name Confluence differs from the town name; no conflict"]},
+    {"n": 4, "numbered_lead": 202, "index_name": "Rhodes Cave", "index_printed_page": 90, "verified_heading": "RHODES CAVE", "scan_pdf_page": 94, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Masontown", "figure_label_pdf_page": 94, "ambiguities": ["a second RHODES CAVE with 'FAYETTE COUNTY' and a 1953 survey credit on the same page is a map, not a second entry", "common surname: a Rhodes Cave (Allegany County) is also listed in the Maryland catalogue; a different state and a different source, so do not match across sources on the name alone"]},
+    {"n": 5, "numbered_lead": 228, "index_name": "Smith's Ladder Cave", "index_printed_page": 91, "verified_heading": "SMITH'S LADDER CAVE", "scan_pdf_page": 95, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Uniontown", "ambiguities": ["last Fayette heading; a FRANKLIN COUNTY label and AUCHENBAUGH CAVE follow on the same page", "'Ladder' in the name may refer to a ladder needed for entry; unverified, and nothing about access is inferred"]}
+  ],
+  "figures_headers_and_neighbour_entries_not_counted_as_fayette_leads": [
+    "ENTRANCE captions (PDF 92, 96): figure captions",
+    "DULANY CAVE + FAYETTE COUNTY + survey credit (PDF 92) and DULANY CAVE + FAYETTE COUNTY + 1931 survey credit (PDF 93): the two Dulany maps",
+    "RHODES CAVE + FAYETTE COUNTY + 1953 survey credit (PDF 94): the Rhodes map",
+    "PDF 90: Cumberland entries (SHARP FARM CAVE through WALNUT BOTTOM CAVE) and a PEIPER CAVE map label; see the Cumberland review.",
+    "PDF 91: the end of Cumberland's OTHER CAVES, then DAUPHIN COUNTY (BROWNSTONE CAVE, an INDIAN entry with Lykens Quadrangle, WILDCAT CAVE) and DELAWARE COUNTY (CASTLE ROCK, Lansdowne 7.5 Quadrangle); these match Dauphin and Delaware index rows (index 87, +4).",
+    "PDF 95-96: FRANKLIN COUNTY entries (AUCHENBAUGH, BAKER Nos. 2 and 3, BRECKBIEL, BLUE SPRING, BUCHANAN, DEERDORFF), covered in the Franklin cross-check.",
+    "Running headers 'NATIONAL SPELEOLOGICAL SOCIETY' and 'BULLETIN NUMBER 15, DECEMBER 1953'."
+  ],
+  "remaining_tasks": [
+    "Read the printed footers on PDF 92-95 to confirm +4.",
+    "Read bodies to classify each lead as named description, report, destroyed or artificial.",
+    "Check the Uniontown, Confluence and Masontown sheet scale and edition for the 1953 printing."
+  ],
+  "checks_not_run": "Code, body-text reading, footer reading and spatial checks NOT RUN by Claude.",
+  "published": 0
+}

@@ -98,6 +98,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Send verified technical results to Codex for `docs/04-plan-for-schatten.md` after the concierge run (blocked on Ian's inputs)
 
 ## Codex
+- [x] 2026-11-28 Published three Lycoming circles. Five Fayette headings are ready for review. [Release](docs/terra_lycoming_survey_20261128.md)
 - [x] 2026-11-28 Published three Blair circles. All seven Lycoming bulletin entries have verified headings. [Release](docs/terra_blair_survey_20261128.md)
 - [x] 2026-11-28 Published six Lancaster records. All seven Blair bulletin headings are identified. [Release](docs/terra_lancaster_survey_20261128.md)
 - [x] 2026-11-28 Published five York circles. All eight Lancaster bulletin headings are identified. [Release](docs/terra_york_survey_20261128.md)

@@ -1,0 +1,145 @@
+[
+  {
+    "name": "Elimsport Cave (Lycoming County, PA)",
+    "lat": 41.13,
+    "lon": -77.02,
+    "radius_m": 5500,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The 1953 survey describes an 85-foot limestone crawlway exposed by quarrying. Present condition and entry permission are unknown.",
+    "uncertainty_method": "The survey places this cave about 2 miles from Elimsport. The circle uses the rounded USGS community center. It includes the reported distance in every direction, the rounding shift and a 2 km allowance for the historical description.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 113",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=117",
+        "source_id": "pa-nss15-lycoming-82",
+        "locator": "Elimsport Cave, PDF p. 117.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Lycoming County entry 82.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS · Elimsport",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1174099&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1174099",
+        "locator": "Populated place used as the regional reference.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "Check with the landowner before visiting.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Muncy Hill Cave (Lycoming County, PA)",
+    "lat": 41.17,
+    "lon": -76.88,
+    "radius_m": 5200,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The 1953 survey describes a small natural chamber in a Susquehanna River bluff. It distinguishes the cave from the nearby natural bridge. Present condition and entry permission are unknown.",
+    "uncertainty_method": "The survey places this cave about 1.8 miles from Montgomery. The circle uses the rounded USGS community center. It includes the reported distance in every direction, the rounding shift and a 2 km allowance for the historical description.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 113",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=117",
+        "source_id": "pa-nss15-lycoming-164",
+        "locator": "Muncy Hill Cave, PDF p. 117.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Lycoming County entry 164.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS · Montgomery",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1214023&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1214023",
+        "locator": "Populated place used as the regional reference.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "Check with the landowner before visiting.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Twin Hills Cave (Lycoming County, PA)",
+    "lat": 41.2,
+    "lon": -76.89,
+    "radius_m": 16600,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "Quarrying exposed this natural cave in 1916. The bulletin records broken formations and fallen rock obscuring the opening. Its present condition and entry permission are unknown.",
+    "uncertainty_method": "The archived survey identifies the Milton quadrangle. This circle encloses its entire Lycoming County portion plus 1 km, using the 1953 USGS sheet and the modern county boundary. It gives only a regional location.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 113",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=117",
+        "source_id": "pa-nss15-lycoming-250",
+        "locator": "Twin Hills Cave, PDF p. 117.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Lycoming County entry 250.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS · Milton quadrangle, 1953",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Milton_171620_1953_62500_geo.pdf",
+        "source_id": "usgs-milton-1953",
+        "locator": "15-minute sheet, scale 1:62,500.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Census · Lycoming County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742081%27&outFields=GEOID&returnGeometry=false&f=pjson",
+        "source_id": "tiger-county-42081",
+        "locator": "County boundary used to clip the historic quadrangle.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "Check with the landowner before visiting.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  }
+]
