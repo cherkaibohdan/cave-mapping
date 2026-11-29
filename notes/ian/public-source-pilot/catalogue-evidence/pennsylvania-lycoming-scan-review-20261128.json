@@ -1,0 +1,69 @@
+{
+  "created": "2026-11-28",
+  "scope": "All 7 Lycoming County numbered leads in context/pennsylvania-b15-index.json (printed index pages as transcribed) checked against context/pa-lycoming-headings.json (extracted headings by physical PDF page 114-118). Read-only; no web calls. No coordinates or publication.",
+  "limits": [
+    "The scan gives headings, quadrangle lines, figure labels and 'REDACTED' placeholders only. I read no entry text, so each lead's status (named description, report, destroyed, artificial) is unverified pending body check.",
+    "A matched heading shows a printed entry exists; it does not establish a mappable cave, a located entrance or present access.",
+    "OCR damage may remain in headings; where the index and scan differ I keep both spellings and do not choose.",
+    "I did not see printed footers for these pages. Physical PDF pages are the scan's page keys.",
+    "Quadrangle sheet scale and edition for the 1953 printing are unverified.",
+    "Figure credits name surveyors; I have not copied personal names."
+  ],
+  "line_classes_used": {
+    "clear_heading": "a cave name on the page where the entry starts, normally followed by a quadrangle line",
+    "figure_label": "a name repeated with a county label and a survey credit (a cave map); none belongs to a Lycoming lead in this extract",
+    "county_or_page_header": "'LYCOMING COUNTY', 'BULLETIN NUMBER 15, DECEMBER 1953', 'NATIONAL SPELEOLOGICAL SOCIETY'",
+    "adjacent_entry": "an entry from a neighbouring county on the same page"
+  },
+  "section_extent": {
+    "lycoming_county_section": "PDF 116-117. The LYCOMING COUNTY label first appears on PDF 116 after the Lehigh entry GUTHSVILLE CAVES; the last Lycoming body heading, TWIN HILLS CAVE, is on PDF 117, followed by an OTHER CAVES paragraph and the MIFFLIN COUNTY label with AITKIN CAVE.",
+    "page_split": "Blessing(s) Mountain Wells, Dougherty and Elsvert/Eiswert on PDF 116 (index 112); Elsvert/Eiswert No. 2, Ellensport/Elimsport, Muncy Hill and Twin Hills on PDF 117 (index 113). This matches the index's own split exactly."
+  },
+  "page_offset_finding": {
+    "lycoming_county": "+4 for all 7 leads, with no exceptions (printed 112-113 on PDF 116-117)",
+    "caution": "Observation within this county; each row keeps its own scan page. +4 continues the run seen in late Centre, Cumberland, Mifflin, Huntingdon, Perry, Westmoreland, Snyder, York and Lancaster."
+  },
+  "order_check": "The heading order on the scan (Blessing Mountain Wells, Dougherty, Eiswert, Eiswert No. 2, Elimsport, Muncy Hill, Twin Hills) is identical to the index order for the 7 leads, so the four name variants sit in the same alphabetical slots as the index names they are paired with.",
+  "totals": {
+    "leads": 7,
+    "exact_name_clear_heading": 3,
+    "name_variant_clear_heading": 4,
+    "heading_name_not_extracted": 0,
+    "not_found": 0,
+    "check": "3+4 = 7",
+    "page_discrepancies_with_local_offset": 0,
+    "leads_with_a_figure_label_in_the_extract": 0,
+    "uncertain_matches": "all 4 name variants are uncertain in the sense that the pairing rests on slot and page plus partial letter overlap; none is confirmed by body text",
+    "quadrangle_lines": "Williamsport 4 (Dougherty, Eiswert, Eiswert No. 2, Elimsport), Warrensville 1 (Blessing Mountain Wells), Milton 1 (Twin Hills), none extracted 1 (Muncy Hill) = 7"
+  },
+  "rows": [
+    {"n": 1, "numbered_lead": 21, "index_name": "Blessings Mountain Wells", "index_printed_page": 112, "verified_heading": "BLESSING MOUNTAIN WELLS", "scan_pdf_page": 116, "pdf_minus_index": 4, "match_class": "name_variant", "quadrangle": "Warrensville", "ambiguities": ["spelling variant: index Blessings, heading Blessing (one letter); unresolved which is printed", "name has no cave word: 'Wells' may mean sinkholes, vertical shafts or water wells; type of feature unverified", "first Lycoming heading, directly after the LYCOMING COUNTY label"]},
+    {"n": 2, "numbered_lead": 70, "index_name": "Dougherty Cave", "index_printed_page": 112, "verified_heading": "DOUGHERTY CAVE", "scan_pdf_page": 116, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Williamsport", "ambiguities": ["common surname: do not match on the name alone"]},
+    {"n": 3, "numbered_lead": 80, "index_name": "Elsvert Cave", "index_printed_page": 112, "verified_heading": "EISWERT CAVE", "scan_pdf_page": 116, "pdf_minus_index": 4, "match_class": "name_variant", "quadrangle": "Williamsport", "ambiguities": ["spelling variant: index Elsvert, heading Eiswert (two letters differ, in the same positions as the paired No. 2 row); unresolved which is printed", "the same difference appears in lead 81, which suggests one consistent transcription difference, not two independent errors, but that is an inference"]},
+    {"n": 4, "numbered_lead": 81, "index_name": "Elsvert Cave No. 2", "index_printed_page": 113, "verified_heading": "EISWERT CAVE No.2", "scan_pdf_page": 117, "pdf_minus_index": 4, "match_class": "name_variant", "quadrangle": "Williamsport", "ambiguities": ["same Elsvert/Eiswert difference as lead 80; the No. 2 heading is a separate body heading, not a map label", "numbered pair with lead 80"]},
+    {"n": 5, "numbered_lead": 82, "index_name": "Ellensport Cave", "index_printed_page": 113, "verified_heading": "ELIMSPORT CAVE", "scan_pdf_page": 117, "pdf_minus_index": 4, "match_class": "name_variant", "quadrangle": "Williamsport", "ambiguities": ["spelling variant: index Ellensport, heading Elimsport (middle letters differ); unresolved which is printed", "the pairing rests on the alphabetical slot (after the Elsvert/Eiswert pair, before Muncy Hill) and the +4 page; the earlier Mifflin review noticed this Elimsport/Ellensport difference in passing and left it open, and this review pairs them by slot but does not settle the spelling"]},
+    {"n": 6, "numbered_lead": 164, "index_name": "Muncy Hill Cave", "index_printed_page": 113, "verified_heading": "MUNCY HILL CAVE", "scan_pdf_page": 117, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": null, "ambiguities": ["no quadrangle line was extracted for it", "name incorporates a hill name; do not infer position from the name"]},
+    {"n": 7, "numbered_lead": 250, "index_name": "Twin Hills Cave", "index_printed_page": 113, "verified_heading": "TWIN HILLS CAVE", "scan_pdf_page": 117, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Milton", "ambiguities": ["last Lycoming heading; an OTHER CAVES paragraph and the MIFFLIN COUNTY label follow on the same page", "generic name: do not match on it alone"]}
+  ],
+  "figures_headers_and_neighbour_entries_not_counted_as_lycoming_leads": [
+    "PDF 114-115: Lawrence and Lebanon entries (HARLANSBURG CAVE, ROSE POINT CAVE, KEENER CAVE, KREIDER CAVE, LIGHT'S FORT), a Wind Cave map label and an ENTRANCE caption; none is a Lycoming lead.",
+    "PDF 116: LONGENECKER CAVE and SWANGER CAVE (Lebanon) and LEHIGH COUNTY with GUTHSVILLE CAVES (Allentown West Quadrangle), which match Lebanon leads 141 and 242 and Lehigh lead 99 (index 112, +4), precede the Lycoming label.",
+    "PDF 117: an OTHER CAVES paragraph, MIFFLIN COUNTY and AITKIN CAVE (Lewistown Quadrangle): the start of the Mifflin section.",
+    "PDF 118: an Aitkin map (survey credit and county label): a Mifflin figure.",
+    "Running headers 'NATIONAL SPELEOLOGICAL SOCIETY' and 'BULLETIN NUMBER 15, DECEMBER 1953'."
+  ],
+  "unresolved_variants_for_codex": [
+    "Blessings / Blessing Mountain Wells",
+    "Elsvert / Eiswert (Cave and Cave No. 2)",
+    "Ellensport / Elimsport"
+  ],
+  "remaining_tasks": [
+    "Read the printed footers on PDF 116-117 to confirm +4.",
+    "Find the quadrangle line for Muncy Hill Cave.",
+    "Settle the four name variants against the body text and the printed index insert.",
+    "Read bodies to classify each lead as named description, report, destroyed or artificial; Blessing(s) Mountain Wells is the name-flagged row.",
+    "Check the Williamsport, Warrensville and Milton sheet scale and edition for the 1953 printing."
+  ],
+  "checks_not_run": "Code, body-text reading, footer reading and spatial checks NOT RUN by Claude.",
+  "published": 0
+}

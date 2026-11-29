@@ -1,0 +1,194 @@
+{
+  "survey": "Caves of Pennsylvania, NSS Bulletin 15 (1953), Blair County",
+  "review_date": "2026-11-28",
+  "summary": {
+    "reviewed": 7,
+    "published": 3,
+    "held": 4,
+    "radius_range_m": [
+      3600,
+      14750
+    ]
+  },
+  "lead_decisions": [
+    {
+      "lead": 4,
+      "survey_heading": "ARCH SPRING (TYTOONA) CAVE",
+      "printed_page": 67,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=69",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "mapped",
+      "name": "Tytoona Cave (Blair County, PA)",
+      "radius_m": 14750,
+      "access": "Permit"
+    },
+    {
+      "lead": 45,
+      "survey_heading": "CHIMNEY ROCK CAVE",
+      "printed_page": 67,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=69",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "held",
+      "reason": "The explorers explicitly reported a blast-damaged chamber unsafe to explore. No later evidence of stabilization or approved cave access was verified. The nearby park lookout is a separate feature.",
+      "additional_sources": []
+    },
+    {
+      "lead": 89,
+      "survey_heading": "FRANKSTOWN CAVE",
+      "printed_page": 67,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=69",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "held",
+      "reason": "The fossil-bearing cave was documented before continued quarrying completely removed its walls.",
+      "additional_sources": []
+    },
+    {
+      "lead": 98,
+      "survey_heading": "GROMILLER CAVE",
+      "printed_page": 67,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=69",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "held",
+      "reason": "The county inventory documents a bat hibernation site. The historical access list recorded permission per visit for Gromiller No. 1 in 2002.",
+      "additional_sources": [
+        "https://www.naturalheritage.dcnr.pa.gov/CNAI_PDFs/Blair%20County%20NAI%202006.pdf#page=81",
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=12",
+        "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=70"
+      ]
+    },
+    {
+      "lead": 111,
+      "survey_heading": "HOLLIDAYSBURG CAVE",
+      "printed_page": 68,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=70",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "mapped",
+      "name": "Hollidaysburg Cave (Blair County, PA)",
+      "radius_m": 3600,
+      "access": "Unknown"
+    },
+    {
+      "lead": 126,
+      "survey_heading": "KEYSTONE ZINC MINE CAVE",
+      "printed_page": 68,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=70",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "held",
+      "reason": "The entry describes combined natural passages and mine workings. The county inventory identifies the mine complex as winter bat habitat and recommends protection from disturbance.",
+      "additional_sources": [
+        "https://www.naturalheritage.dcnr.pa.gov/CNAI_PDFs/Blair%20County%20NAI%202006.pdf#page=131",
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=25"
+      ]
+    },
+    {
+      "lead": 139,
+      "survey_heading": "LOGAN CAVE",
+      "printed_page": 68,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=70",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "mapped",
+      "name": "Logan Cave (Blair County, PA)",
+      "radius_m": 3900,
+      "access": "Unknown"
+    }
+  ],
+  "published_source_link_checks": [
+    {
+      "url": "https://caves.org/preserve/tytoona-cave-nature-preserve/",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://caves.org/wp-content/uploads/1997/12/NSS-Management-Plan-Tytoona-Nature-Preserve-1.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=423+Allegheny+Street%2C+Hollidaysburg%2C+PA+16648&benchmark=Public_AR_Current&format=json",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://mar.caves.org/caveaccess.htm",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://permits.saveyourcaves.org/new-permit.html",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/1/query?where=GEOID%3D%274201305384%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/1/query?where=GEOID%3D%274201378176%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://www.blairco.org/courts/magisterial-district-judges",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://www.naturalheritage.dcnr.pa.gov/CNAI_PDFs/Blair%20County%20NAI%202006.pdf",
+      "status": 200,
+      "verified": true
+    }
+  ],
+  "release": {
+    "previous": 4746,
+    "added": 3,
+    "total": 4749,
+    "previous_public_documents_preserved": 4746,
+    "new_on_retry": 0
+  },
+  "tests": {
+    "import_tests_passed": 5,
+    "map_ui_tests_passed": 15,
+    "public_detail_ids_verified": {
+      "Hollidaysburg Cave (Blair County, PA)": "17be41cbda2cb9715c63329f",
+      "Tytoona Cave (Blair County, PA)": "3bab322786694bf2663251db",
+      "Logan Cave (Blair County, PA)": "d69d4c7a7a938686c76eaa23"
+    }
+  },
+  "guest_check": {
+    "result": "passed",
+    "public_circles": 4749,
+    "mushpot_radius_m": 250,
+    "reviewed_batch_records_matched": 3,
+    "compact_bytes": 2158274,
+    "full_bytes": 9352100,
+    "source_map_retained": true,
+    "closed_access_retained": true,
+    "catalogue_entries": 540016,
+    "email_recovery_configured": false,
+    "code_recovery_available": true,
+    "workflow": "not requested"
+  },
+  "next_county": {
+    "county": "Lycoming",
+    "headings_located": 7,
+    "published": 0,
+    "foldout_checked": {
+      "21": "Blessing Mountain Wells",
+      "80": "Eiswert Cave",
+      "81": "Eiswert Cave No. 2",
+      "82": "Elimsport Cave"
+    },
+    "index_pdf_page": 75
+  }
+}

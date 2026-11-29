@@ -1,0 +1,177 @@
+[
+  {
+    "name": "Tytoona Cave (Blair County, PA)",
+    "lat": 40.58,
+    "lon": -78.26,
+    "radius_m": 14750,
+    "kind": "Cave",
+    "access": "Permit",
+    "sensitive": false,
+    "summary": "The bulletin describes Arch Spring and Tytoona as parts of one stream-cave system. Visits to the NSS preserve require signed waivers and an approved permit. The downstream Arch Spring outlet is on separate private property outside the preserve.",
+    "uncertainty_method": "The county inventory places Tytoona in Tyrone Township. The circle encloses the entire township plus 1.5 km and uses a rounded township center. It represents the region only. The manager provides visit instructions with an approved permit.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 67",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=69",
+        "source_id": "pa-nss15-blair-4",
+        "locator": "ARCH SPRING (TYTOONA) CAVE, PDF p. 69.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Blair County entry 4.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Tyrone · Census boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/1/query?where=GEOID%3D%274201378176%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "tiger-cousub-4201378176",
+        "locator": "Municipal boundary used for the historical estimate.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Blair County Natural Heritage Inventory · Tyrone Township",
+        "url": "https://www.naturalheritage.dcnr.pa.gov/CNAI_PDFs/Blair%20County%20NAI%202006.pdf#page=127",
+        "source_id": "pnhp-blair-tyrone",
+        "locator": "Tyrone Township inventory lists the Tytoona Cave natural area.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Tytoona Cave Nature Preserve · access",
+        "url": "https://caves.org/preserve/tytoona-cave-nature-preserve/",
+        "source_id": "nss-tytoona",
+        "locator": "Permit, waiver and preserve boundary information.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Request an NSS preserve permit",
+        "url": "https://permits.saveyourcaves.org/new-permit.html",
+        "source_id": "nss-permits",
+        "locator": "Sign in and select Tytoona Cave Nature Preserve.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Preserve management plan",
+        "url": "https://caves.org/wp-content/uploads/1997/12/NSS-Management-Plan-Tytoona-Nature-Preserve-1.pdf",
+        "source_id": "nss-tytoona-plan",
+        "locator": "Publicity and access policies.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Hollidaysburg Cave (Blair County, PA)",
+    "lat": 40.43,
+    "lon": -78.37,
+    "radius_m": 3600,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The survey documents a natural limestone passage in a road-cut quarry. Its description gives about 150 feet of passage. The conservancy lists Hollidaysburg No. 1 with unknown access. Current entry permission is unverified.",
+    "uncertainty_method": "The bulletin gives one mile east of the Hollidaysburg courthouse. The circle uses the public courthouse address, allows 45 degrees either side of east and adds 2 km for the historic route and distance, plus the shift to a rounded center.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 68",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=70",
+        "source_id": "pa-nss15-blair-111",
+        "locator": "HOLLIDAYSBURG CAVE, PDF p. 70.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Blair County entry 111.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Blair County · courthouse address",
+        "url": "https://www.blairco.org/courts/magisterial-district-judges",
+        "source_id": "blair-courthouse",
+        "locator": "County courthouse street address.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Census geocoder · courthouse address",
+        "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=423+Allegheny+Street%2C+Hollidaysburg%2C+PA+16648&benchmark=Public_AR_Current&format=json",
+        "source_id": "census-blair-courthouse",
+        "locator": "Public reference used for the historical estimate.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · historical access",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=24",
+        "source_id": "pcc-long-2012-24",
+        "locator": "Hollidaysburg No. 1, length 150 feet, access unknown in 1985.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "Obtain landowner permission before visiting.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Logan Cave (Blair County, PA)",
+    "lat": 40.6,
+    "lon": -78.33,
+    "radius_m": 3900,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The survey describes a short limestone chamber with a blocked opening at the back. Additional rooms were reported but unverified. Current entry permission is unknown.",
+    "uncertainty_method": "The bulletin places Logan Cave at the edge of Bellwood. The circle covers the entire modern borough and adds 2.5 km for the historical boundary and hillside reference. The spring mentioned in the account is a different feature.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 68",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=70",
+        "source_id": "pa-nss15-blair-139",
+        "locator": "LOGAN CAVE, PDF p. 70.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Blair County entry 139.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bellwood · Census boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/1/query?where=GEOID%3D%274201305384%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "tiger-cousub-4201305384",
+        "locator": "Municipal boundary used for the historical estimate.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "Obtain landowner permission before visiting.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  }
+]
