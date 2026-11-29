@@ -1,0 +1,207 @@
+{
+  "survey": "Caves of Pennsylvania, NSS Bulletin 15 (1953), Lancaster County",
+  "review_date": "2026-11-28",
+  "summary": {
+    "reviewed": 8,
+    "published": 6,
+    "held": 2,
+    "radius_range_m": [
+      2850,
+      8850
+    ]
+  },
+  "lead_decisions": [
+    {
+      "lead": 92,
+      "survey_heading": "GABLE CAVE",
+      "printed_page": 107,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=111",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "mapped",
+      "name": "Gable Cave (Lancaster County, PA)",
+      "radius_m": 5750,
+      "access": "Unknown"
+    },
+    {
+      "lead": 130,
+      "survey_heading": "LAMPETER CAVE",
+      "printed_page": 107,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=111",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "mapped",
+      "name": "Lampeter Cave (Lancaster County, PA)",
+      "radius_m": 6450,
+      "access": "Unknown"
+    },
+    {
+      "lead": 162,
+      "survey_heading": "MOUNT JOY CAVES",
+      "printed_page": 108,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=112",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "mapped",
+      "name": "Mount Joy Caves (Lancaster County, PA)",
+      "radius_m": 3800,
+      "access": "Unknown"
+    },
+    {
+      "lead": 186,
+      "survey_heading": "PEQUEA CHURCH CAVES",
+      "printed_page": 108,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=112",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "held",
+      "reason": "The 1951 revisit found all visible entrances buried in dumped material. A later inventory records a length for Pequea Church No. 2 but has unknown access and does not establish a reopening.",
+      "additional_sources": [
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=21"
+      ]
+    },
+    {
+      "lead": 196,
+      "survey_heading": "RED HILL CAVE",
+      "printed_page": 108,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=112",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "mapped",
+      "name": "Red Hill Cave (Lancaster County, PA)",
+      "radius_m": 2850,
+      "access": "Unknown"
+    },
+    {
+      "lead": 200,
+      "survey_heading": "REFTON <:AVE",
+      "printed_page": 108,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=112",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "held",
+      "reason": "The county inventory documents a subterranean pool habitat for rare invertebrates including the Refton cave planarian. The conservancy recorded permission per visit in 1990.",
+      "additional_sources": [
+        "https://www.naturalheritage.dcnr.pa.gov/CNAI_PDFs/Lancaster%20County%20NAI%202008%20Update%20WEB.pdf#page=446",
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=13",
+        "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=113"
+      ]
+    },
+    {
+      "lead": 226,
+      "survey_heading": "SILVER HILL CAVE",
+      "printed_page": 109,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=113",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "mapped",
+      "name": "Silver Hill Cave (Lancaster County, PA)",
+      "radius_m": 8850,
+      "access": "Unknown"
+    },
+    {
+      "lead": 264,
+      "survey_heading": "WIND (COLD) CAVE",
+      "printed_page": 109,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=113",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "mapped",
+      "name": "Wind Cave (Lancaster County, PA)",
+      "radius_m": 4250,
+      "access": "Unknown"
+    }
+  ],
+  "published_source_link_checks": [
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1168585&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1178842&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1181260&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1181727&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1183575&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://mar.caves.org/caveaccess.htm",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/1/query?where=GEOID%3D%274207108352%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/1/query?where=GEOID%3D%274207183256%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://www.lancasterconservancy.org/preserves/clark/",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://www.lancasterconservancy.org/preserves/rules/",
+      "status": 200,
+      "verified": true
+    }
+  ],
+  "release": {
+    "previous": 4740,
+    "added": 6,
+    "total": 4746,
+    "previous_public_documents_preserved": 4740,
+    "new_on_retry": 0
+  },
+  "tests": {
+    "import_tests_passed": 5,
+    "map_ui_tests_passed": 15,
+    "public_detail_ids_verified": {
+      "Gable Cave (Lancaster County, PA)": "2e1f5463c03d7f4d00f89299",
+      "Mount Joy Caves (Lancaster County, PA)": "302d570f7402b8b860841e75",
+      "Red Hill Cave (Lancaster County, PA)": "6133e330d2a6b7a7fb0cc643",
+      "Wind Cave (Lancaster County, PA)": "7665bd5d209991e60173bc88",
+      "Silver Hill Cave (Lancaster County, PA)": "afe5234da0b15c8f2641f7c1",
+      "Lampeter Cave (Lancaster County, PA)": "d7232979ffba04ccb7ef6bad"
+    }
+  },
+  "guest_check": {
+    "result": "passed",
+    "public_circles": 4746,
+    "mushpot_radius_m": 250,
+    "reviewed_batch_records_matched": 6,
+    "compact_bytes": 2156997,
+    "full_bytes": 9344841,
+    "source_map_retained": true,
+    "closed_access_retained": true,
+    "catalogue_entries": 540016,
+    "email_recovery_configured": false,
+    "code_recovery_available": true,
+    "workflow": "not requested"
+  },
+  "next_county": {
+    "county": "Blair",
+    "headings_located": 7,
+    "published": 0
+  }
+}

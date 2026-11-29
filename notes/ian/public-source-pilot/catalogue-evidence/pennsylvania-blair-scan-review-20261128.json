@@ -1,0 +1,68 @@
+{
+  "created": "2026-11-28",
+  "scope": "All 7 Blair County numbered leads in context/pennsylvania-b15-index.json (printed index pages as transcribed) checked against context/pa-blair-headings.json (extracted headings by physical PDF page 68-74). Read-only; no web calls. No coordinates or publication.",
+  "limits": [
+    "The scan gives headings, quadrangle lines, figure labels and 'REDACTED' placeholders only. I read no entry text, so each lead's status (named description, report, destroyed, artificial) is unverified pending body check.",
+    "A matched heading shows a printed entry exists; it does not establish a mappable cave, a located entrance or present access.",
+    "'Natural passage' versus 'place name' below is a reading of the NAME only (a name taken from a town, creek, surname, mine or rock). It says nothing about whether the feature is a natural cave; that needs the body text.",
+    "I did not see printed footers for these pages. Physical PDF pages are the scan's page keys.",
+    "Quadrangle sheet scale and edition for the 1953 printing are unverified.",
+    "Body-text fragments in the extract that name a company or person were not copied."
+  ],
+  "line_classes_used": {
+    "clear_heading": "a cave name on the page where the entry starts, followed by a quadrangle line",
+    "cross_reference_heading": "a heading of the form 'TYTOONA CAVE (See Arch Spring Cave)': an alias pointer, not an entry",
+    "figure_label": "a name repeated with a county label and a survey credit (a cave map); none belongs to a Blair lead in this extract",
+    "county_or_page_header": "'BLAIR COUNTY', 'BULLETIN NUMBER 15, DECEMBER 1953', 'NATIONAL SPELEOLOGICAL SOCIETY'",
+    "adjacent_entry": "an entry from a neighbouring county on the same page"
+  },
+  "section_extent": {
+    "blair_county_section": "PDF 69-70. The BLAIR COUNTY label first appears on PDF 69 after the Berks map and West Reading Caves on PDF 68; the last Blair body heading, LOGAN CAVE, is on PDF 70, followed by the cross-reference TYTOONA CAVE (See Arch Spring Cave), an OTHER CAVES paragraph and the BUCKS COUNTY label.",
+    "page_split": "Arch Spring, Chimney Rock, Frankstown and Gromiller on PDF 69 (index 67); Hollidaysburg, Keystone Zinc Mine and Logan on PDF 70 (index 68). This matches the index's own split exactly."
+  },
+  "page_offset_finding": {
+    "blair_county": "+2 for all 7 leads, with no exceptions (printed 67-68 on PDF 69-70)",
+    "caution": "Observation within this county; each row keeps its own scan page. +2 is the early-section value seen in Berks, Bedford and the commercial block; the +4 shift in later counties had not yet begun."
+  },
+  "order_check": "The heading order on the scan (Arch Spring, Chimney Rock, Frankstown, Gromiller, Hollidaysburg, Keystone Zinc Mine, Logan) is identical to the index order for the 7 leads.",
+  "totals": {
+    "leads": 7,
+    "exact_name_clear_heading": 7,
+    "name_variant_clear_heading": 0,
+    "heading_name_not_extracted": 0,
+    "not_found": 0,
+    "check": "7 = 7",
+    "page_discrepancies_with_local_offset": 0,
+    "leads_with_a_figure_label_in_the_extract": 0,
+    "cross_reference_headings": 1,
+    "name_types_by_name_only": "place name 3 (Arch Spring/Tytoona, Frankstown, Hollidaysburg), surname or common name 2 (Gromiller, Logan), rock feature 1 (Chimney Rock), mine-linked 1 (Keystone Zinc Mine) = 7",
+    "quadrangle_lines": "Hollidaysburg 4 (Chimney Rock, Frankstown, Gromiller, Hollidaysburg), Tyrone 2 (Arch Spring, Keystone Zinc Mine), Altoona 1 (Logan) = 7"
+  },
+  "rows": [
+    {"n": 1, "numbered_lead": 4, "index_name": "Arch Spring (Tytoona) Cave", "index_printed_page": 67, "verified_heading": "ARCH SPRING (TYTOONA) CAVE", "scan_pdf_page": 69, "pdf_minus_index": 2, "match_class": "exact_name", "quadrangle": "Tyrone", "name_type_by_name_only": "place_name (a spring name with a place-name alias, Tytoona)", "ambiguities": ["first Blair heading, directly after the BLAIR COUNTY label", "a cross-reference heading 'TYTOONA CAVE (See Arch Spring Cave)' on PDF 70 is an alias pointer, not a second entry", "the quadrangle is Tyrone while the alias place name is Tytoona: different words, no conflict"]},
+    {"n": 2, "numbered_lead": 45, "index_name": "Chimney Rock Cave", "index_printed_page": 67, "verified_heading": "CHIMNEY ROCK CAVE", "scan_pdf_page": 69, "pdf_minus_index": 2, "match_class": "exact_name", "quadrangle": "Hollidaysburg", "name_type_by_name_only": "rock_feature_name", "ambiguities": ["name resembles a surface rock feature; whether it is a cave passage or a rock formation is unverified", "generic name: do not match on it alone"]},
+    {"n": 3, "numbered_lead": 89, "index_name": "Frankstown Cave", "index_printed_page": 67, "verified_heading": "FRANKSTOWN CAVE", "scan_pdf_page": 69, "pdf_minus_index": 2, "match_class": "exact_name", "quadrangle": "Hollidaysburg", "name_type_by_name_only": "place_name (a town or township name)", "ambiguities": ["a place-name label does not locate the cave within the place; do not infer position from the name"]},
+    {"n": 4, "numbered_lead": 98, "index_name": "Gromiller Cave", "index_printed_page": 67, "verified_heading": "GROMILLER CAVE", "scan_pdf_page": 69, "pdf_minus_index": 2, "match_class": "exact_name", "quadrangle": "Hollidaysburg", "name_type_by_name_only": "surname_name", "ambiguities": []},
+    {"n": 5, "numbered_lead": 111, "index_name": "Hollidaysburg Cave", "index_printed_page": 68, "verified_heading": "HOLLIDAYSBURG CAVE", "scan_pdf_page": 70, "pdf_minus_index": 2, "match_class": "exact_name", "quadrangle": "Hollidaysburg", "name_type_by_name_only": "place_name (a borough name)", "ambiguities": ["the cave name, the borough and the quadrangle share one word, so a search on the name alone would match the sheet and town as well as the cave; do not treat the sheet name as a location"]},
+    {"n": 6, "numbered_lead": 126, "index_name": "Keystone Zinc Mine Cave", "index_printed_page": 68, "verified_heading": "KEYSTONE ZINC MINE CAVE", "scan_pdf_page": 70, "pdf_minus_index": 2, "match_class": "exact_name", "quadrangle": "Tyrone", "name_type_by_name_only": "mine_linked_name", "ambiguities": ["name contains Mine: a cave opened by mining, a mine working or a natural cave found in a mine; unverified without the body, and not to be treated as a natural cave from the name"]},
+    {"n": 7, "numbered_lead": 139, "index_name": "Logan Cave", "index_printed_page": 68, "verified_heading": "LOGAN CAVE", "scan_pdf_page": 70, "pdf_minus_index": 2, "match_class": "exact_name", "quadrangle": "Altoona", "name_type_by_name_only": "surname_name", "ambiguities": ["common surname and place name: do not match on the name alone; Logan Mills Cave (Clinton, lead 140) is a different lead", "last Blair body heading"]}
+  ],
+  "figures_headers_and_cross_references_not_counted_as_entries": [
+    "TYTOONA CAVE (See Arch Spring Cave) (PDF 70): cross-reference heading for lead 4",
+    "OTHER CAVES (PDF 70): the closing paragraph of the Blair section, not a lead",
+    "SOUTH TEMPLE CAVE + BERKS COUNTY + survey credit (PDF 68): a Berks map",
+    "Running headers 'NATIONAL SPELEOLOGICAL SOCIETY' and 'BULLETIN NUMBER 15, DECEMBER 1953'"
+  ],
+  "adjacent_entries_not_counted_as_blair_leads": [
+    "PDF 68: WEST READING CAVES (Berks, Reading Quadrangle), the end of the Berks section.",
+    "PDF 70-71: BUCKS COUNTY label, DEAN CAVE (Doylestown) and DURHAM CAVE (Easton); they match Bucks leads 63 and 77 (index 68 and 69, +2).",
+    "PDF 71-74: Centre entries (Boalsburg through Penns Shelter), covered in the Berks/Centre review; they appear in the extract but are not Blair leads."
+  ],
+  "remaining_tasks": [
+    "Read the printed footers on PDF 69-70 to confirm +2.",
+    "Read bodies to classify each lead as named description, report, destroyed or artificial; name-flagged rows are Chimney Rock Cave and Keystone Zinc Mine Cave.",
+    "Check the Tyrone, Hollidaysburg and Altoona sheet scale and edition for the 1953 printing."
+  ],
+  "checks_not_run": "Code, body-text reading, footer reading and spatial checks NOT RUN by Claude.",
+  "published": 0
+}

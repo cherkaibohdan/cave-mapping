@@ -1,0 +1,328 @@
+[
+  {
+    "name": "Gable Cave (Lancaster County, PA)",
+    "lat": 40.02,
+    "lon": -76.33,
+    "radius_m": 5750,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The survey describes a limestone passage beside the Conestoga River. The cave inventory recorded blanket permission in 1983. Current entry permission is unverified.",
+    "uncertainty_method": "The survey places the cave along the river road between Lancaster and Millersville. The circle spans both USGS community references and adds 2.5 km for the winding river corridor. The center is rounded to the county grid at 0.01 degrees.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 107",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=111",
+        "source_id": "pa-nss15-lancaster-92",
+        "locator": "Gable Cave, PDF p. 111.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Lancaster County entry 92.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Lancaster · USGS community reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1178842&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1178842",
+        "locator": "Community reference for the broad historical estimate.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Millersville · USGS community reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1181260&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1181260",
+        "locator": "Community reference for the broad historical estimate.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Gable Cave · survey drawing",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=112",
+        "source_id": "pa-nss15-lancaster-92-survey",
+        "locator": "Printed p. 108.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · historical access",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=27",
+        "source_id": "pcc-long-2012-27",
+        "locator": "Blanket permission recorded in 1983.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General regional guidance on obtaining landowner permission.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Lampeter Cave (Lancaster County, PA)",
+    "lat": 39.99,
+    "lon": -76.26,
+    "radius_m": 6450,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The bulletin records a quarry opening covered around 1915 and reopened in 1953. The survey confirms one small room. The longer passage was reported secondhand. Present conditions and entry permission are unverified.",
+    "uncertainty_method": "The survey identifies West Lampeter Township. The circle encloses the entire Census township boundary with a 1 km allowance. This is a township-scale estimate. The center is rounded to the county grid at 0.01 degrees.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 107",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=111",
+        "source_id": "pa-nss15-lancaster-130",
+        "locator": "Lampeter Cave, PDF p. 111.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Lancaster County entry 130.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "West Lampeter Township · Census boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/1/query?where=GEOID%3D%274207183256%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "tiger-cousub-4207183256",
+        "locator": "Named Lancaster County township used to bound the estimate.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General regional guidance on obtaining landowner permission.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Mount Joy Caves (Lancaster County, PA)",
+    "lat": 40.12,
+    "lon": -76.5,
+    "radius_m": 3800,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The bulletin describes two limestone passages as one group. One opening was already closed in 1953. The conservancy later listed Mount Joy No. 1 with unknown access. Present conditions and entry permission are unverified.",
+    "uncertainty_method": "The bulletin gives one mile north of Mount Joy. The estimate uses the USGS town reference, allows 45 degrees either side of the bearing, and adds 2 km for the historical starting point and distance. The center is rounded to the county grid at 0.01 degrees.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 108",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=112",
+        "source_id": "pa-nss15-lancaster-162",
+        "locator": "Mount Joy Caves, PDF p. 112.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Lancaster County entry 162.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Mount Joy · USGS community reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1181727&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1181727",
+        "locator": "Community reference for the broad historical estimate.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · historical access",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=20",
+        "source_id": "pcc-long-2012-20",
+        "locator": "Mount Joy No. 1, access unknown in 1983.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General regional guidance on obtaining landowner permission.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Red Hill Cave (Lancaster County, PA)",
+    "lat": 40.09,
+    "lon": -76.66,
+    "radius_m": 2850,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The survey documents a short cave in red limestone conglomerate on land then privately owned. The conservancy listed access as unknown. Current entry permission is unverified.",
+    "uncertainty_method": "The bulletin gives half a mile east of Bainbridge. The estimate uses the USGS town reference, allows 45 degrees either side of the bearing, and adds 2 km for the historical starting point and distance. The center is rounded to the county grid at 0.01 degrees.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 108",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=112",
+        "source_id": "pa-nss15-lancaster-196",
+        "locator": "Red Hill Cave, PDF p. 112.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Lancaster County entry 196.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bainbridge · USGS community reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1168585&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1168585",
+        "locator": "Community reference for the broad historical estimate.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · historical access",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=31",
+        "source_id": "pcc-long-2012-31",
+        "locator": "Unknown access in 1983.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General regional guidance on obtaining landowner permission.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Silver Hill Cave (Lancaster County, PA)",
+    "lat": 40.2,
+    "lon": -76.03,
+    "radius_m": 8850,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The bulletin documents a 40-foot passage through a diabase boulder pile. Daylight reaches its interior. Current conditions and entry permission are unverified.",
+    "uncertainty_method": "The survey identifies Brecknock Township. The circle encloses the entire Census township boundary with a 1 km allowance. This is a township-scale estimate. The center is rounded to the county grid at 0.01 degrees.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 109",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=113",
+        "source_id": "pa-nss15-lancaster-226",
+        "locator": "Silver Hill Cave, PDF p. 113.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Lancaster County entry 226.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Brecknock Township · Census boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/1/query?where=GEOID%3D%274207108352%27&outFields=NAME%2CGEOID&returnGeometry=false&f=pjson",
+        "source_id": "tiger-cousub-4207108352",
+        "locator": "Named Lancaster County township used to bound the estimate.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "General regional guidance on obtaining landowner permission.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Wind Cave (Lancaster County, PA)",
+    "lat": 39.87,
+    "lon": -76.37,
+    "radius_m": 4250,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "Also called Cold Cave, this is a fissure cave in schist. Lancaster Conservancy identifies it at Clark Nature Preserve. The preserve is open for surface hiking on marked trails from dawn to dusk. Current permission for underground entry is unverified.",
+    "uncertainty_method": "The bulletin places Wind Cave a mile south of the mouth of Pequea Creek. The estimate uses the nearby USGS community reference as a proxy, allows 45 degrees either side of south, and adds 2.5 km for the difference between the town, creek mouth and historical bearing. The center is rounded to the county grid at 0.01 degrees.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 109",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=113",
+        "source_id": "pa-nss15-lancaster-264",
+        "locator": "Wind Cave, PDF p. 113.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Lancaster County entry 264.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pequea · USGS community reference",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1183575&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1183575",
+        "locator": "Community reference for the broad historical estimate.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Clark Nature Preserve · manager information",
+        "url": "https://www.lancasterconservancy.org/preserves/clark/",
+        "source_id": "lc-clark-preserve",
+        "locator": "Local geology and visitor information.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Lancaster Conservancy · visiting rules",
+        "url": "https://www.lancasterconservancy.org/preserves/rules/",
+        "source_id": "lc-preserve-rules",
+        "locator": "Marked trails, hours and group access.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · historical access",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=6",
+        "source_id": "pcc-long-2012-6",
+        "locator": "Blanket permission recorded in 1997.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  }
+]
