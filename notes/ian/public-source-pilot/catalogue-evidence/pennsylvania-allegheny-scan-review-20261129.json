@@ -1,0 +1,29 @@
+{
+  "county": "Allegheny",
+  "rows": [
+    {
+      "lead_number": 18,
+      "index_name": "Bellrock Caves",
+      "exact_heading": "BELLROCK CAVES",
+      "scan_pdf_page": 55,
+      "ambiguities": [
+        "Index gives printed page 53, but physical/scan page 53 has no headings. The heading appears on scan page 55, under ALLEGHENY COUNTY. A +2 printed-to-scan offset is inferred from this excerpt, not verified against a printed page number on the scan.",
+        "The index says 'Caves' (plural) and the heading says 'CAVES'. They match, but the excerpt does not show how many caves the entry covers."
+      ],
+      "status": "matched_inferred_offset"
+    },
+    {
+      "lead_number": 72,
+      "index_name": "Dravosburg Cave",
+      "exact_heading": "DRAVOSBURG CAVE",
+      "scan_pdf_page": 55,
+      "ambiguities": [
+        "Same inferred +2 offset as lead 18. Index printed page 53 corresponds to scan page 55, which is the only page in the excerpt with this heading.",
+        "Scan page 55 also has an 'OTHER CAVES' heading under Allegheny County. It may hold more Allegheny entries that are not in the supplied index."
+      ],
+      "status": "matched_inferred_offset"
+    }
+  ],
+  "independent_check": "The original bulletin confirms physical page 55 is printed page 53. Both headings appear under Allegheny County.",
+  "survey_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=55"
+}

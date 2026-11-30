@@ -1,0 +1,129 @@
+[
+  {
+    "name": "Mausdale Cave (Montour County, PA)",
+    "lat": 40.99,
+    "lon": -76.63,
+    "radius_m": 3500,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The 1953 survey describes a level limestone passage about 100 feet long at a quarry near Mausdale. The county inventory later documented an abandoned quarry in the area. The entrance condition and current access are unknown.",
+    "uncertainty_method": "The 1953 bulletin places this cave roughly one mile from Mausdale. The circle covers that distance from the rounded USGS town reference, plus 1.25 km for uncertainty in the historical description.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953), printed p. 123",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=127",
+        "source_id": "pa-nss15-montour-149",
+        "locator": "Mausdale Cave, physical PDF page 127.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS community reference: Mausdale",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1180563&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1180563",
+        "locator": "Community used to anchor the regional circle.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Montour County Natural Areas Inventory (2005)",
+        "url": "https://www.naturalheritage.dcnr.pa.gov/CNAI_PDFs/Montour%20County%20NAI%202005.pdf#page=94",
+        "source_id": "montour-nai-mausdale-2005",
+        "locator": "Mausdale Quarry, printed p. 76. Documents the local quarry environment only.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "Check current ownership and obtain permission before visiting.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Narehood #2 Cave (Montour County, PA)",
+    "lat": 41.04,
+    "lon": -76.75,
+    "radius_m": 3250,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The survey distinguishes the original cave, destroyed by quarrying, from a second chamber recorded in 1950. Debris covered its floor. A later conservancy inventory lists Narehood #2 with access unknown. The present entrance condition is unverified.",
+    "uncertainty_method": "The 1953 bulletin places this cave roughly one mile from Limestoneville. The circle covers that distance from the rounded USGS town reference, plus 1.25 km for uncertainty in the historical description.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953), printed p. 123",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=127",
+        "source_id": "pa-nss15-montour-168",
+        "locator": "Narehood #2 Cave, physical PDF page 127.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS community reference: Limestoneville",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1179367&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1179367",
+        "locator": "Community used to anchor the regional circle.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy deep cave inventory",
+        "url": "https://web.archive.org/web/20250920222400id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Deep_Caves_2012-12-01.pdf#page=3",
+        "source_id": "pcc-deep-2012-219",
+        "locator": "PA ID 219. Narehood #2 Cave in Montour County, 80 feet deep. Access unknown; entry dated 1991.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "Check current ownership and obtain permission before visiting.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Stamm Cave (Montour County, PA)",
+    "lat": 41.0,
+    "lon": -76.75,
+    "radius_m": 4500,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The survey describes a 45-foot vertical limestone shaft with short passages at its base. Current access and entrance condition are unknown.",
+    "uncertainty_method": "The original survey places the cave 5.2 miles east of Milton. The regional center is that approximate offset from the USGS town reference, rounded to a 0.05-degree grid. The 4.5 km radius allows for the rounding and the historical town reference.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953), printed p. 123",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=127",
+        "source_id": "pa-nss15-montour-236",
+        "locator": "Stamm Cave, physical PDF page 127.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS community reference: Milton",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1213989&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1213989",
+        "locator": "Community used to anchor the regional circle.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "Check current ownership and obtain permission before visiting.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  }
+]
