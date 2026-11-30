@@ -1,0 +1,59 @@
+{
+  "county": "Clinton, Pennsylvania",
+  "review_date": "2026-11-29",
+  "bulletin": "NSS Bulletin 15 (1953), printed pages 79-80",
+  "reviewed": 5,
+  "published": 0,
+  "source_page": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=83",
+  "regional_access_guidance": "https://mar.caves.org/caveaccess.htm",
+  "decisions": [
+    {
+      "lead": 78,
+      "name": "Eastville Cave",
+      "decision": "held",
+      "reason": "Sensitive bat habitat. The county natural heritage inventory documents northern myotis, winter disturbance risk and a recommendation to limit activity. The 1953 natural cave is well documented. The 2012 inventory lists Eastville #1 with access unknown in 1995. No public access established.",
+      "additional_sources": [
+        "https://www.clintoncountypa.gov/home/showpublisheddocument/1570/637257494183470000",
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=16"
+      ]
+    },
+    {
+      "lead": 86,
+      "name": "Flemington Cellar",
+      "decision": "held",
+      "reason": "The field account identifies an excavated brewery storage cellar lined with limestone. A concrete business occupied the site in 1951. Current survival and access are unknown.",
+      "additional_sources": []
+    },
+    {
+      "lead": 140,
+      "name": "Logan Mills Cave",
+      "decision": "held",
+      "reason": "The bulletin describes a blocked sink with airflow. No passage had been explored. A second brief hearsay report near Greenburr has no established identity.",
+      "additional_sources": []
+    },
+    {
+      "lead": 212,
+      "name": "Salona Cave",
+      "decision": "held",
+      "reason": "The bulletin reported quarry blasting or rubble burial. Neither a surviving accessible passage nor a subsequently verified site was found.",
+      "additional_sources": []
+    },
+    {
+      "lead": 251,
+      "name": "Tylersville Caves",
+      "decision": "held",
+      "reason": "The bulletin describes upper and lower features. A 1995 regional field report describes entrance collapse at Tylersville Cave without specifying which entrance. The dated Tylersville #2 entry in the later compilation lists access unknown. A current surviving entrance or visit arrangement could not be verified for either.",
+      "additional_sources": [
+        "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=84",
+        "https://mar.caves.org/breakdown_1995_vol10_no2_october.pdf",
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=14"
+      ]
+    }
+  ],
+  "signed_out_verification": {
+    "public_count": 4758,
+    "prior_batch_details_verified": 3,
+    "clinton_name_matches": []
+  },
+  "next_county": "Lebanon, five numbered leads on PDF pages 115-116"
+}

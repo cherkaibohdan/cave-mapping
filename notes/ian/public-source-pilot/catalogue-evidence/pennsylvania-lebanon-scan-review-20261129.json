@@ -1,0 +1,86 @@
+{
+  "county": "Lebanon",
+  "page_mapping": {
+    "observed_offset": "printed_page + 4 = physical page",
+    "basis": "All five index entries fall on printed pages 111-112. All five matching headings appear on physical pages 115-116, under the LEBANON COUNTY heading on page 115.",
+    "caveat": "The input labels these 'physical_pages'. I assumed they equal scan PDF page numbers, but the input does not confirm this."
+  },
+  "rows": [
+    {
+      "lead_number": 123,
+      "index_name": "Keener Cave",
+      "index_printed_page": "111",
+      "scan_pdf_page": 115,
+      "exact_heading": "KEENER CAVE",
+      "match_type": "exact (case-normalized)",
+      "ambiguities": []
+    },
+    {
+      "lead_number": 129,
+      "index_name": "Kreidler Cave",
+      "index_printed_page": "111",
+      "scan_pdf_page": 115,
+      "exact_heading": "KREIDER CAVE",
+      "match_type": "spelling mismatch",
+      "ambiguities": [
+        "The index spells it 'Kreidler' but the page heading reads 'KREIDER'. This could be an OCR dropout of 'L', a typo in the index, or a typo in the heading. It cannot be resolved without viewing the scan image."
+      ]
+    },
+    {
+      "lead_number": 133,
+      "index_name": "Light’s Fort",
+      "index_printed_page": "111",
+      "scan_pdf_page": 115,
+      "exact_heading": "LIGHT'S FORT",
+      "match_type": "exact (case- and apostrophe-normalized)",
+      "ambiguities": [
+        "The index uses a curly apostrophe (U+2019) and the heading uses a straight apostrophe. This is likely immaterial.",
+        "The name does not contain 'Cave'. The heading alone does not establish what kind of feature this is.",
+        "On page 115, 'LIGHT'S FORT' appears after 'Indiantown Gap 7 \\4' Quadrangle'. Quadrangle lines elsewhere follow their cave heading, so the Indiantown Gap line may belong to KREIDER CAVE rather than LIGHT'S FORT. If so, LIGHT'S FORT has no quadrangle line in the extracted headings. The extraction order may also not reflect the page layout."
+      ]
+    },
+    {
+      "lead_number": 141,
+      "index_name": "Longenecker Cave",
+      "index_printed_page": "112",
+      "scan_pdf_page": 116,
+      "exact_heading": "LONGENECKER CAVE",
+      "match_type": "exact (case-normalized)",
+      "ambiguities": [
+        "There is no 'LEBANON COUNTY' heading on page 116. Placement in Lebanon County relies on the index and on the heading sequence continuing from page 115."
+      ]
+    },
+    {
+      "lead_number": 242,
+      "index_name": "Swanger Cave",
+      "index_printed_page": "112",
+      "scan_pdf_page": 116,
+      "exact_heading": "SWANGER CAVE",
+      "match_type": "exact (case-normalized)",
+      "ambiguities": [
+        "Same as lead 141: page 116 has no Lebanon county heading of its own. 'LEHIGH COUNTY' follows immediately after this entry."
+      ]
+    }
+  ],
+  "page_level_ambiguities": [
+    {
+      "scan_pdf_page": 115,
+      "issue": "There are three Lebanon cave/fort headings but only two quadrangle lines that can be read clearly ('Lebanon Quadrangle', 'Indiantown Gap 7 \\4' Quadrangle'). A third line reads only 'Quadrangle', with its name probably lost in OCR. Which quadrangle line goes with KREIDER CAVE versus LIGHT'S FORT cannot be determined from this text. Quadrangle names are not location-resolved here."
+    },
+    {
+      "scan_pdf_page": 115,
+      "issue": "'Indiantown Gap 7 \\4' Quadrangle' contains likely OCR corruption of '7½'' (7.5-minute)."
+    },
+    {
+      "scan_pdf_page": "113-117",
+      "issue": "The running heads 'BULLETIN NUMBER IS' (p.113) and 'BULLETIN NUMBER 15' (p.117) show OCR noise. The bulletin number is presumably 15, December 1953, but this has not been verified."
+    }
+  ],
+  "not_assessed": [
+    "entrance",
+    "access",
+    "location or coordinates",
+    "ownership",
+    "current existence"
+  ]
+}
