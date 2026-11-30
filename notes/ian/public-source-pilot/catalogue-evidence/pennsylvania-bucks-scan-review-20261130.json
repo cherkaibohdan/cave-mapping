@@ -1,0 +1,41 @@
+{
+  "county": "Bucks",
+  "page_offset_observed": {
+    "value": 2,
+    "basis": "Both index entries match headings exactly 2 pages after the printed page (68→70, 69→71)",
+    "consistent_across_rows": true
+  },
+  "rows": [
+    {
+      "lead_number": 63,
+      "index_name": "Dean Cave",
+      "exact_heading": "DEAN CAVE",
+      "scan_pdf_page": 70,
+      "printed_page": "68",
+      "ambiguities": [
+        "Heading is the last cave heading on page 70, after the 'BUCKS COUNTY' heading. The entry text may continue onto page 71 before 'DURHAM CAVE'. The supplied headings cannot confirm this.",
+        "It is assumed that the keys in physical_pages_headings are scan PDF page numbers. They are not labeled as such."
+      ],
+      "status": "matched",
+      "survey_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=70"
+    },
+    {
+      "lead_number": 77,
+      "index_name": "Durham Cave",
+      "exact_heading": "DURHAM CAVE",
+      "scan_pdf_page": 71,
+      "printed_page": "69",
+      "ambiguities": [
+        "No 'BUCKS COUNTY' heading appears on page 71. Bucks County attribution relies on the section that starts on page 70 and continues until 'CENTRE COUNTY' later on page 71.",
+        "It is assumed that the keys in physical_pages_headings are scan PDF page numbers. They are not labeled as such."
+      ],
+      "status": "matched",
+      "survey_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=71"
+    }
+  ],
+  "notes": [
+    "No access, ownership, coordinates or locations were inferred. These rows only map index entries to headings.",
+    "Both supplied index entries matched exactly one heading. No unmatched or duplicate Bucks headings were found on pages 70–74.",
+    "Headings on pages 72–74 belong to Centre County and other sections. They are outside the Bucks scope and are not included."
+  ]
+}

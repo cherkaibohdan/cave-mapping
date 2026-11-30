@@ -1,0 +1,65 @@
+{
+  "county": "Somerset, Pennsylvania",
+  "reviewed": 2,
+  "published": 1,
+  "held": 1,
+  "decisions": [
+    {
+      "lead": 32,
+      "name": "Breastwork Cave (Somerset County, PA)",
+      "decision": "historical search area",
+      "access": "Unknown",
+      "radius_m": 10000,
+      "reason": "Historical lead from an old newspaper account. The 1953 bulletin says investigators had yet to verify the site and reports that fallen boulders nearly blocked the opening. A later inventory gives an estimated length and lists access as unknown. No present entrance has been verified.",
+      "sources": [
+        "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=134",
+        "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1188837&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=13",
+        "https://mar.caves.org/caveaccess.htm"
+      ]
+    },
+    {
+      "lead": 220,
+      "name": "Shafer Run Cave",
+      "decision": "held",
+      "reason": "Field-surveyed cave. Grotto Map marks this site sensitive and explicitly withholds its location. The conservancy recorded permission for each visit in 1997. No public search area added.",
+      "sources": [
+        "https://grottomap.org/en/entrance/97fLx0jP/shafer_run_cave",
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=4"
+      ]
+    }
+  ],
+  "release": {
+    "signed_out_details": {
+      "Breastwork Cave (Somerset County, PA)": "981bdcfff3493add84e7bf7a"
+    },
+    "public_count": 4774,
+    "previous_documents_preserved": 4773,
+    "retry_additions": 0
+  },
+  "source_checks": [
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1188837&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://mar.caves.org/caveaccess.htm",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf",
+      "status": 200,
+      "verified": true
+    }
+  ],
+  "import_tests_passed": 5,
+  "map_tests_passed": 15,
+  "next_county": "Bucks. Two headings matched."
+}

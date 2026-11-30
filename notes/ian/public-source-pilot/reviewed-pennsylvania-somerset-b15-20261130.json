@@ -1,0 +1,47 @@
+[
+  {
+    "name": "Breastwork Cave (Somerset County, PA)",
+    "lat": 40.1,
+    "lon": -78.95,
+    "radius_m": 10000,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "Historical lead from an old newspaper account. The 1953 bulletin says investigators had yet to verify the site and reports that fallen boulders nearly blocked the opening. A later inventory gives an estimated length and lists access as unknown. No present entrance has been verified.",
+    "uncertainty_method": "The newspaper account relates the cave to Oven Run several miles east of Stoystown. The circle is centered on the rounded USGS town reference. It allows up to four miles to the reported landmark, one mile for the second offset, and 1.5 km for uncertainty in the old account, plus town-center rounding.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953), printed p. 130",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=134",
+        "source_id": "pa-nss15-somerset-32",
+        "locator": "Breastwork Cave, physical PDF page 134.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS community reference: Stoystown",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1188837&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1188837",
+        "locator": "Community used to anchor the regional circle.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy inventory",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=13",
+        "source_id": "pcc-long-2012-137",
+        "locator": "PA ID 137. Length estimated; access unknown. Entry updated in 1997.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "Check current ownership and obtain permission before visiting.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  }
+]
