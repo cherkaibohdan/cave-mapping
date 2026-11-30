@@ -1,0 +1,39 @@
+{
+  "county": "Lawrence",
+  "rows": [
+    {
+      "lead_number": 102,
+      "index_name": "Harbaugh Cave",
+      "exact_heading": "HARLANSBURG CAVE",
+      "scan_pdf_page": 114,
+      "ambiguities": [
+        "Name mismatch: the index says 'Harbaugh Cave' but the only Lawrence cave heading other than Rose Point is 'HARLANSBURG CAVE'. The two names share the 'Har-' prefix and similar length, which fits an OCR misread or an index transcription error. That is inferred and not confirmed. It is also possible that 'Harbaugh' is a separate cave with no heading in the supplied pages.",
+        "Page offset: printed page 110 corresponds to scan page 114, an offset of +4. This offset comes only from the Lawrence entries and has not been checked against other counties.",
+        "Scan page 114 also includes 'WIND CAVE' and 'LANCASTER COUNTY', most likely as a continuation or running header from the Lancaster section ('WIND (COLD) CAVE' appears on page 113). 'OPENING TO SURFACE' is probably a map label. 'BERNARD SMELTZER' and 'NATIONAL SPELEOLOGICAL SOCIETY' look like credit or footer text, not cave headings."
+      ],
+      "status": "probable_match_needs_review"
+    },
+    {
+      "lead_number": 206,
+      "index_name": "Rose Point Cave",
+      "exact_heading": "ROSE POINT CAVE",
+      "scan_pdf_page": 114,
+      "ambiguities": [
+        "Page offset: printed page 110 corresponds to scan page 114 (+4). This is the same single-county basis as lead 102.",
+        "The heading appears on the same scan page as Lancaster carry-over text. It is placed under the 'LAWRENCE COUNTY' heading on that page, but the column or reading order was not verified from the heading list alone."
+      ],
+      "status": "matched_exact"
+    }
+  ],
+  "notes": [
+    "Only the supplied index entries and heading lists were used. No location, ownership or access information was inferred or added.",
+    "No other Lawrence County headings appear in scan pages 111–116.",
+    "To resolve lead 102, look at the scan image of page 114 or the original index line and check whether 'Harbaugh' is an OCR or transcription error for 'Harlansburg'."
+  ],
+  "independent_check": {
+    "102": "The printed index image (entry 102) reads Harlansburg Cave. Harbaugh is a transcription error in the working queue. The body heading confirms Harlansburg Cave.",
+    "206": "Rose Point Cave matches the index transcription and the body heading."
+  },
+  "index_scan_url": "https://caves.org/wp-content/uploads/Publications/Bulletin/Vol_15.pdf#page=75",
+  "body_scan_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=114"
+}

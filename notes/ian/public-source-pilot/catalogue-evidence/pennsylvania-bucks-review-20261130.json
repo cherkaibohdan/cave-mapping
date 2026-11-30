@@ -1,0 +1,53 @@
+{
+  "county": "Bucks, Pennsylvania",
+  "reviewed": 2,
+  "published": 0,
+  "decisions": [
+    {
+      "lead": 63,
+      "name": "Dean Cave",
+      "decision": "excluded",
+      "reason": "Two geologists familiar with the formation identified a rock shelter beneath an overhang. The historic topographic name alone does not establish an underground cave.",
+      "sources": [
+        "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=70"
+      ]
+    },
+    {
+      "lead": 77,
+      "name": "Durham Cave",
+      "decision": "held",
+      "access": "Inaccessible to visitors",
+      "reason": "Quarrying removed the original entrance and most of the chambers. Pennsylvania DCNR says the remnant is on private land and inaccessible to visitors. The former Durham mine and its bat colony are separate. The conservancy lists Durham Cave (ID 703) and two numbered entries separately; do not transfer the older numbered entries’ permission statuses to the remnant.",
+      "sources": [
+        "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=71",
+        "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/delaware-canal-state-park/history",
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=11",
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=18",
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=23"
+      ]
+    }
+  ],
+  "release": "No eligible additions or production writes. The signed-out public map could not be rechecked. The last verified count was 4,774 after Somerset.",
+  "duplicate_check": "No matching records in the local class sample. Live duplicate check unavailable; neither lead was eligible for publication.",
+  "source_checks": [
+    {
+      "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/delaware-canal-state-park/history",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf",
+      "status": 200,
+      "verified": true
+    }
+  ],
+  "local_import_tests_passed": 5,
+  "local_map_tests_passed": 15,
+  "class_backup_check": "Verified map HTML and 1,000 signed-out records on the first API page using an isolated copy of the class kit.",
+  "next_county": "Lawrence. Original index and entry both spell Harlansburg. Rose Point also matched."
+}
