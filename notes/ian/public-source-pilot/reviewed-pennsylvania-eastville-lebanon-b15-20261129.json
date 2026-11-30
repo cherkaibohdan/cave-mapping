@@ -1,0 +1,166 @@
+[
+  {
+    "name": "Eastville Cave (Clinton County, PA)",
+    "lat": 41.0,
+    "lon": -77.2,
+    "radius_m": 10000,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "Current access is unknown. The county inventory documented northern long-eared bats here. Avoid disturbance from November through March, when noise and light can wake hibernating bats.",
+    "uncertainty_method": "This 10 km radius shows the general Eastville area. Its center is the USGS community reference rounded to one decimal degree. The radius was chosen to keep the entrance location private.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953), printed p. 79",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=83",
+        "source_id": "pa-nss15-clinton-78",
+        "locator": "Eastville Cave, physical PDF page 83.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS community reference: Eastville",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1173931&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1173931",
+        "locator": "Community used to anchor the regional circle.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Clinton County Natural Heritage Inventory, printed p. 147",
+        "url": "https://www.naturalheritage.dcnr.pa.gov/CNAI_PDFs/Clinton%20County%20NAI%202002.pdf#page=174",
+        "source_id": "clinton-nhi-2002-p147",
+        "locator": "Eastville habitat and winter disturbance guidance, physical PDF page 174.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Kreider Cave (Lebanon County, PA)",
+    "lat": 40.37,
+    "lon": -76.55,
+    "radius_m": 4000,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The 1953 survey describes three connected chambers on what was then private land. The index spells the name Kreidler. Current access and entrance conditions are unknown.",
+    "uncertainty_method": "The historical survey places the cave about 1 miles from Bellegrove. The circle covers that distance in any direction from the USGS community reference, the rounding of the center and a 2 km allowance for the historical description.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953), printed p. 111",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=115",
+        "source_id": "pa-nss15-lebanon-129",
+        "locator": "Kreider Cave, physical PDF page 115.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS community reference: Bellegrove",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1169166&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1169166",
+        "locator": "Community used to anchor the regional circle.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "Check current owner permission and restrictions.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Longenecker Cave (Lebanon County, PA)",
+    "lat": 40.28,
+    "lon": -76.38,
+    "radius_m": 5000,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The survey describes a low limestone passage and crawlway. A later cave inventory recorded the site with access unknown. Current access is unverified.",
+    "uncertainty_method": "The historical survey places the cave about 1.5 miles from Rexmont. The circle covers that distance in any direction from the USGS community reference, the rounding of the center and a 2 km allowance for the historical description.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953), printed p. 112",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=116",
+        "source_id": "pa-nss15-lebanon-141",
+        "locator": "Longenecker Cave, physical PDF page 116.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS community reference: Rexmont",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1184962&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1184962",
+        "locator": "Community used to anchor the regional circle.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "NSS Bulletin 15, original town reference",
+        "url": "https://caves.org/wp-content/uploads/Publications/Bulletin/Vol_15.pdf#page=116",
+        "source_id": "nss15-original-116",
+        "locator": "Longenecker entry, printed p. 112.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy, 2012 inventory",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=23",
+        "source_id": "pcc-long-2012-23",
+        "locator": "PA ID 637. Access listed as unknown in 1998.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "Check current owner permission and restrictions.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Swanger Cave (Lebanon County, PA)",
+    "lat": 40.3,
+    "lon": -76.29,
+    "radius_m": 6500,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The survey describes a natural passage and loose, overhanging rock at the entrance. That hazard was recorded in 1953. Present conditions and permission to enter are unknown.",
+    "uncertainty_method": "The historical survey places the cave about 2.5 miles from Schaefferstown. The circle covers that distance in any direction from the USGS community reference, the rounding of the center and a 2 km allowance for the historical description.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953), printed p. 112",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=116",
+        "source_id": "pa-nss15-lebanon-242",
+        "locator": "Swanger Cave, physical PDF page 116.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS community reference: Schaefferstown",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1214011&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1214011",
+        "locator": "Community used to anchor the regional circle.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "Check current owner permission and restrictions.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  }
+]

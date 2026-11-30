@@ -3,19 +3,20 @@
   "review_date": "2026-11-29",
   "bulletin": "NSS Bulletin 15 (1953), printed pages 79-80",
   "reviewed": 5,
-  "published": 0,
+  "published": 1,
   "source_page": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=83",
   "regional_access_guidance": "https://mar.caves.org/caveaccess.htm",
   "decisions": [
     {
       "lead": 78,
       "name": "Eastville Cave",
-      "decision": "held",
-      "reason": "Sensitive bat habitat. The county natural heritage inventory documents northern myotis, winter disturbance risk and a recommendation to limit activity. The 1953 natural cave is well documented. The 2012 inventory lists Eastville #1 with access unknown in 1995. No public access established.",
+      "decision": "mapped regionally",
+      "reason": "The cave is documented; the public record uses a rounded community reference and a 10 km regional radius. Current access is unknown. The winter habitat note cites the county inventory. The cave entrance is not used as the circle center.",
       "additional_sources": [
         "https://www.clintoncountypa.gov/home/showpublisheddocument/1570/637257494183470000",
         "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=16"
-      ]
+      ],
+      "public_id": "cad1a273853cae713536a2a6"
     },
     {
       "lead": 86,
@@ -50,10 +51,11 @@
       ]
     }
   ],
-  "signed_out_verification": {
+  "next_county": "Lebanon, five numbered leads on PDF pages 115-116",
+  "signed_out_verification_before_eastville": {
     "public_count": 4758,
     "prior_batch_details_verified": 3,
     "clinton_name_matches": []
   },
-  "next_county": "Lebanon, five numbered leads on PDF pages 115-116"
+  "updated_public_count": 4762
 }

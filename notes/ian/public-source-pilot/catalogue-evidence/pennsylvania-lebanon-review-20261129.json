@@ -1,0 +1,118 @@
+{
+  "county": "Lebanon, Pennsylvania",
+  "reviewed": 5,
+  "published": 3,
+  "held": 2,
+  "decisions": [
+    {
+      "lead": 123,
+      "index_name": "Keener Cave",
+      "survey_heading": "KEENER CAVE",
+      "survey_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=115",
+      "decision": "held",
+      "reason": "A rockfall blocked the quarry cave in the 1953 account. No later confirmation of a surviving entrance was located."
+    },
+    {
+      "lead": 129,
+      "index_name": "Kreidler Cave",
+      "survey_heading": "KREIDER CAVE",
+      "survey_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=115",
+      "decision": "mapped",
+      "radius_m": 4000,
+      "access": "Unknown",
+      "public_id": "846c842b92de0dac9571e4d9",
+      "identity": "Kreidler in the index and Kreider in both the heading and narrative refer to one entry."
+    },
+    {
+      "lead": 133,
+      "index_name": "Light’s Fort",
+      "survey_heading": "LIGHT'S FORT",
+      "survey_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=115",
+      "decision": "held",
+      "reason": "The cellar is documented. The survey reported no visible cave in the cellar, and the claimed passage was a local tradition."
+    },
+    {
+      "lead": 141,
+      "index_name": "Longenecker Cave",
+      "survey_heading": "LONGENECKER CAVE",
+      "survey_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=116",
+      "decision": "mapped",
+      "radius_m": 5000,
+      "access": "Unknown",
+      "public_id": "4df7e5b4ad07f1ceed78c5af",
+      "identity": "County and entry matched."
+    },
+    {
+      "lead": 242,
+      "index_name": "Swanger Cave",
+      "survey_heading": "SWANGER CAVE",
+      "survey_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=116",
+      "decision": "mapped",
+      "radius_m": 6500,
+      "access": "Unknown",
+      "public_id": "6ff36d01eb8205fbf3eb83f7",
+      "identity": "County and entry matched."
+    }
+  ],
+  "combined_release": {
+    "signed_out_details": {
+      "Longenecker Cave (Lebanon County, PA)": "4df7e5b4ad07f1ceed78c5af",
+      "Swanger Cave (Lebanon County, PA)": "6ff36d01eb8205fbf3eb83f7",
+      "Kreider Cave (Lebanon County, PA)": "846c842b92de0dac9571e4d9",
+      "Eastville Cave (Clinton County, PA)": "cad1a273853cae713536a2a6"
+    },
+    "public_count": 4762,
+    "previous_documents_preserved": 4758,
+    "retry_additions": 0
+  },
+  "source_checks": [
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1169166&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1173931&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1184962&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1214011&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://caves.org/wp-content/uploads/Publications/Bulletin/Vol_15.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://mar.caves.org/caveaccess.htm",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://www.naturalheritage.dcnr.pa.gov/CNAI_PDFs/Clinton%20County%20NAI%202002.pdf",
+      "status": 200,
+      "verified": true
+    }
+  ],
+  "import_tests_passed": 5,
+  "map_tests_passed": 15,
+  "next_county": "Union, four headings verified by Claude and checked against the extracted pages."
+}

@@ -100,7 +100,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Send verified technical results to Codex for `docs/04-plan-for-schatten.md` after the concierge run (blocked on Ian's inputs)
 
 ## Codex
-- [x] 2026-11-29 Reviewed all five Clinton leads. All five were held. Claude located the five Lebanon headings for the next review. [Clinton decisions](notes/ian/public-source-pilot/catalogue-evidence/pennsylvania-clinton-review-20261129.json)
+- [x] 2026-11-29 Published Eastville as a 10 km regional circle with winter bat guidance and access unknown. Four Clinton leads remain held. Published three of five Lebanon entries; four Union headings are ready. [Release checks](notes/ian/public-source-pilot/catalogue-evidence/pennsylvania-lebanon-review-20261129.json)
 - [x] 2026-11-29 Published three Northampton cave areas, including Lost River Caverns with operator tour information. Five Clinton headings are ready for review. [Decisions and checks](notes/ian/public-source-pilot/catalogue-evidence/pennsylvania-northampton-review-20261129.json)
 - [x] 2026-11-29 Published three Fayette cave areas. Dulany already appears as Laurel Caverns. Six Northampton entries have verified headings. [Decisions and checks](notes/ian/public-source-pilot/catalogue-evidence/pennsylvania-fayette-review-20261129.json)
 - [x] 2026-11-28 Published three Lycoming circles. Five Fayette headings are ready for review. [Release](docs/terra_lycoming_survey_20261128.md)

@@ -1,0 +1,33 @@
+{
+  "county": "Union",
+  "rows": [
+    {
+      "lead_number": 22,
+      "index_name": "Blue Hill Cave",
+      "exact_heading": "BLUE HILL CAVE",
+      "scan_pdf_page": 135,
+      "ambiguities": "Index printed page 131 vs physical page 135, a +4 offset that is consistent across all four entries. The heading directly follows 'UNION COUNTY' on page 135. 'Sunbury Quadrangle' follows this heading, so it most likely belongs to Blue Hill Cave."
+    },
+    {
+      "lead_number": 62,
+      "index_name": "Dales Cave",
+      "exact_heading": "DALES CAVE",
+      "scan_pdf_page": 135,
+      "ambiguities": "'DALES CAVE' appears twice on page 135. The first is the text heading. The second sits among map labels ('PLAN', 'ISSURVEYED 9-20-48', level legend) and is likely a map title, not a second entry. No quadrangle line follows the text heading directly. Dales Cave may share 'Sunbury Quadrangle' with Blue Hill Cave, but that is unconfirmed. Index printed page 131 is the same printed page as Blue Hill Cave."
+    },
+    {
+      "lead_number": 153,
+      "index_name": "Mifflinburg Caves",
+      "exact_heading": "MIFFLINBURG CAVES",
+      "scan_pdf_page": 136,
+      "ambiguities": "Plural heading matches the index exactly. Do not confuse it with 'Mifflinburg Quadrangle' on page 134. That line belongs to PAXTONVILLE CAVE, which is a Snyder County entry, not Union. The Union County section header is on page 135 and carries over to this page; it is not repeated on page 136. Index printed page 132 maps to physical page 136 (+4)."
+    },
+    {
+      "lead_number": 265,
+      "index_name": "Winfield Cave",
+      "exact_heading": "WINFIELD CAVE",
+      "scan_pdf_page": 136,
+      "ambiguities": "No quadrangle line follows this heading in the extracted list; the next heading is 'OTHER CAVES'. Its quadrangle is unknown from these headings. It is the last named Union entry before 'OTHER CAVES' and 'WESTMORELAND COUNTY' on the same page, so the county assignment is sound."
+    }
+  ]
+}
