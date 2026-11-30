@@ -1,0 +1,62 @@
+{
+  "county": "Dauphin",
+  "rows": [
+    {
+      "lead_number": 34,
+      "index_name": "Brownstone Cave",
+      "exact_heading": "BROWNSTONE CAVE",
+      "scan_pdf_page": 91,
+      "status": "resolved",
+      "ambiguities": [
+        "Printed page 87 maps to physical page 91 (offset +4). This differs from the +2 offset implied by lead 120. The match rests on the heading under 'DAUPHIN COUNTY' on page 91, not on the offset alone."
+      ]
+    },
+    {
+      "lead_number": 115,
+      "index_name": "Indian Dauphin",
+      "exact_heading": "INDIAN",
+      "scan_pdf_page": 91,
+      "status": "partially_resolved",
+      "ambiguities": [
+        "The heading on page 91 reads only 'INDIAN', with no 'CAVE' or other suffix. The index name 'Indian Dauphin' does not appear as a heading.",
+        "The index name may be an artifact of joining 'INDIAN' with the 'DAUPHIN COUNTY' section heading. It may also reflect a full name that the OCR truncated. The supplied data can't tell these apart.",
+        "Placement under 'DAUPHIN COUNTY' on page 91, between BROWNSTONE CAVE and WILDCAT CAVE, supports this match. The full cave name is unverified.",
+        "Same +4 offset caveat as lead 34."
+      ]
+    },
+    {
+      "lead_number": 120,
+      "index_name": "INDIAN ECHO CAVE",
+      "exact_heading": "INDIAN ECHO CAVE",
+      "scan_pdf_page": 45,
+      "status": "resolved_with_caveats",
+      "ambiguities": [
+        "Printed page 43 maps to physical page 45 (offset +2). This is inconsistent with the +4 offset for printed page 87. Pages may have been inserted between 45 and 91, but that is unverified.",
+        "None of the supplied headings on page 45 name a county, so Dauphin County is not confirmed from page content.",
+        "Physical page 44 has 'HISTORIC II DIAN CAVE' (OCR for 'HISTORIC INDIAN CAVE'). That is a different heading and probably a different entry. It was not matched to this lead, but it is a near-name neighbor to check if page 45 is rejected.",
+        "Page 45 starts with the running header 'BULLETIN NUMBER 15, DECEMBER 1953'. 'INDIAN ECHO CAVE' is the only cave heading supplied for that page."
+      ]
+    },
+    {
+      "lead_number": 262,
+      "index_name": "Wildcat Cave",
+      "exact_heading": "WILDCA T CAVE",
+      "scan_pdf_page": 91,
+      "status": "resolved",
+      "ambiguities": [
+        "The heading has an OCR spacing artifact ('WILDCA T'). It is treated as 'WILDCAT CAVE'.",
+        "Same +4 offset caveat as lead 34."
+      ]
+    }
+  ],
+  "global_notes": [
+    "Printed-to-physical offset is +2 at printed page 43 and +4 at printed page 87. No single offset fits every row, so all matches rely on heading text.",
+    "No location or access was inferred. Quadrangle names (Hummelstown, Lykens) are reported only as they appear in the headings and were not used to decide matches."
+  ],
+  "follow_up_body_checks": {
+    "34": "Page 91 describes a cave blocked by road construction by 1953. Check for later reopening before considering publication.",
+    "115": "The full paragraph on page 91 gives Indian Cave, also Pewee Cave, at Lykens. The survey attributes it to a probable prospecting adit. Exclude from natural-cave additions.",
+    "120": "Page 45 gives the Hummelstown area. Check the current operator and existing Terra records for Indian Echo before adding another record.",
+    "262": "Page 91 describes a natural limestone passage named Wildcat Cave. Check the geography, later access evidence and catalog duplicates."
+  }
+}

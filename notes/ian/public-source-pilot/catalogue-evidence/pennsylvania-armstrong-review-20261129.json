@@ -1,0 +1,100 @@
+{
+  "county": "Armstrong, Pennsylvania",
+  "reviewed": 4,
+  "published": 2,
+  "held": 2,
+  "decisions": [
+    {
+      "lead": 31,
+      "name": "Bradys Bend Cave",
+      "decision": "held",
+      "reason": "Natural cave. The conservancy recorded no caving in 1993 (PA ID 120). No later reopening verified.",
+      "sources": [
+        "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=55",
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=1"
+      ]
+    },
+    {
+      "lead": 38,
+      "name": "Buffalo Creek Cave (Armstrong County, PA)",
+      "decision": "mapped",
+      "access": "Permission",
+      "reason": "A limestone cave near Worthington has an entrance chamber that sometimes holds water. The conservancy recorded in 1993 that visitors needed permission for each trip. Present arrangements are unverified.",
+      "radius_m": 4000,
+      "sources": [
+        "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=55",
+        "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1191795&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=13",
+        "https://mar.caves.org/caveaccess.htm"
+      ]
+    },
+    {
+      "lead": 56,
+      "name": "Cove Run Cave",
+      "decision": "held",
+      "reason": "The bulletin describes an entrance walled off for a locked industrial water reservoir. The conservancy listed access unknown in 1997 (PA ID 122). Neither source establishes subsequent reopening.",
+      "sources": [
+        "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=56",
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=6"
+      ]
+    },
+    {
+      "lead": 107,
+      "name": "Hineman Cave (Armstrong County, PA)",
+      "decision": "mapped",
+      "access": "Unknown",
+      "reason": "The survey describes branching limestone passages with wet clay floors on historically private land west of Kittanning. A later biological study also identifies the cave by county. Current access is unknown.",
+      "radius_m": 17000,
+      "sources": [
+        "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=56",
+        "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1214737&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "https://caves.org/wp-content/uploads/Publications/JCKS/v71/cave-71-01-fullr.pdf#page=7",
+        "https://mar.caves.org/caveaccess.htm"
+      ]
+    }
+  ],
+  "release": {
+    "signed_out_details": {
+      "Hineman Cave (Armstrong County, PA)": "acd579673e13e71c647f21d3",
+      "Buffalo Creek Cave (Armstrong County, PA)": "c07dd88dfcfa3330a57f06fc"
+    },
+    "public_count": 4767,
+    "previous_documents_preserved": 4765,
+    "retry_additions": 0
+  },
+  "source_checks": [
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1191795&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1214737&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://caves.org/wp-content/uploads/Publications/JCKS/v71/cave-71-01-fullr.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://mar.caves.org/caveaccess.htm",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf",
+      "status": 200,
+      "verified": true
+    }
+  ],
+  "import_tests_passed": 5,
+  "map_tests_passed": 15,
+  "next_county": "Dauphin"
+}

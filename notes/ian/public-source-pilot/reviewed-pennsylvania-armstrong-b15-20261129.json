@@ -1,0 +1,92 @@
+[
+  {
+    "name": "Buffalo Creek Cave (Armstrong County, PA)",
+    "lat": 40.84,
+    "lon": -79.63,
+    "radius_m": 4000,
+    "kind": "Cave",
+    "access": "Permission",
+    "sensitive": false,
+    "summary": "A limestone cave near Worthington has an entrance chamber that sometimes holds water. The conservancy recorded in 1993 that visitors needed permission for each trip. Present arrangements are unverified.",
+    "uncertainty_method": "The 4 km circle is centered on the rounded Worthington community reference. It covers the western edge of town and the roughly one-mile reach described in the bulletin, with allowance for historical road changes.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953), printed p. 53",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=55",
+        "source_id": "pa-nss15-armstrong-38",
+        "locator": "Buffalo Creek Cave, physical PDF page 55.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS community reference: Worthington",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1191795&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1191795",
+        "locator": "Community used to anchor the regional circle.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy access inventory",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=13",
+        "source_id": "pcc-long-2012-121",
+        "locator": "PA ID 121. Permission for each visit, last updated in 1993.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "Obtain current landowner permission.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Hineman Cave (Armstrong County, PA)",
+    "lat": 40.82,
+    "lon": -79.52,
+    "radius_m": 17000,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The survey describes branching limestone passages with wet clay floors on historically private land west of Kittanning. A later biological study also identifies the cave by county. Current access is unknown.",
+    "uncertainty_method": "The original bulletin places the cave about nine miles from Kittanning. The circle covers that distance in every direction from the rounded town reference, plus 2 km for historical uncertainty.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953), printed p. 54",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=56",
+        "source_id": "pa-nss15-armstrong-107",
+        "locator": "Hineman Cave, physical PDF page 56.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS community reference: Kittanning",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1214737&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1214737",
+        "locator": "Community used to anchor the regional circle.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Journal of Cave and Karst Studies, April 2009",
+        "url": "https://caves.org/wp-content/uploads/Publications/JCKS/v71/cave-71-01-fullr.pdf#page=7",
+        "source_id": "jcks-2009-71-hineman",
+        "locator": "Material examined section, printed p. 5. Corroborates name and county.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "Obtain current landowner permission.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  }
+]
