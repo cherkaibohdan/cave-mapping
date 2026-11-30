@@ -1,0 +1,92 @@
+{
+  "created": "2026-11-28",
+  "scope": "The five Northampton Co. rows of context/pennsylvania-b15-index.json plus numbered lead 143, LOST RIVER CAVERNS, whose county is printed 'North. Co.', checked against context/pa-northampton-headings.json (extracted headings by physical PDF page: commercial 46-49 and county 126-130). Read-only; no web calls. No location or access inferred from headings; no coordinates or publication.",
+  "limits": [
+    "The scan gives headings, quadrangle lines, figure labels and 'REDACTED' placeholders only. I read no entry text, so each lead's status (named description, report, destroyed, artificial) is unverified pending body check.",
+    "A matched heading shows a printed entry exists; it does not establish a mappable cave, a located entrance or present access. Nothing here locates a cave from its name or quadrangle.",
+    "OCR damage may remain in headings; where the index and scan differ I keep both spellings.",
+    "I did not see printed footers for these pages. Physical PDF pages are the scan's page keys.",
+    "Quadrangle sheet scale and edition for the 1953 printing are unverified.",
+    "Figure credits name a grotto and surveyors; I have not copied names."
+  ],
+  "line_classes_used": {
+    "clear_heading": "a cave name on the page where the entry starts, normally followed by a quadrangle line",
+    "figure_caption": "a name repeated with a county label and a survey credit, or 'FEET': a cave map",
+    "cross_reference_heading": "a heading of the form 'X CAVE (See Y Cave)'; none appears in the Northampton extract",
+    "county_or_page_header": "'NORTHAMPTON COUNTY', 'NORTHUMBERLAND COUNTY', 'BULLETIN NUMBER 15, DECEMBER 1953', 'NATIONAL SPELEOLOGICAL SOCIETY'",
+    "adjacent_entry": "an entry from a neighbouring county on the same page"
+  },
+  "section_extent": {
+    "northampton_county_section": "PDF 127-130. The NORTHAMPTON COUNTY label first appears on PDF 127 after the Montour entries (MAUSDALE CAVE, NAREHOOD CAVE, STAMM CAVE); the last Northampton body heading, WOLF CAVE, is on PDF 129; PDF 130 opens with an OTHER CAVES paragraph, then a separate NORTHUMBERLAND COUNTY label with TURBOTVILLE CAVE.",
+    "page_split": "Carpenter on PDF 127 (index 123); Cold Air on PDF 128 (index 124); Indian Cave, Redington Caves and Wolf Cave on PDF 129 (index 125). This matches the index's own split exactly.",
+    "commercial_block": "PDF 46-49 in this extract (LINCOLN CAVERNS 46, LOST RIVER CAVERNS 47, ONYX CAVE 48, PENN'S CAVE 49)."
+  },
+  "page_offset_finding": {
+    "northampton_county": "+4 for all 5 county leads, with no exceptions (printed 123-125 on PDF 127-129)",
+    "commercial": "+2 for Lost River Caverns (index 45 on PDF 47), as for the other commercial headings",
+    "caution": "Observation within these sections; each row keeps its own scan page."
+  },
+  "order_check": "The county heading order on the scan (Carpenter, Cold Air, Indian, Redington, Wolf) is identical to the index order for the five Northampton rows.",
+  "lost_river_county_question": {
+    "numbered_lead": 143,
+    "index_name": "LOST RIVER CAVERNS",
+    "index_county_as_printed": "North. Co.",
+    "index_printed_page": 45,
+    "verified_heading": "LOST RIVER CAVERNS",
+    "scan_pdf_page": 47,
+    "pdf_minus_index": 2,
+    "heading_class": "clear_heading (commercial block)",
+    "what_the_headings_allow": [
+      "The commercial heading on PDF 47 carries no county line and no quadrangle line, as for the other commercial headings, so the scan does not state the county.",
+      "The Northampton county section (PDF 127-130) contains five regular entries and no Lost River heading; the Northumberland section shows one regular entry (TURBOTVILLE CAVE, PDF 130) and no Lost River heading either. Commercial caves are printed in their own block, so neither county section is expected to hold it (the Berks and Centre commercial caves behave the same way). Absence from a county section therefore does not discriminate between the two counties.",
+      "The index writes the other counties in full ('Northampton Co.', 'Northumberland Co.'); 'North. Co.' appears only on this row. The abbreviation could be either county."
+    ],
+    "resolution": "UNRESOLVED. The abbreviation is not resolved by the headings; I did not use outside knowledge to choose. It stays 'North. Co.' and is kept separate from both Northampton and Northumberland counts below.",
+    "what_would_resolve_it": "The commercial entry text on PDF 47 (a county or township line) or the printed index insert at higher resolution; neither is in the extract."
+  },
+  "totals": {
+    "leads": 6,
+    "northampton_rows": 5,
+    "ambiguous_county_row": 1,
+    "exact_name_clear_heading": 6,
+    "name_variant_clear_heading": 0,
+    "heading_name_not_extracted": 0,
+    "not_found": 0,
+    "check": "5+1 = 6 leads; 5 county rows + 1 commercial row all exact = 6",
+    "county_confirmed_by_section": 5,
+    "county_unresolved": 1,
+    "page_discrepancies_with_local_offset": 0,
+    "leads_with_a_figure_caption": 1,
+    "cross_reference_headings": 0,
+    "quadrangle_lines": "Easton 2 (Carpenter, Indian Cave), Allentown 2 (Redington, Wolf), Delaware Water Gap 1 (Cold Air), none for the commercial row 1 = 6",
+    "northumberland": "kept separate: the Northumberland section appears on PDF 130 with TURBOTVILLE CAVE (Milton Quadrangle), which matches index lead 249 (index 126, +4); it is not counted here."
+  },
+  "rows": [
+    {"n": 1, "numbered_lead": 41, "index_name": "Carpenter Cave", "index_county_as_printed": "Northampton Co.", "index_printed_page": 123, "verified_heading": "CARPENTER CAVE", "scan_pdf_page": 127, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Easton", "figure_caption_pdf_page": 128, "ambiguities": ["first Northampton heading, directly after the NORTHAMPTON COUNTY label", "a second CARPENTER CAVE with 'NORTHAMPTON COUNTY', a survey credit and 'FEET' on PDF 128 is a map, not a second entry", "common surname: do not match on the name alone"]},
+    {"n": 2, "numbered_lead": 49, "index_name": "Cold Air", "index_county_as_printed": "Northampton Co.", "index_printed_page": 124, "verified_heading": "COLD AIR", "scan_pdf_page": 128, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Delaware Water Gap", "ambiguities": ["name has no cave word: the type of feature is unverified", "the heading follows a Carpenter map on the same page; the quadrangle line belongs to this heading, not to the map", "do not read 'Cold' in the name as the alias 'Cold Cave' used elsewhere (the Lancaster alias heading COLD CAVE (See Wind Cave) is a different lead)"]},
+    {"n": 3, "numbered_lead": 118, "index_name": "Indian Cave", "index_county_as_printed": "Northampton Co.", "index_printed_page": 125, "verified_heading": "INDIAN CAVE", "scan_pdf_page": 129, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Easton", "ambiguities": ["name collision: two Indian Cave leads in Clarion County (leads 116 and 117, each with a Foxburg Quadrangle heading), Indian Cave Dauphin ('Indian'), Indian Caves in Fulton and Historic Indian Cave in Huntingdon are different leads; the Easton quadrangle line and the Northampton section separate this one", "do not match on the name alone"]},
+    {"n": 4, "numbered_lead": 197, "index_name": "Redington Caves", "index_county_as_printed": "Northampton Co.", "index_printed_page": 125, "verified_heading": "REDINGTON CAVES", "scan_pdf_page": 129, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Allentown", "ambiguities": ["plural group name: one cave or several is unresolved"]},
+    {"n": 5, "numbered_lead": 266, "index_name": "Wolf Cave", "index_county_as_printed": "Northampton Co.", "index_printed_page": 125, "verified_heading": "WOLF CAVE", "scan_pdf_page": 129, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Allentown", "ambiguities": ["last Northampton heading; an OTHER CAVES paragraph follows at the top of PDF 130", "common name: do not match on it alone"]},
+    {"n": 6, "numbered_lead": 143, "index_name": "LOST RIVER CAVERNS", "index_county_as_printed": "North. Co.", "index_printed_page": 45, "verified_heading": "LOST RIVER CAVERNS", "scan_pdf_page": 47, "pdf_minus_index": 2, "match_class": "exact_name", "quadrangle": null, "ambiguities": ["county unresolved: see lost_river_county_question", "capitalised commercial row; whether it is open, closed or changed is not shown and is not inferred", "the extract's PDF 47 holds the heading alone, with no other line"]}
+  ],
+  "figures_captions_and_cross_references_not_counted_as_entries": [
+    "CARPENTER CAVE + NORTHAMPTON COUNTY + survey credit + FEET (PDF 128): the Carpenter map",
+    "OTHER CAVES (PDF 130): the closing paragraph of the Northampton section, not a lead",
+    "No cross-reference ('See ...') headings appear in the Northampton extract",
+    "SEAWRA CAVE + MIFFLIN COUNTY (PDF 126): a Mifflin map on a Monroe-section page",
+    "Running headers 'NATIONAL SPELEOLOGICAL SOCIETY' and 'BULLETIN NUMBER 15, DECEMBER 1953'"
+  ],
+  "adjacent_entries_not_counted_as_northampton_leads": [
+    "PDF 46-49: LINCOLN CAVERNS, ONYX CAVE and PENN'S CAVE (commercial block) besides Lost River Caverns.",
+    "PDF 126-127: SEAWRA CAVE (Mifflin), MONROE COUNTY with HARTMAN CAVE, MONTGOMERY COUNTY with PORT KENNEDY CAVES, MONTOUR COUNTY with MAUSDALE CAVE, NAREHOOD CAVE and STAMM CAVE. Mausdale and Narehood differ from the index spellings Maudsdale and Narhood (Montour leads 149 and 168, index 123, +4): possible variants outside Northampton, unresolved.",
+    "PDF 130: NORTHUMBERLAND COUNTY label and TURBOTVILLE CAVE (Milton Quadrangle), then PERRY COUNTY entries: kept separate; Turbotville matches Northumberland lead 249."
+  ],
+  "remaining_tasks": [
+    "Read the Lost River Caverns entry on PDF 47 (or the printed index insert) to settle 'North. Co.'.",
+    "Read the printed footers on PDF 127-129 to confirm +4.",
+    "Read bodies to classify each lead as named description, report, destroyed or artificial; Cold Air (no cave word) is the name-flagged row.",
+    "Check the Easton, Allentown and Delaware Water Gap sheet scale and edition for the 1953 printing."
+  ],
+  "checks_not_run": "Code, body-text reading, footer reading and spatial checks NOT RUN by Claude.",
+  "published": 0
+}

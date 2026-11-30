@@ -1,0 +1,177 @@
+[
+  {
+    "name": "Barton Cave (Fayette County, PA)",
+    "lat": 39.88,
+    "lon": -79.62,
+    "radius_m": 19250,
+    "kind": "Cave",
+    "access": "Permission",
+    "sensitive": false,
+    "summary": "A natural stream cave in Forbes State Forest. The gate closes for winter bat hibernation. The Mid-Atlantic Karst Conservancy lists Memorial Day through Labor Day as the visiting season. Confirm gate status and permission with the forest district before visiting.",
+    "uncertainty_method": "The survey places Barton on the historic Uniontown quadrangle. The circle covers the entire Fayette County portion of the 15-minute sheet plus 1 km, keeping its winter roost location general.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 88",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=92",
+        "source_id": "pa-nss15-fayette-14",
+        "locator": "Barton Cave, PDF p. 92.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Fayette County entry 14.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS · Uniontown quadrangle, 1939",
+        "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/PA/62500/PA_Uniontown_222304_1939_62500_geo.pdf",
+        "source_id": "usgs-uniontown-1939",
+        "locator": "15-minute map sheet reprinted in 1944.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Census · Fayette County boundary",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=GEOID%3D%2742051%27&outFields=GEOID&returnGeometry=false&f=pjson",
+        "source_id": "tiger-county-42051",
+        "locator": "Modern county boundary used to clip the map sheet.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Barton Cave · winter gate",
+        "url": "https://www.karst.org/index.php/barton-cave/",
+        "source_id": "makc-barton",
+        "locator": "DCNR ownership and management of winter closure.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Manager · visiting season and contact",
+        "url": "https://www.karst.org/index.php/preserves-2/",
+        "source_id": "makc-preserves",
+        "locator": "Barton row. Check gate status before a visit.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · historical access",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=2",
+        "source_id": "pcc-long-2012-2",
+        "locator": "Barton Cave, permission each time in 2012.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Ohiopyle Cave (Fayette County, PA)",
+    "lat": 39.87,
+    "lon": -79.5,
+    "radius_m": 1550,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The bulletin describes a sandstone passage near the falls. It attributes the longer passage estimate to a second observer. The park identifies the falls observation deck for public viewing. Cave entry and current passage conditions are unverified.",
+    "uncertainty_method": "The bulletin gives about 100 yards from Ohiopyle Falls. The circle uses the state geological survey waterfall reference, rounded to a regional center. Its radius includes the rounding shift, the reported distance and a 1 km allowance for changes along the riverbank.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 90",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=94",
+        "source_id": "pa-nss15-fayette-176",
+        "locator": "Ohiopyle Cave, PDF p. 94.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Fayette County entry 176.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Geological Survey · Ohiopyle Falls",
+        "url": "https://elibrary.dcnr.pa.gov/PDFProvider.ashx?PromptToSave=False&Size=1137425&ViewerMode=2&action=PDFStream&chksum=&docID=1752596&docName=85_GeoFeat_OhiopyleFalls_FayetteCo&nativeExt=pdf&overlay=0&revision=0",
+        "source_id": "dcnr-ohiopyle-falls",
+        "locator": "Waterfall landmark, printed p. 1.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Ohiopyle State Park · visitor information",
+        "url": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/ohiopyle-state-park",
+        "source_id": "dcnr-ohiopyle",
+        "locator": "Current advisories and park office contact.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Ohiopyle falls observation deck",
+        "url": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/ohiopyle-state-park/wildlife-watching",
+        "source_id": "dcnr-falls-deck",
+        "locator": "Park guidance for viewing the falls.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Smith's Ladder Cave (Fayette County, PA)",
+    "lat": 39.79,
+    "lon": -79.77,
+    "radius_m": 6150,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The 1953 survey describes short natural passages below a sink on land that was privately owned. The later conservancy inventory lists Smith Ladder Cave with unknown access. Current condition and landowner permission are unverified.",
+    "uncertainty_method": "The bulletin describes the cave about 2.5 miles from Haydentown. The circle around the rounded USGS town reference includes that distance in all directions, the rounding shift and a 2 km allowance for the historical estimate.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 91",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=95",
+        "source_id": "pa-nss15-fayette-228",
+        "locator": "Smith's Ladder Cave, PDF p. 95.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Fayette County entry 228.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS · Haydentown",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1176686&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1176686",
+        "locator": "Public community used for the regional estimate.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · historical access",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=27",
+        "source_id": "pcc-long-2012-27",
+        "locator": "Smith Ladder Cave, access unknown in 1993.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "Obtain current landowner permission before visiting.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  }
+]
