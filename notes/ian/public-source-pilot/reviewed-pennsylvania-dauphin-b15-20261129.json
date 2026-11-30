@@ -1,0 +1,39 @@
+[
+  {
+    "name": "Wildcat Cave (Dauphin County, PA)",
+    "lat": 40.27,
+    "lon": -76.71,
+    "radius_m": 3500,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The 1953 survey describes a 50-foot limestone passage along Swatara Creek near Hummelstown. Current access is unknown. Guided tours at nearby Indian Echo Caverns apply only to that site.",
+    "uncertainty_method": "The bulletin places Wildcat about one mile from Hummelstown. The circle covers that distance from the rounded USGS town reference, with a 1.25 km allowance for the historical description. Its center marks the town.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953), printed p. 87",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=91",
+        "source_id": "pa-nss15-dauphin-262",
+        "locator": "Wildcat Cave, physical PDF page 91.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS community reference: Hummelstown",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1213972&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1213972",
+        "locator": "Community used to anchor the regional circle.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "Check current ownership and obtain permission before visiting.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  }
+]

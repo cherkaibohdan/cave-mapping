@@ -100,6 +100,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Send verified technical results to Codex for `docs/04-plan-for-schatten.md` after the concierge run (blocked on Ian's inputs)
 
 ## Codex
+- [x] 2026-11-29 Published Wildcat Cave, verified Indian Echo and matched three Montour headings. [Dauphin review](notes/ian/public-source-pilot/catalogue-evidence/pennsylvania-dauphin-review-20261129.json)
 - [x] 2026-11-29 Published Buffalo Creek and Hineman and verified all four Dauphin survey headings. [Armstrong release](notes/ian/public-source-pilot/catalogue-evidence/pennsylvania-armstrong-review-20261129.json)
 - [x] 2026-11-29 Published three Union County cave areas. Held Winfield after finding a later report of quarry loss. Armstrong has four leads ready for body review. [Union release](notes/ian/public-source-pilot/catalogue-evidence/pennsylvania-union-review-20261129.json)
 - [x] 2026-11-29 Published Eastville as a 10 km regional circle with winter bat guidance and access unknown. Four Clinton leads remain held. Published three of five Lebanon entries; four Union headings are ready. [Release checks](notes/ian/public-source-pilot/catalogue-evidence/pennsylvania-lebanon-review-20261129.json)

@@ -1,0 +1,82 @@
+{
+  "county": "Dauphin, Pennsylvania",
+  "reviewed": 4,
+  "published": 1,
+  "already_mapped": 1,
+  "held": 2,
+  "decisions": [
+    {
+      "lead": 34,
+      "name": "Brownstone Cave",
+      "decision": "held",
+      "reason": "The bulletin reports the entrance buried under road construction debris. The later conservancy entry gives access unknown in 1982. No reopening verified.",
+      "sources": [
+        "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=91",
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=18"
+      ]
+    },
+    {
+      "lead": 115,
+      "name": "Indian Cave (Pewee Cave), Lykens",
+      "decision": "held",
+      "reason": "The bulletin attributes the opening to probable prospecting based on spoil below the entrance. It is a separate feature from Indian Echo and was excluded from the natural cave layer.",
+      "sources": [
+        "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=91"
+      ]
+    },
+    {
+      "lead": 120,
+      "name": "Indian Echo Caverns",
+      "decision": "existing public catalog entry",
+      "catalog_id": "wd:Q15228646",
+      "access": "Tour",
+      "reason": "The signed-out catalog displays one canonical tour record with two cross-referenced IDs. The original survey names Hummelstown. The current operator sells guided tours.",
+      "sources": [
+        "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=45",
+        "https://www.wikidata.org/wiki/Q15228646",
+        "https://indianechocaverns.com/product/cavern-tour/"
+      ]
+    },
+    {
+      "lead": 262,
+      "name": "Wildcat Cave (Dauphin County, PA)",
+      "decision": "mapped",
+      "access": "Unknown",
+      "radius_m": 3500,
+      "reason": "The bulletin places Wildcat about one mile from Hummelstown. The circle covers that distance from the rounded USGS town reference, with a 1.25 km allowance for the historical description. Its center marks the town.",
+      "sources": [
+        "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=91",
+        "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1213972&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "https://mar.caves.org/caveaccess.htm"
+      ]
+    }
+  ],
+  "release": {
+    "signed_out_details": {
+      "Wildcat Cave (Dauphin County, PA)": "45319986bf5bc0b7efb87040"
+    },
+    "public_count": 4768,
+    "previous_documents_preserved": 4767,
+    "retry_additions": 0
+  },
+  "new_circle_source_checks": [
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1213972&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://mar.caves.org/caveaccess.htm",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf",
+      "status": 200,
+      "verified": true
+    }
+  ],
+  "import_tests_passed": 5,
+  "map_tests_passed": 15,
+  "next_county": "Montour, three survey headings cross-checked on physical page 127."
+}

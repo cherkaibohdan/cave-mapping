@@ -1,0 +1,44 @@
+{
+  "county": "Montour",
+  "rows": [
+    {
+      "lead_number": 149,
+      "index_name": "Maudsdale Cave",
+      "exact_heading": "MAUSDALE CAVE",
+      "scan_pdf_page": 127,
+      "ambiguities": [
+        "Spelling differs: index has 'Maudsdale' and the heading has 'MAUSDALE' (no 'd' before 's'). It is unknown whether this is an index typo, a heading typo, or an OCR error. Check the scan image.",
+        "Scan page 127 = printed page 123 + 4. This offset comes only from where the Montour headings appear. It is not checked against a printed page number on the scan."
+      ],
+      "status": "matched_spelling_variant"
+    },
+    {
+      "lead_number": 168,
+      "index_name": "Narhood Cave",
+      "exact_heading": "NAREHOOD CAVE",
+      "scan_pdf_page": 127,
+      "ambiguities": [
+        "Spelling differs: index has 'Narhood' and the heading has 'NAREHOOD' (extra 'E'). The source of the difference is unknown. Check the scan image.",
+        "Same unverified +4 page offset as lead 149."
+      ],
+      "status": "matched_spelling_variant"
+    },
+    {
+      "lead_number": 236,
+      "index_name": "Stamm Cave",
+      "exact_heading": "STAMM CAVE",
+      "scan_pdf_page": 127,
+      "ambiguities": [
+        "Same unverified +4 page offset as lead 149."
+      ],
+      "status": "matched_exact"
+    }
+  ],
+  "notes": [
+    "All three headings appear on scan page 127, in order, under 'MONTOUR COUNTY'. That section sits between 'MONTGOMERY COUNTY' / 'OTHER CAVES' and 'NORTHAMPTON COUNTY'.",
+    "No Montour heading appears on scan pages 124-126 or 128, so there is no sign the section runs onto another page.",
+    "Only headings were reviewed. The body text was not supplied, and no coordinates, ownership or access details were inferred."
+  ],
+  "independent_check": "The original bulletin on physical PDF page 127 shows printed page 123 and the headings Mausdale Cave, Narehood Cave and Stamm Cave under Montour County.",
+  "survey_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=127"
+}
