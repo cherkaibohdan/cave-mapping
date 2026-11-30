@@ -1,0 +1,68 @@
+{
+  "county": "Lawrence, Pennsylvania",
+  "reviewed": 2,
+  "published": 0,
+  "held": 2,
+  "decisions": [
+    {
+      "lead": 102,
+      "name": "Harlansburg Cave",
+      "historical_alias": "Fossil Caverns",
+      "survey_printed_page": 110,
+      "decision": "held",
+      "access": "Gated; advance arrangements with preserve manager",
+      "reason": "The conservancy asks to minimize location publicity and withholds public directions and cave maps. No authorization for a Terra search circle was found. The historical survey reports winter bat use. The decision follows the publication policy.",
+      "sources": [
+        "https://www.karst.org/index.php/2019/05/27/harlansburg-cave-management-plan/",
+        "https://www.karst.org/index.php/2019/05/23/harlansburg-cave/"
+      ]
+    },
+    {
+      "lead": 206,
+      "name": "Rose Point Cave",
+      "survey_printed_pages": [
+        110,
+        111
+      ],
+      "decision": "held",
+      "access": "Last reported as posted property. No verified present access.",
+      "reason": "Later visitor reports and the 1976 geological survey document quarry destruction. Searches failed to establish a surviving entrance. The conservancy leaves open the possibility of isolated fragments. Portersville is a separate cave.",
+      "sources": [
+        "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=114",
+        "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=115",
+        "https://www.karst.org/index.php/1999/10/19/rose-point-and-portersville-caves/"
+      ]
+    }
+  ],
+  "source_checks": [
+    {
+      "source": "survey",
+      "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "source": "publication",
+      "url": "https://www.karst.org/index.php/2019/05/27/harlansburg-cave-management-plan/",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "source": "access",
+      "url": "https://www.karst.org/index.php/2019/05/23/harlansburg-cave/",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "source": "quarry",
+      "url": "https://www.karst.org/index.php/1999/10/19/rose-point-and-portersville-caves/",
+      "status": 200,
+      "verified": true
+    }
+  ],
+  "duplicate_check": "No matching names or historical alias in the 2,304 catalog rows, 3,040 public area records or six public places in the class copy. Live duplicate verification was unavailable. Neither lead qualified for publication.",
+  "release": "No production writes. Last signed-out verification remains the Somerset release of 4,774 records.",
+  "local_import_tests_passed": 5,
+  "local_map_tests_passed": 15,
+  "next_county": "Clarion. Two distinct historical descriptions share the same heading."
+}

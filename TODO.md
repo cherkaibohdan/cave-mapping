@@ -100,6 +100,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Send verified technical results to Codex for `docs/04-plan-for-schatten.md` after the concierge run (blocked on Ian's inputs)
 
 ## Codex
+- [x] 2026-11-30 Reviewed Harlansburg and Rose Point and checked the two distinct Clarion entries. [Lawrence review](notes/ian/public-source-pilot/catalogue-evidence/pennsylvania-lawrence-review-20261130.json)
 - [x] 2026-11-30 Reviewed both Bucks leads. Neither qualified for a public circle. Confirmed Harlansburg spelling for the Lawrence review. [Bucks decisions](notes/ian/public-source-pilot/catalogue-evidence/pennsylvania-bucks-review-20261130.json)
 - [x] 2026-11-30 Published the Breastwork historical lead, held Shafer Run, and matched two Bucks headings. [Somerset review](notes/ian/public-source-pilot/catalogue-evidence/pennsylvania-somerset-review-20261130.json)
 - [x] 2026-11-30 Published Bellrock and Dravosburg and verified two Somerset headings. [Allegheny review](notes/ian/public-source-pilot/catalogue-evidence/pennsylvania-allegheny-review-20261130.json)

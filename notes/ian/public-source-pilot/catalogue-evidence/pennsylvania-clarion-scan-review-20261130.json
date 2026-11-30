@@ -1,0 +1,31 @@
+{
+  "county": "Clarion",
+  "rows": [
+    {
+      "lead_number": 116,
+      "index_name": "Indian Cave",
+      "exact_heading": "INDIAN CAVE",
+      "scan_pdf_page": 83,
+      "ambiguities": [
+        "Two identical 'INDIAN CAVE' headings appear on scan page 83 under 'CLARION COUNTY'. Lead 116 is assigned to the first occurrence by index order only. That assignment is not confirmed by body text.",
+        "Identical index names (116 and 117) may be two distinct caves, or one duplicated entry. Read the body text to find distinguishing details such as township, quadrangle or description.",
+        "Printed page 79 to scan page 83 (+4 offset) is inferred from the county heading sequence: Centre on 81-82, Clarion on 83, Clearfield/Clinton on 83, Cumberland on 84. The printed folio number on scan 83 was not observed directly."
+      ],
+      "status": "matched_pending_body_verification"
+    },
+    {
+      "lead_number": 117,
+      "index_name": "Indian Cave",
+      "exact_heading": "INDIAN CAVE",
+      "scan_pdf_page": 83,
+      "ambiguities": [
+        "Lead 117 is assigned to the second 'INDIAN CAVE' heading on scan page 83 by index order only. That assignment is not confirmed by body text.",
+        "Read the body text to confirm that this is a separate cave from lead 116 and not a duplicate or continuation entry.",
+        "The +4 printed-to-scan offset is inferred from heading sequence, not from an observed folio number."
+      ],
+      "status": "matched_pending_body_verification"
+    }
+  ],
+  "independent_body_check": "The two entries are distinct. The first describes a limestone passage with a chimney. The second describes a sandstone cavity and reports seasonal bat use. Lead numbers remain associated by index order. Access and eligibility for publication require separate review.",
+  "survey_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=83"
+}
