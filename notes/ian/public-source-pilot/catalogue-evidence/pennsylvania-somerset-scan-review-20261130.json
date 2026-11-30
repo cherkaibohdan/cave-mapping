@@ -1,0 +1,52 @@
+{
+  "county": "Somerset",
+  "rows": [
+    {
+      "lead_number": 32,
+      "index_name": "Breastwork Cave",
+      "exact_heading": "BREASTWORK CAVE",
+      "scan_pdf_page": 134,
+      "ambiguities": [
+        "Index gives printed page 130, but the heading appears on physical page 134. A +4 offset is inferred from this match and is not verified against a page folio.",
+        "'BREASTWORK FARM.' on the same page looks like a map or plan label, not a separate cave heading. It was not treated as its own lead.",
+        "This assumes the supplied 'physical_pages_headings' keys are scan PDF page numbers."
+      ],
+      "status": "matched"
+    },
+    {
+      "lead_number": 220,
+      "index_name": "Shafer Run Cave",
+      "exact_heading": "SHAFER RUN CAVE",
+      "scan_pdf_page": 134,
+      "ambiguities": [
+        "Same printed-to-physical offset (130 to 134) applies, inferred and not verified.",
+        "This assumes the 'physical_pages_headings' keys are scan PDF page numbers."
+      ],
+      "status": "matched"
+    }
+  ],
+  "unindexed_or_excluded_headings_on_somerset_page": [
+    {
+      "scan_pdf_page": 134,
+      "heading": "PAXTONVILLE CAVE",
+      "note": "Appears before 'SOMERSET COUNTY'. It is likely a continuation of the Snyder County section from page 133. Excluded."
+    },
+    {
+      "scan_pdf_page": 134,
+      "heading": "MCCLURE CAVE",
+      "note": "Appears after 'SHAFER RUN CAVE' and before a second 'SNYDER COUNTY' label. It is not in the supplied Somerset index. It could be an unindexed Somerset entry or the title of a Snyder County map. Unresolved; do not assign it to Somerset without the page image.",
+      "status": "ambiguous"
+    },
+    {
+      "scan_pdf_page": 134,
+      "heading": "SNYDER COUNTY / WILLIAM DEVITT JR. / NATIONAL SPELEOLOGICAL SOCIETY",
+      "note": "These look like map-block labels (county caption, drafter credit, publisher). They are not section headings or leads. Excluded."
+    }
+  ],
+  "section_notes": [
+    "Page 131 ends with the 'PHILADELPHIA COUNTY' heading. Pages 132-133 are Snyder County. Page 135 starts Union County. None of these contain Somerset leads.",
+    "No Somerset heading appears on pages 131-133 or 135. That is consistent with the index's single printed page, 130."
+  ],
+  "independent_check": "Printed page 130 corresponds to PDF page 134. The redacted survey contains the two matched headings under Somerset County.",
+  "survey_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=134"
+}

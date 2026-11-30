@@ -1,0 +1,76 @@
+{
+  "county": "Allegheny, Pennsylvania",
+  "reviewed": 2,
+  "published": 2,
+  "caves_represented": 3,
+  "decisions": [
+    {
+      "lead": 18,
+      "name": "Bellrock Caves (Allegheny County, PA)",
+      "decision": "mapped",
+      "access": "Unknown",
+      "radius_m": 3250,
+      "reason": "Two neighboring caves formed where sandstone split apart. The survey describes a vertical drop in one and roof collapse in the other. Conservancy records list access as unknown for both. Current entry conditions are unverified.",
+      "sources": [
+        "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=55",
+        "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1187277&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=23",
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=26",
+        "https://mar.caves.org/caveaccess.htm"
+      ]
+    },
+    {
+      "lead": 72,
+      "name": "Dravosburg Cave (Allegheny County, PA)",
+      "decision": "mapped",
+      "access": "Unknown",
+      "radius_m": 4000,
+      "reason": "The survey describes a sandstone cave with two rooms and reports rockfalls and vibration from passing trains in 1953. A later conservancy record lists access as unknown. Present conditions and permission to enter are unverified.",
+      "sources": [
+        "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=55",
+        "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1173461&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=7",
+        "https://mar.caves.org/caveaccess.htm"
+      ]
+    }
+  ],
+  "release": {
+    "signed_out_details": {
+      "Bellrock Caves (Allegheny County, PA)": "03f3c7f4c744a18712265e43",
+      "Dravosburg Cave (Allegheny County, PA)": "218b4d3921c8b7c7d15eab9f"
+    },
+    "public_count": 4773,
+    "previous_documents_preserved": 4771,
+    "retry_additions": 0
+  },
+  "source_checks": [
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1173461&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1187277&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://mar.caves.org/caveaccess.htm",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf",
+      "status": 200,
+      "verified": true
+    }
+  ],
+  "import_tests_passed": 5,
+  "map_tests_passed": 15,
+  "next_county": "Somerset. Two headings verified on printed page 130."
+}

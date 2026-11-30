@@ -1,0 +1,100 @@
+[
+  {
+    "name": "Bellrock Caves (Allegheny County, PA)",
+    "lat": 40.54,
+    "lon": -80.18,
+    "radius_m": 3250,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "Two neighboring caves formed where sandstone split apart. The survey describes a vertical drop in one and roof collapse in the other. Conservancy records list access as unknown for both. Current entry conditions are unverified.",
+    "uncertainty_method": "The original bulletin describes a distance of 0.75 miles from Sewickley. The circle covers that distance from the rounded USGS community reference in all directions, plus 1.25 km for historical uncertainty.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953), printed p. 53",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=55",
+        "source_id": "pa-nss15-allegheny-18",
+        "locator": "Bellrock Caves, physical PDF page 55.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS community reference: Sewickley",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1187277&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1187277",
+        "locator": "Community used to anchor the regional circle.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy: Bellrock #1",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=23",
+        "source_id": "pcc-long-2012-114",
+        "locator": "PA ID 114. Access unknown; entry updated in 1994.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy: Bellrock #2",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=26",
+        "source_id": "pcc-long-2012-115",
+        "locator": "PA ID 115. Access unknown; entry updated in 1997.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "Obtain current landowner permission before visiting.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Dravosburg Cave (Allegheny County, PA)",
+    "lat": 40.35,
+    "lon": -79.89,
+    "radius_m": 4000,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The survey describes a sandstone cave with two rooms and reports rockfalls and vibration from passing trains in 1953. A later conservancy record lists access as unknown. Present conditions and permission to enter are unverified.",
+    "uncertainty_method": "The original bulletin describes a distance of 1.5 miles from Dravosburg. The circle covers that distance from the rounded USGS community reference in all directions, plus 1.25 km for historical uncertainty.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953), printed p. 53",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=55",
+        "source_id": "pa-nss15-allegheny-72",
+        "locator": "Dravosburg Cave, physical PDF page 55.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS community reference: Dravosburg",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1173461&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1173461",
+        "locator": "Community used to anchor the regional circle.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy: Dravosburg",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=7",
+        "source_id": "pcc-long-2012-116",
+        "locator": "PA ID 116. Access unknown; entry updated in 2000.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "Obtain current landowner permission before visiting.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  }
+]
