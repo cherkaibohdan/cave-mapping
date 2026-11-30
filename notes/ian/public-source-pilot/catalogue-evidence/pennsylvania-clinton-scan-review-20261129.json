@@ -1,0 +1,66 @@
+{
+  "created": "2026-11-29",
+  "scope": "All 5 Clinton County numbered leads in context/pennsylvania-b15-index.json (printed index pages as transcribed) checked against context/pa-clinton-headings.json (extracted headings by physical PDF page 81-85). Read-only; no web calls. No coordinates or publication.",
+  "limits": [
+    "The scan gives headings, quadrangle lines, figure labels and 'REDACTED' placeholders only. I read no entry text, so each lead's status (named description, report, destroyed, artificial) is unverified pending body check, and I cannot see whether any entry covers several numbered caves.",
+    "A matched heading shows a printed entry exists; it does not establish a mappable cave, a located entrance or present access.",
+    "OCR damage may remain in headings; where the index and scan differ I keep both spellings.",
+    "I did not see printed footers for these pages. Physical PDF pages are the scan's page keys.",
+    "Quadrangle sheet scale and edition for the 1953 printing are unverified.",
+    "Figure credits name surveyors; I have not copied personal names."
+  ],
+  "line_classes_used": {
+    "clear_heading": "a cave name on the page where the entry starts, normally followed by a quadrangle line",
+    "figure_caption": "a name repeated with a county label and a survey credit, or ENTRANCE, PLAN, PROFILE or FEET captions: a cave map or photograph",
+    "cross_reference_heading": "a heading of the form 'X CAVE (See Y Cave)'; none appears in the Clinton extract",
+    "county_or_page_header": "'CLINTON COUNTY', 'BULLETIN NUMBER 15, DECEMBER 1953', 'NATIONAL SPELEOLOGICAL SOCIETY'",
+    "adjacent_entry": "an entry from a neighbouring county on the same page"
+  },
+  "section_extent": {
+    "clinton_county_section": "PDF 83 only. The CLINTON COUNTY label appears on PDF 83 after the Clarion entries (two INDIAN CAVE headings) and an empty CLEARFIELD COUNTY label; all five Clinton headings follow on the same page, ending with TYLERSVILLE CAVES; the CUMBERLAND COUNTY label begins PDF 84.",
+    "page_split": "All five leads are indexed at 79 and all five sit on PDF 83."
+  },
+  "page_offset_finding": {
+    "clinton_county": "+4 for all 5 leads, with no exceptions (printed 79 on PDF 83)",
+    "caution": "Observation within this county; each row keeps its own scan page. +4 continues the run seen in late Centre, Cumberland, Mifflin, Huntingdon, Perry, Westmoreland, Snyder, York, Lancaster, Lycoming and Fayette."
+  },
+  "order_check": "The heading order on the scan (Eastville, Flemington Cellar, Logan Mills, Salona, Tylersville) is identical to the index order for the 5 leads.",
+  "multiple_cave_numbers_check": "None of the five headings carries a numbered suffix such as 'No. 1' or 'No. 2'. Tylersville Caves is a plural group name, so it may cover several caves, but nothing in the extract shows a count. Eastville Cave is followed by six 'REDACTED' lines before the next heading; that length alone says nothing about how many caves it covers. I cannot tell from the headings whether any Clinton entry numbers several caves.",
+  "aliases_check": "No index name has a parenthetical alias, and the extract has no 'See' cross-reference heading. No alias is recorded.",
+  "missing_headings_check": "None missing. All five index names have a clear scan heading.",
+  "totals": {
+    "leads": 5,
+    "exact_name_clear_heading": 5,
+    "name_variant_clear_heading": 0,
+    "heading_name_not_extracted": 0,
+    "not_found": 0,
+    "check": "5 = 5",
+    "page_discrepancies_with_local_offset": 0,
+    "leads_with_a_figure_caption": 0,
+    "cross_reference_headings": 0,
+    "numbered_series_leads": 0,
+    "plural_group_names": 1,
+    "uncertain_headings": 0,
+    "quadrangle_lines": "Lock Haven 3 (Flemington Cellar, Logan Mills, Salona), Williamsport 1 (Eastville), Millheim 1 (Tylersville) = 5"
+  },
+  "rows": [
+    {"n": 1, "numbered_lead": 78, "index_name": "Eastville Cave", "index_printed_page": 79, "verified_heading": "EASTVILLE CAVE", "scan_pdf_page": 83, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Williamsport", "ambiguities": ["first Clinton heading, directly after the CLINTON COUNTY label", "the quadrangle line reads Williamsport; an earlier extract of the same page also showed a Lock Haven line next to this heading, so the entry may be printed against two sheets; unresolved, and neither sheet is taken as a location", "the entry body is long (six redacted lines before the next heading); whether it covers one cave or more is unverified"]},
+    {"n": 2, "numbered_lead": 86, "index_name": "Flemington Cellar", "index_printed_page": 79, "verified_heading": "FLEMINGTON CELLAR", "scan_pdf_page": 83, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Lock Haven", "ambiguities": ["name has no cave word and contains 'Cellar': a natural cave, a cave used as a cellar or an artificial structure; type unverified", "the name matches a place name; do not infer position from it"]},
+    {"n": 3, "numbered_lead": 140, "index_name": "Logan Mills Cave", "index_printed_page": 79, "verified_heading": "LOGAN MILLS CAVE", "scan_pdf_page": 83, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Lock Haven", "ambiguities": ["not Logan Cave in Blair County (lead 139), a different lead; do not match on the shared first word"]},
+    {"n": 4, "numbered_lead": 212, "index_name": "Salona Cave", "index_printed_page": 79, "verified_heading": "SALONA CAVE", "scan_pdf_page": 83, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Lock Haven", "ambiguities": ["name matches a place name; do not infer position from it"]},
+    {"n": 5, "numbered_lead": 251, "index_name": "Tylersville Caves", "index_printed_page": 79, "verified_heading": "TYLERSVILLE CAVES", "scan_pdf_page": 83, "pdf_minus_index": 4, "match_class": "exact_name", "quadrangle": "Millheim", "ambiguities": ["plural group name: one cave or several, and any internal numbering, is unresolved", "last Clinton heading; the CUMBERLAND COUNTY label follows on the next page"]}
+  ],
+  "figures_captions_and_neighbour_entries_not_counted_as_clinton_leads": [
+    "PDF 81-82: Centre entries VEILED LADY CAVE (with PLAN/PROFILE/ENTRANCE captions and a Stover map label), WADDLE CAVE and WHITE ROCK QUARRY CAVE, a Veiled Lady map with 'CENTRE COUNTY' and 'FEET', and an OTHER CAVES paragraph: all Centre.",
+    "PDF 83: two INDIAN CAVE headings (Foxburg Quadrangle) under CLARION COUNTY, matching Clarion leads 116 and 117 (index 79, +4); both are body headings with their own quadrangle lines, which supports two separate printed entries, but whether they are two caves is unverified. A CLEARFIELD COUNTY label with no heading under it follows; the index has no Clearfield row.",
+    "PDF 84-85: CUMBERLAND COUNTY entries BOILING SPRINGS CAVES, BOWMANSDALE CAVE, CARNEGIE CAVE and CENTREVILLE CAVE, an ENTRANCE caption and a CARNEGIE CAVE map with 'CUMBERLAND COUNTY', a survey credit and 'FEET'; see the Cumberland review.",
+    "Running headers 'NATIONAL SPELEOLOGICAL SOCIETY' and 'BULLETIN NUMBER 15, DECEMBER 1953'."
+  ],
+  "remaining_tasks": [
+    "Read the printed footer on PDF 83 to confirm +4 and that all five entries start on printed 79.",
+    "Read the five bodies to classify each lead as named description, report, destroyed or artificial, to see whether Eastville or Tylersville covers several caves, and to settle Eastville's one-or-two-sheet quadrangle line; Flemington Cellar is the name-flagged row.",
+    "Check the Williamsport, Lock Haven and Millheim sheet scale and edition for the 1953 printing."
+  ],
+  "checks_not_run": "Code, body-text reading, footer reading and spatial checks NOT RUN by Claude.",
+  "published": 0
+}

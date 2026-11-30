@@ -1,0 +1,172 @@
+{
+  "survey": "Caves of Pennsylvania, NSS Bulletin 15 (1953), Northampton County",
+  "release_date": "2026-11-29",
+  "summary": {
+    "reviewed": 6,
+    "published": 3,
+    "held": 3,
+    "radius_range_m": [
+      1900,
+      4350
+    ]
+  },
+  "lead_decisions": [
+    {
+      "lead": 41,
+      "survey_heading": "CARPENTER CAVE",
+      "printed_page": 123,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=127",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "held",
+      "reason": "The conservancy listed no caving. Later grotto minutes describe seeking individual owner permission. General access or reopening was not verified.",
+      "additional_sources": [
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=12",
+        "https://gag.caves.org/minutes/Minutes2.pdf"
+      ]
+    },
+    {
+      "lead": 49,
+      "survey_heading": "COLD AIR",
+      "printed_page": 124,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=128",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "held",
+      "reason": "The NPS confirms a natural sandstone talus cave despite the older bulletin terminology. The park superintendent closes caves to public entry to protect bats.",
+      "additional_sources": [
+        "https://www.nps.gov/articles/nps-geodiversity-atlas-delaware-water-gap-national-recreation-area-new-jersey-and-pennsylvania.htm",
+        "https://www.nps.gov/dewa/learn/management/upload/DEWA-Compendium-Update-JAN2026-508-Compliant-1.pdf"
+      ]
+    },
+    {
+      "lead": 118,
+      "survey_heading": "INDIAN CAVE",
+      "printed_page": 125,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=129",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "identity_note": "The bulletin specifies the Delaware River. The PCC inventory names Indian (Bath) and Indian No. 1 separately. Neither access listing was transferred without a verified match.",
+      "decision": "mapped",
+      "name": "Indian Cave (Northampton County, PA)",
+      "radius_m": 4350,
+      "access": "Unknown"
+    },
+    {
+      "lead": 197,
+      "survey_heading": "REDINGTON CAVES",
+      "printed_page": 125,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=129",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "held",
+      "reason": "The plural heading covers two separately numbered quarry caves. Both are listed as no caving. The survey also documents serious industrial hazards. Neither was mapped.",
+      "additional_sources": [
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=17",
+        "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=31"
+      ]
+    },
+    {
+      "lead": 266,
+      "survey_heading": "WOLF CAVE",
+      "printed_page": 125,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=129",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+      "decision": "mapped",
+      "name": "Wolf Cave (Northampton County, PA)",
+      "radius_m": 3950,
+      "access": "Unknown"
+    },
+    {
+      "lead": 143,
+      "survey_heading": "LOST RIVER CAVERNS",
+      "printed_page": 45,
+      "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=47",
+      "index_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+      "decision": "mapped",
+      "name": "Lost River Caverns (Northampton County, PA)",
+      "radius_m": 1900,
+      "access": "Tour"
+    }
+  ],
+  "published_source_link_checks": [
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1176793&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1196157&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1204603&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://lostcave.com/directions/",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://lostcave.com/tour-information/",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://mar.caves.org/caveaccess.htm",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://www.norcopa.gov/our-communities",
+      "status": 200,
+      "verified": true
+    }
+  ],
+  "release": {
+    "previous": 4755,
+    "added": 3,
+    "total": 4758,
+    "previous_public_documents_preserved": 4755,
+    "new_on_retry": 0
+  },
+  "tests": {
+    "import_tests_passed": 5,
+    "map_ui_tests_passed": 15,
+    "public_detail_ids_verified": {
+      "Indian Cave (Northampton County, PA)": "06d0db4878399669cdd8a2d6",
+      "Lost River Caverns (Northampton County, PA)": "7d3c62fd7872e808c43d1335",
+      "Wolf Cave (Northampton County, PA)": "b6966f0e630d9378a0283c16"
+    }
+  },
+  "guest_check": {
+    "result": "passed",
+    "public_circles": 4758,
+    "mushpot_radius_m": 250,
+    "reviewed_batch_records_matched": 3,
+    "compact_bytes": 2162025,
+    "full_bytes": 9372135,
+    "source_map_retained": true,
+    "closed_access_retained": true,
+    "catalogue_entries": 540016,
+    "email_recovery_configured": false,
+    "code_recovery_available": true,
+    "workflow": "not requested"
+  },
+  "next_county": {
+    "county": "Clinton",
+    "headings_located": 5,
+    "published": 0,
+    "body_findings": "The Flemington entry describes an excavated brewery cellar. The Tylersville heading describes two caves. The Salona report describes quarry damage or burial. Check modern identities, access and survival before publishing.",
+    "description_url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=83"
+  }
+}

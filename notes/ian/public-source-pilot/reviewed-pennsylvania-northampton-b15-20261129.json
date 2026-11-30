@@ -1,0 +1,169 @@
+[
+  {
+    "name": "Indian Cave (Northampton County, PA)",
+    "lat": 40.76,
+    "lon": -75.19,
+    "radius_m": 4350,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The bulletin documents connected limestone rooms in a Delaware River bluff on land then privately owned. Current ownership and entry permission are unverified.",
+    "uncertainty_method": "The bulletin names the river reach at Sandts Eddy. The circle uses the rounded USGS community reference and a reviewer-selected 4 km allowance for the river reach and the difference between the town and the historic river feature.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 125",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=129",
+        "source_id": "pa-nss15-northampton-118",
+        "locator": "Indian Cave, PDF p. 129.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Numbered entry 118.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS · Sandts Eddy",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1196157&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1196157",
+        "locator": "Populated place used as the regional reference.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "Obtain current permission before visiting.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Wolf Cave (Northampton County, PA)",
+    "lat": 40.72,
+    "lon": -75.46,
+    "radius_m": 3950,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "Historical accounts describe chambers near Seemsville. The 1952 visit found the entrance plugged. A later conservancy survey lists 170 feet of cave and records permission per visit in 2003. Present entry conditions and permission are unverified.",
+    "uncertainty_method": "The bulletin gives a one-mile estimate from Seemsville. The circle covers that distance in any direction, the rounding shift and a 2 km historical allowance. The two accounts in the bulletin describe the same lead.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 125",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=129",
+        "source_id": "pa-nss15-northampton-266",
+        "locator": "Wolf Cave, PDF p. 129.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=76",
+        "source_id": "pa-nss15-index-76",
+        "locator": "Numbered entry 266.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS · Seemsville",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1204603&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1204603",
+        "locator": "Populated place used as the regional reference.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Caves of Pennsylvania · continuation",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=130",
+        "source_id": "pa-nss15-wolf-followup",
+        "locator": "Printed p. 126, field visit in 1952.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy · Wolf Cave",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=22",
+        "source_id": "pcc-long-2012-22",
+        "locator": "Wolf Cave in Northampton County. Entry dated 2003, permission each time.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "Obtain current permission before visiting.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Lost River Caverns (Northampton County, PA)",
+    "lat": 40.58,
+    "lon": -75.34,
+    "radius_m": 1900,
+    "kind": "Cave",
+    "access": "Tour",
+    "sensitive": false,
+    "summary": "A limestone cavern with an underground river. The operator offers guided walking tours. Check the tour page for reservations and hours.",
+    "uncertainty_method": "The bulletin places Lost River Caverns half a mile from Hellertown. The circle includes that distance around the USGS town reference, the shift to a rounded center and a 1 km allowance for the historical town reference. Use the operator’s directions for a visit.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953) · printed p. 45",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=47",
+        "source_id": "pa-nss15-northampton-143",
+        "locator": "Lost River Caverns, PDF p. 47.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Bulletin foldout · numbered index",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=75",
+        "source_id": "pa-nss15-index-75",
+        "locator": "Numbered entry 143.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS · Hellertown",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1176793&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1176793",
+        "locator": "Populated place used as the regional reference.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Lost River Caverns · tours",
+        "url": "https://lostcave.com/tour-information/",
+        "source_id": "lostriver-tour",
+        "locator": "Guided tour and booking information.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Lost River Caverns · visitor directions",
+        "url": "https://lostcave.com/directions/",
+        "source_id": "lostriver-directions",
+        "locator": "Operator directions to the public visitor entrance.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Northampton County · Hellertown",
+        "url": "https://www.norcopa.gov/our-communities",
+        "source_id": "norcopa-hellertown",
+        "locator": "County community history identifies Lost River Caverns.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ]
+  }
+]
