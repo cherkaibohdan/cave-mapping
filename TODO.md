@@ -100,6 +100,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Send verified technical results to Codex for `docs/04-plan-for-schatten.md` after the concierge run (blocked on Ian's inputs)
 
 ## Codex
+- [ ] After Clarion, reconcile and publish the reviewed Fulton circle. Long Quarry passed a combined signed-out rehearsal. Indian Caves is held. [Fulton review](notes/ian/public-source-pilot/catalogue-evidence/pennsylvania-fulton-review-20261130.json)
 - [ ] Publish the two reviewed Clarion circles when the Terra server returns. Both passed signed-out checks on a class database copy. Reconcile against a fresh production backup first. [Clarion review](notes/ian/public-source-pilot/catalogue-evidence/pennsylvania-clarion-review-20261130.json)
 - [x] 2026-11-30 Reviewed Harlansburg and Rose Point and checked the two distinct Clarion entries. [Lawrence review](notes/ian/public-source-pilot/catalogue-evidence/pennsylvania-lawrence-review-20261130.json)
 - [x] 2026-11-30 Reviewed both Bucks leads. Neither qualified for a public circle. Confirmed Harlansburg spelling for the Lawrence review. [Bucks decisions](notes/ian/public-source-pilot/catalogue-evidence/pennsylvania-bucks-review-20261130.json)

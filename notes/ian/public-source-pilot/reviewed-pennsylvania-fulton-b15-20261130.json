@@ -1,0 +1,55 @@
+[
+  {
+    "name": "Long Quarry Cave (Fulton County, PA)",
+    "lat": 39.85,
+    "lon": -78.14,
+    "radius_m": 10000,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "Limestone cave and documented winter bat habitat. Nittany Grotto asks visitors to stay out September 1 through May 1. Current access is unknown. A 2006 trip required special permission. Contact Franklin County Grotto about access before planning a visit.",
+    "uncertainty_method": "The survey places the historical property about two miles from Needmore. A 10 km radius centered on the rounded USGS town reference keeps this winter roost at regional scale. The radius is an editorial estimate.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953), printed p. 100",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=104",
+        "source_id": "pa-nss15-fulton-142",
+        "locator": "Long Quarry Cave, physical PDF page 104.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS community reference: Needmore",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1182209&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1182209",
+        "locator": "Community used to anchor the regional circle.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Nittany Grotto voluntary bat moratorium",
+        "url": "https://mar.caves.org/moratorium.htm",
+        "source_id": "mar-bats-fulton",
+        "locator": "Fulton County entry and seasonal guidance.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Mid-Atlantic Karst Conservancy trip report (2006)",
+        "url": "https://www.karst.org/index.php/2006/05/27/long-quarry-cave-trip/",
+        "source_id": "makc-long-quarry-2006",
+        "locator": "Historical permission and local access contact.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Fulton County Natural Heritage Inventory (2008)",
+        "url": "https://www.naturalheritage.state.pa.us/CNAI_PDFs/Fulton%20County%20NHI%202008_WEB.pdf#page=122",
+        "source_id": "pnhp-fulton-2008",
+        "locator": "Printed page 102, Long Quarry Cave winter habitat.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ]
+  }
+]

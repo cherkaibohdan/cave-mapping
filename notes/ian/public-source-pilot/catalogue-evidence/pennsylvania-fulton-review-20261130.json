@@ -1,0 +1,77 @@
+{
+  "county": "Fulton, Pennsylvania",
+  "reviewed": 2,
+  "ready": 1,
+  "published": 0,
+  "decisions": [
+    {
+      "lead": 119,
+      "name": "Indian Caves",
+      "decision": "held",
+      "reason": "The bulletin reports archaeological material at the site. The Pennsylvania Archaeological Site Survey limits public location disclosure. No manager-approved visitor location was found. This hold is an editorial decision and the site has not been matched to a PASS registration.",
+      "printed_page": 100,
+      "physical_page": 104,
+      "access": "Unknown",
+      "sources": [
+        "https://www.pa.gov/agencies/phmc/historic-preservation/pashpo-survey/pa-archaeological-site-survey"
+      ]
+    },
+    {
+      "lead": 142,
+      "name": "Long Quarry Cave (Fulton County, PA)",
+      "decision": "regional circle ready",
+      "radius_m": 10000,
+      "access": "Unknown",
+      "evidence": "Limestone cave and documented winter bat habitat. Nittany Grotto asks visitors to stay out September 1 through May 1. Current access is unknown. A 2006 trip required special permission. Contact Franklin County Grotto about access before planning a visit.",
+      "sources": [
+        "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=104",
+        "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1182209&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "https://mar.caves.org/moratorium.htm",
+        "https://www.karst.org/index.php/2006/05/27/long-quarry-cave-trip/",
+        "https://www.naturalheritage.state.pa.us/CNAI_PDFs/Fulton%20County%20NHI%202008_WEB.pdf#page=122"
+      ],
+      "identity": "Fulton County cave, PCC ID 205. The 2012 deep cave list reports access unknown. MAKC documents permission for one trip in 2006. Neither source establishes present entry rights."
+    }
+  ],
+  "supporting_inventory": "https://www.legacy.caves.org/conservancy/pcc/Files/PA_Deep_Caves_2012-12-01.pdf#page=4",
+  "checks": {
+    "links": [
+      {
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1182209&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "status": 200,
+        "verified": true
+      },
+      {
+        "url": "https://mar.caves.org/moratorium.htm",
+        "status": 200,
+        "verified": true
+      },
+      {
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf",
+        "status": 200,
+        "verified": true
+      },
+      {
+        "url": "https://www.karst.org/index.php/2006/05/27/long-quarry-cave-trip/",
+        "status": 200,
+        "verified": true
+      },
+      {
+        "url": "https://www.naturalheritage.state.pa.us/CNAI_PDFs/Fulton%20County%20NHI%202008_WEB.pdf",
+        "status": 200,
+        "verified": true
+      }
+    ],
+    "combined_clarion_and_fulton_local_rehearsal": {
+      "previous_documents_preserved": 3040,
+      "added": 3,
+      "after": 3043,
+      "retry_added": 0,
+      "signed_out_list_and_details": 3
+    },
+    "import_tests_passed": 5,
+    "map_tests_passed": 15,
+    "duplicates": "No nearby match in the class database of circles, catalog and places. No Long Quarry record in the reviewed statewide batches. Live duplicate check outstanding."
+  },
+  "release": "Queued behind Clarion. No production writes. Both the known server connection and the existing public address were unavailable. Check current live records, rehearse on a fresh backup and verify public details before marking published."
+}

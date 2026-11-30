@@ -1,0 +1,94 @@
+{
+  "rows": [
+    {
+      "lead": 42,
+      "county": "Delaware Co.",
+      "index_name": "Castle Rock",
+      "heading": "DELAWARE COUNTY > CASTLE ROCK",
+      "scan_page": 91,
+      "printed_page": "87",
+      "resolved": true,
+      "uncertainties": [
+        "Printed-to-scan offset of +4 matches all six entries, but no printed folio appears in the supplied headings.",
+        "No 'SURVEYED' caption appears for this entry on scan 91, so there is no evidence of a survey map in the supplied headings.",
+        "Text after the heading is redacted. The entry's content was not checked."
+      ]
+    },
+    {
+      "lead": 99,
+      "county": "Lehigh Co.",
+      "index_name": "Guthsville Caves",
+      "heading": "LEHIGH COUNTY > GUTHSVILLE CAVES",
+      "scan_page": 116,
+      "printed_page": "112",
+      "resolved": true,
+      "uncertainties": [
+        "No 'SURVEYED' caption appears for this entry on scan 116.",
+        "Text after the heading is redacted. The entry's content was not checked."
+      ]
+    },
+    {
+      "lead": 103,
+      "county": "Monroe Co.",
+      "index_name": "Hartman Cave",
+      "heading": "MONROE COUNTY > HARTMAN CAVE",
+      "scan_page": 126,
+      "printed_page": "122",
+      "resolved": true,
+      "uncertainties": [
+        "The 'SURVEYED BY' caption on scan 126 belongs to SEAWRA CAVE / MIFFLIN COUNTY, not Hartman Cave. It should not be attributed to Hartman Cave.",
+        "A redacted line falls between 'OTHER CAVES' (Mifflin) and 'MONROE COUNTY'. Its content is unknown."
+      ]
+    },
+    {
+      "lead": 192,
+      "county": "Montgomery Co.",
+      "index_name": "Port Kennedy Caves",
+      "heading": "MONTGOMERY COUNTY > PORT KENNEDY CAVES",
+      "scan_page": 127,
+      "printed_page": "123",
+      "resolved": true,
+      "uncertainties": [
+        "No 'SURVEYED' caption appears for this entry on scan 127.",
+        "Text after the heading is redacted. The entry's content was not checked."
+      ]
+    },
+    {
+      "lead": 241,
+      "county": "Indiana Co.",
+      "index_name": "Strangford Cave",
+      "heading": "INDIANA COUNTY > STRANG FORD CAVE",
+      "scan_page": 110,
+      "printed_page": "106",
+      "resolved": true,
+      "uncertainties": [
+        "The heading OCR reads 'STRANG FORD CAVE' with a split. It is treated as the same name as the index entry.",
+        "A separate survey-map caption, 'STRANGFORD CAVE / INDIANA COUNTY / SURVEYED 1953 BY E. TAYLOR AND R. DUNN', appears on scan 111. The text entry is on 110 and the map is on 111.",
+        "Text after the heading is redacted. The entry's content was not checked."
+      ]
+    },
+    {
+      "lead": 249,
+      "county": "Northumberland Co.",
+      "index_name": "Turbotville Cave",
+      "heading": "NORTHUMBERLAND COUNTY > TURBOTVILLE CAVE",
+      "scan_page": 130,
+      "printed_page": "126",
+      "resolved": true,
+      "uncertainties": [
+        "The county heading OCR is split across two lines, 'NORTHUMBERLAND' and 'COUNTY'. They were joined.",
+        "No 'SURVEYED' caption appears for this entry on scan 130.",
+        "Text after the heading is redacted. The entry's content was not checked."
+      ]
+    }
+  ],
+  "unresolved": [],
+  "notes": [
+    "All 6 of 6 entries matched a county heading and cave heading on scan page = printed page + 4.",
+    "No access, ownership or location information was inferred.",
+    "A survey-map caption was found for only 1 of 6 entries (Strangford Cave, scan 111)."
+  ],
+  "reviewer": "Claude Code, supplied index and heading extracts only",
+  "independent_check": "All six names matched the original bulletin on the stated physical pages. Five printed folios matched directly in extracted text. The Lehigh folio is garbled in extraction. Claude saw headings only, so its comments on redactions are not evidence about entire entries. No access or publication decisions were made for these six.",
+  "next_county": "Delaware"
+}
