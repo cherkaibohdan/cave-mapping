@@ -4,6 +4,8 @@ Single shared list. Split by owner, ordered by priority within each. Each active
 Check a box and add the date when done; move finished items to the bottom.
 
 ## Bohdan
+
+- [ ] Reproduce the [offline raw-return sample](docs/terra_raw_detector.md) and nominate a documented cave and a comparable non-cave area for a blind test.
 - [x] 2026-10-04 Merged the Terra app to main so Ian can run it.
 - [ ] Decide what to show Ryan first (recommend Discover only; the rest is unvalidated).
 - [ ] Rehearse the 2026-09-29 presentation from START_HERE.md: six main slides with four minutes of notes, then one minute for questions. Use the financial backup only if asked.

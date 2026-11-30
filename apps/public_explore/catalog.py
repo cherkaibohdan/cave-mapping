@@ -72,6 +72,15 @@ CREATE TABLE IF NOT EXISTS catalog(
   region TEXT NOT NULL DEFAULT '', description TEXT NOT NULL DEFAULT '', access TEXT NOT NULL DEFAULT 'Unknown',
   source TEXT NOT NULL, source_url TEXT NOT NULL DEFAULT '', license TEXT NOT NULL, attribution TEXT NOT NULL,
   retrieved TEXT NOT NULL, extra TEXT NOT NULL DEFAULT '{}', place_id TEXT, dup_of TEXT, run TEXT);
+CREATE VIEW IF NOT EXISTS catalog_underground AS
+SELECT * FROM catalog WHERE dup_of IS NULL AND (
+  (type='Cave' AND kind NOT IN ('rock-cut architecture','rock shelter','half cave'))
+  OR type IN ('Lava tube','Tunnel','Storm drain','Catacomb')
+  OR kind IN ('sinkhole','doline','hypogeum','souterrain','deep bunker','air shaft','mine shaft','blind shaft',
+              'show mine','surface and underground mine','civil underground works','military underground works')
+  OR kind GLOB 'underground *' OR kind='adit' OR kind GLOB 'adit (*)'
+  OR kind='mineshaft' OR kind GLOB 'mineshaft (*)'
+);
 CREATE INDEX IF NOT EXISTS catalog_source ON catalog(source, run);
 CREATE VIRTUAL TABLE IF NOT EXISTS catalog_rtree USING rtree(rid, min_lng, max_lng, min_lat, max_lat);
 CREATE VIRTUAL TABLE IF NOT EXISTS catalog_fts USING fts5(name, content='catalog', content_rowid='rid', tokenize='unicode61 remove_diacritics 2');
@@ -102,7 +111,14 @@ def connect(path):
 
 
 def init(path):
-    with connect(path) as db: db.executescript(SCHEMA)
+    with connect(path) as db:
+        db.executescript(SCHEMA)
+        # Upgrade derived counts in existing installs without reimporting the source data.
+        if db.execute('PRAGMA user_version').fetchone()[0] == 0:
+            db.execute('BEGIN IMMEDIATE')
+            if db.execute('PRAGMA user_version').fetchone()[0] == 0:
+                build_map_counts(db)
+                db.execute('PRAGMA user_version=1')
 
 
 def clean_record(rec):
@@ -239,6 +255,25 @@ def build_featured(db):
     return len(out)
 
 
+def build_map_counts(db, notes=None):
+    db.execute('DELETE FROM catalog_grid')
+    for z in GRID_ZOOMS:
+        c = cell_deg(z)
+        db.execute('''INSERT INTO catalog_grid SELECT ?, CAST((lng+180)/? AS INTEGER), CAST((lat+90)/? AS INTEGER), type,
+                      COUNT(*), SUM(lat), SUM(lng) FROM catalog_underground GROUP BY 2, 3, type''', (z, c, c))
+    for src in SOURCES:
+        rows = db.execute('SELECT type, COUNT(*) n, MAX(retrieved) r FROM catalog_underground WHERE source=? GROUP BY type', (src,)).fetchall()
+        total = sum(r['n'] for r in rows)
+        dup = db.execute('SELECT COUNT(*) FROM catalog WHERE source=? AND dup_of IS NOT NULL', (src,)).fetchone()[0]
+        if not total and not dup:
+            db.execute('DELETE FROM catalog_sources WHERE source=?', (src,)); continue
+        note = (notes or {}).get(src)
+        db.execute('''INSERT INTO catalog_sources(source,retrieved,count,by_type,note) VALUES(?,?,?,?,?)
+            ON CONFLICT(source) DO UPDATE SET retrieved=excluded.retrieved,count=excluded.count,by_type=excluded.by_type,
+            note=COALESCE(?,catalog_sources.note)''',
+            (src, max((r['r'] or '') for r in rows) if rows else '', total, json.dumps({r['type']: r['n'] for r in rows} | ({'duplicates_merged': dup} if dup else {})), note or '', note))
+
+
 def finalize(path, log=print, notes=None):
     """Rebuild spatial index, dedupe, search index, cluster grids and source counts."""
     with connect(path) as db:
@@ -250,22 +285,7 @@ def finalize(path, log=print, notes=None):
         db.execute('INSERT INTO catalog_rtree SELECT rid, lng, lng, lat, lat FROM catalog WHERE dup_of IS NULL')
         db.execute("INSERT INTO catalog_fts(catalog_fts) VALUES('rebuild')")
         log(f'featured: {build_featured(db)}')
-        db.execute('DELETE FROM catalog_grid')
-        for z in GRID_ZOOMS:
-            c = cell_deg(z)
-            db.execute('''INSERT INTO catalog_grid SELECT ?, CAST((lng+180)/? AS INTEGER), CAST((lat+90)/? AS INTEGER), type,
-                          COUNT(*), SUM(lat), SUM(lng) FROM catalog WHERE dup_of IS NULL GROUP BY 2, 3, type''', (z, c, c))
-        for src in SOURCES:
-            rows = db.execute('SELECT type, COUNT(*) n, MAX(retrieved) r FROM catalog WHERE source=? AND dup_of IS NULL GROUP BY type', (src,)).fetchall()
-            total = sum(r['n'] for r in rows)
-            dup = db.execute('SELECT COUNT(*) FROM catalog WHERE source=? AND dup_of IS NOT NULL', (src,)).fetchone()[0]
-            if not total and not dup:
-                db.execute('DELETE FROM catalog_sources WHERE source=?', (src,)); continue
-            note = (notes or {}).get(src)
-            db.execute('''INSERT INTO catalog_sources(source,retrieved,count,by_type,note) VALUES(?,?,?,?,?)
-                ON CONFLICT(source) DO UPDATE SET retrieved=excluded.retrieved,count=excluded.count,by_type=excluded.by_type,
-                note=COALESCE(?,catalog_sources.note)''',
-                (src, max((r['r'] or '') for r in rows) if rows else '', total, json.dumps({r['type']: r['n'] for r in rows} | ({'duplicates_merged': dup} if dup else {})), note or '', note))
+        build_map_counts(db, notes)
         log(f'finalize: {time.time() - t:.1f}s')
     with connect(path) as db: db.execute('PRAGMA optimize')
 
@@ -316,8 +336,8 @@ def register_catalog(app, store, user, body, rate):
         tq = ','.join('?' * len(types))
         match = ' '.join('"' + w.replace('"', '') + '"*' for w in words)
         try:
-            rows = db.execute(f'''SELECT {item_cols} FROM catalog_fts f JOIN catalog c ON c.rid=f.rowid
-                WHERE catalog_fts MATCH ? AND c.dup_of IS NULL AND c.type IN ({tq}) ORDER BY bm25(catalog_fts) LIMIT ?''',
+            rows = db.execute(f'''SELECT {item_cols} FROM catalog_fts f JOIN catalog_underground c ON c.rid=f.rowid
+                WHERE catalog_fts MATCH ? AND c.type IN ({tq}) ORDER BY bm25(catalog_fts) LIMIT ?''',
                 (match, *types, SEARCH_LIMIT * 6)).fetchall()
             # Names that start with the query first, then better-described sources
             # (Wikidata, NPS) ahead of bulk mine inventories, then text relevance.
@@ -326,7 +346,7 @@ def register_catalog(app, store, user, body, rate):
                             SOURCES.get(ir[1]['source'], {}).get('priority', 99), ir[0]))
             return [r for _, r in ranked][:SEARCH_LIMIT]
         except sqlite3.OperationalError:
-            return db.execute(f"SELECT {item_cols} FROM catalog c WHERE c.name LIKE ? AND c.dup_of IS NULL AND c.type IN ({tq}) LIMIT ?",
+            return db.execute(f"SELECT {item_cols} FROM catalog_underground c WHERE c.name LIKE ? AND c.type IN ({tq}) LIMIT ?",
                               ('%' + q + '%', *types, SEARCH_LIMIT)).fetchall()
 
     @app.get('/api/catalog')
@@ -355,20 +375,20 @@ def register_catalog(app, store, user, body, rate):
                 clusters = [k for k in clusters if w <= k['lng'] <= e and s <= k['lat'] <= n]
                 total = sum(k['count'] for k in clusters)
             else:
-                total = db.execute(f'''SELECT COUNT(*) FROM (SELECT 1 FROM catalog_rtree r JOIN catalog c ON c.rid=r.rid
+                total = db.execute(f'''SELECT COUNT(*) FROM (SELECT 1 FROM catalog_rtree r JOIN catalog_underground c ON c.rid=r.rid
                     WHERE r.min_lng<=? AND r.max_lng>=? AND r.min_lat<=? AND r.max_lat>=? AND c.type IN ({tq}) LIMIT ?)''',
                     (*box, *kinds, MAX_ITEMS + 1)).fetchone()[0]
                 clusters = None
                 if total > MAX_ITEMS:
                     c = cell_deg(z)
-                    rows = db.execute(f'''SELECT COUNT(*) n, AVG(c.lat) la, AVG(c.lng) lo FROM catalog_rtree r JOIN catalog c ON c.rid=r.rid
+                    rows = db.execute(f'''SELECT COUNT(*) n, AVG(c.lat) la, AVG(c.lng) lo FROM catalog_rtree r JOIN catalog_underground c ON c.rid=r.rid
                         WHERE r.min_lng<=? AND r.max_lng>=? AND r.min_lat<=? AND r.max_lat>=? AND c.type IN ({tq})
                         GROUP BY CAST((c.lng+180)/? AS INTEGER), CAST((c.lat+90)/? AS INTEGER)''', (*box, *kinds, c, c)).fetchall()
                     clusters = [{'lat': r['la'], 'lng': r['lo'], 'count': r['n']} for r in rows]
                     total = sum(k['count'] for k in clusters)
             if clusters is not None and total > MAX_ITEMS:
                 return {'clusters': clusters, 'total': total, 'zoom': z}
-            rows = db.execute(f'''SELECT {item_cols} FROM catalog_rtree r JOIN catalog c ON c.rid=r.rid
+            rows = db.execute(f'''SELECT {item_cols} FROM catalog_rtree r JOIN catalog_underground c ON c.rid=r.rid
                 WHERE r.min_lng<=? AND r.max_lng>=? AND r.min_lat<=? AND r.max_lat>=? AND c.type IN ({tq}) LIMIT ?''',
                 (*box, *kinds, MAX_ITEMS)).fetchall()
         return {'items': [item(r) for r in rows], 'total': len(rows), 'zoom': z}
@@ -387,7 +407,7 @@ def register_catalog(app, store, user, body, rate):
         tq = ','.join('?' * len(kinds))
         with connect(path) as db:
             rows = db.execute(f'''SELECT {item_cols}, c.description, f.score, f.image, f.wiki FROM catalog_featured f
-                JOIN catalog c ON c.rid=f.rid WHERE f.score >= ? AND c.lng BETWEEN ? AND ? AND c.lat BETWEEN ? AND ? AND c.type IN ({tq})
+                JOIN catalog_underground c ON c.rid=f.rid WHERE f.score >= ? AND c.lng BETWEEN ? AND ? AND c.lat BETWEEN ? AND ? AND c.type IN ({tq})
                 ORDER BY f.score DESC, c.rid''', (0 if z >= LOCAL_ZOOM else 2, w, e, s, n, *kinds)).fetchall()
         best, seen = [], set()
         for r in rows:

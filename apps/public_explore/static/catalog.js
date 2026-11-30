@@ -14,16 +14,10 @@
     SEARCH_DEBOUNCE = 300,
     ATTRIBUTION = "Catalog: © OpenStreetMap contributors, Wikidata, USGS, BRGM &amp; others",
     SHOWN_VIEWS = ["", "catalog", "place", "source"],
-    SHAPES = {
-      Cave: "diamond", "Lava tube": "diamond",
-      Tunnel: "square", "Storm drain": "square", Mine: "square",
-      Catacomb: "triangle", "Heritage site": "triangle",
-    },
     INK = "#b8c9d4";
   const renderer = L.canvas({ padding: 0.25, tolerance: 5 }),
     layer = L.layerGroup(),
-    highlight = L.layerGroup().addTo(map),
-    featuredLayer = L.layerGroup();
+    highlight = L.layerGroup().addTo(map);
   const st = {
     on: localStorage.getItem("terra.catalog") !== "off",
     result: null, // last viewport response
@@ -38,7 +32,7 @@
     flyOnOpen: true,
     sources: null,
     attributed: false,
-    featured: [], // best-documented places in view (photo pins + Highlights cards)
+    featured: [], // best-documented places in view (Highlights cards)
   };
   const thumb = (file, width) =>
     "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file) + "?width=" + width;
@@ -70,20 +64,7 @@
         s = this._radius,
         o = this.options;
       ctx.beginPath();
-      if (o.shape === "diamond") {
-        ctx.moveTo(p.x, p.y - s - 1);
-        ctx.lineTo(p.x + s + 1, p.y);
-        ctx.lineTo(p.x, p.y + s + 1);
-        ctx.lineTo(p.x - s - 1, p.y);
-        ctx.closePath();
-      } else if (o.shape === "square") {
-        ctx.rect(p.x - s * 0.85, p.y - s * 0.85, s * 1.7, s * 1.7);
-      } else if (o.shape === "triangle") {
-        ctx.moveTo(p.x, p.y - s - 1);
-        ctx.lineTo(p.x + s + 0.5, p.y + s * 0.8);
-        ctx.lineTo(p.x - s - 0.5, p.y + s * 0.8);
-        ctx.closePath();
-      } else ctx.arc(p.x, p.y, s, 0, 2 * Math.PI);
+      ctx.arc(p.x, p.y, s, 0, 2 * Math.PI);
       r._fillStroke(ctx, this);
       if (o.label) {
         ctx.globalAlpha = 1;
@@ -181,35 +162,8 @@
   function curatedIds() {
     return new Set(T.places().map((p) => p.id));
   }
-  function drawFeatured() {
-    featuredLayer.clearLayers();
-    if (!visible()) return;
-    const adopted = curatedIds();
-    for (const item of st.featured) {
-      if (!accessOk(item) || (item.place_id && adopted.has(item.place_id))) continue;
-      const pin = el("div", undefined, "hl-pin" + (item.image ? "" : " hl-pin-text"));
-      if (item.image) pin.append(photo(item.image, 120, "", (img) => {
-        pin.classList.add("hl-pin-text");
-        img.replaceWith(el("span", GLYPH[item.type] || "●"));
-      }));
-      else pin.append(el("span", GLYPH[item.type] || "●"));
-      L.marker([item.lat, item.lng], {
-        icon: L.divIcon({ html: pin, className: "hl-icon", iconSize: [44, 44], iconAnchor: [22, 22] }),
-        riseOnHover: true,
-        zIndexOffset: 500,
-        keyboard: false,
-      })
-        .bindTooltip(() => el("span", [item.name, kindLine(item)].join(" · ")), { direction: "top", offset: [0, -20] })
-        .on("click", () => {
-          st.flyOnOpen = false;
-          location.hash = "/catalog/" + encodeURIComponent(item.id);
-        })
-        .addTo(featuredLayer);
-    }
-  }
   function draw() {
     layer.clearLayers();
-    drawFeatured();
     const r = st.result;
     if (!visible() || !r) return;
     if (r.clusters) {
@@ -237,7 +191,6 @@
       new Sym([item.lat, item.lng], {
         renderer,
         radius: 4,
-        shape: SHAPES[item.type] || "circle",
         color: INK,
         weight: 1.5,
         opacity: 0.95,
@@ -257,8 +210,6 @@
     const show = visible();
     if (show && !map.hasLayer(layer)) layer.addTo(map);
     if (!show && map.hasLayer(layer)) map.removeLayer(layer);
-    if (show && !map.hasLayer(featuredLayer)) featuredLayer.addTo(map);
-    if (!show && map.hasLayer(featuredLayer)) map.removeLayer(featuredLayer);
     const attr = map.attributionControl;
     if (attr && show !== st.attributed) {
       if (show) attr.addAttribution(ATTRIBUTION);
@@ -609,7 +560,6 @@
     if (!st.on) {
       st.viewAbort?.abort();
       layer.clearLayers();
-      featuredLayer.clearLayers();
     } else scheduleLoad(0);
     scheduleSearch();
   };

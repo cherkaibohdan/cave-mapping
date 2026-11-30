@@ -140,7 +140,7 @@ def test_upsert_idempotent_and_dedupe(app):
 
 def test_bbox_items_vs_clusters_and_types(app):
     many = [rec(i, 40 + (i % 50) * 0.01, -110 + (i // 50) * 0.01) for i in range(1600)]
-    load(app, many + [rec('c1', 40.2, -109.9, 'Lonely Cave', 'Cave', 'osm', kind='cave entrance')])
+    load(app, many + [rec('surface', 40.1, -109.9, 'Cave Road Ruins', 'Heritage site', 'osm', kind='ruins'), rec('c1', 40.2, -109.9, 'Lonely Cave', 'Cave', 'osm', kind='cave entrance')])
     c = TestClient(app)
     r = c.get('/api/catalog?bbox=-111,39,-109,41&zoom=9').json()
     assert 'clusters' in r and r['total'] == 1601 and sum(k['count'] for k in r['clusters']) == 1601
@@ -228,7 +228,7 @@ def test_featured_ranks_documented_places_and_spreads(app):
             extra={'commons_image': 'Mammoth Cave.jpg', 'wikipedia': 'https://en.wikipedia.org/wiki/Mammoth_Cave'}),
         rec(2, 37.185, -86.105, 'Nearby Pit', 'Cave', 'wikidata', kind='cave', extra={'commons_image': 'Pit.jpg'}),
         rec(3, 37.5, -86.5, 'Old Adit', 'Mine', 'mrds'),                       # nothing to show: not featured
-        rec(5, 37.7, -86.7, 'Quiet Falls', 'Other', 'osm', kind='waterfall'),   # local pick only when zoomed in
+        rec(5, 37.7, -86.7, 'Quiet Falls', 'Other', 'osm', kind='waterfall'),   # surface-only, even when zoomed in
         rec(4, 37.9, -85.5, '', 'Cave', 'wikidata', extra={'commons_image': 'Unnamed.jpg'}),  # unnamed: not featured
     ])
     with TestClient(app) as c:
@@ -240,8 +240,32 @@ def test_featured_ranks_documented_places_and_spreads(app):
         r = c.get('/api/catalog/featured', params={'bbox': '-86.2,37.1,-86.0,37.3', 'zoom': '16'})
         assert {i['name'] for i in r.json()['items']} == {'Mammoth Cave', 'Nearby Pit'}
         r = c.get('/api/catalog/featured', params={'bbox': '-86.8,37.6,-86.6,37.8', 'zoom': '11'})
-        assert [i['name'] for i in r.json()['items']] == ['Quiet Falls']
+        assert r.json()['items'] == []
         assert c.get('/api/catalog/featured', params={'bbox': '-86.8,37.6,-86.6,37.8', 'zoom': '6'}).json()['items'] == []
         assert c.get('/api/catalog/featured', params={'bbox': 'x'}).status_code == 422
         detail = c.get('/api/catalog/wikidata:1').json()['record']
         assert detail['image'] == 'Mammoth Cave.jpg'
+
+
+def test_surface_records_excluded_across_map_and_existing_install(app):
+    records = [('Cave', 'cave entrance'), ('Other', 'underground bunker (pillbox)'), ('Other', 'sinkhole'),
+               ('Mine', 'adit (historic)'), ('Heritage site', 'souterrain'), ('Other', 'waterfall'),
+               ('Heritage site', 'ruins'), ('Other', 'bunker (pillbox)'), ('Mine', 'mine')]
+    load(app, [rec(i, 30.2 + i / 1000, -97.8, 'Barton ' + kind, typ, 'osm', kind=kind)
+               for i, (typ, kind) in enumerate(records)])
+    path = app.state.catalog_path
+    with catalog.connect(path) as db:
+        db.execute('PRAGMA user_version=0')
+        db.execute('UPDATE catalog_grid SET count=999')
+        db.execute('UPDATE catalog_sources SET count=999')
+    catalog.init(path)
+    catalog.init(path)
+    with catalog.connect(path) as db:
+        assert db.execute('SELECT sum(count) FROM catalog_grid WHERE zoom=0').fetchone()[0] == 5
+        assert db.execute('SELECT count(*) FROM catalog').fetchone()[0] == 9
+    c = TestClient(app)
+    want = {kind for _, kind in records[:5]}
+    for query in ('?bbox=-98,30,-97,31&zoom=15', '?q=Barton'):
+        assert {r['kind'] for r in c.get('/api/catalog' + query).json()['items']} == want
+    assert c.get('/api/catalog/sources').json()['total'] == 5
+    assert c.get('/api/catalog/osm:5').json()['record']['source_url']
