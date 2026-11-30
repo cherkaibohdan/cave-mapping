@@ -1,0 +1,30 @@
+{
+  "county": "Fulton",
+  "rows": [
+    {
+      "lead_number": 119,
+      "index_name": "Indian Caves",
+      "exact_heading": "INDIAN CAVES",
+      "scan_pdf_page": 104,
+      "ambiguities": [
+        "Index printed page 100 vs. scan page 104 (offset +4); offset not independently verifiable from supplied data",
+        "County section heading on scan page 104 reads 'FUL TON COUNTY' (likely OCR split of 'FULTON COUNTY')"
+      ],
+      "status": "matched"
+    },
+    {
+      "lead_number": 142,
+      "index_name": "Long Quarry Cave",
+      "exact_heading": "LONG QUARRY CAVE",
+      "scan_pdf_page": 104,
+      "ambiguities": [
+        "Index printed page 100 vs. scan page 104 (offset +4); offset not independently verifiable from supplied data",
+        "County section heading on scan page 104 reads 'FUL TON COUNTY' (likely OCR split of 'FULTON COUNTY')"
+      ],
+      "status": "matched"
+    }
+  ],
+  "reviewer": "Claude Code",
+  "independent_check": "Both headings and printed folio 100 verified in the bulletin on physical page 104. Access and regional geometry remain unreviewed.",
+  "source": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=104"
+}

@@ -1,0 +1,72 @@
+{
+  "county": "Clarion, Pennsylvania",
+  "reviewed": 2,
+  "ready": 2,
+  "published": 0,
+  "decisions": [
+    {
+      "name": "Indian Cave near Parker (Clarion County, PA)",
+      "source_id": "pa-nss15-clarion-116",
+      "radius_m": 5750,
+      "access": "Unknown",
+      "decision": "Ready for regional publication, subject to live reconciliation",
+      "historical_evidence": "The 1953 survey describes a 35-foot limestone passage. Surveyors saw two bats in a chimney. The observation has no recorded season. Present conditions and access are unknown.",
+      "radius_basis": "The survey places this cave about 2 miles from Parker. The circle is centered on the rounded USGS community reference. Its radius covers the stated distance, the rounding offset and a 2 km allowance for uncertainty. The printed latitude conflicts with the town description and was excluded.",
+      "page": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=83"
+    },
+    {
+      "name": "Indian Cave near West Monterey (Clarion County, PA)",
+      "source_id": "pa-nss15-clarion-117",
+      "radius_m": 5000,
+      "access": "Unknown",
+      "decision": "Ready for regional publication, subject to live reconciliation",
+      "historical_evidence": "The 1953 survey describes a sandstone cave and a smaller adjacent passage. It reports local accounts of bats using the cave in fall and winter. Avoid disturbing roosting bats. Present conditions and access are unknown.",
+      "radius_basis": "The survey places this cave about 1 mile from West Monterey. The circle is centered on the rounded USGS community reference. Its radius covers the stated distance, the rounding offset and a 3 km allowance for uncertainty.",
+      "page": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=83"
+    }
+  ],
+  "identity": "Both survey entries have the same heading on printed page 79. The town names in Terra distinguish the limestone passage from the sandstone cave. Index numbers follow entry order. Neither entry is independently identified as Sarah Furnace or Catfish Creek.",
+  "access_review": {
+    "regional": "https://mar.caves.org/caveaccess.htm",
+    "seasonal": "https://mar.caves.org/moratorium.htm",
+    "finding": "No matching current site-specific access decision was found. The historical bat observations differ by entry."
+  },
+  "local_checks": {
+    "previous_documents_preserved": 3040,
+    "added": 2,
+    "after": 3042,
+    "retry_added": 0,
+    "signed_out_list_and_details": 2
+  },
+  "source_checks": [
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1183311&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1191074&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://mar.caves.org/caveaccess.htm",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://senatorpittman.com/enews/072123-2/",
+      "status": 200,
+      "verified": true
+    },
+    {
+      "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf",
+      "status": 200,
+      "verified": true
+    }
+  ],
+  "import_tests_passed": 5,
+  "map_tests_passed": 15,
+  "status": "Production pending. The public hostname did not resolve and the configured server timed out. Recheck aliases against current catalog and circles, back up current data, rehearse on that backup and verify signed-out details after release.",
+  "next_county": "Fulton, two headings matched on printed page 100."
+}

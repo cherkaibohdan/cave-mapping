@@ -1,0 +1,84 @@
+[
+  {
+    "name": "Indian Cave near Parker (Clarion County, PA)",
+    "lat": 41.1,
+    "lon": -79.68,
+    "radius_m": 5750,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The 1953 survey describes a 35-foot limestone passage. Surveyors saw two bats in a chimney. The observation has no recorded season. Present conditions and access are unknown.",
+    "uncertainty_method": "The survey places this cave about 2 miles from Parker. The circle is centered on the rounded USGS community reference. Its radius covers the stated distance, the rounding offset and a 2 km allowance for uncertainty. The printed latitude conflicts with the town description and was excluded.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953), printed p. 79",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=83",
+        "source_id": "pa-nss15-clarion-116",
+        "locator": "First Indian Cave entry under Clarion County, physical PDF page 83.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS community reference: Parker",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1183311&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1183311",
+        "locator": "Community used to anchor the regional circle.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "Obtain current landowner permission before visiting.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "History of Parker and Parker's Landing",
+        "url": "https://senatorpittman.com/enews/072123-2/",
+        "source_id": "pa-parker-history",
+        "locator": "Parker was formed from Parker's Landing and Lawrenceburg.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Indian Cave near West Monterey (Clarion County, PA)",
+    "lat": 41.05,
+    "lon": -79.66,
+    "radius_m": 5000,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The 1953 survey describes a sandstone cave and a smaller adjacent passage. It reports local accounts of bats using the cave in fall and winter. Avoid disturbing roosting bats. Present conditions and access are unknown.",
+    "uncertainty_method": "The survey places this cave about 1 mile from West Monterey. The circle is centered on the rounded USGS community reference. Its radius covers the stated distance, the rounding offset and a 3 km allowance for uncertainty.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953), printed p. 79",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=83",
+        "source_id": "pa-nss15-clarion-117",
+        "locator": "Second Indian Cave entry under Clarion County, physical PDF page 83.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS community reference: West Monterey",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1191074&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1191074",
+        "locator": "Community used to anchor the regional circle.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "Obtain current landowner permission before visiting.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  }
+]
