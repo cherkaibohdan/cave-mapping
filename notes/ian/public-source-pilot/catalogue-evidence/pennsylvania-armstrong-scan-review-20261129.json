@@ -1,0 +1,35 @@
+{
+  "county": "Armstrong",
+  "page_offset_inferred": "+2 (printed 53 -> physical 55, printed 54 -> physical 56); consistent with the running heads: odd physical pages carry 'BULLETIN NUMBER 15', even pages carry 'NATIONAL SPELEOLOGICAL SOCIETY'",
+  "rows": [
+    {
+      "lead_number": 31,
+      "index_name": "Bradys Bend Cave",
+      "exact_heading": "BRADYS BEND CAVE",
+      "scan_pdf_page": 55,
+      "ambiguities": "None material. The heading appears under 'ARMSTRONG COUNTY' and matches printed page 53 at +2 offset."
+    },
+    {
+      "lead_number": 38,
+      "index_name": "Buffalo Creek Cave",
+      "exact_heading": "BUFFALO CREEK CAVE",
+      "scan_pdf_page": 55,
+      "ambiguities": "This is the last heading on physical page 55, so its text may continue onto page 56. That cannot be confirmed from the headings alone."
+    },
+    {
+      "lead_number": 56,
+      "index_name": "Cove Run Cave",
+      "exact_heading": "COVE RUN CAVE",
+      "scan_pdf_page": 56,
+      "ambiguities": "The index gives printed page 64, which would be physical 66 at +2. Physical 66 contains Berks County entries (Schofer, Seaman) and no Cove Run. The heading actually appears at the top of physical 56 (printed 54), between Buffalo Creek and Hineman in the Armstrong section. Most likely the index has a typo (64 for 54). This match rests on the heading text, not on the index page."
+    },
+    {
+      "lead_number": 107,
+      "index_name": "Hineman Cave",
+      "exact_heading": "HINEMAN CAVE",
+      "scan_pdf_page": 56,
+      "ambiguities": "None material. It matches printed page 54 at +2 offset and is the last Armstrong heading before 'BEDFORD COUNTY'."
+    }
+  ],
+  "unresolved": []
+}

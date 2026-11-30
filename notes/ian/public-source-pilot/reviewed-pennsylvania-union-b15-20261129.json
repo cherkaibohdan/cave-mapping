@@ -1,0 +1,145 @@
+[
+  {
+    "name": "Blue Hill Cave (Union County, PA)",
+    "lat": 40.88,
+    "lon": -76.8,
+    "radius_m": 4000,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The survey describes a short passage on the west bank of the Susquehanna; water stopped exploration. Current cave access is unknown. Nearby state park hiking trails have separate access rules.",
+    "uncertainty_method": "A 4 km regional circle around the rounded USGS Blue Hill community reference covers the hillside and river reach described in the survey. The size is a review estimate; no visitor entrance has been verified.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953), printed p. 131",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=135",
+        "source_id": "pa-nss15-union-22",
+        "locator": "Blue Hill Cave, physical PDF page 135.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS community reference: Blue Hill",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1169877&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1169877",
+        "locator": "Community used to anchor the regional circle.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania DCNR: Shikellamy State Park map",
+        "url": "https://elibrary.dcnr.pa.gov/PDFProvider.ashx?PromptToSave=False&Size=868872&ViewerMode=2&action=PDFStream&docID=1737244&docName=arkMap&nativeExt=pdf&overlay=0&revision=1",
+        "source_id": "dcnr-shikellamy-map",
+        "locator": "Blue Hill and the river confluence, regional context only.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "Check current ownership, permission and restrictions.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Dales Cave (Union County, PA)",
+    "lat": 40.96,
+    "lon": -76.88,
+    "radius_m": 7500,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The 1953 survey maps several levels of limestone passage. The later conservancy inventory lists access as unknown. Current ownership and permission to enter have not been verified.",
+    "uncertainty_method": "The bulletin gives a distance of about three miles from Lewisburg. The circle covers that distance in all directions from the USGS town reference, rounding of the center and a 2 km historical allowance.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953), printed p. 131",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=135",
+        "source_id": "pa-nss15-union-62",
+        "locator": "Dales Cave, physical PDF page 135.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS community reference: Lewisburg",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1213630&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1213630",
+        "locator": "Community used to anchor the regional circle.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Cave survey continuation",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=136",
+        "source_id": "pa-nss15-union-62-cont",
+        "locator": "Printed p. 132.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy inventory",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=9",
+        "source_id": "pcc-long-2012-9",
+        "locator": "Dales Cave, PA ID 224. Access unknown in 1997.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "Check current ownership, permission and restrictions.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "name": "Mifflinburg Caves (Union County, PA)",
+    "lat": 40.92,
+    "lon": -77.05,
+    "radius_m": 3500,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "Two natural cavities were exposed in a limestone quarry. The bulletin reported one blocked by blasting in 1951 and a winding passage in the other. Their present condition and access are unknown.",
+    "uncertainty_method": "The title, county, quadrangle and historical survey position agree with Mifflinburg. The narrative says Middleburg, a different town in Snyder County. This single 3.5 km regional circle around the rounded Mifflinburg town reference represents the pair; it does not resolve individual entrances.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953), printed p. 132",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=136",
+        "source_id": "pa-nss15-union-153",
+        "locator": "Mifflinburg Caves, physical PDF page 136.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS community reference: Mifflinburg",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1213637&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1213637",
+        "locator": "Community used to anchor the regional circle.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "NSS original bulletin: town-name discrepancy",
+        "url": "https://caves.org/wp-content/uploads/Publications/Bulletin/Vol_15.pdf#page=136",
+        "source_id": "nss15-original-136",
+        "locator": "Printed p. 132. Heading and survey reference checked against the narrative.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "Check current ownership, permission and restrictions.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  }
+]
