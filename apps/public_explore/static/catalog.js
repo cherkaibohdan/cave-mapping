@@ -481,6 +481,8 @@
     const recordUrl = httpUrl(rec.source_url);
     const srcActions = el("div", undefined, "actions");
     if (recordUrl) srcActions.append(T.link("View source record", recordUrl));
+    const accessUrl = httpUrl(rec.extra?.access_url);
+    if (accessUrl) srcActions.append(T.link("Access information", accessUrl));
     srcActions.append(el("span", [rec.id, rec.retrieved ? "retrieved " + rec.retrieved.slice(0, 10) : ""].filter(Boolean).join(" · "), "meta"));
     target.append(srcActions);
     if (rec.extra?.same_as?.length)
