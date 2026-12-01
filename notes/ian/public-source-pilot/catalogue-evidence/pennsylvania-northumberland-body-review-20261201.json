@@ -1,0 +1,51 @@
+{
+  "county": "Northumberland, Pennsylvania",
+  "lead": 249,
+  "source": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=130",
+  "scope": "Claude reviewed the survey description only. The second unnamed mention may duplicate the named cave. Check the scanned fractions, current status, aliases and duplicates before proposing any radius.",
+  "claude_review": {
+    "entry": "Turbotville Cave",
+    "source": "1953 Northumberland County cave listing (credited: Devitt)",
+    "quadrangle": "Milton",
+    "documented_feature": {
+      "status": "documented in 1953 text",
+      "setting": "openings in the deeper of two quarries in Helderberg limestone",
+      "description": "five passages extending about 10–40 ft underground, ending in dry clay",
+      "speleothems": "only a few beads",
+      "natural_origin": "inferred, not stated; likely natural solution passages exposed by quarrying, but the text does not rule out quarry-related openings"
+    },
+    "second_mention": {
+      "status": "uncertain",
+      "description": "a small cave near a dump in one of two quarries near Turbotville",
+      "issue": "unclear whether this is the same cave or a separate one. Both mention 'two quarries', but the stated direction and distance appear to differ, and both distances are OCR-damaged",
+      "dimensions": "none given"
+    },
+    "modern_access_unknown": [
+      "whether the quarries still exist or have been filled, reclaimed or expanded",
+      "whether either cave survives",
+      "current ownership and permission requirements",
+      "whether the dump is still active or a contamination or safety hazard",
+      "any closure, gating or conservation status",
+      "post-1953 survey or visit records"
+    ],
+    "ocr_flags": [
+      {
+        "text": "0/.1 mile",
+        "issue": "garbled fraction or decimal; true distance unknown"
+      },
+      {
+        "text": "~~ mile",
+        "issue": "fraction lost entirely; distance unrecoverable from this text"
+      },
+      {
+        "text": "beads",
+        "issue": "probably a speleothem term such as cave beads or popcorn, but the original wording should be checked against a scan"
+      },
+      {
+        "text": "(Devitt)",
+        "issue": "attribution placement is unclear; it may credit the whole entry or only the second paragraph"
+      }
+    ],
+    "omitted": "entrance directions and location distances are deliberately not restated; no private owner details appear in the entry"
+  }
+}

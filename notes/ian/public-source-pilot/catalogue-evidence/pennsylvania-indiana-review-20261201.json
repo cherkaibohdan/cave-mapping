@@ -1,0 +1,56 @@
+{
+  "county": "Indiana, Pennsylvania",
+  "indexed_leads_reviewed": 1,
+  "held": 1,
+  "published": 0,
+  "decisions": [
+    {
+      "lead": 241,
+      "name": "Strangford Cave",
+      "index_and_heading": "The heading OCR splits Strang Ford. The contemporary map and expedition account spell the name Strangford.",
+      "decision": "Hold from the public exploration search layer.",
+      "reason": "The heritage inventories document a gate and agency control after recreational damage. The 2021 assessment calls for continued limits on human access. The local conservancy reports a one-day authorized cleanup and survey. No current public visit program was established.",
+      "access": "Gated. The Pennsylvania Game Commission controls access according to the heritage inventory. The historical cleanup was a specific exception.",
+      "historical_evidence": "The 1945 expedition account and 1953 survey document a limestone stream cave exposed by quarrying. The bulletin reports bats without a season. The heritage inventory also identifies rare aquatic invertebrates. No seasonal reopening was established.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=110",
+          "locator": "Printed page 106, historical description."
+        },
+        {
+          "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=111",
+          "locator": "Printed page 107, survey map and continuation."
+        },
+        {
+          "url": "https://caves.org/wp-content/uploads/Publications/Bulletin/Vol_8.pdf#page=88",
+          "locator": "Printed page 86, Strangford map and start of expedition entry."
+        },
+        {
+          "url": "https://www.naturalheritage.state.pa.us/cnhi/cnhi/Strangford%20Cave.pdf#page=1",
+          "locator": "Site account, threats and stresses."
+        },
+        {
+          "url": "https://www.naturalheritage.dcnr.pa.gov/CNAI_PDFs/Indiana_NHI_2021.pdf#page=146",
+          "locator": "County natural heritage inventory, State Game Land #153 NHA."
+        },
+        {
+          "url": "https://www.karst.org/index.php/2017/10/01/makc-a-look-back-iii/",
+          "locator": "Spring 2007 one-day exception for conservation work."
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "distinct_source_urls_verified": 5,
+    "named_duplicate_check": "No match in the local class catalog, places or circles, or in released named batches. No anonymous area was relabeled.",
+    "live_writes": 0,
+    "pending_local_rehearsal": {
+      "previous_documents_preserved": 3040,
+      "added": 4,
+      "after": 3044,
+      "retry_added": 0,
+      "signed_out_list_and_details": 4
+    }
+  },
+  "next_county": "Northumberland"
+}
