@@ -185,3 +185,4 @@ Check a box and add the date when done; move finished items to the bottom.
 - [x] 2026-09-18 Email to Ian drafted (Claude)
 - [x] 2026-09-18 Tooling decided: Claude Code sessions + repo + Box; Slack dropped (Bohdan, Claude)
 - [x] 2026-09-18 Box connected, data/raw symlinked to Box > Cave Mapping (Claude)
+- [ ] Missouri survey review: resolve the flagged Phelps County aliases against the original page layout and current land-manager information. Continue the remaining Pulaski entries after checking for duplicate names.

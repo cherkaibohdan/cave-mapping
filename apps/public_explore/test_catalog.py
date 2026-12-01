@@ -40,6 +40,20 @@ def load(app, records):
 
 # ------------------------------------------------------------ parsers
 
+def test_reviewed_closure_survives_rebuild_and_duplicate_selection(app):
+    # Synthetic coordinates; the rule follows source IDs even if another record wins dedupe.
+    flags = dict(name='Miller Cave', typ='Cave', kind='cave', access='Unknown')
+    load(app, [rec('node/8349784316', 1, 1, source='osm', **flags),
+               rec('canonical', 1, 1, source='wikidata', description='Survey record.', **flags),
+               rec('unrelated', 10, 10, source='wikidata', **flags)])
+    catalog.finalize(app.state.catalog_path, log=lambda _: None)
+    with catalog.connect(app.state.catalog_path) as db:
+        affected = db.execute("select access,description,extra from catalog where id='wikidata:canonical'").fetchone()
+        assert affected['access'] == 'Closed' and affected['description'].startswith('Survey record.')
+        assert affected['description'].count('Garrison Policy 42') == 1
+        assert json.loads(affected['extra'])['access_url'].endswith('#page=1')
+        assert db.execute("select access from catalog where id='wikidata:unrelated'").fetchone()[0] == 'Unknown'
+
 WD_CSV = '''item,coord,class,classLabel,desc,country,image,article,l_en,l_mul,l_fr,l_de,l_es,l_it,l_pt,l_pl,l_cs,l_ru,l_ja,l_zh
 http://www.wikidata.org/entity/Q1,POINT(-86.1 37.18),http://www.wikidata.org/entity/Q2232001,show cave,cave system in Kentucky,United States of America,http://commons.wikimedia.org/wiki/Special:FilePath/Mammoth%20Cave.jpg,https://en.wikipedia.org/wiki/Mammoth_Cave,Mammoth Cave,,,,,,,,,,,
 http://www.wikidata.org/entity/Q1,POINT(-86.1 37.18),http://www.wikidata.org/entity/Q35509,cave,,,,,,,,,,,,,,,,

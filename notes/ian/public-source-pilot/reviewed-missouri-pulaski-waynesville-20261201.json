@@ -1,0 +1,68 @@
+[
+  {
+    "lat": 37.83,
+    "lon": -92.2,
+    "kind": "Cave",
+    "sensitive": false,
+    "name": "Pikes Peak Cave (Pulaski County, MO)",
+    "radius_m": 6500,
+    "access": "Unknown",
+    "summary": "A local newspaper documented this bluff cave as a dance hall in 1943. Historical names include Kraft, Indian and Roubidoux Cave. The commercial operation ended in the 1960s. Current visitor access is unverified. Obtain the owner's permission.",
+    "uncertainty_method": "The 1943 property advertisement gives a distance of about two miles from Waynesville. The estimated 6.5 km circle uses the rounded town center and allows for the unspecified starting point and distance to the property.",
+    "sources": [
+      {
+        "title": "Old Settlers Gazette, printed p. 27",
+        "url": "https://www.oldstagecoachstop.org/webgeezer/Gazette18/pages%2015-29%20News43%20.pdf#page=13",
+        "source_id": "mo-osg-pikes-2018-p27",
+        "locator": "PDF page 13. Reproduces the 1943 Pulaski County Democrat property advertisement alongside photographs and later ownership history.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS geographic names: Waynesville",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D752786&outFields=gaz_name%2Cgaz_id%2Ccounty_name&returnGeometry=true&outSR=4326&f=geojson",
+        "source_id": "gnis-752786",
+        "locator": "Community reference used for the circle center.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ]
+  },
+  {
+    "lat": 37.83,
+    "lon": -92.2,
+    "kind": "Cave",
+    "sensitive": false,
+    "name": "Roubidoux Spring Cave (Pulaski County, MO)",
+    "radius_m": 2000,
+    "access": "Permission",
+    "summary": "A submerged cave system at Laughlin Park in Waynesville. The county tourism bureau requires divers to present cave-diving certification and check in at the emergency center. The Ozark Cave Diving Alliance also requests check-out after a dive.",
+    "uncertainty_method": "Laughlin Park is in central Waynesville. This estimated 2 km circle uses the rounded USGS town center to represent the park area. It does not locate underwater passages.",
+    "sources": [
+      {
+        "title": "Pulaski County Tourism Bureau: Roubidoux Spring",
+        "url": "https://visitpulaskicounty.org/experiences/outdoors?id=153937",
+        "source_id": "mo-pulaski-roubidoux-diving",
+        "locator": "Roubidoux Spring listing. Certification and check-in requirements.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Ozark Cave Diving Alliance: Roubidoux Spring maps",
+        "url": "https://www.ocda.org/roubidoux-info/",
+        "source_id": "mo-ocda-roubidoux",
+        "locator": "Dive surveys and check-in and check-out instructions.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS geographic names: Waynesville",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D752786&outFields=gaz_name%2Cgaz_id%2Ccounty_name&returnGeometry=true&outSR=4326&f=geojson",
+        "source_id": "gnis-752786",
+        "locator": "Community reference used for the circle center.",
+        "kind": "government",
+        "excerpt": ""
+      }
+    ]
+  }
+]

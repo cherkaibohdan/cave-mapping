@@ -274,6 +274,21 @@ def build_map_counts(db, notes=None):
             (src, max((r['r'] or '') for r in rows) if rows else '', total, json.dumps({r['type']: r['n'] for r in rows} | ({'duplicates_merged': dup} if dup else {})), note or '', note))
 
 
+def apply_reviewed_access(db):
+    # Fort Leonard Wood Garrison Policy 42 applies to these two existing records.
+    # Match source IDs, since the same cave names recur elsewhere in Missouri.
+    policy = 'https://home.army.mil/wood/download_file/force/a0aa8b70-c32c-4883-ade2-01e121003e27/771#page=1'
+    note = 'Fort Leonard Wood prohibits recreational access under Garrison Policy 42.'
+    db.execute('''WITH affected AS (
+        SELECT id, dup_of FROM catalog WHERE id IN (?, ?)
+    ) UPDATE catalog SET access='Closed',
+        extra=json_set(COALESCE(NULLIF(extra,''),'{}'),'$.access_url',?),
+        description=CASE WHEN instr(COALESCE(description,''),?)>0 THEN description
+                         ELSE trim(COALESCE(description,'') || ' ' || ?) END
+        WHERE id IN (SELECT id FROM affected UNION SELECT dup_of FROM affected)''',
+        ('osm:node/8349784316', 'osm:node/8325257519', policy, note, note))
+
+
 def finalize(path, log=print, notes=None):
     """Rebuild spatial index, dedupe, search index, cluster grids and source counts."""
     with connect(path) as db:
@@ -281,6 +296,7 @@ def finalize(path, log=print, notes=None):
         db.execute('DELETE FROM catalog_rtree')
         db.execute('INSERT INTO catalog_rtree SELECT rid, lng, lng, lat, lat FROM catalog')
         dedupe(db, log)
+        apply_reviewed_access(db)
         db.execute('DELETE FROM catalog_rtree')
         db.execute('INSERT INTO catalog_rtree SELECT rid, lng, lng, lat, lat FROM catalog WHERE dup_of IS NULL')
         db.execute("INSERT INTO catalog_fts(catalog_fts) VALUES('rebuild')")

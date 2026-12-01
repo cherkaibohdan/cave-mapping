@@ -1,0 +1,35 @@
+{
+  "decisions": {
+    "Pikes Peak Cave": "One historical bluff cave for the mutually corroborated Kraft, Indian and Roubidoux aliases. Article and period ad distinguish this site from the submerged system. Grotto minutes report a prior permission-based visit and owner concerns. Historic commercial use confers no present access. Generic numbered Saltpeter caves remain unresolved.",
+    "Roubidoux Spring Cave": "Different cave system documented by the county tourism bureau and Ozark Cave Diving Alliance. Certification and check-in apply only to the submerged site.",
+    "Miller Cave and Sadies Cave": "Two existing catalog records corrected from Unknown to Closed using Garrison Policy 42. No new search circles. Do not equate the numbered historic Miller entries without more evidence.",
+    "Other Pulaski entries": "Pending, not rejected. The table count includes aliases, privately documented sites and ambiguous historical names."
+  },
+  "sources": [
+    "https://www.oldstagecoachstop.org/webgeezer/Gazette18/pages%2015-29%20News43%20.pdf#page=13",
+    "https://visitpulaskicounty.org/experiences/outdoors?id=153937",
+    "https://www.ocda.org/roubidoux-info/",
+    "https://home.army.mil/wood/download_file/force/a0aa8b70-c32c-4883-ade2-01e121003e27/771#page=1"
+  ],
+  "verification": {
+    "unique_link_targets_checked": 5,
+    "link_http_status": 200,
+    "unmodified_prior_circle_rows_per_copy": 4779,
+    "retry_insertions": 0,
+    "guest_public_circles": 4781,
+    "guest_new_exact_source_documents": 2,
+    "guest_closed_catalog_details": 2,
+    "catalog_visible": 262221,
+    "catalog_and_import_tests_passed": 30,
+    "map_tests_passed": 15,
+    "copies_updated": [
+      "public guest demo",
+      "laptop preview",
+      "full class backup"
+    ],
+    "phone_circle_ids": [
+      "f9cea975e77b3d97f0583793",
+      "55633a71268f3f2389f67d2f"
+    ]
+  }
+}

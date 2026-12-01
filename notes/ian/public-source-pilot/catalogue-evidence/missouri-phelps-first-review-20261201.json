@@ -1,0 +1,142 @@
+{
+  "stage": "Preliminary. Names and cross-references from 86 extracted OCR lines. Five alias clusters flagged. No Phelps locations or access determinations published.",
+  "source": "https://share.mo.gov/nr/mgs/MGSData/Miscellaneous%20Publications/Catalogue%20of%20the%20Caves%20of%20Missouri/MP-013.pdf",
+  "reviewer": "Signed-in Claude Code, two passes. Follow-up is a research queue, without live source retrieval.",
+  "review": {
+    "county": "Phelps",
+    "source": "1957 Missouri Cave Catalogue (OCR heading lines)",
+    "issues": [
+      {
+        "id": 1,
+        "names": [
+          "Kaintuck Hollow Cave",
+          "Kaintuck Tunnel Cave",
+          "Natural Bridge Cave",
+          "St. James Tunnel"
+        ],
+        "lines": [
+          1661,
+          1662,
+          1663,
+          1664,
+          1719,
+          1723
+        ],
+        "crossrefs": [
+          "1662 Kaintuck Hollow->Natural Bridge",
+          "1664 Kaintuck Tunnel->Natural Bridge",
+          "1723 ?->St. James Tunnel"
+        ],
+        "problem": "Two aliases resolve to Natural Bridge Cave, which is itself followed by a pointer to St. James Tunnel. No St. James Tunnel heading appears in this county list, so the chain is dangling or circular. The 1723 crossref may belong to a lost alias row rather than to Natural Bridge.",
+        "checks": [
+          "Read full text 1719-1723: is the crossref in Natural Bridge's body, or a separate heading?",
+          "Search other counties and the index for 'St. James Tunnel'",
+          "Confirm whether 'Hollow' and 'Tunnel' are distinct features or variant names"
+        ]
+      },
+      {
+        "id": 2,
+        "names": [
+          "Johnson Ford Caves",
+          "Jones Cave",
+          "Jones Cave",
+          "Rocky Hollow Cave"
+        ],
+        "lines": [
+          1649,
+          1655,
+          1656,
+          1657,
+          1658,
+          1762
+        ],
+        "crossrefs": [
+          "1656 ?->Rocky Hollow"
+        ],
+        "problem": "The plural entry's body ('caves 4 ffilo apart', likely 'two caves ... mile apart') is followed by a crossref of unclear owner. Jones Cave appears twice on adjacent lines, and 1657 has no body. It could be a duplicate, a misordered alias heading, or two distinct caves.",
+        "checks": [
+          "Determine whether the 1656 crossref belongs to Johnson Ford (one of the pair) or to the first Jones",
+          "Compare the Jones bodies after 1658 for one versus two descriptions",
+          "Check whether Rocky Hollow's entry (1762) mentions Johnson Ford"
+        ]
+      },
+      {
+        "id": 3,
+        "names": [
+          "Berry Hance Cave",
+          "Hanley Cave"
+        ],
+        "lines": [
+          1581,
+          1582,
+          1631
+        ],
+        "crossrefs": [
+          "1582 Berry Hance->Hanley"
+        ],
+        "problem": "'Hance' vs 'Hanley' may be an OCR variant, a landowner alias, or a crossref misattached from a dropped row. Lines 1581 and 1582 are adjacent, so Berry Hance has no body of its own.",
+        "checks": [
+          "Inspect the page image for the spelling",
+          "Check whether Hanley's body (1631-1634) mentions Berry or Hance",
+          "Check later MSS/MCS names for either form"
+        ]
+      },
+      {
+        "id": 4,
+        "names": [
+          "Friede's Cave",
+          "Saltpeter Cave"
+        ],
+        "lines": [
+          1606,
+          1607,
+          1608,
+          1774
+        ],
+        "crossrefs": [
+          "1607 Friede's->Saltpeter"
+        ],
+        "problem": "The crossref sits right before a page break (1608 '-28-'). 'Saltpeter Cave' is a generic, statewide-repeated name, so the target may be ambiguous across counties.",
+        "checks": [
+          "Confirm the crossref is not a carry-over from the page-27 bottom",
+          "Check Saltpeter's body (1774-1777) for 'Friede'",
+          "Count Saltpeter Caves statewide and confirm the Phelps match"
+        ]
+      },
+      {
+        "id": 5,
+        "names": [
+          "Yancy Mills Caves",
+          "Zook Cave",
+          "Muench Cave",
+          "Spring Creek Cave",
+          "Pillman Cave"
+        ],
+        "lines": [
+          1799,
+          1800,
+          1711,
+          1732,
+          1836,
+          1837,
+          1838
+        ],
+        "crossrefs": [
+          "1838 Zook or Yancy Mills->Muench",
+          "1800 Spring Creek->Pillman ('Pill.man' OCR)"
+        ],
+        "problem": "At list end, Yancy Mills (plural, one line) and Zook (no body) both precede a single crossref, so its owner is ambiguous. Possible tail misordering. The Spring Creek alias needs OCR normalization.",
+        "checks": [
+          "Assign 1838 by page layout and indentation",
+          "Check whether Muench's body (1711-1714) names Zook or Yancy Mills",
+          "Normalize OCR spellings before matching: Pill.man, Treernan (1808), Mareno (1687)"
+        ]
+      }
+    ],
+    "global_checks": [
+      "Entries with a 1-line span (no body) are probably alias headings; verify each one",
+      "Diff against the county index or a later catalogue edition for dropped or reordered rows"
+    ]
+  },
+  "followup": "**Phelps County Review: Kaintuck Hollow / Natural Bridge / St. James Tunnel**\n\n**Status:** Nothing below has been verified yet. I fetched no sources in this pass. Every item is either a hypothesis or a source still to check.\n\n**Verified findings (from the attached OCR only)**\n- Two headings point to Natural Bridge Cave: Kaintuck Hollow Cave (lines 1661–1662) and Kaintuck Tunnel Cave (lines 1663–1664).\n- A \"See St. James Tunnel\" pointer appears at line 1723, after the Natural Bridge Cave heading at line 1719.\n- No St. James Tunnel heading appears in the Phelps list.\n\n**Hypotheses (unverified)**\n- H1: \"St. James Tunnel\" is a local or railroad-era alias for the same natural bridge feature. It may have been named for the nearby town.\n- H2: The pointer at line 1723 belongs to a dropped alias row, not to Natural Bridge Cave's own text.\n- H3: \"Hollow\" and \"Tunnel\" are variant names for one feature, not two separate caves.\n- I am assuming the current access rules are unknown. The expired order 09-05-21-08 is not evidence of today's rules either way.\n\n**Next 3 public operator sources to verify**\n\n1. **Mark Twain National Forest, current Forest Orders page.** Check whether a successor cave order replaced 09-05-21-08 after August 6, 2026. Record the order number, effective dates and scope exactly as published. If no order is listed, record that as \"none found,\" not \"open.\"\n\n2. **Houston/Rolla/Cedar Creek Ranger District, Kaintuck Hollow recreation listing and district office.** This is the land operator. Check which name it publicly uses for the natural bridge feature (tests H1 and H3) and any current posted use restrictions. Ask the office only for public rule status, not location details.\n\n3. **Missouri Geological Survey (Missouri DNR), *Caves of Missouri* (Bretz, 1956) and archived catalogue scans.** This is the publishing agency. Read the full Natural Bridge Cave entry and search the index for \"St. James Tunnel.\" That tests H2 and settles whether the alias chain dangles or resolves elsewhere.\n\n**Handling rule:** Record only names, aliases, cross-references and rule status from these sources. Exclude any location or access detail they contain.\n\n**Unresolved:** Current closure status; whether St. James Tunnel is a separate feature; who owns the pointer at line 1723.\n\n**External actions:** None."
+}
