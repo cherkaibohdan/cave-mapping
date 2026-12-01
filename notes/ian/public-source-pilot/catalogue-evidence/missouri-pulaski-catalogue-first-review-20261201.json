@@ -1,0 +1,483 @@
+{
+  "county": "Pulaski, Missouri",
+  "stage": "Name and alias triage only. No map records approved.",
+  "publication": "Catalogue of the Caves of Missouri, Missouri Geological Survey and Water Resources, 1957. Year checked on the scanned title page transcription.",
+  "catalogue_url": "https://share.mo.gov/nr/mgs/MGSData/Miscellaneous%20Publications/Catalogue%20of%20the%20Caves%20of%20Missouri/MP-013.pdf",
+  "historical_counts": {
+    "state_caves_reported": 686,
+    "state_counties_reported": 57,
+    "pulaski_caves_reported": 126
+  },
+  "source_locator": "Pulaski County table, printed pages 32-40. The original table also contains alternate names. Its 126 total is historical, not a count of unique new Terra sites.",
+  "review_method": "Claude reviewed a location-free extract of the county headings and cross-references. Its line numbers refer to the indexed web transcription. Column order can shift in that transcription. Treat every alias as provisional until the original table layout is checked. The state file server returned an empty response when directly downloading the scan.",
+  "independent_check": "The catalogue places Roubidoux Cave beside a Pikes Peak Cave cross-reference. Waynesville separately documents its submerged Roubidoux Spring Cave. The names alone do not establish a match. Do not assign the city's dive access to the historical cave.",
+  "access_sources": [
+    {
+      "url": "https://www.waynesvillemo.org/page/laughlin-park-roubidoux-spring",
+      "scope": "City rules for its named spring cave only. Certified divers must check in."
+    },
+    {
+      "url": "https://www.mospeleo.org/cave-files/",
+      "scope": "Modern MSS cave files use purpose-based access. This pass used the public historical state catalogue."
+    },
+    {
+      "url": "https://labor.mo.gov/dls/mine-cave/cave-inspections-locations",
+      "scope": "State public cave list for independent follow-up."
+    }
+  ],
+  "next": "Verify the original printed rows for duplicate names, then check current operators or land managers and existing records before creating circles.",
+  "claude_review": {
+    "source": "Missouri Geological Survey, 1957 Catalogue of the Caves of Missouri, Pulaski County section (OCR lines 1873-2433 as supplied)",
+    "method": {
+      "primary_heuristic": "A name line followed immediately (gap of 1 line number) by a 'See X' line is treated as a pure cross-reference entry: the name is an alias pointing to X. A name followed by a gap of 3 or more lines is treated as a full entry with its own description, which was omitted from the supplied text.",
+      "heuristic_status": "inferred from line-number spacing, not verified against page images",
+      "page_markers_ignored": [
+        1885,
+        1945,
+        2021,
+        2092,
+        2165,
+        2237,
+        2305,
+        2380
+      ],
+      "scope_note": "Only cross-reference structure is analyzed. No location, direction, coordinate or access information is given or implied."
+    },
+    "identity_clusters": [
+      {
+        "cluster_id": "C1",
+        "canonical": "Merrell Cave",
+        "canonical_line": 2173,
+        "confirmed_aliases": [
+          {
+            "name": "Woodland Cave",
+            "name_line": 2424,
+            "see_line": 2425
+          },
+          {
+            "name": "Woodland Hollow Cave",
+            "name_line": 2426,
+            "see_line": 2427
+          }
+        ],
+        "ambiguous_names": [
+          {
+            "name": "Big Cave",
+            "name_line": 1906,
+            "see_lines": [
+              1907,
+              1908
+            ],
+            "targets": [
+              "Merrell Cave",
+              "Kempton Cave"
+            ],
+            "interpretation": "A generic name used for two different caves. It is not an alias of either cave specifically."
+          }
+        ],
+        "linked_entries": [
+          {
+            "name": "Kempton Cave",
+            "line": 2109,
+            "status": "separate full entry"
+          }
+        ],
+        "confidence": "high for the Woodland aliases, medium for Big Cave",
+        "notes": "Woodland Cave and Woodland Hollow Cave are adjacent names that both point to Merrell Cave. They could be genuine variant names, or one could be an OCR or typesetting duplication."
+      },
+      {
+        "cluster_id": "C2",
+        "canonical": "Piquet Cave",
+        "canonical_line": 2221,
+        "confirmed_aliases": [
+          {
+            "name": "Clemmons Creek Cave",
+            "name_line": 1971,
+            "see_line": 1972
+          },
+          {
+            "name": "Davis Cave",
+            "name_line": 1989,
+            "see_line": 1990
+          },
+          {
+            "name": "Fruit Farm Cave",
+            "name_line": 2041,
+            "see_line": 2042
+          }
+        ],
+        "ambiguous_names": [
+          {
+            "name": "Davis Caves",
+            "name_line": 1991,
+            "detail_line": 1994,
+            "interpretation": "A separate group entry ('3 caves close together'). It should not be merged with the singular 'Davis Cave' alias. However, line 1990 sits between the two names, so a reading-order swap could attach it to the wrong one."
+          }
+        ],
+        "confidence": "high for Clemmons Creek and Fruit Farm, medium for Davis Cave because of the adjacency to Davis Caves",
+        "notes": "Piquet Cave is the most-referenced target in the county, with three inbound cross-references."
+      },
+      {
+        "cluster_id": "C3",
+        "canonical": "Pikes Peak Cave",
+        "canonical_line": 2209,
+        "confirmed_aliases": [
+          {
+            "name": "Indian Cave",
+            "name_line": 2086,
+            "see_line": 2087
+          },
+          {
+            "name": "Kraft Cave",
+            "name_line": 2123,
+            "see_line": 2124
+          },
+          {
+            "name": "Roubidoux Cave",
+            "name_line": 2290,
+            "see_line": 2291
+          }
+        ],
+        "ambiguous_names": [
+          {
+            "name": "Indian Cave",
+            "interpretation": "The alias is confirmed within this county listing, but 'Indian Cave' is a very common generic name statewide. It must not be matched to same-named caves in other counties."
+          }
+        ],
+        "confidence": "high",
+        "notes": "Roubidoux is also a regional stream or place name, so the same collision risk applies when matching against other catalogs."
+      },
+      {
+        "cluster_id": "C4",
+        "canonical": "Jim Jones Cave",
+        "canonical_line": 2096,
+        "confirmed_aliases": [
+          {
+            "name": "Kempton Onyx Cave",
+            "name_line": 2113,
+            "see_line": 2114
+          },
+          {
+            "name": "Little Queen Cave",
+            "name_line": 2141,
+            "see_line": 2142
+          }
+        ],
+        "ambiguous_names": [
+          {
+            "name": "[unknown or dropped name] -> Campground Cave",
+            "see_line": 2099,
+            "target_line_of_campground": 1955,
+            "interpretation": "Line 2099 comes 3 lines after Jim Jones Cave, which does not fit the alias pattern. It may be a 'see also' inside the Jim Jones description, the cross-reference of a name line lost by OCR, or a line displaced from elsewhere. Do not record Jim Jones = Campground as confirmed."
+          },
+          {
+            "name": "Kempton Onyx Cave vs Kempton Cave",
+            "interpretation": "Kempton Onyx Cave points to Jim Jones Cave, while Kempton Cave (2109) is a separate full entry that Big Cave (C1) points to. The shared surname suggests a relationship, but the catalog treats them as different caves."
+          },
+          {
+            "name": "Little Queen Cave vs Big Queen's Cave",
+            "interpretation": "Big Queen's Cave (1909) is a full entry. The paired names do not establish that the two are related."
+          }
+        ],
+        "confidence": "high for the two aliases, low for the Campground link",
+        "notes": "Jim Jones Cave also has two inbound aliases. This cluster touches C1 through the Kempton name."
+      },
+      {
+        "cluster_id": "C5",
+        "canonical": "Richland Cave",
+        "canonical_line": 2256,
+        "confirmed_aliases": [
+          {
+            "name": "Onyx Cave (second occurrence)",
+            "name_line": 2197,
+            "see_line": 2198
+          }
+        ],
+        "probable_aliases_requiring_verification": [
+          {
+            "name": "Richland Onyx Cave",
+            "name_line": 2261,
+            "candidate_see_line": 2260,
+            "interpretation": "Line 2260, 'See Richland Cave', would be self-referential if attached to Richland Cave. Richland Onyx Cave at 2261 is followed directly by Riddle Cave at 2262, so it has no description, which is consistent with a pure cross-reference. A reading-order swap between 2260 and 2261 is the most likely explanation."
+          }
+        ],
+        "ambiguous_names": [
+          {
+            "name": "Onyx Cave",
+            "lines": [
+              2193,
+              2197
+            ],
+            "interpretation": "The name appears twice. Line 2193 is a full entry (4-line gap). Line 2197 is an alias of Richland Cave. 'Onyx Cave' alone therefore cannot be resolved without its line number."
+          }
+        ],
+        "confidence": "high for Onyx (2197); medium for Richland Onyx, pending a page image"
+      },
+      {
+        "cluster_id": "C6",
+        "canonical": "Clark Cave #2 (provisional)",
+        "canonical_line": 1967,
+        "chain": [
+          {
+            "name": "Page Cave",
+            "name_line": 2199,
+            "see_line": 2200,
+            "target": "Bat Cave #1"
+          },
+          {
+            "name": "Bat Cave #1",
+            "name_line": 1892,
+            "see_line": 1893,
+            "target": "Clark Cave #2"
+          }
+        ],
+        "ambiguous_names": [
+          {
+            "name": "Bat Cave #1",
+            "interpretation": "Bat Cave #1 appears to be itself a cross-reference (1-line gap) yet is the target of Page Cave. This is a two-hop chain. It could be a genuine editorial chain, an outdated pointer left after renumbering, or an OCR misattachment. Bat Cave #2 (1894) is a separate full entry and should not be merged."
+          }
+        ],
+        "confidence": "medium; Page -> Clark Cave #2 transitively is inferred, not stated"
+      }
+    ],
+    "other_one_to_one_cross_references_not_clustered": [
+      {
+        "alias": "Barlow Branch Cave",
+        "lines": [
+          1887,
+          1888
+        ],
+        "target": "Shelton Cave"
+      },
+      {
+        "alias": "Blowing Cave",
+        "lines": [
+          1915,
+          1916
+        ],
+        "target": "Windy Cave"
+      },
+      {
+        "alias": "Dye Cave #1 (OCR '#:~')",
+        "lines": [
+          2016,
+          2017
+        ],
+        "target": "McMillen Cave"
+      },
+      {
+        "alias": "Goat's Cave",
+        "lines": [
+          2047,
+          2048
+        ],
+        "target": "Saltpeter Cave #1"
+      },
+      {
+        "alias": "Goat's Bluff Cave",
+        "lines": [
+          2049,
+          2050
+        ],
+        "target": "Bruce Cave"
+      },
+      {
+        "alias": "Maxey Cave",
+        "lines": [
+          2171,
+          2172
+        ],
+        "target": "Inca Cave"
+      },
+      {
+        "alias": "Plunket Cave",
+        "lines": [
+          2225,
+          2226
+        ],
+        "target": "Fish Dam Creek Cave"
+      },
+      {
+        "alias": "Riverview Cave",
+        "lines": [
+          2268,
+          2269
+        ],
+        "target": "Fish Dam Creek Cave"
+      },
+      {
+        "alias": "Ryden Cave",
+        "lines": [
+          2296,
+          2297
+        ],
+        "target": "Bates Cave"
+      },
+      {
+        "alias": "Saltpeter Cave #2",
+        "lines": [
+          2302,
+          2303
+        ],
+        "target": "Boiling Spring Cave"
+      },
+      {
+        "alias": "Shanghai Spring Cave",
+        "lines": [
+          2332,
+          2333
+        ],
+        "target": "Blue Springs Cave"
+      },
+      {
+        "alias": "Twin Cave",
+        "lines": [
+          2387,
+          2388
+        ],
+        "target": "Piney Cave"
+      },
+      {
+        "alias": "Wildwood Cave",
+        "lines": [
+          2402,
+          2403
+        ],
+        "target": "Riddle Cave"
+      },
+      {
+        "alias": "Woods Cave",
+        "lines": [
+          2431,
+          2432
+        ],
+        "target": "Grempeznski Cave #1 (printed as 'Grempeznski #1')"
+      }
+    ],
+    "ambiguities": [
+      {
+        "id": "A1",
+        "lines": [
+          2231,
+          2232,
+          2233
+        ],
+        "issue": "'Ramsey's Cave' appears twice. The first (2231) points to Freeman's Cave and the second (2233) is a full entry. This is a duplicated name, not an alias for both. Freeman's Cave (2037) and Little Freeman Cave (2138) are separate entries."
+      },
+      {
+        "id": "A2",
+        "lines": [
+          2264,
+          2296
+        ],
+        "issue": "'Riden's Cave' (full entry) and 'Ryden Cave' (alias of Bates Cave) are near-homophones. The spelling difference could be original or OCR. Do not merge them without the page image."
+      },
+      {
+        "id": "A3",
+        "lines": [
+          2051,
+          2055,
+          2432
+        ],
+        "issue": "'Grempeznski' may be an OCR misspelling of a surname. The cross-reference at 2432 omits 'Cave'. Treat it as pointing to Grempeznski Cave #1, pending verification of the spelling."
+      },
+      {
+        "id": "A4",
+        "lines": [
+          2016
+        ],
+        "issue": "The 'Dye Cave #:~' designator is corrupted. Its position before Dye Cave #2 (2018) implies #1, but that is inferred."
+      },
+      {
+        "id": "A5",
+        "lines": [
+          2099
+        ],
+        "issue": "An orphan 'See Campground Cave' line with no clearly attached name (see C4)."
+      },
+      {
+        "id": "A6",
+        "lines": [
+          2260,
+          2261
+        ],
+        "issue": "A probable reading-order swap (see C5)."
+      },
+      {
+        "id": "A7",
+        "lines": [
+          1892,
+          1893,
+          2199,
+          2200
+        ],
+        "issue": "A chained cross-reference through Bat Cave #1 (see C6)."
+      },
+      {
+        "id": "A8",
+        "lines": [
+          1906,
+          1907,
+          1908
+        ],
+        "issue": "One generic name points to two distinct targets (see C1)."
+      },
+      {
+        "id": "A9",
+        "lines": [
+          2389,
+          2393,
+          2396,
+          2399
+        ],
+        "issue": "Unnamed Cave #1-#4 cannot be identity-linked from names alone, and their numbering is not a stable identifier across later catalogs."
+      },
+      {
+        "id": "A10",
+        "lines": [
+          1911,
+          1991,
+          2274,
+          2365
+        ],
+        "issue": "Group entries (Biscuit Bluff Caves with 5 caves, Davis Caves with 3, Roam Caves with 2, Steckle Caves with no count shown) represent multiple features under one name. One-to-one matching to later records may fail."
+      },
+      {
+        "id": "A11",
+        "lines": "global",
+        "issue": "Line gaps were measured only on the supplied lines. If the excerpt omitted any name lines (not just description lines), the 1-line-gap heuristic could misassign a 'See' line."
+      }
+    ],
+    "summary_counts": {
+      "see_lines_total": 30,
+      "see_lines_cleanly_attached_by_heuristic": 27,
+      "see_lines_with_attachment_doubt": 3,
+      "see_lines_with_attachment_doubt_refs": [
+        1990,
+        2099,
+        2260
+      ],
+      "multi_alias_targets": {
+        "Piquet Cave": 3,
+        "Pikes Peak Cave": 3,
+        "Merrell Cave": 3,
+        "Jim Jones Cave": 2,
+        "Fish Dam Creek Cave": 2,
+        "Richland Cave": 2
+      },
+      "duplicate_names": [
+        "Onyx Cave",
+        "Ramsey's Cave"
+      ],
+      "count_status": "Counted from the supplied excerpt. 'Doubt' counts are analyst judgment. The Richland Cave count includes 2260 as probable."
+    },
+    "next_steps": [
+      "Obtain page images or the original scan for catalog pages 32-39 and visually check line ranges 1989-1994, 2096-2099, 2256-2262 and 1892-1893/2199-2200. These four spots account for most of the unresolved doubt.",
+      "Re-run OCR with layout-preserving column detection on those pages, then compare the output with this excerpt line by line to detect any reading-order swaps.",
+      "Check the full description text of Jim Jones Cave (2096-2098), Clark Cave #2 (1967-1970) and Richland Cave (2256-2259) for embedded 'see also' or 'formerly called' wording that would confirm or refute the C4, C5 and C6 links.",
+      "Cross-check the alias pairs against a later name-only index (for example, a published statewide cave-name list or a county bibliography), comparing names and cross-references only.",
+      "Resolve the spellings of Grempeznski and Riden's/Ryden against a surname source such as historical county records before finalizing canonical spellings.",
+      "Key every record by catalog line number or entry ID rather than name, so that duplicates (Onyx, Ramsey's) and generic names (Big, Indian) stay distinct."
+    ]
+  }
+}

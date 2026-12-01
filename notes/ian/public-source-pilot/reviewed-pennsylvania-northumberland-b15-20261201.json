@@ -1,0 +1,39 @@
+[
+  {
+    "name": "Turbotville Cave (Northumberland County, PA)",
+    "lat": 41.1,
+    "lon": -76.77,
+    "radius_m": 3500,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The 1953 survey describes five short limestone passages ending in dry clay. The entrance was in a quarry. Present conditions and access are unknown. Obtain landowner permission before visiting.",
+    "uncertainty_method": "The bulletin measures from the historical edge of town. Terra centers this 3.5 km circle on the rounded USGS community reference, allowing for the offset from the town center and uncertainty about the historic quarry. The radius is an estimate.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953), printed p. 126",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=130",
+        "source_id": "pa-nss15-northumberland-249",
+        "locator": "Turbotville Cave, physical PDF page 130.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS community reference: Turbotville",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1189931&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1189931",
+        "locator": "Community used to anchor the regional circle.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "Obtain current landowner permission before visiting.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  }
+]
