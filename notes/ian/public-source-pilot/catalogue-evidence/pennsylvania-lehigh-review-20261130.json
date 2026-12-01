@@ -1,0 +1,57 @@
+{
+  "county": "Lehigh, Pennsylvania",
+  "indexed_leads_reviewed": 1,
+  "caves_represented": 2,
+  "ready_circles": 1,
+  "published": 0,
+  "decision": {
+    "lead": 99,
+    "name": "Guthsville Caves (Lehigh County, PA)",
+    "access": "Unknown",
+    "summary": "The 1953 survey describes two nearby caves. No. 1 has a limestone passage that reaches the water table. No. 2 was described as muddy. A later conservancy inventory recorded permission required for each visit to No. 2. Current access and conditions for both are unknown. Obtain landowner permission.",
+    "radius_m": 10000,
+    "radius_basis": "One circle covers the historical pair. The 1953 description names Guthsville, but its printed position lies about 7 km from the rounded USGS community reference. The 10 km radius covers both interpretations with a margin for the nearby second cave. The center marks the community.",
+    "sources": [
+      "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=116",
+      "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1176328&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+      "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=26",
+      "https://mar.caves.org/caveaccess.htm"
+    ]
+  },
+  "duplicate_review": "No named Guthsville match in reviewed batches or the class catalog, places and circles. Nearby state-inventory cells contain anonymous cave records 117476 and 124256. The source provides only feature type and ID. Their relationship to either named cave is unresolved. Preserve both cells and do not count them as independent confirmations.",
+  "verification": {
+    "links": [
+      {
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1176328&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "status": 200,
+        "verified": true
+      },
+      {
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "status": 200,
+        "verified": true
+      },
+      {
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf",
+        "status": 200,
+        "verified": true
+      },
+      {
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf",
+        "status": 200,
+        "verified": true
+      }
+    ],
+    "combined_pending_backup_rehearsal": {
+      "previous_documents_preserved": 3040,
+      "added": 4,
+      "after": 3044,
+      "retry_added": 0,
+      "signed_out_list_and_details": 4
+    },
+    "import_tests_passed": 5,
+    "map_tests_passed": 15
+  },
+  "release": "Queued after Clarion and Fulton. Public URL did not resolve and server connection timed out. No production writes. Reconcile current live duplicates, back up and verify signed-out after publication.",
+  "next_county": "Monroe"
+}

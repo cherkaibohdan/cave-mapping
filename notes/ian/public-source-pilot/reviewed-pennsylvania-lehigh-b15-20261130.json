@@ -1,0 +1,47 @@
+[
+  {
+    "name": "Guthsville Caves (Lehigh County, PA)",
+    "lat": 40.62,
+    "lon": -75.59,
+    "radius_m": 10000,
+    "kind": "Cave",
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "The 1953 survey describes two nearby caves. No. 1 has a limestone passage that reaches the water table. No. 2 was described as muddy. A later conservancy inventory recorded permission required for each visit to No. 2. Current access and conditions for both are unknown. Obtain landowner permission.",
+    "uncertainty_method": "One circle covers the historical pair. The 1953 description names Guthsville, but its printed position lies about 7 km from the rounded USGS community reference. The 10 km radius covers both interpretations with a margin for the nearby second cave. The center marks the community.",
+    "sources": [
+      {
+        "title": "Caves of Pennsylvania (1953), printed p. 112",
+        "url": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=116",
+        "source_id": "pa-nss15-lehigh-99",
+        "locator": "Guthsville Caves, physical PDF page 116.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "USGS community reference: Guthsville",
+        "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D1176328&outFields=gaz_name%2Cgaz_id&returnGeometry=false&f=pjson",
+        "source_id": "gnis-1176328",
+        "locator": "Community used to anchor the regional circle.",
+        "kind": "government",
+        "excerpt": ""
+      },
+      {
+        "title": "Pennsylvania Cave Conservancy long cave list (2012), p. 26",
+        "url": "https://web.archive.org/web/20250920222404id_/https://legacy.caves.org/conservancy/pcc/Files/PA_Long_Caves_2012-12-01.pdf#page=26",
+        "source_id": "pcc-long-2012-212",
+        "locator": "Guthsville #2, ID 212. Access entry last updated in 1983.",
+        "kind": "organization",
+        "excerpt": ""
+      },
+      {
+        "title": "Regional cave access guidance",
+        "url": "https://mar.caves.org/caveaccess.htm",
+        "source_id": "mar-access",
+        "locator": "Obtain current landowner permission before visiting.",
+        "kind": "organization",
+        "excerpt": ""
+      }
+    ]
+  }
+]

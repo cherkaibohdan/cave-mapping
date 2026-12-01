@@ -1,0 +1,55 @@
+{
+  "county": "Monroe, Pennsylvania",
+  "lead": 103,
+  "scope": "Claude Code examined a short survey excerpt and the regional seasonal guidance. Full site review and current manager policy remain pending.",
+  "sources": [
+    "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=126",
+    "https://mar.caves.org/moratorium.htm"
+  ],
+  "claude_review": {
+    "site": "Hartman Cave",
+    "county_as_stated": "Monroe County (state not stated in excerpt)",
+    "historical_evidence": [
+      {
+        "claim": "Bones and teeth of many animals were excavated from the cave",
+        "source": "NSS Bulletin 15 (as cited; year, page and author not given)",
+        "status": "reported in a secondary excerpt, not verified against the original"
+      },
+      {
+        "claim": "Some of the animals are extinct",
+        "source": "same excerpt",
+        "status": "unverified; taxa, dating and repository not stated"
+      }
+    ],
+    "conservation_note": {
+      "source": "Nittany Grotto listing (as relayed; listing date and URL not given)",
+      "type": "voluntary bat moratorium",
+      "legal_status": "not stated; 'voluntary' does not establish any legal closure or prohibition"
+    },
+    "seasonal_dates": {
+      "moratorium_start": "September 1",
+      "moratorium_end": "May 1",
+      "end_inclusive": "unknown",
+      "recurs_annually": "assumed, not stated",
+      "status_on_2026-11-30": "inside the stated window"
+    },
+    "access_unknowns": [
+      "landowner or managing entity",
+      "whether entry is permitted at all, by whom, and on what terms",
+      "whether the entrance is gated, sealed, collapsed or otherwise altered since the excavations",
+      "any binding agency or owner closure, separate from the voluntary moratorium",
+      "current bat presence, species or white-nose syndrome status",
+      "whether the Nittany Grotto listing is current"
+    ],
+    "verify_before_mapping": [
+      "Get NSS Bulletin 15 itself: year, article, author, page and exact wording",
+      "Confirm which state's Monroe County is meant and that the cave name matches one site (no duplicates or aliases)",
+      "Find the primary excavation record: excavator, dates, taxa list, specimen repository",
+      "Confirm the Nittany Grotto listing directly, including date and wording. Also check why that grotto lists this cave and whether a more local grotto or survey has jurisdiction (inferred question, not a known conflict)",
+      "Check with the state cave survey or wildlife agency for any binding closures or sensitivity restrictions",
+      "Identify the owner and get permission before any field visit",
+      "Decide location precision: cave surveys commonly withhold coordinates for bat and archaeological/paleontological sites, so default to county-level or withheld"
+    ],
+    "not_in_source": "No coordinates, ownership, legal protections, species names or dates of excavation are given; none have been inferred"
+  }
+}
