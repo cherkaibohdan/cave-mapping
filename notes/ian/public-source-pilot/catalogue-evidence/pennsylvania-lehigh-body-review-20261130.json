@@ -1,0 +1,106 @@
+{
+  "county": "Lehigh, Pennsylvania",
+  "lead": 99,
+  "source": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=116",
+  "scope": "Claude Code received the two descriptive paragraphs only. The parent review checked them against the bulletin. Current access, aliases, duplicate records and placement still require review.",
+  "editor_note": "The first feature has a measured description. The text for the second only describes a small muddy cave. A visit by any particular observer is inferred, not verified.",
+  "claude_review": {
+    "source": {
+      "description": "1953 Lehigh County cave description, Guthsville Caves entry",
+      "attributed_observer": "Parker",
+      "trailing_content": "Page/line marker '] ] 2' followed by REDACTED lines; content unknown and not evaluated"
+    },
+    "identities": [
+      {
+        "name": "Guthsville No. 1",
+        "described_as": "small cave"
+      },
+      {
+        "name": "Guthsville No. 2",
+        "described_as": "small muddy cave of little importance"
+      }
+    ],
+    "natural_cave_evidence": {
+      "Guthsville No. 1": {
+        "passage_morphology": [
+          "wide, low walk-in passage",
+          "narrows to a fissure 28 feet from the entrance",
+          "main room opens above and to the left of the fissure into a chimney",
+          "chimney leads to a second grotto very close to the surface"
+        ],
+        "hydrology": [
+          "fissure reaches the water table",
+          "fish observed in the water"
+        ],
+        "lithology": [
+          "shaly limestone",
+          "shale inclusions and lenses"
+        ],
+        "structural_process": [
+          "breakdown along shale cleavage planes, attributed to the shale lenses"
+        ],
+        "assessment": "Morphology, water-table contact, limestone host rock and cleavage-controlled breakdown are consistent with a natural solution cave. The text does not explicitly say 'natural' or rule out modification."
+      },
+      "Guthsville No. 2": {
+        "evidence": [
+          "described as muddy"
+        ],
+        "assessment": "No morphological, lithological or hydrological detail. Natural origin is implied by inclusion in a cave listing but is not described."
+      }
+    },
+    "access_established": {
+      "Guthsville No. 1": {
+        "stated": [
+          "has an entrance",
+          "entrance passage is walk-in (enterable on foot, not a pit or crawl entry)",
+          "explored at least 28 feet to the fissure, plus the main room, chimney and second grotto"
+        ],
+        "not_stated": [
+          "location or directions",
+          "landowner, ownership or permission status",
+          "whether access was public, restricted or gated",
+          "entrance dimensions beyond 'wide, low'",
+          "whether the near-surface second grotto has its own opening"
+        ]
+      },
+      "Guthsville No. 2": {
+        "stated": [
+          "implied to have been entered, since it was characterized as muddy"
+        ],
+        "not_stated": [
+          "entrance description, extent, location, ownership or permission status"
+        ]
+      },
+      "summary": "Establishes that in or before 1953 an observer (Parker) physically entered No. 1 and probably No. 2. Says nothing about legal access, ownership or how to reach either cave."
+    },
+    "present_day_existence": {
+      "confirmed": false,
+      "basis": "A 1953 description establishes historical existence only. It cannot confirm the caves are still present, open, intact or accessible. The near-surface grotto and documented breakdown are noted, but no inference about collapse, quarrying, filling or development is drawn from them.",
+      "status": "unknown"
+    },
+    "evidence_classification": {
+      "measured": [
+        "28 ft from entrance to fissure"
+      ],
+      "observed_as_reported": [
+        "fish in water",
+        "water table contact",
+        "lithology",
+        "breakdown along shale cleavage",
+        "No. 2 muddy"
+      ],
+      "inferred_here": [
+        "natural solution-cave origin for No. 1",
+        "No. 2 was physically entered"
+      ],
+      "unknown": [
+        "current existence",
+        "current condition",
+        "location",
+        "ownership",
+        "access rights",
+        "content of redacted lines"
+      ]
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "county": "Delaware, Pennsylvania",
+  "reviewed": 1,
+  "held": 1,
+  "published": 0,
+  "decisions": [
+    {
+      "lead": 42,
+      "name": "Castle Rock",
+      "alias": "Castle Rock Cave",
+      "decision": "held",
+      "reason": "A 1951 report in the 1953 survey describes loss of the historical cave to quarrying. Later spelean research distinguishes that larger feature from smaller talus caves in the remaining outcrop. The surviving features cannot be substituted for the lost survey lead. The hideout story is unverified.",
+      "access": "A later local historical account describes the surviving formation as private and inaccessible to visitors. No current invitation to enter was found.",
+      "sources": [
+        {
+          "page": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=91",
+          "locator": "Castle Rock, printed p. 87."
+        },
+        {
+          "page": "https://caves.org/wp-content/uploads/Publications/journal-of-spelean-history/147.pdf#page=4",
+          "locator": "Castle Rock, Pennsylvania: The Cave, the Myth, and the Legend, abstract."
+        },
+        {
+          "page": "https://www.thenemag.com/the-history-of-castle-rock/",
+          "locator": "The History of Castle Rock, closing paragraph."
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "source_links_verified": 3,
+    "local_name_matches": 0,
+    "search_scope": "Regional search for Castle Rock, Fitzpatrick and Sandy Flash in the class catalog, places and evidence circles. Existing reviewed Pennsylvania batches also checked for Castle Rock.",
+    "live_check": "Unavailable. No new Delaware records proposed or written.",
+    "pending_release": "Two Clarion circles and one Fulton circle remain staged. Signed-out rehearsal on a class database copy confirmed all three and preserved 3,040 records. Repeat import added zero."
+  },
+  "next_county": "Lehigh (Guthsville Caves, two features under one index entry)."
+}
