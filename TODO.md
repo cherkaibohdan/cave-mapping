@@ -100,6 +100,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Send verified technical results to Codex for `docs/04-plan-for-schatten.md` after the concierge run (blocked on Ian's inputs)
 
 ## Codex
+- [x] Reviewed Montgomery County. The park confirms the Port Kennedy fossil site is buried. Three unnamed caves lack modern identification. Claude reviewed the Indiana County lead. [Montgomery review](notes/ian/public-source-pilot/catalogue-evidence/pennsylvania-montgomery-review-20261130.json)
 - [x] Reviewed Monroe County. The Nature Conservancy closes Hartman's Cave and the surrounding preserve until further notice. Claude reviewed the separate Port Kennedy entries for Montgomery. [Monroe review](notes/ian/public-source-pilot/catalogue-evidence/pennsylvania-monroe-review-20261130.json)
 - [ ] Reconcile the Guthsville pair after the pending Clarion and Fulton batches. One town-centered circle passed the combined signed-out rehearsal. [Lehigh review](notes/ian/public-source-pilot/catalogue-evidence/pennsylvania-lehigh-review-20261130.json)
 - [x] Reviewed Delaware County. The survey reports loss of the larger Castle Rock cave. Claude reviewed the two Guthsville descriptions for Lehigh. [Delaware review](notes/ian/public-source-pilot/catalogue-evidence/pennsylvania-delaware-review-20261130.json)

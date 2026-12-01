@@ -1,0 +1,78 @@
+{
+  "county": "Indiana, Pennsylvania",
+  "lead": 241,
+  "scope": "Claude reviewed the historical heading and discovery and exploration account. Present condition and access remain unverified.",
+  "sources": [
+    "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=110",
+    "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=111",
+    "https://caves.org/wp-content/uploads/Publications/Bulletin/Vol_8.pdf#page=88"
+  ],
+  "independent_check": "Bulletin 8, printed page 86, includes the Strangford Cave map and dated exploration account. The text above the Strangford heading on that page concerns the preceding cave.",
+  "claude_review": {
+    "identity": {
+      "name": "Strangford Cave",
+      "name_variants": [
+        "Strang Ford Cave (OCR split of heading)"
+      ],
+      "county": "Indiana County, Pennsylvania",
+      "quadrangle": "New Florence",
+      "host_rock": "Loyalhanna limestone (OCR shows 'Loyalhan na')",
+      "related_caves_same_formation": [
+        "Bear",
+        "Coon",
+        "Barton",
+        "Dulany"
+      ],
+      "related_caves_note": "Those caves are on the west slope of Chestnut Ridge in Fayette and Westmoreland Counties. The source does not say Strangford is on Chestnut Ridge.",
+      "origin": "Disclosed by quarry blasting (Blairsville Bluestone Quarries, Strangford). This was an artificial opening, not a natural entrance."
+    },
+    "chronology": [
+      {
+        "date": "1930-10",
+        "event": "Quarry blasting at Strangford disclosed the cave",
+        "status": "stated in source"
+      },
+      {
+        "date": "1945-08-08",
+        "event": "Explored by George Risler and Al Misley, Cleveland Grotto",
+        "status": "stated in source"
+      },
+      {
+        "date": "after 1945-08-08",
+        "event": "Described in N.S.S. Bulletin 8, pp. 86-87",
+        "status": "stated in source; publication year not given in the excerpt"
+      },
+      {
+        "date": "1953",
+        "event": "Surveyed; map titled 'STRANGFORD CAVE, INDIANA COUNTY, SURVEYED 1953'",
+        "status": "map heading only; map not reviewed, surveyor not named"
+      }
+    ],
+    "citation": {
+      "primary": "Risler, G., and Misley, A. Description of Strangford Cave. N.S.S. Bulletin 8, pp. 86-87 (exploration of August 8, 1945).",
+      "host_document": "Unidentified compiled Pennsylvania cave description (scanned page). Title, author and year are unknown."
+    },
+    "data_quality_notes": [
+      "The sentence 'The site is' is truncated. Location text is missing or redacted, and no location was inferred.",
+      "OCR artifacts: 'STRANG FORD', 'Loyalhan na', 'Clevela nd', 'aft er', 'Chestnut Ridg-e'.",
+      "The 1953 map is referenced but its content (length, surveyor, plan) was not supplied."
+    ],
+    "source_followups": [
+      "Obtain N.S.S. Bulletin 8, pp. 86-87, to confirm the publication year and the original description.",
+      "Identify the host document that the scan came from, such as a state cave survey compilation, to get its citation and date.",
+      "Review the 1953 survey map page for the surveyor, survey extent and dimensions.",
+      "Check Cleveland Grotto records or newsletters for the 1945 trip report and any later visits.",
+      "Check the Pennsylvania Cave Survey / state cave database for any post-1953 records, status flags or 'destroyed' notes.",
+      "Check quarry history (Blairsville Bluestone Quarries; later operators, permits, reclamation) to see whether later quarrying removed or buried the cave."
+    ],
+    "unknowns": {
+      "present_existence": "Unknown. The cave was exposed by active quarrying, so continued quarrying, backfill or reclamation after 1953 may have destroyed or sealed it. No evidence after 1953 was supplied.",
+      "present_access": "Unknown. Landowner, permission status, closures and the current state of the quarry were not supplied.",
+      "ownership": "Unknown.",
+      "post_1953_documentation": "None in the supplied material.",
+      "cave_dimensions_and_character": "Not in the supplied text; may be in Bulletin 8 or the 1953 map.",
+      "biological_or_conservation_status": "Unknown."
+    },
+    "excluded_by_instruction": "Route, approach and entrance details were omitted. None were inferred from the truncated location sentence."
+  }
+}

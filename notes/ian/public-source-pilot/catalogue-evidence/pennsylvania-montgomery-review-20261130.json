@@ -1,0 +1,46 @@
+{
+  "county": "Montgomery, Pennsylvania",
+  "indexed_leads_reviewed": 1,
+  "held": 1,
+  "published": 0,
+  "decisions": [
+    {
+      "lead": 192,
+      "survey_name": "Port Kennedy Caves",
+      "matched_identity": "Port Kennedy Bone Cave (Port Kennedy Cave)",
+      "decision": "Held from the search map. The National Park Service identifies a buried fossil-bearing fissure. Surveys relocated the deposit, but there is no documented visitable cave entrance.",
+      "sources": [
+        "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=127",
+        "https://www.nps.gov/articles/000/pleistocene-life-and-landscapes-valley-forge.htm"
+      ]
+    },
+    {
+      "survey_heading": "Other Caves",
+      "indexed": false,
+      "distinct_historical_reports": 3,
+      "decision": "No circles. The survey distinguishes two unnamed quarry openings, one debris-blocked internally and the other closed because of rockfall, from a third cave in a former park quarry. No verified modern identity or access was established for any of them.",
+      "caveats": "Park histories document two quarry cave closures in 1973. Those accounts do not establish a one-to-one match with the unnamed entries.",
+      "sources": [
+        "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=127",
+        "https://www.govinfo.gov/content/pkg/GOVPUB-I29-PURL-gpo90406/pdf/GOVPUB-I29-PURL-gpo90406.pdf#page=490"
+      ]
+    }
+  ],
+  "access_clarification": {
+    "source": "https://www.nps.gov/vafo/learn/management/compendium.htm",
+    "finding": "The current compendium says the remediated Asbestos Release Site is open at the surface subject to the site management plan. This does not establish underground access. A blanket closure of that entire area would misstate current park policy."
+  },
+  "checks": {
+    "source_links_verified": 4,
+    "named_duplicates": "No regional match for Port Kennedy, Bone Cave or Valley Forge in the class catalog, places, evidence circles or reviewed source batches.",
+    "live_writes": 0,
+    "previously_queued_local_rehearsal": {
+      "previous_documents_preserved": 3040,
+      "added": 4,
+      "after": 3044,
+      "retry_added": 0,
+      "signed_out_list_and_details": 4
+    }
+  },
+  "next_county": "Indiana"
+}
