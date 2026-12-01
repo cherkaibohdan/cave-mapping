@@ -1,0 +1,36 @@
+{
+  "county": "Monroe, Pennsylvania",
+  "reviewed": 1,
+  "held": 1,
+  "published": 0,
+  "decisions": [
+    {
+      "lead": 103,
+      "name": "Hartman Cave",
+      "manager_name": "Hartman's Cave",
+      "historical_evidence": "The 1953 survey describes a limestone passage and excavation of animal remains. The entry continues onto printed page 123.",
+      "source_pages": [
+        "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=126",
+        "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=127"
+      ],
+      "access": "Closed to public visitation until further notice.",
+      "manager_source": "https://www.nature.org/en-us/get-involved/how-to-help/places-we-protect/hartmans-cave/",
+      "seasonal_source": "https://mar.caves.org/moratorium.htm",
+      "decision": "Hold from the exploration search layer. The manager explicitly closes the cave and surrounding 32 acres. The voluntary seasonal dates offer no summer access. The closure applies beyond the entrance.",
+      "duplicates": "No matching named row in the class database or published review batches. No anonymous regional inventory records were attributed to this site."
+    }
+  ],
+  "verification": {
+    "verified_links": 3,
+    "live_writes": 0,
+    "local_rehearsal": {
+      "previous_documents_preserved": 3040,
+      "added": 4,
+      "after": 3044,
+      "retry_added": 0,
+      "signed_out_list_and_details": 4
+    }
+  },
+  "pending": "Four earlier circles await reconciliation on the live server. The configured host timed out and the last public address did not resolve.",
+  "next_county": "Montgomery"
+}

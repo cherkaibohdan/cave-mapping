@@ -1,0 +1,60 @@
+{
+  "county": "Montgomery, Pennsylvania",
+  "lead": 192,
+  "source": "https://web.archive.org/web/20250921065810id_/https://legacy.caves.org/pub/journal/NSS%20Bulletin/Vol_15.pdf#page=127",
+  "park_source": "https://www.nps.gov/articles/000/pleistocene-life-and-landscapes-valley-forge.htm",
+  "scope": "Claude reviewed the historical entry, adjacent unnamed sites and a short NPS evidence note. Its interpretations are preliminary. Verify current park restrictions and duplicates separately before any release decision. No access policy was inferred for the unnamed sites from the named site.",
+  "claude_review": {
+    "port_kennedy_bone_cave": {
+      "historical_features": [
+        "Named, well-documented Pleistocene fossil site",
+        "Described by Cope, Mercer, Leidy and others",
+        "Bulletin lists 54 mammal taxa, 41 extinct, including giant sloths, horses, tapir, peccaries, mastodon, cats incl. two saber-tooth species, and a large bear"
+      ],
+      "condition_per_sources": "Bulletin: any remnant filled with industrial lime sludge. NPS: filled with debris. The two sources agree.",
+      "access_uncertainties": [
+        "No open cave is reported by either source",
+        "Site is within or tied to National Park Service management"
+      ],
+      "current_search_suitability": "Not suitable. It is a filled historical site on protected land. Fossils on NPS land are protected by federal law, including the Paleontological Resources Preservation Act."
+    },
+    "other_caves_quarry_pair": {
+      "historical_features": [
+        "Two small unnamed cavities at a partially filled limestone quarry",
+        "One is a storm-drain type that takes heavy runoff and was blocked by debris within 75 ft",
+        "The other is about 200 ft long in steeply dipping shale and limestone",
+        "No fossils reported"
+      ],
+      "condition_per_sources": "One was debris-blocked and one was deliberately closed for rockfall danger, as of bulletin date.",
+      "access_uncertainties": [
+        "Current existence and condition are unknown after decades of quarry fill and development",
+        "Land ownership and status are unknown",
+        "There are flood and rockfall hazards",
+        "The bulletin does not link them to the bone cave"
+      ],
+      "current_search_suitability": "Not suitable as a search target. They are closed or blocked, hazardous, of unverified status, and have no stated paleontological value."
+    },
+    "valley_forge_park_quarry_cave": {
+      "historical_features": [
+        "Small cave in an abandoned, overgrown park quarry",
+        "One steep room and one tight passage about 80 ft long",
+        "Low roof, squeezes and a breakdown floor",
+        "Little speleothem; dry in summer",
+        "Informant report (Connolly), not a survey",
+        "No fossils reported"
+      ],
+      "condition_per_sources": "Open at the time of the report. Current state is unknown.",
+      "access_uncertainties": [
+        "Located on NPS land, where off-trail, closed-area and cave entry rules apply",
+        "Unclear whether it falls inside the off-limits area mentioned in the NPS account",
+        "Physical hazards: tight passages and breakdown"
+      ],
+      "current_search_suitability": "Not suitable without explicit NPS authorization. The single-source report is unverified, and the cave is not the bone cave."
+    },
+    "cross_source_notes": {
+      "identity": "Only the Port Kennedy Bone Cave is named and corroborated by NPS. The unnamed cavities should not be equated with it or with the NPS off-limits land without direct evidence.",
+      "evidence_quality": "Bone cave: multiple sources plus NPS (strong). Others: single mid-20th-century bulletin entries (weak and dated).",
+      "recommended_path": "For legitimate interest, go through NPS Valley Forge resource management or the published fossil collections (e.g., Academy of Natural Sciences) rather than field searching."
+    }
+  }
+}
