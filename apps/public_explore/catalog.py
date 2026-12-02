@@ -371,7 +371,8 @@ def register_catalog(app, store, user, body, rate):
                               ('%' + q + '%', *types, SEARCH_LIMIT)).fetchall()
 
     @app.get('/api/catalog')
-    def catalog(request: Request, bbox: str = '', zoom: str = '', types: str = '', q: str = ''):
+    def catalog(request: Request, bbox: str = '', zoom: str = '', types: str = '', q: str = '',
+                overview: bool = False, access: str = ''):
         rate.check(('catalog', client(request)), 240)
         kinds = parse_types(types)
         tq = ','.join('?' * len(kinds))
@@ -384,6 +385,25 @@ def register_catalog(app, store, user, body, rate):
         except ValueError: raise HTTPException(422, 'zoom must be an integer')
         if z is None: z = max(0, min(22, int(math.log2(360.0 / (e - w))) + 2))
         if not 0 <= z <= 22: raise HTTPException(422, 'zoom must be 0-22')
+        if overview and z < 10:
+            step = cell_deg(z)
+            x0, x1 = int((w+180)//step), int((e+180)//step)
+            y0, y1 = int((s+90)//step), int((n+90)//step)
+            with connect(path) as db:
+                if z in GRID_ZOOMS and not access:
+                    rows = db.execute(f'''SELECT gx, gy, SUM(count) n FROM catalog_grid WHERE zoom=?
+                        AND gx BETWEEN ? AND ? AND gy BETWEEN ? AND ? AND type IN ({tq})
+                        GROUP BY gx, gy''', (z, x0, x1, y0, y1, *kinds)).fetchall()
+                else:
+                    rows = db.execute(f'''SELECT CAST((c.lng+180)/? AS INTEGER) gx,
+                        CAST((c.lat+90)/? AS INTEGER) gy, COUNT(*) n FROM catalog_rtree r
+                        JOIN catalog_underground c ON c.rid=r.rid WHERE r.min_lng<=? AND r.max_lng>=?
+                        AND r.min_lat<=? AND r.max_lat>=? AND c.type IN ({tq}) AND (?='' OR c.access=?)
+                        GROUP BY gx, gy HAVING gx BETWEEN ? AND ? AND gy BETWEEN ? AND ?''',
+                        (step, step, (x1+1)*step-180, x0*step-180, (y1+1)*step-90, y0*step-90,
+                         *kinds, access, access, x0, x1, y0, y1)).fetchall()
+            clusters = [{'lat': (r['gy']+.5)*step-90, 'lng': (r['gx']+.5)*step-180, 'count': r['n']} for r in rows]
+            return {'clusters': clusters, 'total': sum(c['count'] for c in clusters), 'zoom': z, 'accessFiltered': True}
         while z > 0 and (e - w) / cell_deg(z) > MAX_CELLS_ACROSS: z -= 1
         box = (e, w, n, s)
         with connect(path) as db:

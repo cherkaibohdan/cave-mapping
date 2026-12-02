@@ -4,6 +4,7 @@
   const remoteFetch = window.fetch.bind(window);
   const base = new URL("data/", document.currentScript.src);
   const placesFile = document.currentScript.dataset.placesFile || "places.bin";
+  const overviewFile = document.currentScript.dataset.overviewFile;
   const cache = new Map();
   const MAX_ITEMS = 1500;
   const notFound = () => Object.assign(new Error("Record not found"), {status: 404});
@@ -114,33 +115,44 @@
     }
     return {clusters,total,zoom};
   }
+  // The packed index counts every catalog record at zoom 9, split by access and type.
+  // Coarser views sum whole child cells. Panning can never change a cell's membership.
+  async function overviewViewport(params, box, zoom, accept) {
+    const {cells, access} = await load(overviewFile);
+    const wanted = params.get("access");
+    const divisor = 2 ** (9 - zoom), step = 90 / 2 ** zoom;
+    const west = Math.floor((box[0] + 180) / step), east = Math.floor((box[2] + 180) / step);
+    const south = Math.floor((box[1] + 90) / step), north = Math.floor((box[3] + 90) / step);
+    const groups = new Map();
+    let total = 0;
+    for (const [leafX, leafY, type, accessId, count] of cells) {
+      if (!accept(type) || (wanted && access[accessId] !== wanted)) continue;
+      const x = Math.floor(leafX / divisor), y = Math.floor(leafY / divisor);
+      if (x < west || x > east || y < south || y > north) continue;
+      const key = x + "," + y;
+      let group = groups.get(key);
+      if (!group) {
+        group = {lat: (y + 0.5) * step - 90, lng: (x + 0.5) * step - 180, count: 0};
+        groups.set(key, group);
+      }
+      group.count += count;
+      total += count;
+    }
+    return {clusters: [...groups.values()], total, zoom, accessFiltered: true};
+  }
+
   async function viewport(params, index, accept, signal) {
     const args = argumentsForView(params), box = args.box;
-    let zoom = args.zoom;
-    const size = z => 90 / 2**z;
-    while (zoom > 0 && (box[2]-box[0])/size(zoom) > 64) zoom--;
-    const step = size(zoom);
-    const ix = n => Math.floor((n+180)/step), iy = n => Math.floor((n+90)/step);
-    const groups = new Map();
-    let rows;
-    if (zoom <= 5) {
-      for (const [gx,gy,type,count,la,lo] of await load("grid-" + zoom)) {
-        if (accept(type) && gx >= ix(box[0]) && gx <= ix(box[2]) && gy >= iy(box[1]) && gy <= iy(box[3])) {
-          groupCounts(groups,gx,gy,count,la,lo);
-        }
-      }
-    } else {
-      const gridBox = zoom <= 9 ? [ix(box[0])*step-180,iy(box[1])*step-90,(ix(box[2])+1)*step-180,(iy(box[3])+1)*step-90] : box;
-      rows = await viewportRows(gridBox, index, accept, signal);
-      if (zoom <= 9 || rows.length > MAX_ITEMS) {
-        for (const r of rows) groupCounts(groups,ix(r[3]),iy(r[2]),1,r[2],r[3]);
-      }
+    if (overviewFile && args.zoom < 10) return overviewViewport(params, box, args.zoom, accept);
+    const zoom = args.zoom, wanted = params.get("access");
+    let rows = await viewportRows(box, index, accept, signal);
+    if (wanted) rows = rows.filter(r => (window.TerraAustinPins?.get(r[0])?.access || index.strings.access[r[6]]) === wanted);
+    if (rows.length > MAX_ITEMS || zoom < 10) {
+      const groups = new Map(), step = 90 / 2 ** zoom;
+      for (const r of rows) groupCounts(groups, Math.floor((r[3]+180)/step), Math.floor((r[2]+90)/step), 1, r[2], r[3]);
+      return {...clusterResult(groups,box,zoom), accessFiltered:true};
     }
-    const result = clusterResult(groups,box,zoom);
-    if (result.total > MAX_ITEMS) return result;
-    if (!rows) rows = await viewportRows(box,index,accept,signal);
-    const items = rows.filter(r => inBox(r,box)).slice(0,MAX_ITEMS).map(r => item(r,index));
-    return {items,total:items.length,zoom};
+    return {items:rows.map(r => item(r,index)),total:rows.length,zoom};
   }
   async function featured(params,index,accept,signal) {
     const {box, zoom} = argumentsForView(params);

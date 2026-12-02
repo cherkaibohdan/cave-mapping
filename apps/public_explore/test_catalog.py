@@ -152,6 +152,19 @@ def test_upsert_idempotent_and_dedupe(app):
     assert osm['count'] == 2 and osm['license'] == 'ODbL 1.0' and 'OpenStreetMap contributors' in osm['attribution']
 
 
+def test_overview_counts_complete_cells_with_filters(app):
+    load(app, [rec(101, 34.05, -106.4, access='Unknown'), rec(102, 34.15, -106.3, access='Closed'),
+               rec(103, 35.45, -105.05, access='Unknown')])
+    client = TestClient(app)
+    def cells(z, bbox, access=''):
+        response = client.get('/api/catalog', params={'overview': True, 'zoom': z, 'bbox': bbox, 'access': access})
+        assert response.status_code == 200
+        return response.json()['clusters']
+    assert [c['count'] for c in cells(5, '-106.51,34.01,-106.49,34.02')] == [3]
+    assert [c['count'] for c in cells(5, '-106.51,34.01,-106.49,34.02', 'Unknown')] == [2]
+    assert sorted(c['count'] for c in cells(6, '-106.874,33.751,-104.063,36.561')) == [1, 2]
+
+
 def test_bbox_items_vs_clusters_and_types(app):
     many = [rec(i, 40 + (i % 50) * 0.01, -110 + (i // 50) * 0.01) for i in range(1600)]
     load(app, many + [rec('surface', 40.1, -109.9, 'Cave Road Ruins', 'Heritage site', 'osm', kind='ruins'), rec('c1', 40.2, -109.9, 'Lonely Cave', 'Cave', 'osm', kind='cave entrance')])

@@ -126,37 +126,53 @@ function statusTag(status) {
 const mapPoint = {radius: 5, color: "#123b32", weight: 1.5, fillColor: "#60c9aa", fillOpacity: 1};
 const mapCluster = {color: "#b0dfcf", weight: 1, fillColor: "#245c50", fillOpacity: .96};
 const placeIcon = L.divIcon({className: "place-pin", iconSize: [20, 20]});
-// Draw one count per screen neighborhood across the public data layers.
+// Each overview cell splits into four cells at the next zoom level.
 function createOverview(map) {
-  const layer = L.layerGroup().addTo(map);
-  const sources = new Map();
-  const compact = new Intl.NumberFormat("en", {notation: "compact", maximumFractionDigits: 1});
+  const markers = L.layerGroup().addTo(map);
+  const outlines = L.layerGroup().addTo(map);
+  const sources = new Map([["catalog", null], ["areas", null], ["places", null]]);
   const active = () => map.getZoom() < 10;
   let frame = 0;
+
   function redraw() {
     frame = 0;
-    layer.clearLayers();
-    if (!active()) return;
-    const bounds = map.getBounds().pad(0.05);
-    const entries = [...sources.values()].flat().filter(p => bounds.contains([p.lat, p.lng]));
-    // Anchor on the largest count first. Anchors never move into a neighboring circle.
-    entries.sort((a,b) => (b.count || 1) - (a.count || 1) || a.lat - b.lat || a.lng - b.lng);
-    const groups = [];
-    for (const entry of entries) {
-      const point = map.project([entry.lat, entry.lng]);
-      const near = groups.find(g => point.distanceTo(g.point) < 40);
-      if (near) near.count += entry.count || 1;
-      else groups.push({entry, point, count: entry.count || 1});
+    markers.clearLayers();
+    outlines.clearLayers();
+    if (!active() || [...sources.values()].includes(null)) return;
+    const zoom = Math.round(map.getZoom());
+    const step = 90 / 2 ** zoom;
+    const visible = map.getBounds();
+    const groups = new Map();
+    for (const entries of sources.values()) {
+      for (const entry of entries) {
+        const x = Math.min(4 * 2 ** zoom - 1, Math.floor((entry.lng + 180) / step));
+        const y = Math.min(2 * 2 ** zoom - 1, Math.floor((entry.lat + 90) / step));
+        const key = x + "," + y;
+        const group = groups.get(key);
+        if (group) group.count += entry.count ?? 1;
+        else groups.set(key, {x, y, count: entry.count ?? 1});
+      }
     }
-    for (const {entry, count} of groups) {
-      const at = [entry.lat, entry.lng];
-      const title = count.toLocaleString("en-US") + (count === 1 ? " record" : " records") + " · Zoom in";
-      const label = compact.format(count);
-      const size = Math.max(26, 10 + label.length * 6);
-      L.marker(at, {
+    for (const {x, y, count} of groups.values()) {
+      const west = x * step - 180, south = y * step - 90;
+      const bounds = L.latLngBounds([south, west], [south + step, west + step]);
+      const at = bounds.getCenter();
+      if (!visible.contains(at)) continue;
+      const label = count.toLocaleString("en-US");
+      const title = label + (count === 1 ? " record" : " records") + " in this area · Zoom in";
+      const size = Math.max(27, 9 + label.length * 6);
+      const marker = L.marker(at, {
         title, alt: title, bubblingMouseEvents: false,
         icon: L.divIcon({className: "overview-count", iconSize: [size, size], html: label}),
-      }).on("click", () => map.setView(at, Math.min(11, map.getZoom() + 2))).addTo(layer);
+      }).addTo(markers);
+      const showBounds = () => {
+        outlines.clearLayers();
+        L.rectangle(bounds, {interactive: false, color: "#7cd2b7", weight: 1, fillOpacity: 0.09}).addTo(outlines);
+      };
+      marker.on("mouseover", showBounds).on("mouseout", () => outlines.clearLayers());
+      marker.getElement().addEventListener("focus", showBounds);
+      marker.getElement().addEventListener("blur", () => outlines.clearLayers());
+      marker.on("click", () => map.setView(at, zoom + 1));
     }
   }
   function schedule() {
@@ -165,6 +181,7 @@ function createOverview(map) {
   map.on("moveend", schedule);
   return {active, set(source, entries) { sources.set(source, entries); schedule(); }};
 }
+
 const overview = createOverview(map);
 
 const sites = window.TerraSiteGroups?.createSiteLayer({map, L, el, style: mapPoint});

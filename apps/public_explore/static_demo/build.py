@@ -12,6 +12,7 @@ import sqlite3
 import urllib.parse
 
 from filter_crossings import filter_crossings
+from build_overview import build_overview
 from austin_field_records import public_observations
 
 HERE = Path(__file__).resolve().parent
@@ -209,10 +210,12 @@ def main():
         return f'{attribute}="{filename}?v={digest}"'
 
     html = re.sub(r'(src|href)="([\w/-]+\.(?:js|css))"', version_asset, html)
-    (OUT / "index.html").write_text(html, encoding="utf-8")
     guest_data()
     export_catalog()
     filter_crossings(DATA)
+    overview = build_overview(DATA)
+    html = html.replace('<script src="static-guest.js?', f'<script data-overview-file="{overview}" src="static-guest.js?')
+    (OUT / "index.html").write_text(html, encoding="utf-8")
     payload = sum(f.stat().st_size for f in OUT.rglob("*") if f.is_file())
     print(f"{payload:,} bytes including all assets")
 

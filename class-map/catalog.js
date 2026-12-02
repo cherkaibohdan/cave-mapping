@@ -108,6 +108,8 @@
       zoom: String(Math.round(map.getZoom())),
     });
     if (typeFilter()) params.set("types", typeFilter());
+    if (T.overview.active()) params.set("overview", "1");
+    if ($("access").value) params.set("access", $("access").value);
     return params;
   }
   async function getJSON(path, signal) {
@@ -125,6 +127,8 @@
     return data;
   }
   function scheduleLoad(delay = MOVE_DEBOUNCE) {
+    st.viewAbort?.abort();
+    if (visible() && T.overview.active()) T.overview.set("catalog", null);
     clearTimeout(st.moveTimer);
     st.moveTimer = setTimeout(load, delay);
   }
@@ -139,6 +143,7 @@
       const data = await getJSON("/catalog?" + params, controller.signal);
       if (controller.signal.aborted) return;
       st.result = data;
+      st.resultView = params.toString();
       st.error = "";
     } catch (e) {
       if (e.name === "AbortError") return;
@@ -185,9 +190,11 @@
     layer.clearLayers();
     const r = st.result;
     if (T.overview.active()) {
-      const entries = !visible() || !r ? [] : r.clusters
-        ? ($("access").value ? [] : r.clusters)
-        : eligible(r.items);
+      let entries = null;
+      if (!visible()) entries = [];
+      else if (r && st.resultView === viewParams().toString()) {
+        entries = r.clusters ? (r.accessFiltered || !$("access").value ? r.clusters : []) : eligible(r.items);
+      }
       T.overview.set("catalog", entries);
       T.sites?.context("catalog", []);
       T.sites?.publish("catalog", []);
@@ -200,7 +207,7 @@
     if (!visible() || !r) return;
     if (r.clusters) {
       // These server counts are grouped by type only.
-      if ($("access").value) return;
+      if ($("access").value && !r.accessFiltered) return;
       for (const c of r.clusters) {
         const radius = Math.min(26, 9 + 3.4 * Math.log10(c.count + 1));
         new Sym([c.lat, c.lng], {
@@ -630,6 +637,7 @@
     scheduleSearch();
   });
   $("access").addEventListener("change", () => {
+    scheduleLoad(0);
     draw();
     renderList();
   });
@@ -641,7 +649,7 @@
       highlight.clearLayers();
       T.sites?.select(null);
       setShown();
-      if (visible() && !st.result) scheduleLoad(0);
+      if (visible() && (!st.result || st.resultView !== viewParams().toString())) scheduleLoad(0);
       else if (visible()) draw();
     },
     renderList,

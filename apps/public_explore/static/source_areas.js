@@ -182,17 +182,17 @@
   }
 
   function sync() {
-    const visible = SHOW_ON.includes(T.view());
+    const visible = SHOW_ON.includes(T.view()) || (T.overview.active() && ["place","catalog"].includes(T.view()));
     if (visible && !map.hasLayer(areasLayer)) areasLayer.addTo(map);
     if (!visible && map.hasLayer(areasLayer)) map.removeLayer(areasLayer);
     areasLayer.clearLayers();
     publishContext();
     if (visible) {
-      const candidates = currentFilters().filter(insideView).filter(area => area.id !== opened?.site.id || T.view() !== "source");
+      const all = currentFilters().filter(area => area.id !== opened?.site.id || T.view() !== "source");
       if (T.overview.active()) {
-        T.overview.set("areas", candidates.map(a => ({lat: a.lat, lng: a.lon})));
+        T.overview.set("areas", loading ? null : all.map(a => ({lat: a.lat, lng: a.lon})));
         T.sites?.publish("area", []);
-      } else drawAreaGroups(visibleSample(candidates));
+      } else drawAreaGroups(visibleSample(all.filter(insideView)));
     } else {
       T.overview.set("areas", []);
       T.sites?.publish("area", []);
