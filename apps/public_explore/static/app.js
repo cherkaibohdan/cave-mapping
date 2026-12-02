@@ -126,60 +126,87 @@ function statusTag(status) {
 const mapPoint = {radius: 5, color: "#123b32", weight: 1.5, fillColor: "#60c9aa", fillOpacity: 1};
 const mapCluster = {color: "#b0dfcf", weight: 1, fillColor: "#245c50", fillOpacity: .96};
 const placeIcon = L.divIcon({className: "place-pin", iconSize: [20, 20]});
-// Each overview cell splits into four cells at the next zoom level.
+// Build from the closest view outward. A parent always contains whole children.
+function overviewLevels(records, project) {
+  let points = records.map(({lat, lng, count = 1}) => {
+    const {x, y} = project([lat, lng]);
+    return {lat, lng, x, y, count};
+  });
+  const levels = [];
+  for (let zoom = 9; zoom >= 0; zoom--) {
+    const radius = 52 / 2 ** zoom;
+    const columns = Math.floor(256 / radius);
+    const width = 256 / columns;
+    const buckets = new Map(), parents = [];
+    // Keep the heaviest child's location as the anchor. It stays on a real
+    // feature, and circles at this level remain at least one diameter apart.
+    points.sort((a, b) => b.count - a.count || a.x - b.x || a.y - b.y);
+    for (const p of points) {
+      const cx = Math.floor(p.x / width), cy = Math.floor(p.y / width);
+      let nearest = null, best = radius ** 2;
+      for (let i = cx - 1; i <= cx + 1; i++) {
+        const col = (i + columns) % columns;
+        for (let j = cy - 1; j <= cy + 1; j++) {
+          const list = buckets.get(col + "," + j);
+          if (!list) continue;
+          for (const candidate of list) {
+            const dx = Math.abs(p.x - candidate.x);
+            const distance = Math.min(dx, 256 - dx) ** 2 + (p.y - candidate.y) ** 2;
+            if (distance < best) { nearest = candidate; best = distance; }
+          }
+        }
+      }
+      if (nearest) nearest.count += p.count;
+      else {
+        const parent = {...p};
+        const key = (cx % columns) + "," + cy;
+        if (!buckets.has(key)) buckets.set(key, []);
+        buckets.get(key).push(parent);
+        parents.push(parent);
+      }
+    }
+    levels[zoom] = parents;
+    points = parents;
+  }
+  return levels;
+}
+
 function createOverview(map) {
   const markers = L.layerGroup().addTo(map);
-  const outlines = L.layerGroup().addTo(map);
   const sources = new Map([["catalog", null], ["areas", null], ["places", null]]);
   const active = () => map.getZoom() < 10;
-  let frame = 0;
-
+  let frame = 0, levels = null;
   function redraw() {
     frame = 0;
     markers.clearLayers();
-    outlines.clearLayers();
     if (!active() || [...sources.values()].includes(null)) return;
-    const zoom = Math.round(map.getZoom());
-    const step = 90 / 2 ** zoom;
-    const visible = map.getBounds();
-    const groups = new Map();
-    for (const entries of sources.values()) {
-      for (const entry of entries) {
-        const x = Math.min(4 * 2 ** zoom - 1, Math.floor((entry.lng + 180) / step));
-        const y = Math.min(2 * 2 ** zoom - 1, Math.floor((entry.lat + 90) / step));
-        const key = x + "," + y;
-        const group = groups.get(key);
-        if (group) group.count += entry.count ?? 1;
-        else groups.set(key, {x, y, count: entry.count ?? 1});
-      }
-    }
-    for (const {x, y, count} of groups.values()) {
-      const west = x * step - 180, south = y * step - 90;
-      const bounds = L.latLngBounds([south, west], [south + step, west + step]);
-      const at = bounds.getCenter();
-      if (!visible.contains(at)) continue;
+    if (!levels) levels = overviewLevels([...sources.values()].flat(), at => map.project(at, 0));
+    const zoom = Math.min(9, Math.max(0, Math.round(map.getZoom())));
+    const bounds = map.getBounds().pad(0.04), center = map.getCenter().lng;
+    for (const {lat, lng, count} of levels[zoom]) {
+      const at = [lat, lng + 360 * Math.round((center - lng) / 360)];
+      if (!bounds.contains(at)) continue;
       const label = count.toLocaleString("en-US");
-      const title = label + (count === 1 ? " record" : " records") + " in this area · Zoom in";
+      const title = label + (count === 1 ? " record" : " records") + " Â· Zoom in";
       const size = Math.max(27, 9 + label.length * 6);
-      const marker = L.marker(at, {
-        title, alt: title, bubblingMouseEvents: false,
+      L.marker(at, {title, alt: title, bubblingMouseEvents: false,
         icon: L.divIcon({className: "overview-count", iconSize: [size, size], html: label}),
-      }).addTo(markers);
-      const showBounds = () => {
-        outlines.clearLayers();
-        L.rectangle(bounds, {interactive: false, color: "#7cd2b7", weight: 1, fillOpacity: 0.09}).addTo(outlines);
-      };
-      marker.on("mouseover", showBounds).on("mouseout", () => outlines.clearLayers());
-      marker.getElement().addEventListener("focus", showBounds);
-      marker.getElement().addEventListener("blur", () => outlines.clearLayers());
-      marker.on("click", () => map.setView(at, zoom + 1));
+      }).on("click", () => map.setView(at, zoom + 1)).addTo(markers);
     }
   }
   function schedule() {
     if (!frame) frame = requestAnimationFrame(redraw);
   }
+  function set(source, entries) {
+    const old = sources.get(source);
+    if (old === entries || (old && entries && old.length === entries.length &&
+      old.every((p, i) => p.lat === entries[i].lat && p.lng === entries[i].lng && p.count === entries[i].count))) return;
+    sources.set(source, entries);
+    levels = null;
+    schedule();
+  }
   map.on("moveend", schedule);
-  return {active, set(source, entries) { sources.set(source, entries); schedule(); }};
+  return {active, set};
 }
 
 const overview = createOverview(map);

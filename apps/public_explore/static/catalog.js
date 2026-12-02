@@ -126,7 +126,20 @@
       });
     return data;
   }
+  function catalogPath() {
+    if (!T.overview.active()) return "/catalog?" + viewParams();
+    const filters = new URLSearchParams();
+    if (typeFilter()) filters.set("types", typeFilter());
+    if ($("access").value) filters.set("access", $("access").value);
+    return "/catalog-overview?" + filters;
+  }
   function scheduleLoad(delay = MOVE_DEBOUNCE) {
+    if (T.overview.active() && st.result?.overviewOnly && st.resultView === catalogPath() && !st.error) {
+      clearTimeout(st.moveTimer);
+      st.viewAbort?.abort();
+      draw();
+      return;
+    }
     st.viewAbort?.abort();
     if (visible() && T.overview.active()) T.overview.set("catalog", null);
     clearTimeout(st.moveTimer);
@@ -139,11 +152,14 @@
     st.viewAbort = controller;
     st.loading = true;
     try {
-      const params = viewParams();
-      const data = await getJSON("/catalog?" + params, controller.signal);
+      const path = catalogPath();
+      const data = await getJSON(path, controller.signal);
       if (controller.signal.aborted) return;
-      st.result = data;
-      st.resultView = params.toString();
+      if (data.points) {
+        const clusters = data.points.map(([lat, lng, count]) => ({lat, lng, count}));
+        st.result = {overviewOnly: true, clusters, total: clusters.reduce((sum, c) => sum + c.count, 0)};
+      } else st.result = data;
+      st.resultView = path;
       st.error = "";
     } catch (e) {
       if (e.name === "AbortError") return;
@@ -192,8 +208,8 @@
     if (T.overview.active()) {
       let entries = null;
       if (!visible()) entries = [];
-      else if (r && st.resultView === viewParams().toString()) {
-        entries = r.clusters ? (r.accessFiltered || !$("access").value ? r.clusters : []) : eligible(r.items);
+      else if (r?.overviewOnly && st.resultView === catalogPath()) {
+        entries = r.clusters;
       }
       T.overview.set("catalog", entries);
       T.sites?.context("catalog", []);
@@ -204,7 +220,7 @@
       T.sites?.context("catalog", []);
       T.sites?.publish("catalog", []);
     }
-    if (!visible() || !r) return;
+    if (!visible() || !r || r.overviewOnly) return;
     if (r.clusters) {
       // These server counts are grouped by type only.
       if ($("access").value && !r.accessFiltered) return;
@@ -330,6 +346,10 @@
     if (st.error) return feedback(st.error);
     const r = st.result;
     if (!r) return feedback("Loading places…");
+    if (r.overviewOnly) {
+      const bounds = map.getBounds();
+      if (!r.clusters.some(p => bounds.contains([p.lat, p.lng]))) return;
+    }
     if (r.clusters && r.total) return feedback("Zoom in to see individual places.");
     const items = inView(eligible(r.items || []));
     if (cards(items, LIST_MAX) > LIST_MAX) feedback("Zoom in to narrow these results.");
@@ -647,7 +667,7 @@
       highlight.clearLayers();
       T.sites?.select(null);
       setShown();
-      if (visible() && (!st.result || st.resultView !== viewParams().toString())) scheduleLoad(0);
+      if (visible() && (!st.result || st.resultView !== catalogPath())) scheduleLoad(0);
       else if (visible()) draw();
     },
     renderList,

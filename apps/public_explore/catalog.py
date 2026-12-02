@@ -370,6 +370,19 @@ def register_catalog(app, store, user, body, rate):
             return db.execute(f"SELECT {item_cols} FROM catalog_underground c WHERE c.name LIKE ? AND c.type IN ({tq}) LIMIT ?",
                               ('%' + q + '%', *types, SEARCH_LIMIT)).fetchall()
 
+    @app.get('/api/catalog-overview')
+    def overview_points(request: Request, types: str = '', access: str = ''):
+        rate.check(('catalog', client(request)), 240)
+        kinds = parse_types(types)
+        placeholders = ','.join('?' * len(kinds))
+        with connect(path) as db:
+            # SQLite's MIN selects the coordinates of the same representative record.
+            rows = db.execute(f'''SELECT lat, lng, COUNT(*) n, MIN(rid) FROM catalog_underground
+                WHERE type IN ({placeholders}) AND (?='' OR access=?)
+                GROUP BY CAST((lng+180)/? AS INTEGER), CAST((lat+90)/? AS INTEGER), type, access''',
+                (*kinds, access, access, cell_deg(12), cell_deg(12))).fetchall()
+        return {'points': [[r['lat'], r['lng'], r['n']] for r in rows]}
+
     @app.get('/api/catalog')
     def catalog(request: Request, bbox: str = '', zoom: str = '', types: str = '', q: str = '',
                 overview: bool = False, access: str = ''):

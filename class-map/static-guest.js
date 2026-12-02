@@ -118,9 +118,9 @@
   // The packed index counts every catalog record at zoom 9, split by access and type.
   // Coarser views sum whole child cells. Panning can never change a cell's membership.
   async function overviewViewport(params, box, zoom, accept) {
-    const {cells, access} = await load(overviewFile);
+    const {cells, access, depth = 9} = await load(overviewFile);
     const wanted = params.get("access");
-    const divisor = 2 ** (9 - zoom), step = 90 / 2 ** zoom;
+    const divisor = 2 ** (depth - zoom), step = 90 / 2 ** zoom;
     const west = Math.floor((box[0] + 180) / step), east = Math.floor((box[2] + 180) / step);
     const south = Math.floor((box[1] + 90) / step), north = Math.floor((box[3] + 90) / step);
     const groups = new Map();
@@ -233,6 +233,16 @@
       let sites = circles.slice(offset,offset+limit);
       if (!compact) sites = await Promise.all(sites.map((_,i) => circleAt(offset+i)));
       return {sites, next_offset: offset+limit < circles.length ? offset+limit : null};
+    }
+    if (path === "catalog-overview") {
+      const index = await load("map-index"), accept = types(params, index);
+      const packed = await load(overviewFile), access = params.get("access");
+      const points = [];
+      for (const [, , type, accessId, count, lat, lng] of packed.cells) {
+        if (accept(type) && (!access || access === packed.access[accessId]))
+          points.push([lat / 100000, lng / 100000, count]);
+      }
+      return {points};
     }
     if (path === "catalog/sources") return load("sources");
     if (path === "catalog" || path.startsWith("catalog/")) {

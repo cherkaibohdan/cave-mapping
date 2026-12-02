@@ -165,6 +165,20 @@ def test_overview_counts_complete_cells_with_filters(app):
     assert sorted(c['count'] for c in cells(6, '-106.874,33.751,-104.063,36.561')) == [1, 2]
 
 
+def test_overview_points_use_real_locations_and_keep_weights(app):
+    load(app, [rec(201, 34.051, -106.41, name='Mesa One', access='Unknown'),
+               rec(202, 34.0515, -106.4105, name='Mesa Two', access='Unknown'),
+               rec(203, 39.25, -79.6, name='Eastern Cave', typ='Cave', access='Closed')])
+    client = TestClient(app)
+    response = client.get('/api/catalog-overview')
+    assert response.status_code == 200
+    points = response.json()['points']
+    assert sum(p[2] for p in points) == 3
+    assert all((lat, lng) in {(34.051, -106.41), (34.0515, -106.4105), (39.25, -79.6)}
+               for lat, lng, count in points)
+    assert client.get('/api/catalog-overview?types=Cave&access=Closed').json()['points'] == [[39.25, -79.6, 1]]
+
+
 def test_bbox_items_vs_clusters_and_types(app):
     many = [rec(i, 40 + (i % 50) * 0.01, -110 + (i // 50) * 0.01) for i in range(1600)]
     load(app, many + [rec('surface', 40.1, -109.9, 'Cave Road Ruins', 'Heritage site', 'osm', kind='ruins'), rec('c1', 40.2, -109.9, 'Lonely Cave', 'Cave', 'osm', kind='cave entrance')])
