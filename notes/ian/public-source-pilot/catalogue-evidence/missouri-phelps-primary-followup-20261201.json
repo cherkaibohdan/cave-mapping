@@ -1,0 +1,18 @@
+{
+  "county": "Phelps, Missouri",
+  "review_date": "2026-12-01",
+  "stage": "Source discovery; no additions to the class map.",
+  "method": "The signed-in Claude Code subscription reviewed four named leads using public web sources. The Missouri Geological Survey server did not deliver the full historic catalogue to Claude. No page numbers or measured location precision are inferred from that run.",
+  "checked_rule": {
+    "authority": "USDA Forest Service, Mark Twain National Forest",
+    "order": "09-05-00-26-04",
+    "url": "https://www.fs.usda.gov/r09/marktwain/alerts/forest-order-09-05-00-26-04-all-caves-are-closed-visitors-due-white-nose",
+    "finding": "The issuing agency lists an entry closure for caves and mines on National Forest System lands in this forest from August 20, 2026 through August 20, 2031 unless rescinded, with specified exceptions. Establish land management and feature identity before applying this order to a catalog record."
+  },
+  "decisions": [
+    {"name":"Kaintuck Hollow Natural Bridge","status":"Hold for page and operator review. Distinguish the surface feature from cave entry, and resolve the St. James Tunnel cross-reference."},
+    {"name":"Gourd Creek Cave Archeological Site","status":"Hold without a public circle. The research flagged an address restriction; do not use historical clues to infer a location."},
+    {"name":"Saltpetre Cave","status":"Check the original printed historical source, county and spelling of the Friede alias. A similarly named thesis describes a different county. Current access is unknown."},
+    {"name":"Spring Cave","status":"Resolve the historical identity near Relfe and check for existing records. Current access and a defensible radius remain unverified."}
+  ]
+}
