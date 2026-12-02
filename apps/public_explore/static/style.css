@@ -745,6 +745,18 @@ dialog form > button {
 }
 
 /* ---- map symbols ---- */
+.overview-count {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 1.5px solid #b0dfcf;
+  background: #245c50;
+  color: white;
+  font: 600 11px/1 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 1px 3px #0006;
+}
 .place-pin {
   background: transparent;
   display: grid;

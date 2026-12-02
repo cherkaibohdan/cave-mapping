@@ -184,6 +184,15 @@
   function draw() {
     layer.clearLayers();
     const r = st.result;
+    if (T.overview.active()) {
+      const entries = !visible() || !r ? [] : r.clusters
+        ? ($("access").value ? [] : r.clusters)
+        : eligible(r.items);
+      T.overview.set("catalog", entries);
+      T.sites?.context("catalog", []);
+      T.sites?.publish("catalog", []);
+      return;
+    }
     if (!visible() || !r || r.clusters) {
       T.sites?.context("catalog", []);
       T.sites?.publish("catalog", []);
@@ -215,7 +224,10 @@
   }
   function setShown() {
     const show = visible();
-    if (!show) T.sites?.publish("catalog", []);
+    if (!show) {
+      T.sites?.publish("catalog", []);
+      T.overview.set("catalog", []);
+    }
     if (show && !map.hasLayer(layer)) layer.addTo(map);
     if (!show && map.hasLayer(layer)) map.removeLayer(layer);
     const attr = map.attributionControl;
@@ -401,7 +413,7 @@
   function mark(rec, self) {
     highlight.clearLayers();
     // A site or cluster dot already draws (and emphasizes) this record; add nothing on top.
-    if (self && T.sites.covers(self)) return;
+    if (T.overview.active() || (self && T.sites.covers(self))) return;
     // The opened record stays a normal-size dot; only its outline is lighter and thicker.
     L.circleMarker([rec.lat, rec.lng], {
       ...T.mapPoint, color: "#e6ebee", weight: 3, interactive: false,

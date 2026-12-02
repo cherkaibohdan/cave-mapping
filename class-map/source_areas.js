@@ -112,38 +112,27 @@
 
   function drawAreaGroups(candidates) {
     const groups = new Map();
-    const wide = map.getZoom() < 9;
     const singles = [];
     for (const area of candidates) {
       if (!Number.isFinite(area.lat) || !Number.isFinite(area.lon) || !Number.isFinite(area.radius_m) || Math.abs(area.lat) > 85) continue;
-      let key = area.lat.toFixed(5) + "," + area.lon.toFixed(5);
-      if (wide) {
-        const pixel = map.project([area.lat, area.lon]);
-        key = Math.floor(pixel.x / 44) + "," + Math.floor(pixel.y / 44);
-      }
+      const key = area.lat.toFixed(5) + "," + area.lon.toFixed(5);
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(area);
     }
     for (const group of groups.values()) {
       if (group.length === 1) {
         // Close in, single areas join same-site catalog records and places.
-        if (!wide && T.sites) singles.push(entryOf(group[0]));
+        if (T.sites) singles.push(entryOf(group[0]));
         else drawArea(group[0], areasLayer);
         continue;
       }
       const first = group[0];
-      const spread = wide && group.some(area => area.lat !== first.lat || area.lon !== first.lon);
-      const bounds = spread ? L.latLngBounds(group.map(area => [area.lat, area.lon])) : null;
-      const marker = L.circleMarker(bounds ? bounds.getCenter() : [first.lat, first.lon], {
+      const marker = L.circleMarker([first.lat, first.lon], {
         ...T.mapCluster, radius: Math.min(26, 9 + 3.4 * Math.log10(group.length + 1)),
       }).addTo(areasLayer);
       marker.bindTooltip(el("span", String(group.length)), {
         permanent: true, direction: "center", className: "source-group-count", opacity: 1,
       });
-      if (spread) {
-        marker.on("click", () => map.fitBounds(bounds, {padding: [32, 32], maxZoom: 15}));
-        continue;
-      }
       const popup = el("div", undefined, "source-group-popup");
       for (const area of group) {
         const anchor = el("a", area.name);
@@ -200,8 +189,14 @@
     publishContext();
     if (visible) {
       const candidates = currentFilters().filter(insideView).filter(area => area.id !== opened?.site.id || T.view() !== "source");
-      drawAreaGroups(map.getZoom() < 9 ? candidates : visibleSample(candidates));
-    } else T.sites?.publish("area", []);
+      if (T.overview.active()) {
+        T.overview.set("areas", candidates.map(a => ({lat: a.lat, lng: a.lon})));
+        T.sites?.publish("area", []);
+      } else drawAreaGroups(visibleSample(candidates));
+    } else {
+      T.overview.set("areas", []);
+      T.sites?.publish("area", []);
+    }
     if (!["source", "new-area"].includes(T.view())) hide();
     renderList();
   }

@@ -141,6 +141,47 @@ const mapPoint = {radius: 5, color: "#123b32", weight: 1.5, fillColor: "#60c9aa"
 const mapCluster = {color: "#b0dfcf", weight: 1, fillColor: "#245c50", fillOpacity: .96};
 const userPinIcon = L.divIcon({className: "gaia-user-pin", html: "<span></span>", iconSize: [26, 26]});
 const placeIcon = L.divIcon({className: "place-pin", iconSize: [20, 20]});
+// Draw one count per screen neighborhood across the public data layers.
+function createOverview(map) {
+  const layer = L.layerGroup().addTo(map);
+  const sources = new Map();
+  const compact = new Intl.NumberFormat("en", {notation: "compact", maximumFractionDigits: 1});
+  const active = () => map.getZoom() < 10;
+  let frame = 0;
+  function redraw() {
+    frame = 0;
+    layer.clearLayers();
+    if (!active()) return;
+    const bounds = map.getBounds().pad(0.05);
+    const entries = [...sources.values()].flat().filter(p => bounds.contains([p.lat, p.lng]));
+    // Anchor on the largest count first. Anchors never move into a neighboring circle.
+    entries.sort((a,b) => (b.count || 1) - (a.count || 1) || a.lat - b.lat || a.lng - b.lng);
+    const groups = [];
+    for (const entry of entries) {
+      const point = map.project([entry.lat, entry.lng]);
+      const near = groups.find(g => point.distanceTo(g.point) < 40);
+      if (near) near.count += entry.count || 1;
+      else groups.push({entry, point, count: entry.count || 1});
+    }
+    for (const {entry, count} of groups) {
+      const at = [entry.lat, entry.lng];
+      const title = count.toLocaleString("en-US") + (count === 1 ? " record" : " records") + " · Zoom in";
+      const label = compact.format(count);
+      const size = Math.max(26, 10 + label.length * 6);
+      L.marker(at, {
+        title, alt: title, bubblingMouseEvents: false,
+        icon: L.divIcon({className: "overview-count", iconSize: [size, size], html: label}),
+      }).on("click", () => map.setView(at, Math.min(11, map.getZoom() + 2))).addTo(layer);
+    }
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(redraw);
+  }
+  map.on("moveend", schedule);
+  return {active, set(source, entries) { sources.set(source, entries); schedule(); }};
+}
+const overview = createOverview(map);
+
 const sites = window.TerraSiteGroups?.createSiteLayer({map, L, el, style: mapPoint});
 const hostedWorkspace = document.documentElement.dataset.hosted === "true";
 function privateFilesButton() {
@@ -456,6 +497,11 @@ function renderMap(list = places) {
       });
   drawFieldPins(list.filter(p => p.field_contribution), pin);
   const otherPlaces = list.filter(p => !p.field_contribution);
+  if (overview.active()) {
+    overview.set("places", otherPlaces);
+    sites?.publish("place", []);
+    return;
+  }
   if (!sites) return otherPlaces.forEach(pin);
   sites.publish("place", otherPlaces.map((p) => ({ ...placeEntry(p), target: pins, draw: () => pin(p) })));
 }
@@ -1684,6 +1730,7 @@ window.TerraApp = {
   userPinsLayer,
   mapPoint,
   mapCluster,
+  overview,
   sites,
   hasMapFilter,
   hostedWorkspace,
