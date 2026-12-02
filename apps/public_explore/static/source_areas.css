@@ -94,3 +94,7 @@
   display: block;
   padding: 5px 0;
 }
+
+.site-group-popup p { margin: 2px 0 6px; }
+.site-group-popup ul { list-style: none; margin: 0; padding: 0; }
+.site-group-popup li { padding: 4px 0; }

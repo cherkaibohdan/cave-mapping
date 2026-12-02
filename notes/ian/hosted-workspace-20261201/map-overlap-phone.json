@@ -1,0 +1,105 @@
+{
+  "phase": "live",
+  "searches": {
+    "Pluto": [
+      {
+        "name": "Pluto's Cave",
+        "href": "#/catalog/osm%3Anode%2F410405044"
+      }
+    ],
+    "Pluto's Cave": [
+      {
+        "name": "Pluto's Cave",
+        "href": "#/catalog/osm%3Anode%2F410405044"
+      }
+    ],
+    "Plutos Cave": [
+      {
+        "name": "Pluto's Cave",
+        "href": "#/catalog/osm%3Anode%2F410405044"
+      }
+    ],
+    "Pluto Cave": [
+      {
+        "name": "Pluto Cave",
+        "href": "#/catalog/usmin%3A58997"
+      }
+    ],
+    "Bandera Volcano Ice Cave": [
+      {
+        "name": "Bandera Volcano Ice Cave",
+        "href": "#/catalog/wd%3AQ98113705"
+      }
+    ],
+    "Bear Cave": [
+      {
+        "name": "Bear Cave (Warren County, NJ)",
+        "href": "#/source/f1e3038cce5812a7208b41e4"
+      },
+      {
+        "name": "Bear Cave",
+        "href": "#/catalog/wd%3AQ23275"
+      },
+      {
+        "name": "Bear Cave",
+        "href": "#/catalog/osm%3Anode%2F12537601353"
+      },
+      {
+        "name": "Bear Cave",
+        "href": "#/catalog/osm%3Anode%2F12628962238"
+      },
+      {
+        "name": "Bear Cave",
+        "href": "#/catalog/osm%3Anode%2F13017791862"
+      },
+      {
+        "name": "Bear Cave",
+        "href": "#/catalog/osm%3Anode%2F13514095720"
+      },
+      {
+        "name": "Bear Cave",
+        "href": "#/catalog/osm%3Anode%2F7060398168"
+      },
+      {
+        "name": "Bear Cave",
+        "href": "#/catalog/osm%3Anode%2F942916526"
+      }
+    ]
+  },
+  "originalDetail": "Pluto's Cave\nBack\n\nCave · cave entrance · Access unknown\n\n41.568013, -122.282646\nCopy\n\nBeing on this map does not mean entry is legal or safe. Check ownership, access rules and conditions before visiting.\n\nPrivate files\nOpen in Google Maps\nOpen in OSM\nSOURCE\n\nOpenStreetMap · ODbL 1.0\n\n© OpenStreetMap contributors (ODbL)\n\nView source record\nosm:node/410405044 · retrieved 2026-12-01\n\nOther records at this site: OSM · cave entrance, OSM · cave entrance, OSM · cave entrance, USMIN · adit, Survey area",
+  "detailLinks": [
+    "https://www.google.com/maps/search/?api=1&query=41.568013,-122.282646",
+    "https://www.openstreetmap.org/?mlat=41.568013&mlon=-122.282646#map=17/41.568013/-122.282646",
+    "https://www.openstreetmap.org/copyright",
+    "https://www.openstreetmap.org/node/410405044",
+    "#/catalog/osm%3Anode%2F410405047",
+    "#/catalog/osm%3Anode%2F410405051",
+    "#/catalog/osm%3Anode%2F410405054",
+    "#/catalog/usmin%3A58997",
+    "#/source/59213aec818a816fa708b07b"
+  ],
+  "mapGroup": [
+    [
+      "osm:node/410405044",
+      "osm:node/410405047",
+      "osm:node/410405051",
+      "osm:node/410405054",
+      "usmin:58997",
+      "59213aec818a816fa708b07b"
+    ]
+  ],
+  "popupLinks": [
+    "#/catalog/osm%3Anode%2F410405044",
+    "https://www.openstreetmap.org/node/410405044",
+    "#/catalog/osm%3Anode%2F410405047",
+    "https://www.openstreetmap.org/node/410405047",
+    "#/catalog/osm%3Anode%2F410405051",
+    "https://www.openstreetmap.org/node/410405051",
+    "#/catalog/osm%3Anode%2F410405054",
+    "https://www.openstreetmap.org/node/410405054",
+    "#/catalog/usmin%3A58997",
+    "https://services.arcgis.com/v01gqwM5QqNysAAi/ArcGIS/rest/services/USGS_TopoMineSymbols_Consolidated/FeatureServer/1/58997",
+    "#/source/59213aec818a816fa708b07b"
+  ],
+  "errors": []
+}

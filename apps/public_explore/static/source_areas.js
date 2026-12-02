@@ -39,12 +39,14 @@
       : new Intl.NumberFormat(undefined, {maximumFractionDigits: 1}).format(value / 1000) + " km";
   }
 
-  function currentFilters() {
+  const matches = window.TerraSiteGroups?.textMatches ||
+    ((query, ...texts) => texts.join(" ").toLowerCase().includes(query.trim().toLowerCase()));
+
+  function currentFilters(query = $("search").value.trim()) {
     // Session changes can reach route() before the replacement request finishes.
     if (loadedUser !== T.user()?.id) return [];
-    const query = $("search").value.trim().toLowerCase();
     return areas.filter(area =>
-      (!query || [area.name, area.kind, area.summary].join(" ").toLowerCase().includes(query)) &&
+      (!query || matches(query, area.name, area.kind, area.summary)) &&
       (!$("type").value || area.kind === $("type").value) &&
       (!$("access").value || (area.access || "Unknown") === $("access").value) &&
       (T.view() !== "mine" || area.owner));
@@ -71,12 +73,47 @@
     const marker = L.circleMarker(center, {...T.mapPoint, radius: selected ? 7 : T.mapPoint.radius}).addTo(layer);
     marker.bindTooltip(el("span", area.name + " · " + radiusLabel(area.radius_m) + " search radius"));
     marker.on("click", () => { location.hash = "/source/" + encodeURIComponent(area.id); });
+    collected?.push(circle, marker);
     return circle;
+  }
+  let collected = null;
+
+  function siteEntry(area) {
+    const source = (area.sources || []).find(s => /^https?:\/\//.test(s.url || ""));
+    return {layer: "area", id: area.id, name: area.name, lat: area.lat, lng: area.lon, type: area.kind,
+      radius_m: area.radius_m, access: ACCESS[area.access] || "", url: source?.url || "",
+      label: "Survey area · " + radiusLabel(area.radius_m) + " radius",
+      href: "#/source/" + encodeURIComponent(area.id), target: areasLayer,
+      draw: () => {
+        collected = [];
+        drawArea(area, areasLayer);
+        const out = collected.filter(Boolean);
+        collected = null;
+        return out;
+      }};
+  }
+
+  // Every loaded public (or own) area passing the type and access filters joins
+  // nearby same-site records, whether or not it is on screen or matches the search text.
+  let contextKey = null;
+  const entries = new WeakMap();
+  function entryOf(area) {
+    if (!entries.has(area)) entries.set(area, siteEntry(area));
+    return entries.get(area);
+  }
+  function publishContext() {
+    if (!T.sites) return;
+    const key = [areas, loadedUser, $("type").value, $("access").value, T.view()];
+    if (contextKey && key.every((value, index) => value === contextKey[index])) return;
+    contextKey = key;
+    const eligible = currentFilters("").filter(area => area.status === "public" || area.owner);
+    T.sites.context("area", eligible.map(entryOf));
   }
 
   function drawAreaGroups(candidates) {
     const groups = new Map();
     const wide = map.getZoom() < 9;
+    const singles = [];
     for (const area of candidates) {
       if (!Number.isFinite(area.lat) || !Number.isFinite(area.lon) || !Number.isFinite(area.radius_m) || Math.abs(area.lat) > 85) continue;
       let key = area.lat.toFixed(5) + "," + area.lon.toFixed(5);
@@ -89,7 +126,9 @@
     }
     for (const group of groups.values()) {
       if (group.length === 1) {
-        drawArea(group[0], areasLayer);
+        // Close in, single areas join same-site catalog records and places.
+        if (!wide && T.sites) singles.push(entryOf(group[0]));
+        else drawArea(group[0], areasLayer);
         continue;
       }
       const first = group[0];
@@ -113,6 +152,7 @@
       }
       marker.bindPopup(popup, {maxHeight: 260});
     }
+    T.sites?.publish("area", singles);
   }
 
   function renderList() {
@@ -133,7 +173,10 @@
       target.append(el("p", "Loading search areas…", "muted search-feedback"));
       return;
     }
-    for (const area of matching.slice(0, 30)) {
+    // A catalog or place card for the same site already lists this area.
+    const listed = T.sites ? matching.filter(area => !T.sites.claimed(entryOf(area), ["catalog", "place"])) : matching;
+    if (!listed.length && matching.length) return;
+    for (const area of listed.slice(0, 30)) {
       const card = el("article", undefined, "card source-area-card");
       const heading = el("h2");
       const anchor = el("a", area.name);
@@ -142,9 +185,11 @@
       card.append(heading, el("p", [area.kind, radiusLabel(area.radius_m) + " search radius",
         area.access && area.access !== "Unknown" ? ACCESS[area.access] : "",
         area.status !== "public" ? STATE[area.status] : ""].filter(Boolean).join(" · ")));
+      const others = T.sites?.related(entryOf(area)) || [];
+      if (others.length) card.append(T.sites.links(others, "Same site: "));
       target.append(card);
     }
-    if (matching.length > 30 || truncated) target.append(el("p", "Zoom in or search to narrow the list.", "meta"));
+    if (listed.length > 30 || truncated) target.append(el("p", "Zoom in or search to narrow the list.", "meta"));
   }
 
   function sync() {
@@ -152,10 +197,11 @@
     if (visible && !map.hasLayer(areasLayer)) areasLayer.addTo(map);
     if (!visible && map.hasLayer(areasLayer)) map.removeLayer(areasLayer);
     areasLayer.clearLayers();
+    publishContext();
     if (visible) {
       const candidates = currentFilters().filter(insideView).filter(area => area.id !== opened?.site.id || T.view() !== "source");
       drawAreaGroups(map.getZoom() < 9 ? candidates : visibleSample(candidates));
-    }
+    } else T.sites?.publish("area", []);
     if (!["source", "new-area"].includes(T.view())) hide();
     renderList();
   }
@@ -665,6 +711,18 @@
     target.replaceChildren(top, el("p", [site.kind, STATE[site.status], site.access && site.access !== "Unknown" ? ACCESS[site.access] : "Access unknown",
       radiusLabel(site.radius_m) + " search radius"].join(" · "), "muted"));
     if (site.summary) target.append(el("p", site.summary, "source-note"));
+    if (T.sites) {
+      // Refilled as the catalog viewport and places arrive after a deep link.
+      const box = el("div");
+      const self = {layer: "area", id: site.id, name: site.name, lat: site.lat, lng: site.lon, type: site.kind, radius_m: site.radius_m};
+      const fill = () => {
+        const others = T.sites.related(self);
+        box.replaceChildren(...(others.length ? [T.sites.links(others, "Other records at this site: ")] : []));
+      };
+      fill();
+      const stop = T.sites.watch(() => (ticket === selectionId && stillCurrent() ? fill() : stop()));
+      target.append(box);
+    }
     const evidence = el("details", undefined, "source-extra");
     evidence.append(el("summary", "Sources and location estimate"));
     evidence.append(el("p", site.uncertainty_method, "source-note"));
@@ -695,6 +753,7 @@
     $(id).addEventListener(id === "search" ? "input" : "change", sync);
   }
   map.on("moveend", sync);
+  T.sites?.onClaims(renderList);
   window.TerraSources = {
     load, sync, renderList, show, hide, beginCreate, showCreate,
     bounds() {

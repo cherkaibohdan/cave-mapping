@@ -52,7 +52,7 @@
     const kind = s.kind[r[5]], type = s.type[r[4]];
     const fallback = kind || type;
     return {id:r[0], name:r[1] || fallback.charAt(0).toUpperCase() + fallback.slice(1).toLowerCase(),
-      lat:r[2],lng:r[3],type,kind,access:s.access[r[6]],source:s.source[r[7]],place_id:r[15],
+      lat:r[2],lng:r[3],type,kind,access:s.access[r[6]],source:s.source[r[7]],place_id:r[15],source_url:r[10],
       region:[s.region[r[8]],s.country[r[9]]].filter(Boolean).join(", ")};
   }
   async function detail(id, index) {
@@ -147,8 +147,10 @@
     }
     return {items,total:selected.length};
   }
-  const fold = value => value.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
+  // Apostrophes drop out ("Pluto’s" reads "plutos") and a trailing plural s is optional.
+  const fold = value => value.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/['’‘`´ʼ]/g,"");
   const tokens = value => fold(value).match(/[\p{L}\p{N}]+/gu) || [];
+  const wordMatches = (word, token) => token.startsWith(word) || (word.length > 3 && word.endsWith("s") && token === word.slice(0,-1));
   async function search(params,index,accept,signal) {
     const query = params.get("q").trim();
     if (query.length > 100) throw invalid("Search text is too long");
@@ -164,7 +166,7 @@
       const parts = n[6] || (n[6] = tokens(n[0]));
       const counts = words.map((word,j) => {
         let n = 0;
-        for (const t of parts) if (t.startsWith(word)) n++;
+        for (const t of parts) if (wordMatches(word,t)) n++;
         if (n) frequencies[j]++;
         return n;
       });
@@ -176,7 +178,7 @@
       const {n,counts} = match;
       match.score = counts.reduce((acc,tf,j) => acc + Math.log(1+(names.length-frequencies[j]+0.5)/(frequencies[j]+0.5)) *
         tf/(tf + 1.2*(0.25 + 0.75*n[6].length/1.5)), 0);
-      match.prefix = n[0].toLowerCase().startsWith(query.toLowerCase()) ? 0 : 1;
+      match.prefix = fold(n[0]).startsWith(fold(query)) ? 0 : 1;
       match.priority = priority(n[4]);
     }
     matches.sort((a,b) => b.score-a.score || a.n[5]-b.n[5]);

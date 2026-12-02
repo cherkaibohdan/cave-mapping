@@ -31,6 +31,7 @@
     flyOnOpen: true,
     sources: null,
     attributed: false,
+    claimed: [], // records the current list's cards present
   };
   const thumb = (file, width) =>
     "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file) + "?width=" + width;
@@ -145,9 +146,30 @@
   function curatedIds() {
     return new Set(T.places().map((p) => p.id));
   }
+  function siteEntry(item) {
+    return {
+      layer: "catalog", id: item.id, name: item.name, lat: item.lat, lng: item.lng, type: item.type,
+      access: item.access, label: [item.source.toUpperCase(), item.kind || item.type].filter(Boolean).join(" · "),
+      url: httpUrl(item.source_url || ""), href: "#/catalog/" + encodeURIComponent(item.id), item,
+    };
+  }
+  function symbol(item) {
+    return new Sym([item.lat, item.lng], {
+      renderer,
+      ...T.mapPoint,
+      bubblingMouseEvents: false,
+    })
+      .bindTooltip(() => el("span", [item.name, item.type].filter(Boolean).join(" · ")), { direction: "top", offset: [0, -4] })
+      .on("click", () => {
+        st.flyOnOpen = false;
+        location.hash = "/catalog/" + encodeURIComponent(item.id);
+      })
+      .addTo(layer);
+  }
   function draw() {
     layer.clearLayers();
     const r = st.result;
+    if (!visible() || !r || r.clusters) T.sites?.publish("catalog", []);
     if (!visible() || !r) return;
     if (r.clusters) {
       // These server counts are grouped by type only.
@@ -167,23 +189,13 @@
       return;
     }
     const adopted = curatedIds();
-    for (const item of r.items) {
-      if (!accessOk(item) || (item.place_id && adopted.has(item.place_id))) continue;
-      new Sym([item.lat, item.lng], {
-        renderer,
-        ...T.mapPoint,
-        bubblingMouseEvents: false,
-      })
-        .bindTooltip(() => el("span", [item.name, item.type].filter(Boolean).join(" · ")), { direction: "top", offset: [0, -4] })
-        .on("click", () => {
-          st.flyOnOpen = false;
-          location.hash = "/catalog/" + encodeURIComponent(item.id);
-        })
-        .addTo(layer);
-    }
+    const shown = r.items.filter((item) => accessOk(item) && !(item.place_id && adopted.has(item.place_id)));
+    if (!T.sites) return shown.forEach(symbol);
+    T.sites.publish("catalog", shown.map((item) => ({ ...siteEntry(item), target: layer, draw: () => symbol(item) })));
   }
   function setShown() {
     const show = visible();
+    if (!show) T.sites?.publish("catalog", []);
     if (show && !map.hasLayer(layer)) layer.addTo(map);
     if (!show && map.hasLayer(layer)) map.removeLayer(layer);
     const attr = map.attributionControl;
@@ -206,7 +218,61 @@
     c.append(h, el("p", [item.type, item.kind && item.kind.toLowerCase() !== item.type.toLowerCase() ? item.kind : "", item.region || "", item.access !== "Unknown" ? item.access : "", item.source.toUpperCase()].filter(Boolean).join(" · ")));
     return c;
   }
+  // Records of one site as a single card: the first record links as the title,
+  // every other record (catalog, place or survey area) keeps its own deep link.
+  function groupCard(group) {
+    const c = card(group[0].item);
+    const records = el("details");
+    const count = group.length - 1;
+    records.append(el("summary", count + (count === 1 ? " related record" : " related records")), sameSite(group.slice(1), ""));
+    c.append(records);
+    return c;
+  }
+  function sameSite(entries, prefix = "Same site: ") {
+    const p = el("p", prefix, "meta");
+    entries.forEach((e, i) => {
+      const a = el("a", e.layer === "catalog" ? e.label : e.layer === "area" ? "Survey area" : "Terra place");
+      a.href = e.href;
+      a.title = e.name;
+      a.onclick = () => (st.flyOnOpen = true);
+      if (i) p.append(document.createTextNode(", "));
+      p.append(a);
+    });
+    return p;
+  }
+  // One card per site: matching records plus every loaded record of that site
+  // (other catalog sources, curated places, survey areas), on screen or not.
+  function cards(items, max) {
+    const seeds = T.sites ? T.sites.groupSites(items.map(siteEntry)) : items.map((item) => [siteEntry(item)]),
+      key = (e) => e.layer + "\u0000" + e.id,
+      groups = [],
+      owner = new Map(); // record key -> its card's group
+    for (const matched of seeds) {
+      if (groups.length >= max) break;
+      if (!T.sites) {
+        groups.push(matched);
+        continue;
+      }
+      // Matching records lead, so the card title is a search hit.
+      const full = [...matched, ...T.sites.groupOf(matched).filter((e) => !matched.some((m) => key(m) === key(e)))];
+      const group = full.map(key).map((k) => owner.get(k)).find(Boolean);
+      if (!group) groups.push(full);
+      else for (const e of full) if (!group.some((g) => key(g) === key(e))) group.push(e);
+      for (const e of full) owner.set(key(e), group || full);
+    }
+    for (const group of groups) $("catalog-list").append(group.length > 1 ? groupCard(group) : card(group[0].item));
+    st.claimed.push(...groups.flat());
+    return seeds.length;
+  }
   function renderList() {
+    st.claimed = [];
+    try {
+      list();
+    } finally {
+      T.sites?.claim("catalog", st.claimed);
+    }
+  }
+  function list() {
     setShown();
     const target = $("catalog-list");
     target.replaceChildren();
@@ -217,9 +283,7 @@
       if (st.searchError) return feedback(st.searchError);
       if (st.search?.q !== q) return feedback("Searching…");
       const adopted = curatedIds();
-      for (const item of st.search.items.filter(accessOk)) {
-        if (!item.place_id || !adopted.has(item.place_id)) target.append(card(item));
-      }
+      cards(st.search.items.filter((item) => accessOk(item) && (!item.place_id || !adopted.has(item.place_id))), Infinity);
       if (st.search.items.length >= 50) feedback("Showing the first 50 catalog matches.");
       return;
     }
@@ -230,8 +294,7 @@
     if (r.clusters && r.total) return feedback("Zoom in to see individual places.");
     const adopted = curatedIds();
     const items = (r.items || []).filter(i => accessOk(i) && (!i.place_id || !adopted.has(i.place_id)));
-    for (const item of items.slice(0, LIST_MAX)) target.append(card(item));
-    if (items.length > LIST_MAX) feedback("Zoom in to narrow these results.");
+    if (cards(items, LIST_MAX) > LIST_MAX) feedback("Zoom in to narrow these results.");
   }
   function scheduleSearch() {
     clearTimeout(st.searchTimer);
@@ -434,6 +497,18 @@
     target.append(srcActions);
     if (rec.extra?.same_as?.length)
       target.append(el("p", `Merged with ${rec.extra.same_as.length} matching record${rec.extra.same_as.length > 1 ? "s" : ""} from other sources.`, "meta"));
+    if (T.sites) {
+      // A deep link can open before the map, places and survey areas load; refill as they arrive.
+      const box = el("div"),
+        self = { layer: "catalog", id: rec.id, name: rec.name, lat: rec.lat, lng: rec.lng, type: rec.type };
+      const fill = () => {
+        const others = T.sites.related(self);
+        box.replaceChildren(...(others.length ? [sameSite(others, "Other records at this site: ")] : []));
+      };
+      fill();
+      const stop = T.sites.watch(() => (stillCurrent() ? fill() : stop()));
+      target.append(box);
+    }
     mark(rec);
     const pt = L.latLng(rec.lat, rec.lng);
     if (fly && (!map.getBounds().contains(pt) || map.getZoom() < 12)) map.flyTo(pt, Math.max(map.getZoom(), 14), { duration: 0.8 });

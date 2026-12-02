@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 APP = HERE.parent / "terra-sales-integration-20261028/apps/public_explore"
 INPUT = HERE.parent / "terra-map-preview-dec1/public-phone"
 OUT = HERE.parent / "terra-dec-stable-site/dist"
-ASSETS = ("app.js", "catalog.js", "tile_recovery.js", "karst_layers.js", "waypoints.js",
+ASSETS = ("site_groups.js", "app.js", "catalog.js", "tile_recovery.js", "karst_layers.js", "waypoints.js",
           "source_areas.js", "account_actions.js", "style.css", "source_areas.css", "account_actions.css")
 DATA = OUT / "data"
 

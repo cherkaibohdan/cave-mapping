@@ -330,7 +330,8 @@ def parse_types(value):
 def item(row):
     return {'id': row['id'], 'name': row['name'] or (row['kind'] or row['type']).capitalize(), 'type': row['type'], 'kind': row['kind'],
             'lat': row['lat'], 'lng': row['lng'], 'access': row['access'], 'source': row['source'], 'place_id': row['place_id'],
-            'region': ', '.join(x for x in (row['region'], row['country']) if x)}
+            'region': ', '.join(x for x in (row['region'], row['country']) if x),
+            'source_url': row['source_url'] if row['source_url'].startswith(('http://', 'https://')) else ''}
 
 
 def adopted_place_id(catalog_id):
@@ -341,24 +342,28 @@ def register_catalog(app, store, user, body, rate):
     path = catalog_path(store.directory)
     init(path)
     app.state.catalog_path = path
-    item_cols = 'c.id, c.name, c.type, c.kind, c.lat, c.lng, c.access, c.source, c.place_id, c.region, c.country'
+    item_cols = 'c.id, c.name, c.type, c.kind, c.lat, c.lng, c.access, c.source, c.place_id, c.region, c.country, c.source_url'
 
     def client(request):
         return request.client.host if request.client else ''
 
     def search(db, q, types):
-        words = re.findall(r'\w+', q, re.UNICODE)[:8]
+        # The index splits "Pluto's" into "pluto" + "s"; drop query apostrophes so
+        # "Plutos" and "Pluto's" both search for plutos* or the bare stem pluto.
+        words = re.findall(r'\w+', re.sub(r"['’‘`´ʼ]", '', q), re.UNICODE)[:8]
         if not words: return []
         tq = ','.join('?' * len(types))
-        match = ' '.join('"' + w.replace('"', '') + '"*' for w in words)
+        match = ' AND '.join(f'("{w}"* OR "{w[:-1]}")' if len(w) > 3 and w.lower().endswith('s') else f'"{w}"*'
+                         for w in (w.replace('"', '') for w in words))
         try:
             rows = db.execute(f'''SELECT {item_cols} FROM catalog_fts f JOIN catalog_underground c ON c.rid=f.rowid
                 WHERE catalog_fts MATCH ? AND c.type IN ({tq}) ORDER BY bm25(catalog_fts) LIMIT ?''',
                 (match, *types, SEARCH_LIMIT * 6)).fetchall()
             # Names that start with the query first, then better-described sources
             # (Wikidata, NPS) ahead of bulk mine inventories, then text relevance.
-            lead = q.lower()
-            ranked = sorted(enumerate(rows), key=lambda ir: (not (ir[1]['name'] or '').lower().startswith(lead),
+            plain = lambda s: re.sub(r"['’‘`´ʼ]", '', s or '').lower()
+            lead = plain(q)
+            ranked = sorted(enumerate(rows), key=lambda ir: (not plain(ir[1]['name']).startswith(lead),
                             SOURCES.get(ir[1]['source'], {}).get('priority', 99), ir[0]))
             return [r for _, r in ranked][:SEARCH_LIMIT]
         except sqlite3.OperationalError:

@@ -185,6 +185,19 @@ def test_search(app):
     assert c.get('/api/catalog?q="(*').status_code == 200
 
 
+def test_search_ignores_apostrophes_and_plural_s(app):
+    # Far apart so import dedupe keeps every spelling as its own record.
+    load(app, [rec('node/1', 41.0, -122.0, "Pluto's Cave", 'Lava tube', 'osm'), rec('node/2', 42.0, -121.0, 'Pluto’s Cave', 'Lava tube', 'osm'),
+               rec(5, 43.0, -120.0, 'Plutos Cave', 'Lava tube'), rec(6, 44.0, -119.0, 'Pluto Mine', 'Mine')])
+    c = TestClient(app)
+    ids = lambda q: {i['id'] for i in c.get('/api/catalog', params={'q': q}).json()['items']}
+    caves = {'osm:node/1', 'osm:node/2', 'mrds:5'}
+    for q in ('Plutos Cave', "Pluto's cave", 'pluto’s cave', 'PLUTOS'):
+        assert caves <= ids(q), q
+    assert ids('Pluto') == caves | {'mrds:6'}
+    assert ids('Plutos Cave') == caves
+
+
 def test_detail_and_adopt(app):
     load(app, [rec('Q1', 37.0, -86.0, 'Mammoth Cave', 'Cave', 'wikidata', access='Tour', description='cave system', country='United States')])
     anon = TestClient(app, headers={'Origin': ORIGIN})

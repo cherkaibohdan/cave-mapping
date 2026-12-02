@@ -126,6 +126,7 @@ function statusTag(status) {
 const mapPoint = {radius: 5, color: "#123b32", weight: 1.5, fillColor: "#60c9aa", fillOpacity: 1};
 const mapCluster = {color: "#b0dfcf", weight: 1, fillColor: "#245c50", fillOpacity: .96};
 const placeIcon = L.divIcon({className: "place-pin", iconSize: [20, 20]});
+const sites = window.TerraSiteGroups?.createSiteLayer({map, L, el, style: mapPoint});
 const hostedWorkspace = document.documentElement.dataset.hosted === "true";
 function privateFilesButton() {
   return btn("Private files", () => window.TerraWorkspace.openFiles(), "primary");
@@ -294,11 +295,12 @@ function saveButton(p) {
   b.setAttribute("aria-label", "Save " + p.name);
   return b;
 }
-function filter() {
-  const q = $("search").value.trim().toLowerCase();
+const textMatches = window.TerraSiteGroups?.textMatches ||
+  ((q, ...texts) => texts.join(" ").toLowerCase().includes(q.toLowerCase()));
+function filter(q = $("search").value.trim()) {
   return places.filter(
     (p) =>
-      (!q || [p.name, p.region, p.type].join(" ").toLowerCase().includes(q)) &&
+      (!q || textMatches(q, p.name, p.region, p.type)) &&
       (!$("type").value || p.type === $("type").value) &&
       (!$("access").value || p.access === $("access").value) &&
       (view() !== "saved" || saved.includes(p.id)) &&
@@ -316,10 +318,21 @@ function renderBrowse() {
   $("empty-search").hidden = personal || !filtered;
   $("empty-search").textContent = $("search").value.trim().length === 1
     ? "Enter another letter to search the full catalog." : "No matching places.";
-  const target = $("results");
-  target.replaceChildren();
+  placeContext();
   renderMap(list);
   window.TerraSources?.sync();
+  results = {list, personal, filtered};
+  renderResults();
+}
+let results = null;
+sites?.onClaims(() => {
+  if (results && !$("browse").hidden) renderResults();
+});
+function renderResults() {
+  const {list, personal, filtered} = results;
+  const target = $("results");
+  target.replaceChildren();
+  if (personal || !filtered) sites?.claim("place", []);
   if (!personal && !filtered) return;
   if (personal && !session.user) {
     target.append(
@@ -334,7 +347,10 @@ function renderBrowse() {
     );
     return;
   }
-  for (const p of list) {
+  // On the map view a catalog card for the same site lists this place instead.
+  const shown = sites && !personal ? list.filter((p) => !sites.claimed(placeEntry(p), ["catalog"])) : list,
+    claimed = [];
+  for (const p of shown) {
     const card = el("article", undefined, "card"),
       row = el("div", undefined, "row"),
       h = el("h2"),
@@ -348,8 +364,14 @@ function renderBrowse() {
       el("p", [p.type, p.region, p.access].filter(Boolean).join(" · ")),
     );
     if (p.status !== "public") card.append(statusTag(p.status));
+    if (sites && !personal) {
+      const others = sites.related(placeEntry(p));
+      if (others.length) card.append(sites.links(others, "Same site: "));
+      claimed.push(placeEntry(p), ...others);
+    }
     target.append(card);
   }
+  sites?.claim("place", claimed);
   if (!list.length && personal) {
     target.append(
       el(
@@ -370,7 +392,7 @@ function renderBrowse() {
 }
 function renderMap(list = places) {
   pins.clearLayers();
-  for (const p of list) {
+  const pin = (p) =>
     L.marker([p.lat, p.lng], {
       title: p.name + " · " + precisionLabel(p),
       bubblingMouseEvents: true,
@@ -380,7 +402,25 @@ function renderMap(list = places) {
       .on("click", () => {
         if (!drawMode) location.hash = "/place/" + p.id;
       });
-  }
+  if (!sites) return list.forEach(pin);
+  // Same-site catalog records and survey areas share one map symbol with these places.
+  sites.publish("place", list.map((p) => ({ ...placeEntry(p), target: pins, draw: () => pin(p) })));
+}
+function placeEntry(p) {
+  return {
+    layer: "place", id: p.id, name: p.name, lat: p.lat, lng: p.lng, type: p.type, access: p.access,
+    label: "Terra place", href: "#/place/" + p.id,
+    url: /^https?:\/\//.test(p.source_url || "") ? p.source_url : "",
+  };
+}
+// Places that pass the type and access filters join their site whatever the search text says.
+let placeContextKey = null;
+function placeContext() {
+  if (!sites) return;
+  const key = [places, $("type").value, $("access").value, view(), session.user?.id];
+  if (placeContextKey && key.every((value, i) => value === placeContextKey[i])) return;
+  placeContextKey = key;
+  sites.context("place", filter("").filter((p) => p.status === "public" || p.owner_id === session.user?.id).map(placeEntry));
 }
 function pointRole(f) {
   return W.ROLES.includes(f.properties?.role) ? f.properties.role : "entrance";
@@ -1575,6 +1615,7 @@ window.TerraApp = {
   map,
   mapPoint,
   mapCluster,
+  sites,
   hasMapFilter,
   hostedWorkspace,
   privateFilesButton,
