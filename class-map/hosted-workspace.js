@@ -316,15 +316,15 @@
           <textarea id="cave-notes" rows="3" maxlength="1000"></textarea>
           <fieldset>
             <legend>Location</legend>
+            <div class="cave-row">
+              <button id="cave-pick" type="button">Pick on map</button>
+              <button id="cave-center" type="button">Use map center</button>
+            </div>
             <div class="cave-coordinates">
               <label for="cave-lat">Latitude</label>
               <input id="cave-lat" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="39.12345">
               <label for="cave-lng">Longitude</label>
               <input id="cave-lng" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="-86.12345">
-            </div>
-            <div class="cave-row">
-              <button id="cave-pick" type="button">Pick on map</button>
-              <button id="cave-center" type="button">Use map center</button>
             </div>
           </fieldset>
           <fieldset>

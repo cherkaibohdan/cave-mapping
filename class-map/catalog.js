@@ -463,6 +463,9 @@
     warn.append(el("p", rec.rules || "Being on this map does not mean entry is legal or safe. Check ownership, access rules and conditions before visiting."));
     if (!cave) target.append(warn);
     const actions = el("div", undefined, "actions");
+    const accessUrl = httpUrl(rec.extra?.access_url);
+    if (accessUrl && !Array.from(target.querySelectorAll("a")).some(a => a.href === accessUrl))
+      actions.append(T.link("Access information", accessUrl));
     if (T.hostedWorkspace) actions.append(T.privateFilesButton());
     else actions.append(
       btn("Save", () => saveRecord(rec), "primary"),
@@ -512,8 +515,6 @@
     const recordUrl = httpUrl(rec.source_url);
     const srcActions = el("div", undefined, "actions");
     if (recordUrl) srcActions.append(T.link("View source record", recordUrl));
-    const accessUrl = httpUrl(rec.extra?.access_url);
-    if (accessUrl) srcActions.append(T.link("Access information", accessUrl));
     srcActions.append(el("span", [rec.id, rec.retrieved ? "retrieved " + rec.retrieved.slice(0, 10) : ""].filter(Boolean).join(" · "), "meta"));
     target.append(srcActions);
     if (rec.extra?.same_as?.length)

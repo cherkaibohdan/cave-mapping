@@ -129,7 +129,7 @@ const placeIcon = L.divIcon({className: "place-pin", iconSize: [20, 20]});
 const sites = window.TerraSiteGroups?.createSiteLayer({map, L, el, style: mapPoint});
 const hostedWorkspace = document.documentElement.dataset.hosted === "true";
 function privateFilesButton() {
-  return btn("Private files", () => window.TerraWorkspace.openFiles(), "primary");
+  return btn("Private files", () => window.TerraWorkspace.openFiles());
 }
 function hasMapFilter() {
   return Boolean($("search").value.trim() || $("type").value || $("access").value);
@@ -946,6 +946,7 @@ function onEnter(field, action) {
 let linkChoice = { from: "", to: "" },
   backHash = "/",
   lastListHash = "/";
+let previousView = view(), browseViewport = null;
 async function edit(id, example = false) {
   const intended = location.hash;
   if (!requireUser({ run: () => (location.hash = intended) })) {
@@ -1558,6 +1559,13 @@ async function route() {
   editorHash = null;
   for (const id of ["detail", "editor", "journal"]) $(id).replaceChildren();
   const v = view();
+  const isRecord = ["place", "catalog", "source"].includes(v);
+  if (previousView === "" && isRecord) {
+    browseViewport = {center: map.getCenter(), zoom: map.getZoom()};
+  }
+  const returnView = v === "" ? browseViewport : null;
+  if (!isRecord) browseViewport = null;
+  previousView = v;
   document.querySelector("main").classList.toggle("map-browse", v === "");
   if (["", "saved", "mine", "journal"].includes(v))
     lastListHash = location.hash.slice(1) || "/";
@@ -1616,7 +1624,11 @@ async function route() {
   if (generation !== routeGeneration) return;
   document.title = selected ? selected.name + " — Terra" : "Terra";
   $("sidebar").scrollTop = 0;
-  requestAnimationFrame(() => map.invalidateSize());
+  requestAnimationFrame(() => {
+    if (generation !== routeGeneration) return;
+    map.invalidateSize();
+    if (returnView) map.stop().setView(returnView.center, returnView.zoom, {animate: false});
+  });
 }
 // Shared map controls for sourced areas and catalog records.
 window.TerraApp = {

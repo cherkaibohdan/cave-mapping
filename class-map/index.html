@@ -15,15 +15,15 @@
     <script src="waypoints.js?v=aac441b63845" defer></script>
     <script src="site_groups.js?v=a06a157edfc7" defer></script>
     <script src="austin_pin_data.js?v=c5dc10036c44" defer></script><script src="austin_pin_cards.js?v=9ccb2575a4b2" defer></script><script data-places-file="places-bdeec91e435fb6d3.bin" src="static-guest.js?v=b5604ee3abcf" defer></script>
-    <script src="app.js?v=8d2c5a1aa896" defer></script>
-    <script src="catalog.js?v=0035969176a4" defer></script>
+    <script src="app.js?v=70256a060777" defer></script>
+    <script src="catalog.js?v=0240d79a2306" defer></script>
     <script src="source_areas.js?v=5d72b1ea7912" defer></script>
     <script src="account_actions.js?v=635c11210f25" defer></script>
   <link rel="stylesheet" href="hosted-workspace.css?v=306f15b38962">
-<script src="hosted-workspace.js?v=bebc86b79a5a" defer></script><link rel="stylesheet" href="demo.css?v=33c91aa3abcf"><script src="austin_caves_data.js?v=d1f2066b6ef2" defer></script><script src="austin_caves.js?v=e2d237912284" defer></script></head>
+<script src="hosted-workspace.js?v=027b082d0ef1" defer></script><link rel="stylesheet" href="demo.css?v=6c4bdb146b10"><script src="austin_caves_data.js?v=d1f2066b6ef2" defer></script><script src="austin_caves.js?v=e2d237912284" defer></script></head>
   <body>
     <header>
-      <a class="brand" href="#/" aria-label="Terra home"
+      <a class="brand" href="#/" aria-label="Terra map"
         ><svg class="glyph" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 15 8 8 15 1 8Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 5 11 8 8 11 5 8Z" fill="currentColor"/></svg
         ><span>Terra</span></a>
       <nav><a href="#/">Map</a></nav>
@@ -103,7 +103,7 @@
       <form id="auth-form">
         <div class="row">
           <h2 id="auth-title">Sign in</h2>
-          <button type="button" id="close-auth" aria-label="Close">Ã—</button>
+          <button type="button" id="close-auth" aria-label="Close">&times;</button>
         </div>
         <label id="name-label" hidden
           >Name<input
@@ -137,7 +137,7 @@
     <dialog id="account-dialog">
       <div class="row">
         <h2>Account</h2>
-        <button id="close-account" aria-label="Close">Ã—</button>
+        <button id="close-account" aria-label="Close">&times;</button>
       </div>
       <p id="account-name"></p>
       <a href="/api/export" download>Export my records</a>
@@ -166,7 +166,7 @@
     <dialog id="source-dialog">
       <div class="row">
         <h2>Map sources</h2>
-        <button id="close-sources" aria-label="Close">Ã—</button>
+        <button id="close-sources" aria-label="Close">&times;</button>
       </div>
       <p class="map-symbol-key"><span><i aria-hidden="true" class="map-key-user"></i>User pin</span><span><i aria-hidden="true" class="map-key-area"></i>Search area</span></p>
       <p>
@@ -203,10 +203,8 @@
         available under the Open Database License (ODbL).
       </p>
       <p>
-        Map providers receive your IP and map area. Private records stay on
-        Terraâ€™s server. Public contributions are reviewed.
+        Map providers receive your IP and map area. Pins are private unless you publish them.
       </p>
-      <a href="/join.html?campaign=terra-beta">Feedback</a>
     </dialog>
   </body>
 </html>

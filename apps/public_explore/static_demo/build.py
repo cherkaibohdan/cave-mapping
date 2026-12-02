@@ -182,6 +182,9 @@ def main():
         html = re.sub(r'<nav>.*?</nav>', '<nav><a href="#/">Map</a></nav>', html, count=1, flags=re.S)
         html = html.replace('</head>', '<link rel="stylesheet" href="hosted-workspace.css">\n'
                             '<script src="hosted-workspace.js" defer></script></head>')
+        html = html.replace('aria-label="Terra home"', 'aria-label="Terra map"')
+        html = re.sub(r'Map providers receive your IP and map area\. Private records stay on\s+[^<]+', 'Map providers receive your IP and map area. Pins are private unless you publish them.\n      ', html)
+        html = html.replace('<a href="/join.html?campaign=terra-beta">Feedback</a>', '')
         for asset in ("hosted-workspace.js", "hosted-workspace.css"):
             shutil.copyfile(HERE / asset, OUT / asset)
     else:
@@ -191,7 +194,7 @@ def main():
     html = html.replace("</head>", '<script src="austin_caves_data.js" defer></script><script src="austin_caves.js" defer></script></head>')
     html = html.replace('<script src="app.js"', '<script src="static-guest.js" defer></script>\n    <script src="app.js"')
     html = html.replace("</head>", '<link rel="stylesheet" href="demo.css"></head>')
-    (OUT / "demo.css").write_text('header nav a:not([href="#/"]),header #account,header #add-place{display:none}header nav span{align-self:center;opacity:.7}\n', encoding="utf-8")
+    (OUT / "demo.css").write_text('header nav a:not([href="#/"]),header #account,header #add-place{display:none}header nav span{align-self:center;opacity:.7}\n@media (max-width:720px){html[data-hosted] header nav:has(> a:only-child[href=\"#/\"]){display:none}}\n', encoding="utf-8")
     app_script = (OUT / "app.js").read_text(encoding="utf-8")
     # The old read-only guest wrapper left a working login form visible from detail controls.
     replacement = ('window.TerraWorkspace?.openAccount();' if args.hosted_workspace else
