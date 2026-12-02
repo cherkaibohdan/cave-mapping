@@ -482,7 +482,9 @@
       el("p", [rec.type, kind, [rec.region, rec.country].filter(Boolean).join(", "), !cave && (rec.access !== "Unknown" ? rec.access : "Access unknown")].filter(Boolean).join(" · "), "muted"),
     );
     if (cave) target.append(window.TerraAustinPins.card(cave));
-    if (!cave?.photo && !cave?.photoLink && rec.image) {
+    const curated = !cave?.photo && !cave?.photoLink ? window.TerraPhotoFigure?.(rec.id) : null;
+    if (curated) target.append(curated);
+    if (!curated && !cave?.photo && !cave?.photoLink && rec.image) {
       const fig = el("figure", undefined, "hero");
       fig.append(photo(rec.image, 960, rec.name, () => fig.remove()));
       const cap = el("figcaption");
@@ -490,10 +492,10 @@
       fig.append(cap);
       target.append(fig);
     }
-    if (!cave && rec.description) target.append(el("p", rec.description));
+    if (!curated && !cave && rec.description) target.append(el("p", rec.description));
     const wikiBox = el("div", undefined, "wiki");
     target.append(wikiBox);
-    if (!cave && rec.wiki) loadWiki(rec.wiki, wikiBox, !rec.image, stillCurrent);
+    if (!curated && !cave && rec.wiki) loadWiki(rec.wiki, wikiBox, !rec.image, stillCurrent);
     const coords = el("div", undefined, "coords"),
       text = `${Number(rec.lat).toFixed(6)}, ${Number(rec.lng).toFixed(6)}`;
     coords.append(el("code", text), copyButton(text));
