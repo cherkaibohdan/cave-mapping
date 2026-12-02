@@ -93,13 +93,20 @@
   }
 
   // The kind of feature, for "alike" tests. Caves and lava tubes read as one kind.
+  const kinds = new Map();
   function family(e) {
-    const type = String(e.type || "").trim().toLowerCase();
-    return type === "lava tube" ? "cave" : type;
+    const raw = e.type || "";
+    let kind = kinds.get(raw);
+    if (kind === undefined) {
+      kind = String(raw).trim().toLowerCase();
+      kinds.set(raw, (kind = kind === "lava tube" ? "cave" : kind));
+    }
+    return kind;
   }
   // Whether two records could be drawn as one dense cluster (a drawing-only link).
   const dotRecord = (e) => e.layer !== "area" && e.layer !== "place" && finite(e);
-  const looksAlike = (a, b) => dotRecord(a) && dotRecord(b) && family(a) === family(b) && meters(a, b) <= VISUAL_LINK_M;
+  const alike = (a, b) => dotRecord(a) && dotRecord(b) && family(a) === family(b);
+  const looksAlike = (a, b) => alike(a, b) && meters(a, b) <= VISUAL_LINK_M;
 
   // Whether two records could belong to one site (before the ambiguity rule below).
   function mayLink(a, b) {
@@ -107,7 +114,8 @@
     if (ka && kb) return ka === kb && meters(a, b) <= linkDistance(a, b);
     return (a.type || "") === (b.type || "") && meters(a, b) <= UNNAMED_LINK_M;
   }
-  const mayCluster = (a, b) => mayLink(a, b) || looksAlike(a, b);
+  // Either link, without measuring pairs that can match neither (or are over 2 km apart).
+  const mayCluster = (a, b) => Math.abs(a.lat - b.lat) <= 0.019 && (mayLink(a, b) || looksAlike(a, b));
 
   const uid = (e) => (e.layer || "") + "\u0000" + e.id;
   const finite = (e) => Number.isFinite(e.lat) && Number.isFinite(e.lng);
@@ -390,9 +398,10 @@
       shownIds = new Set(),
       contextIndex = null,
       hits = []; // the clickable marker of each dot
+    // Context records that are not already shown (rebuilt whenever either set changes).
     const contextNear = (p) => {
-      if (!contextIndex) contextIndex = spatialIndex([...context.values()].flat());
-      return contextIndex.near(p).filter((e) => !shownIds.has(uid(e)));
+      if (!contextIndex) contextIndex = spatialIndex([...context.values()].flat().filter((e) => !shownIds.has(uid(e))));
+      return contextIndex.near(p);
     };
     const near = (p) => shownIndex.near(p).concat(contextNear(p));
     const notify = (set) => { for (const fn of [...set]) fn(); };
@@ -473,6 +482,7 @@
       const shown = [...published.values()].flat();
       shownIndex = spatialIndex(shown);
       shownIds = new Set(shown.map(uid));
+      contextIndex = null;
       // Close in, records just off screen still join their site's or cluster's dot.
       const close = !(map.getZoom?.() < JOIN_ZOOM);
       const candidates = close && context.size ? expand(shown, contextNear, shown.length + 500, mayCluster) : shown;
@@ -493,7 +503,14 @@
         }
         dots.push({ cluster, records, info: describe(cluster), at: anchor(records) });
       }
-      for (const { cluster, records, info, at } of dots) {
+      // A tap target never reaches past the midpoint to the nearest neighbouring dot, so the center of
+      // every visible dot belongs to its own target; it never shrinks below the visible dot.
+      const centers = dots.map(({ at }) => map.latLngToContainerPoint?.([at.lat, at.lng])),
+        reach = hitRadius();
+      for (const [k, { cluster, records, info, at }] of dots.entries()) {
+        let radius = reach;
+        if (centers[k]) for (const [j, other] of centers.entries()) if (j !== k && other) radius = Math.min(radius, Math.hypot(other.x - centers[k].x, other.y - centers[k].y) / 2);
+        radius = Math.max(DOT_PX, radius);
         const members = records.map(uid);
         members.forEach((id) => covered.add(id));
         const here = [at.lat, at.lng],
@@ -502,8 +519,11 @@
         L.circleMarker(here, { color: "#123b32", weight: 1.5, fillColor: "#60c9aa", fillOpacity: 1, ...style, radius: DOT_PX,
           ...(emphasized ? { color: "#e6ebee", weight: 3 } : {}), interactive: false, className: "site-dot" }).addTo(layer);
         let box = null;
-        const hit = L.circleMarker(here, { radius: hitRadius(), stroke: false, fill: true, fillColor: "#000", fillOpacity: 0,
+        const hit = L.circleMarker(here, { radius, stroke: false, fill: true, fillColor: "#000", fillOpacity: 0,
           bubblingMouseEvents: false, className: "site-hit", siteMember: members[0] });
+        // A popup on a path opens where it was clicked; open it at the dot, so the one pan that
+        // brings it into view is worked out from the dot (this runs before the popup's own click handler).
+        hit.on?.("click", (e) => { if (e) e.latlng = L.latLng(here); });
         hit.bindTooltip(el("span", info.tip), { direction: "top", offset: [0, -6] })
           .bindPopup(() => {
             if (!box) {
@@ -513,6 +533,15 @@
             return box;
           }, { maxHeight: Math.min(280, Math.max(70, (map.getSize?.().y ?? 400) - 85)) })
           .addTo(layer);
+        // Any other way of opening it is anchored to the dot too. Moving it must not pan again:
+        // a second pan stops the first, whose moveend redraws this layer and closes the popup mid-call.
+        hit.on?.("popupopen", (e) => {
+          const options = e.popup?.options;
+          if (!options) return void e.popup?.setLatLng?.(here);
+          const auto = options.autoPan;
+          options.autoPan = false;
+          try { e.popup.setLatLng(here); } finally { options.autoPan = auto; }
+        });
         hits.push(hit);
         // Loading the viewport after Leaflet pans a popup into view redraws the layer.
         if (openSite && members.includes(openSite)) {

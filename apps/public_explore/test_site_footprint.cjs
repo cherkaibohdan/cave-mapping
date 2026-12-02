@@ -133,6 +133,7 @@ test("one fixed 5 px dot plus one invisible hit target draw the site; no ground-
   assert.equal(hit.options.stroke, false);
   assert.equal(hit.options.bubblingMouseEvents, false);
   assert.deepEqual(dot.getLatLng(), hit.getLatLng());
+  assert.ok(hit.listens("popupopen"), "the popup is anchored to the dot, not to the click");
   assert.match(hit.getTooltip()._content.textContent, /Pluto's Cave · 6 records · 1 nearby/);
   const popup = popupOf(hit);
   const links = walk(popup).filter(n => n.tagName === "a").map(a => a.href);
