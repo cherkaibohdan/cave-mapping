@@ -93,9 +93,13 @@ function mapFixture() {
   return {L, el, layers, Element};
 }
 const walk = node => [node, ...(node?.children || []).flatMap(walk)];
+// Each dot is a visible 5 px marker plus a larger invisible one that takes the click; popups build on open.
+const hitsOf = layer => layer.items.filter(x => x.options?.className === "site-hit");
+const dotsOf = layer => layer.items.filter(x => x.options?.className === "site-dot");
+const popupOf = marker => (typeof marker.popup === "function" ? marker.popup() : marker.popup);
 const text = node => walk(node).map(n => (typeof n === "string" ? n : n.textContent || "")).join(" ");
 
-test("the map draws one clickable circle whose popup keeps every record link, source and access", () => {
+test("the map draws one clickable dot whose popup keeps every record link, source and access", () => {
   const {L, el, layers} = mapFixture();
   const sites = G.createSiteLayer({map: {}, L, el, style: {radius: 5}});
   const own = L.layerGroup();
@@ -105,17 +109,20 @@ test("the map draws one clickable circle whose popup keeps every record link, so
   sites.publish("catalog", [...entries.filter(e => e.layer === "catalog"), lone]);
   // Only the unrelated cave draws as its own symbol; the five Pluto records share one.
   assert.equal(own.items.length, 1);
-  assert.equal(layers[0].items.length, 1);
+  assert.equal(hitsOf(layers[0]).length, 1);
   sites.publish("area", entries.filter(e => e.layer === "area"));
-  const marker = layers[0].items[0];
-  assert.equal(layers[0].items.length, 1, "the survey area joins the same circle instead of adding another");
+  const marker = hitsOf(layers[0])[0];
+  assert.equal(hitsOf(layers[0]).length, 1, "the survey area joins the same dot instead of adding another");
+  assert.equal(dotsOf(layers[0]).length, 1);
   assert.equal(own.items.length, 1);
+  assert.equal(dotsOf(layers[0])[0].options.radius, 5, "small fixed visible dot");
+  assert.ok(marker.options.radius >= 10 && marker.options.fillOpacity === 0 && marker.options.stroke === false, "larger invisible hit target");
   assert.match(marker.tooltip.textContent, /Pluto's Cave · 6 records/);
-  const links = walk(marker.popup).filter(n => n.tagName === "a").map(a => a.href);
+  const links = walk(popupOf(marker)).filter(n => n.tagName === "a").map(a => a.href);
   for (const href of ["#/catalog/osm-1", "#/catalog/osm-2", "#/catalog/osm-3", "#/catalog/osm-4", "#/catalog/usmin-1", "#/source/area-1",
     "https://www.openstreetmap.org/node/1", "https://mrdata.usgs.gov/usmin/1"]) assert.ok(links.includes(href), href);
-  assert.match(text(marker.popup), /USMIN · Cave · Public trail/);
-  assert.match(text(marker.popup), /Survey area · 250 m radius/);
+  assert.match(text(popupOf(marker)), /USMIN · Cave · Public trail/);
+  assert.match(text(popupOf(marker)), /Survey area · 250 m radius/);
   // Hiding the catalog leaves the survey area drawn on its own again.
   sites.publish("catalog", []);
   assert.equal(layers[0].items.length, 0);
@@ -165,7 +172,7 @@ test("catalog map, search results and record detail present one Pluto's Cave sit
   await new Promise(resolve => setTimeout(resolve, 20));
   const catalogLayer = f.layers[1];
   assert.equal(catalogLayer.items.length, 0, "no separate catalog symbols for the grouped records");
-  assert.equal(f.layers[0].items.length, 1, "one clickable circle");
+  assert.equal(hitsOf(f.layers[0]).length, 1, "one clickable dot");
   f.elements.search.value = "pluto";
   f.elements.search.events.input();
   await new Promise(resolve => setTimeout(resolve, 350));
@@ -207,7 +214,7 @@ test("survey areas publish close-zoom singles to the shared site layer and keep 
     sites.publish("catalog", [{layer: "catalog", id: "osm-1", name: "Pluto's Cave", lat: LAT, lng: LNG, type: "Cave",
       target: layers[1], draw() {}}]);
     assert.equal(areasLayer.items.length, 0, "the grouped area's own symbols are removed");
-    assert.equal(layers[0].items.length, 1);
+    assert.equal(hitsOf(layers[0]).length, 1);
     zoom = 6;
     context.window.TerraSources.sync();
     assert.equal(sites.groups().flat().filter(e => e.layer === "area").length, 0, "wide zoom keeps the existing area clustering");

@@ -1,8 +1,9 @@
 "use strict";
 
-// Site circles drawn with real Leaflet 1.9.4 layers on the live Pluto's Cave records:
-// one ground-sized circle per site, separately named records inside it drawn by
-// that circle, stable geometry when the view clips records, no extra detail marker.
+// Site dots drawn with real Leaflet 1.9.4 layers on the live Pluto's Cave records:
+// one small fixed-size dot per site at every zoom (never a ground-sized circle or a
+// big selected symbol), an invisible larger hit target, separately named records
+// kept in the popup, stable position when the view clips records.
 const {test} = require("node:test");
 const assert = require("node:assert/strict");
 const {readFileSync} = require("node:fs");
@@ -92,37 +93,48 @@ function fakeMap({zoom, center, size = [390, 700]}) {
   };
   return map;
 }
-const circlesOf = map => map.paths().filter(l => l instanceof L.Circle);
+const named = (map, cls) => map.paths().filter(l => l.options.className === cls);
+const dotsOf = map => named(map, "site-dot"), hitsOf = map => named(map, "site-hit");
+const popupOf = marker => { const c = marker.getPopup()._content; return typeof c === "function" ? c(marker) : c; };
 const geometry = c => ({lat: c.getLatLng().lat, lng: c.getLatLng().lng, radius: c.getRadius()});
+const STYLE = {radius: 5, color: "#123b32", weight: 1.5, fillColor: "#60c9aa", fillOpacity: 1};
 
-test("the Pluto's site circle covers its point positions, not the planning area's search radius", () => {
+test("Pluto's keeps its same-site identity; Hotlum is a separate site that only shares the cluster", () => {
   const groups = G.groupSites([...CATALOG.map(entry), AREA]);
   const pluto = groups.find(g => g.some(e => e.id === OSM_IDS[0]));
   assert.deepEqual(pluto.map(e => e.id).sort(), [...OSM_IDS, "59213aec818a816fa708b07b", "usmin:58997"].sort());
   assert.equal(groups.find(g => g.some(e => e.id === HOTLUM.id)).length, 1, "Hotlum Sky Light is not an alias of Pluto's Cave");
-  const area = G.footprint(pluto);
-  for (const i of PLUTO) assert.ok(G.meters(area, i) < area.radius_m, i.id + " inside");
-  assert.ok(G.meters(area, HOTLUM) < area.radius_m, "Hotlum lies inside the footprint");
-  assert.ok(area.radius_m > 120 && area.radius_m < 200, "point spread plus a margin: " + area.radius_m);
-  assert.ok(G.meters(area, AREA) > area.radius_m, "planning-area center and radius stay out of the footprint");
-  // A lone record still gets the minimum ground size.
-  assert.equal(G.footprint([entry(PLUTO[0]), {...AREA, lat: PLUTO[0].lat, lng: PLUTO[0].lng}]).radius_m, 25);
+  const clusters = G.visualClusters(groups);
+  assert.equal(clusters.length, 1);
+  assert.deepEqual(clusters[0].map(g => g.length), [6, 1], "largest site first, then the loose record");
+  // The dot sits on a real catalog position, never on the area's center or search radius.
+  const at = G.anchor(clusters[0].flat());
+  assert.ok(CATALOG.some(i => i.lat === at.lat && i.lng === at.lng), "dot lies on a record");
+  assert.ok(G.meters(at, AREA) > 300 && G.meters(at, AREA) < 800);
+  // A lone record is not a cluster.
+  assert.deepEqual(G.visualClusters(G.groupSites([entry(HOTLUM)])).map(c => c.length), [1]);
 });
 
-test("one real L.Circle draws the site and Hotlum; popup keeps Hotlum separately named and linked", () => {
+test("one fixed 5 px dot plus one invisible hit target draw the site; no ground-sized circle", () => {
   const map = fakeMap({zoom: 15, center: [41.5684, -122.2837]});
-  const sites = G.createSiteLayer({map, L, el, style: {radius: 5, color: "#123b32", weight: 1.5, fillColor: "#60c9aa", fillOpacity: 1}});
+  const sites = G.createSiteLayer({map, L, el, style: STYLE});
   const own = [];
   const drawn = i => ({...entry(i), target: null, draw: () => own.push(i.id)});
   sites.publish("catalog", CATALOG.map(drawn));
   sites.publish("area", [AREA]);
   assert.deepEqual(own, [], "no record draws its own dot, Hotlum included");
-  const [circle, ...extra] = map.paths();
-  assert.equal(extra.length, 0, "exactly one path on the map");
-  assert.ok(circle instanceof L.Circle);
-  assert.ok(circle.getRadius() < 200, "the 1 km planning radius is not drawn");
-  assert.match(circle.getTooltip()._content.textContent, /Pluto's Cave · 6 records · 1 nearby/);
-  const popup = circle.getPopup()._content;
+  assert.equal(map.paths().length, 2, "exactly a dot and its hit target");
+  assert.ok(!map.paths().some(p => p instanceof L.Circle), "no metre-sized circle");
+  const [dot] = dotsOf(map), [hit] = hitsOf(map);
+  assert.equal(dot.getRadius(), 5);
+  assert.equal(dot.options.interactive, false, "the click goes to the hit target");
+  assert.ok(hit.getRadius() >= 10 && hit.getRadius() <= 20, "larger hit target: " + hit.getRadius());
+  assert.equal(hit.options.fillOpacity, 0);
+  assert.equal(hit.options.stroke, false);
+  assert.equal(hit.options.bubblingMouseEvents, false);
+  assert.deepEqual(dot.getLatLng(), hit.getLatLng());
+  assert.match(hit.getTooltip()._content.textContent, /Pluto's Cave · 6 records · 1 nearby/);
+  const popup = popupOf(hit);
   const links = walk(popup).filter(n => n.tagName === "a").map(a => a.href);
   for (const i of CATALOG) {
     assert.ok(links.includes("#/catalog/" + encodeURIComponent(i.id)), i.id);
@@ -141,35 +153,48 @@ test("one real L.Circle draws the site and Hotlum; popup keeps Hotlum separately
   sites.publish("area", []);
   sites.publish("catalog", [drawn(HOTLUM)]);
   assert.deepEqual(own, [HOTLUM.id]);
-  assert.equal(circlesOf(map).length, 0);
+  assert.equal(map.paths().length, 0);
 });
 
-test("a separately grouped site inside the footprint is not absorbed", () => {
+test("dense separately named sites share a dot but every site keeps its own heading and links", () => {
   const map = fakeMap({zoom: 16, center: [41.5684, -122.2837]});
-  const sites = G.createSiteLayer({map, L, el, style: {}});
+  const sites = G.createSiteLayer({map, L, el, style: STYLE});
   const own = [];
   const other = [{...HOTLUM}, {...HOTLUM, id: "osm:node/hotlum-2", lat: HOTLUM.lat + 0.0001}]
     .map(i => ({...entry(i), draw: () => own.push(i.id)}));
   sites.publish("catalog", [...PLUTO.map(entry), ...other]);
-  assert.equal(circlesOf(map).length, 2, "two systems, two circles");
+  assert.equal(hitsOf(map).length, 1, "one dot for the dense area");
   assert.deepEqual(own, []);
+  const popup = popupOf(hitsOf(map)[0]);
+  assert.equal(hitsOf(map)[0].getTooltip()._content.textContent, "7 nearby records", "mixed kinds carry no single type label");
+  assert.match(text(popup), /^\s*7 nearby records/);
+  assert.match(text(popup), /Pluto's Cave.*5 records at this site.*Hotlum Sky Light.*2 records at this site/s);
+  assert.equal(walk(popup).filter(n => n.tagName === "ul").length, 2);
+  assert.doesNotMatch(text(popup), /Nearby, recorded separately/, "no stray list label without a loose record");
 });
 
-test("the circle stays visible and clickable when zoomed out and scales with the ground when zoomed in", () => {
-  const map = fakeMap({zoom: 9, center: [41.5684, -122.2837]});
-  const sites = G.createSiteLayer({map, L, el, style: {fillColor: "#60c9aa", fillOpacity: 1}});
-  sites.publish("catalog", PLUTO.map(entry));
-  const [circle] = circlesOf(map);
-  assert.equal(circle._radius, 7, "never smaller than the old 7 px dot");
-  assert.equal(circle.options.fillOpacity, 1, "solid while it is a dot");
-  assert.ok(circle._pxBounds.getSize().x >= 14, "hit area matches the drawn size");
-  const px = {};
-  for (const z of [14, 15, 16, 17, 18]) {
-    map.setView([41.5684, -122.2837], z);
-    px[z] = circle._radius;
+test("the dot keeps its size and place at every zoom and while selected", () => {
+  const spots = [];
+  for (const zoom of [3, 9, 12, 14, 16, 18]) {
+    const map = fakeMap({zoom, center: [41.5684, -122.2837]});
+    const sites = G.createSiteLayer({map, L, el, style: STYLE});
+    sites.publish("catalog", CATALOG.map(entry));
+    for (const selected of [null, entry(PLUTO[0])]) {
+      sites.select(selected);
+      const [dot] = dotsOf(map), [hit] = hitsOf(map);
+      assert.equal(map.paths().length, 2);
+      assert.equal(dot.getRadius(), 5, `zoom ${zoom} radius`);
+      assert.equal(hit.getRadius(), 11, `zoom ${zoom} hit radius`);
+      assert.ok(dot._pxBounds.getSize().x <= 14, "visible symbol never grows: " + dot._pxBounds.getSize().x);
+      assert.ok(hit._pxBounds.getSize().x >= 22 && hit._pxBounds.getSize().x <= 40);
+      assert.equal(dot.options.weight, selected ? 3 : 1.5, "selection thickens the outline only");
+    }
+    const [dot] = dotsOf(map);
+    spots.push(dot.getLatLng());
+    // The same pixel size means the dot covers more ground the further out it is zoomed.
+    sites.select(null);
   }
-  assert.ok(px[14] > 7 && Math.abs(px[18] / px[14] - 16) < 0.05, JSON.stringify(px));
-  assert.equal(circle.options.fillOpacity, 0.25, "light fill once it covers ground");
+  for (const s of spots) assert.deepEqual(s, spots[0], "the position never depends on zoom");
 });
 
 // catalog.js wired to real Leaflet, a phone-sized view and a bbox-honoring API.
@@ -179,7 +204,7 @@ async function catalogAt(zoom, center, hash) {
   const elements = Object.fromEntries(ids.map(id => [id, Object.assign(new Element("div"), {value: "", hidden: false,
     addEventListener() {}})]));
   elements["catalog-toggle"].checked = true;
-  const sites = G.createSiteLayer({map, L, el, style: {fillOpacity: 1}});
+  const sites = G.createSiteLayer({map, L, el, style: STYLE});
   const requests = [];
   const api = path => {
     if (path.startsWith("/catalog?")) {
@@ -191,7 +216,7 @@ async function catalogAt(zoom, center, hash) {
     const id = decodeURIComponent(path.split("/")[2]);
     return {record: {...CATALOG.find(i => i.id === id), country: "US", license: "ODbL", attribution: "OSM", rules: "", extra: {}}};
   };
-  const T = {map, el, sites, mapPoint: {}, mapCluster: {}, places: () => [], view: () => hash.split("/")[1] || "",
+  const T = {map, el, sites, mapPoint: STYLE, mapCluster: {}, places: () => [], view: () => hash.split("/")[1] || "",
     hasMapFilter: () => false, btn: label => new Element("button", label), guard: fn => fn(), message() {},
     link: (label, url) => Object.assign(new Element("a", label), {href: url}), api: async p => api(p),
     viewContext: () => () => true, backHash: () => "/", hostedWorkspace: true, privateFilesButton: () => new Element("button")};
@@ -207,7 +232,7 @@ async function catalogAt(zoom, center, hash) {
   return {map, sites, requests, elements};
 }
 
-test("detail route at zoom 14-18: one stable circle, no raw dot or ring, even with entrances off screen", async () => {
+test("detail route at zoom 14-18: one stable small dot, no raw dot or ring, even with entrances off screen", async () => {
   // Centered on the first entrance, as the deep link flies there; at 17-18 the
   // phone view clips the other entrances.
   const at = OSM_AT[0], shapes = [];
@@ -216,30 +241,35 @@ test("detail route at zoom 14-18: one stable circle, no raw dot or ring, even wi
     const bounds = f.map.getBounds();
     if (zoom >= 17) assert.ok(CATALOG.some(i => !bounds.contains([i.lat, i.lng])), "some records are clipped at " + zoom);
     const paths = f.map.paths();
-    assert.equal(paths.length, 1, `zoom ${zoom}: only the site circle (got ${paths.length})`);
-    assert.ok(paths[0] instanceof L.Circle);
-    assert.equal(paths[0].options.weight, 3, "the opened record's site is emphasized");
-    // Hotlum joins the popup as "nearby" only while it is on screen; the circle does not move.
-    assert.match(paths[0].getTooltip()._content.textContent, /^Pluto's Cave · 5 records/);
-    shapes.push(geometry(paths[0]));
+    assert.equal(paths.length, 2, `zoom ${zoom}: only the dot and its hit target (got ${paths.length})`);
+    assert.ok(paths.every(p => p instanceof L.CircleMarker && !(p instanceof L.Circle)));
+    const [dot] = dotsOf(f.map), [hit] = hitsOf(f.map);
+    assert.equal(dot.options.weight, 3, "the opened record's dot is emphasized by outline only");
+    assert.equal(dot.getRadius(), 5);
+    assert.ok(!paths.some(p => p.getRadius() === 11 && p.options.interactive === false), "no big selected ring");
+    // Hotlum joins the cluster from the loaded margin even when it is clipped; the dot never moves.
+    assert.match(hit.getTooltip()._content.textContent, /^Pluto's Cave · 5 records · 1 nearby/);
+    shapes.push(geometry(dot));
     assert.match(text(f.elements.detail), /Other records at this site/);
   }
   for (const s of shapes) assert.deepEqual(s, shapes[0]);
 });
 
-test("opening Hotlum Sky Light shows the shared circle without adding its own point", async () => {
+test("opening Hotlum Sky Light emphasizes the shared dot without adding its own point", async () => {
   const f = await catalogAt(17, [HOTLUM.lat, HOTLUM.lng], "#/catalog/" + encodeURIComponent(HOTLUM.id));
-  const paths = f.map.paths();
-  assert.equal(paths.length, 1);
-  assert.equal(paths[0].options.weight, 3);
+  assert.equal(f.map.paths().length, 2);
+  assert.equal(dotsOf(f.map)[0].options.weight, 3);
   assert.doesNotMatch(text(f.elements.detail), /Other records at this site/, "not presented as an alias");
 });
 
-test("a lone record's detail keeps its highlight ring", async () => {
+test("a lone record's detail is one normal-size dot with a light outline, not a ring", async () => {
   const lone = await catalogAt(16, [HOTLUM.lat, HOTLUM.lng], "#/catalog/" + encodeURIComponent(HOTLUM.id));
-  // Pluto's records filtered away: Hotlum is no longer inside a drawn circle.
+  // Pluto's records filtered away: Hotlum is no longer inside a drawn cluster.
   lone.sites.context("catalog", []);
   lone.sites.publish("catalog", [{...entry(HOTLUM), draw() {}}]);
-  const rings = lone.map.paths().filter(l => l instanceof L.CircleMarker && !(l instanceof L.Circle));
-  assert.equal(rings.length, 2, "ring and dot for an ungrouped record, as before");
+  const marks = lone.map.paths().filter(l => l instanceof L.CircleMarker);
+  assert.equal(marks.length, 1);
+  assert.equal(marks[0].getRadius(), 5);
+  assert.equal(marks[0].options.weight, 3);
+  assert.equal(marks[0].options.interactive, false);
 });

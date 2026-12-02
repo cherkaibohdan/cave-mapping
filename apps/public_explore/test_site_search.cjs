@@ -80,6 +80,9 @@ class Element {
 const walk = node => [node, ...(node?.children || []).flatMap(walk)];
 const text = node => walk(node).map(n => (typeof n === "string" ? n : n.textContent || "")).join(" ");
 const hrefs = node => walk(node).filter(n => n.tagName === "a").map(a => a.href);
+// Each dot is a visible marker plus a larger invisible one that takes the click; popups build on open.
+const hitsOf = layer => layer.items.filter(x => x.options?.className === "site-hit");
+const popupOf = marker => (typeof marker.popup === "function" ? marker.popup() : marker.popup);
 const cards = node => node.children.filter(c => c.tagName === "article");
 const tick = ms => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -160,16 +163,16 @@ test("zoom 16 on a phone: the map circle includes the off-screen Forest Service 
   await w.areas.load();
   w.catalog.route("");
   await tick(20);
-  const circles = w.layers[0].items;
+  const circles = hitsOf(w.layers[0]);
   assert.equal(circles.length, 1, "one site symbol");
-  const links = hrefs(circles[0].popup);
+  const links = hrefs(popupOf(circles[0]));
   for (const item of CATALOG) assert.ok(links.includes("#/catalog/" + item.id), item.id);
   assert.ok(links.includes("#/source/" + AREA.id), "planning area joins although its circle is off screen");
   assert.match(circles[0].tooltip.textContent, /Pluto's Cave · 6 records/);
   const [lat, lng] = circles[0].coordinates;
   assert.ok(G.meters({lat, lng}, CATALOG[0]) < 200 && inView({lat, lng}), "the symbol stays on the catalog points, not the off-screen area center");
-  // No stray area symbol is drawn for the clipped area.
-  assert.equal(w.layers.flatMap(l => l.items).filter(x => x !== circles[0]).length, 0);
+  // No stray area symbol is drawn for the clipped area: only this dot and its hit target exist.
+  assert.equal(w.layers.flatMap(l => l.items).filter(x => x.options?.className !== "site-dot" && x !== circles[0]).length, 0);
   // Zoomed out to cluster scale, off-screen areas do not pull into single symbols.
   w.setZoom(7);
   w.sites.publish("catalog", w.sites.groups().flat().filter(e => e.layer === "catalog"));
@@ -210,7 +213,7 @@ test("non-public areas and filtered-out types never join a site", async () => {
   await w.areas.load();
   w.catalog.route("");
   await tick(20);
-  assert.ok(!hrefs(w.layers[0].items[0].popup).includes("#/source/pending-1"));
+  assert.ok(!hrefs(popupOf(hitsOf(w.layers[0])[0])).includes("#/source/pending-1"));
   w = world({type: "Mine"});
   await w.areas.load();
   w.catalog.route("");

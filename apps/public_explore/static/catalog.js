@@ -400,13 +400,11 @@
   }
   function mark(rec, self) {
     highlight.clearLayers();
-    // A site circle already draws (and emphasizes) this record; add nothing on top.
+    // A site or cluster dot already draws (and emphasizes) this record; add nothing on top.
     if (self && T.sites.covers(self)) return;
+    // The opened record stays a normal-size dot; only its outline is lighter and thicker.
     L.circleMarker([rec.lat, rec.lng], {
-      radius: 11, color: "#e6ebee", weight: 2, fill: false, interactive: false,
-    }).addTo(highlight);
-    L.circleMarker([rec.lat, rec.lng], {
-      ...T.mapPoint, interactive: false,
+      ...T.mapPoint, color: "#e6ebee", weight: 3, interactive: false,
     }).addTo(highlight);
   }
   async function showDetail(rawId) {
