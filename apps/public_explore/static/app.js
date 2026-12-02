@@ -27,6 +27,7 @@ const map = L.map("map").setView([38.7, -96], 4),
   features = L.layerGroup().addTo(map),
   draftPin = L.layerGroup().addTo(map),
   sketch = L.layerGroup().addTo(map);
+new ResizeObserver(() => map.invalidateSize({pan: false})).observe($("map"));
 const street = L.tileLayer(
   "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
   {
@@ -121,20 +122,16 @@ function statusTag(status) {
   const known = Object.hasOwn(STATUS_LABELS, status) ? status : "";
   return el("span", STATUS_LABELS[known] || String(status), "status " + known);
 }
-// Symbol shape by place type (fixed list, so no user text reaches the HTML).
-const TYPE_SHAPES = {
-  Cave: "diamond", "Lava tube": "diamond",
-  Tunnel: "square", "Storm drain": "square", Mine: "square",
-  Catacomb: "triangle", "Heritage site": "triangle",
-};
-function placeIcon(p) {
-  const shape = TYPE_SHAPES[p.type] || "circle",
-    status = Object.hasOwn(STATUS_LABELS, p.status) ? p.status : "private";
-  return L.divIcon({
-    className: "place-pin",
-    html: `<div class="sym ${shape} ${status}"></div>`,
-    iconSize: [16, 16],
-  });
+// Points share a symbol across data sources. A radius represents an estimated area.
+const mapPoint = {radius: 5, color: "#123b32", weight: 1.5, fillColor: "#60c9aa", fillOpacity: 1};
+const mapCluster = {color: "#b0dfcf", weight: 1, fillColor: "#245c50", fillOpacity: .96};
+const placeIcon = L.divIcon({className: "place-pin", iconSize: [20, 20]});
+const hostedWorkspace = document.documentElement.dataset.hosted === "true";
+function privateFilesButton() {
+  return btn("Private files", () => window.TerraWorkspace.openFiles(), "primary");
+}
+function hasMapFilter() {
+  return Boolean($("search").value.trim() || $("type").value || $("access").value);
 }
 function el(tag, text, cls) {
   const e = document.createElement(tag);
@@ -310,12 +307,21 @@ function filter() {
 }
 function renderBrowse() {
   const list = filter();
-  $("list-title").textContent =
-    view() === "mine" ? "My places" : view() === "saved" ? "Saved" : "Places";
+  const personal = view() === "mine" || view() === "saved";
+  const filtered = hasMapFilter();
+  $("list-tools").hidden = !personal && !filtered;
+  $("list-title").textContent = view() === "mine" ? "My places" : view() === "saved" ? "Saved" : "Results";
+  $("count").hidden = !personal;
   $("count").textContent = list.length;
+  $("empty-search").hidden = personal || !filtered;
+  $("empty-search").textContent = $("search").value.trim().length === 1
+    ? "Enter another letter to search the full catalog." : "No matching places.";
   const target = $("results");
   target.replaceChildren();
-  if (["mine", "saved"].includes(view()) && !session.user) {
+  renderMap(list);
+  window.TerraSources?.sync();
+  if (!personal && !filtered) return;
+  if (personal && !session.user) {
     target.append(
       el(
         "p",
@@ -335,7 +341,8 @@ function renderBrowse() {
       a = el("a", p.name);
     a.href = "#/place/" + p.id;
     h.append(a);
-    row.append(h, saveButton(p));
+    row.append(h);
+    if (!hostedWorkspace) row.append(saveButton(p));
     card.append(
       row,
       el("p", [p.type, p.region, p.access].filter(Boolean).join(" · ")),
@@ -343,16 +350,12 @@ function renderBrowse() {
     if (p.status !== "public") card.append(statusTag(p.status));
     target.append(card);
   }
-  if (!list.length) {
-    const filtered =
-      $("search").value.trim() || $("type").value || $("access").value;
+  if (!list.length && personal) {
     target.append(
       el(
         "p",
         filtered
-          ? view() === ""
-            ? "No Terra places match these filters."
-            : "No places match these filters."
+          ? "No places match these filters."
           : view() === "mine"
             ? "You have not added any places yet."
             : view() === "saved"
@@ -364,8 +367,6 @@ function renderBrowse() {
     if (view() === "mine" && !filtered)
       target.append(btn("Add place", () => (location.hash = "/new")));
   }
-  renderMap(list);
-  window.TerraSources?.sync();
 }
 function renderMap(list = places) {
   pins.clearLayers();
@@ -373,7 +374,7 @@ function renderMap(list = places) {
     L.marker([p.lat, p.lng], {
       title: p.name + " · " + precisionLabel(p),
       bubblingMouseEvents: true,
-      icon: placeIcon(p),
+      icon: placeIcon,
     })
       .addTo(pins)
       .on("click", () => {
@@ -581,7 +582,7 @@ async function detail(id) {
       ),
     );
   const actions = el("div", undefined, "actions");
-  actions.append(saveButton(p));
+  actions.append(hostedWorkspace ? privateFilesButton() : saveButton(p));
   if (p.source_url) actions.append(link("Source", p.source_url));
   if (p.permit_url) actions.append(link("Permit / booking", p.permit_url));
   if (canEdit(p))
@@ -682,7 +683,8 @@ async function detail(id) {
       btn("Download map", () => downloadJSON(p.geometry, p.id + ".geojson")),
     );
   }
-  target.append(el("h3", "Place notes"));
+  if (hostedWorkspace && !data.notes.length && !data.files.length) return;
+  if (data.notes.length || !hostedWorkspace) target.append(el("h3", "Place notes"));
   for (const n of data.notes) {
     const note = el("article", undefined, "note");
     note.append(
@@ -739,8 +741,8 @@ async function detail(id) {
       });
     };
     target.append(form);
-  } else target.append(btn("Sign in to add notes or files", openAuth));
-  target.append(el("h3", "Files"));
+  } else if (!hostedWorkspace) target.append(btn("Sign in to add notes or files", openAuth));
+  if (data.files.length || !hostedWorkspace) target.append(el("h3", "Files"));
   for (const f of data.files) {
     const row = el("div", undefined, "file"),
       a = el("a", f.name);
@@ -1508,6 +1510,7 @@ async function route() {
   editorHash = null;
   for (const id of ["detail", "editor", "journal"]) $(id).replaceChildren();
   const v = view();
+  document.querySelector("main").classList.toggle("map-browse", v === "");
   if (["", "saved", "mine", "journal"].includes(v))
     lastListHash = location.hash.slice(1) || "/";
   backHash = lastListHash;
@@ -1570,6 +1573,11 @@ async function route() {
 // Shared map controls for sourced areas and catalog records.
 window.TerraApp = {
   map,
+  mapPoint,
+  mapCluster,
+  hasMapFilter,
+  hostedWorkspace,
+  privateFilesButton,
   api,
   el,
   btn,
@@ -1724,9 +1732,17 @@ $("layer-info").onclick = () => $("source-dialog").showModal();
 $("close-sources").onclick = () => $("source-dialog").close();
 for (const id of ["search", "type", "access"])
   $(id).addEventListener(id === "search" ? "input" : "change", renderBrowse);
+for (const home of document.querySelectorAll('header a[href="#/"]')) {
+  home.addEventListener("click", () => {
+    if (!hasMapFilter()) return;
+    for (const id of ["search", "type", "access"]) $(id).value = "";
+    $("type").dispatchEvent(new Event("change"));
+  });
+}
 $("fit").onclick = () => {
   const list = filter();
   const points = list.map((p) => [p.lat, p.lng]);
+  points.push(...(window.TerraCatalog?.searchPoints() || []));
   const sourceBounds = window.TerraSources?.bounds();
   if (sourceBounds?.isValid()) {
     points.push(sourceBounds.getSouthWest(), sourceBounds.getNorthEast());

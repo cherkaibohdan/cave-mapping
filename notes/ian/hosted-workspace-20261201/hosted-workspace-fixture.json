@@ -1,0 +1,24 @@
+{
+  "/api/workspace": {
+    "status": 200,
+    "type": "application/json",
+    "response": "{\"user\":null}"
+  },
+  "/api/workspace/files/not-a-file": {
+    "status": 401,
+    "type": "application/json",
+    "response": "{\"detail\":\"Sign in to access your private files.\"}"
+  },
+  "/app.js": {
+    "status": 200,
+    "type": "text/javascript"
+  },
+  "/data/sources.bin": {
+    "status": 200,
+    "type": "application/octet-stream"
+  },
+  "recovery": {
+    "status": 200,
+    "body": "{\"passed\":[\"Hosted upload\",\"New request lists the file\",\"Bytes round-trip\",\"Signed-out access denied\",\"Second owner denied\",\"Recovery code issued\",\"Recovery accepted\",\"Original owner loses access\",\"Restored file bytes match\",\"Recovery code cannot be reused\",\"File removed\",\"Removed file unavailable\"]}"
+  }
+}

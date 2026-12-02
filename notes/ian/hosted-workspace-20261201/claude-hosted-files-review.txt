@@ -1,0 +1,61 @@
+The core design holds up. Ownership checks are on every query, the upload insert re-checks the workspace's owner and quota in one statement, the recovery batch is atomic, and storage keys are tied to the workspace ID, so files move with a recovered workspace without copying anything. The real problems are around stuck states and missing reconciliation.
+
+## Prioritized issues
+
+**1. A failed delete leaves a stuck file nobody can see or fix (high)**
+- **Problem:** Deletion marks the row first, then deletes the stored object, then deletes the row. If either later step fails, the row stays marked forever. It is hidden from the file list, so the user can't retry, but it still counts toward the 40-file and 50 MB limits.
+- **Knock-on effect:** The recovery step won't remove an "empty" workspace if it has any rows at all, including stuck ones. So that account can never be used as a restore target.
+- **Fix:** List marked rows as "Removing…" with a retry button (DELETE already accepts them). Better, add a scheduled job that retries the storage delete and then removes the row. Deleting a missing object is harmless, so retrying is safe.
+
+**2. Uploads can leave orphaned bytes in storage with no cleanup (high)**
+- **Problem:** The bytes are stored before the database row exists. Several cases leave bytes with no record:
+  - the worker is killed between the two steps;
+  - the database is unreachable, so the insert fails and the follow-up check also throws;
+  - the cleanup delete itself fails.
+- **Effect:** These orphans cost storage, don't count toward any quota, and nothing finds them.
+- **Fix:**
+  - Insert the row first in a pending state, which also reserves the quota.
+  - Then store the bytes, then mark the row ready.
+  - Have the same scheduled job clear out stale pending rows and their objects.
+  - Check the quota cheaply before accepting the bytes, so a full workspace fails fast.
+
+**3. Recovery edge cases (medium)**
+- **Your own code gets used up silently.** The update matches when the code's workspace already belongs to the current user, clears the key, and returns success. The user loses their recovery code without knowing. Fix: exclude workspaces the user already owns and return "This code belongs to your current workspace."
+- **New accounts get blocked from restoring.** An empty workspace that has its own recovery key blocks the restore. A user who generated a key on a new account before trying to restore hits the "already has a workspace" error. Fix: an empty workspace's key protects nothing, so allow replacing it after an explicit confirmation.
+- **The restored workspace has no recovery key.** It arrives with the key cleared. The UI should immediately prompt the user to create a new one.
+
+**4. Error handling hides bugs and gives the wrong message (medium)**
+- **Unexpected errors look like outages.** Every unexpected exception, including a plain coding error, becomes "Storage unavailable" with nothing logged. Fix: log unexpected errors before returning.
+- **A rare race shows the same misleading message.** If a restore removes the workspace between the upload step's insert and its lookup, the lookup returns nothing and the code crashes. Fix: check for that case and return a 409 asking the user to refresh.
+- **A missing stored file looks temporary.** It returns 503 "try again", but the file isn't coming back. Fix: return 404 or 410 and log it as an integrity problem.
+- **Full and changed look the same.** The 409 upload error doesn't separate "workspace changed", "40-file limit" and "50 MB limit". Fix: return a distinct message for each.
+
+**5. Download headers (low)**
+- **Content length:** Set it from the stored object's actual size, not the database value. If the two ever disagree, a fixed length breaks the response.
+- **Filename:** Add a plain-ASCII `filename="…"` fallback alongside `filename*`. Some clients and download managers ignore `filename*`.
+
+**6. Filename checks (low)**
+- **Invisible characters:** Reject Unicode control and formatting characters, such as right-to-left override marks, and normalize names to a consistent Unicode form.
+- **No extension:** A file named just `pdf` passes, because the code treats the whole name as the extension. Require a dot followed by a non-empty base name.
+- **The place field:** Strip control characters from it too.
+
+**7. Email is required to sign in (low)**
+- **Problem:** Access is refused when the email header is missing, but only the user ID identifies the owner.
+- **Fix:** Require only the user ID and treat email as display-only. Otherwise a missing email locks someone out of their files.
+
+**8. Small production UX gaps (low)**
+- **Key rotation:** Generating a new recovery key silently invalidates the old one. Confirm before replacing it.
+- **Code entry:** Before validating a recovery code, strip spaces and dashes users may have added while copying it.
+- **HEAD requests:** These fall through to "Not found"; either handle them or return 405.
+
+## Checked and fine
+- Bounded body reading.
+- The file-type checks.
+- Cross-site request protection (origin check plus the custom header).
+- No-store caching headers.
+- Hashing the recovery code without a salt is fine here, given the code's 192 bits of randomness.
+- Uploads, deletes and recovery interact correctly. A restore that happens mid-upload causes the upload to fail cleanly and remove its bytes.
+- A delete or download already under way when a restore moves the workspace can still finish under the old owner. That window is acceptable.
+
+## Next step
+Fixes 1 and 2 are best done together: a pending state for uploads plus one scheduled cleanup job that also retries stuck deletes. That single change removes both causes of leaked quota and orphaned storage.

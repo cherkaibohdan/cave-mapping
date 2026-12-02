@@ -160,6 +160,7 @@ def main():
     parser.add_argument("--app-dir", type=Path, default=HERE.parent if (HERE.parent / "catalog.py").is_file() else APP)
     parser.add_argument("--public-db-dir", type=Path, required=True, help="Isolated guest snapshot containing terra.sqlite3 and catalog.sqlite3")
     parser.add_argument("--output-dir", type=Path, required=True, help="Dedicated publish directory")
+    parser.add_argument("--hosted-workspace", action="store_true", help="Use the hosted private-file service")
     args = parser.parse_args()
     APP, INPUT, OUT = args.app_dir.resolve(), args.public_db_dir.resolve(), args.output_dir.resolve()
     DATA = OUT / "data"
@@ -172,14 +173,24 @@ def main():
         shutil.copyfile(APP / "static" / file, OUT / file)
     shutil.copytree(APP / "static/vendor", OUT / "vendor", dirs_exist_ok=True)
     html = (APP / "static/index.html").read_text(encoding="utf-8")
-    html = html.replace('<a href="#/saved">Saved</a>', '<span>Read-only demo</span>')
+    if args.hosted_workspace:
+        html = html.replace('<html lang="en">', '<html lang="en" data-hosted="true">')
+        html = re.sub(r'<nav>.*?</nav>', '<nav><a href="#/">Map</a></nav>', html, count=1, flags=re.S)
+        html = html.replace('</head>', '<link rel="stylesheet" href="hosted-workspace.css">\n'
+                            '<script src="hosted-workspace.js" defer></script></head>')
+        for asset in ("hosted-workspace.js", "hosted-workspace.css"):
+            shutil.copyfile(HERE / asset, OUT / asset)
+    else:
+        html = html.replace('<a href="#/saved">Saved</a>', '')
     html = html.replace('<script src="app.js"', '<script src="static-guest.js" defer></script>\n    <script src="app.js"')
     html = html.replace("</head>", '<link rel="stylesheet" href="demo.css"></head>')
     (OUT / "index.html").write_text(html, encoding="utf-8")
     (OUT / "demo.css").write_text('header nav a:not([href="#/"]),header #account,header #add-place{display:none}header nav span{align-self:center;opacity:.7}\n', encoding="utf-8")
     app_script = (OUT / "app.js").read_text(encoding="utf-8")
     # The old read-only guest wrapper left a working login form visible from detail controls.
-    app_script = app_script.replace('$("auth").showModal();', 'message("This shared map is read-only.");')
+    replacement = ('window.TerraWorkspace?.openAccount();' if args.hosted_workspace else
+                   'message("This shared map is read-only.");')
+    app_script = app_script.replace('$("auth").showModal();', replacement)
     (OUT / "app.js").write_text(app_script, encoding="utf-8")
     shutil.copyfile(HERE / "static-guest.js", OUT / "static-guest.js")
     guest_data()

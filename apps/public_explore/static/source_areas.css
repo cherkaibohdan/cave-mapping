@@ -1,15 +1,6 @@
 #source-areas-list:empty {
   display: none;
 }
-.source-area-heading {
-  margin-top: 16px;
-}
-.source-area-heading h3 {
-  margin: 0;
-}
-.source-area-card {
-  border-left: 2px solid var(--amber);
-}
 .source-area-card p {
   margin-bottom: 0;
 }
@@ -93,7 +84,7 @@
   background: transparent;
   border: 0;
   box-shadow: none;
-  color: #e6aa3c;
+  color: #e6ebee;
   font: 600 11px var(--ui);
 }
 .leaflet-tooltip.source-group-count::before {

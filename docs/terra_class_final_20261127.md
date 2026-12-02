@@ -10,11 +10,11 @@ The complete draft and rehearsal are December 1. The written package, live links
 
 The project began with editable mapping from cave scans. Ian supplied domain knowledge and original mapping requirements, and Bohdan developed the technical foundation. The later direction addresses a broader task for explorers. A cave may be mentioned in a PDF, a map or a trip report without an entrance coordinate. An experienced explorer needs the clues and a search area, while a contributor needs a place to keep findings, photos and documents privately or submit them for sharing.
 
-The public map lets visitors browse the catalog and 4,781 reviewed search circles, filter results, and open each circle’s original sources, access notes and radius explanation. The class laptop runs the account workflow for saving private observations, notes and files. The public map requires no sign-in.
+Visitors can search 262,221 catalog records and 4,781 source-backed search circles. Each circle links to its sources and explains its radius and access status. Anyone can browse. Sign in with ChatGPT to keep private files with a place.
 
 Source circles use reported agency accuracy, published 250-metre cells, surface approaches, map readings or explicitly chosen visitor-site buffers. Each method records its source and any reviewer-chosen allowance. The radius is a planning estimate, not a calibrated confidence interval. Access remains unknown for 2,979 of the 3,007 records added in the November 28 batch; known operator restrictions are attached. Owners can also make a private search area from a catalog entry, choose its radius and edit it on the same map. Changes are version-checked; published areas must return to private review before editing. These personal planning circles do not become public facts automatically.
 
-Account settings include a password-confirmed deletion flow that removes the account's private work while preserving other contributors and anonymizing retained published places. A saved, single-use recovery code offers password recovery without an email provider. Users must save that code beforehand. Reset email remains unconfigured. Both controls are secondary to the map workflow.
+On the hosted site, Account can issue a one-time recovery code. Save it before losing access. It transfers the private files to another signed-in account with an empty workspace. The separate laptop edition has its own account and password recovery.
 
 Discover has been removed from the class navigation. The experimental raw LiDAR scanner and its earlier evidence are archived, with the scanner disabled in the simplified beta. This avoids presenting an unvalidated discovery tool as a launch feature. Terrain viewing remains available. The earlier terrain-ranking work and Bohdan's advanced cave-mapping tools remain preserved in the repository; new underground passage drawing is outside the beta priority.
 
@@ -86,7 +86,7 @@ Ian supplied the domain and product judgment, and Bohdan built the original tech
 
 Account identity, places, observations, campaigns and files use the app's persistent records. Code, experiments and version history live in GitHub. Raw source caches, credentials and private location data remain outside public commits. The finance record links verified evidence and keeps unsupported amounts unknown. The operator handles publication decisions, access restrictions, support, data requests and recovery. Owners control sharing of their private work. A reviewable source link never establishes permission to enter a location.
 
-The hosted map serves a read-only public snapshot and works when the presenters’ laptop is off. The local class backup includes the full catalog and private demonstration records. The account workflow supports recovery with a saved code. Email recovery and ongoing support remain open work for a public account launch. The local $19 checkout exercise is fictional.
+The map and private files stay online when the presenters’ laptop is off. A hosted test recovered a file into a second account, verified its contents, and confirmed the original account lost access. The local class backup includes the full catalog and fictional demonstration records.
 
 The available records do not establish the required eight customer conversations, three intended-user trials, an actual outside-team journey test or delivered acquisition results. Ian deferred real feedback. This package preserves that gap and the engineering evidence already obtained. Any activity completed elsewhere should be added with its actual source and date. The founders' agreement and confirmed financial records also need reconciliation with the final package. [Earlier company evidence review](35-company-readiness-2026-10-28.md)
 
@@ -96,6 +96,6 @@ Open the public map on any device. [Open Terra](https://terra-underground-map.ch
 
 On the public map, search for Turbotville Cave. Read the survey page and explain the 3.5 km estimate and unknown access. Compare it with Mushpot’s 250 m circle and open its National Park Service source.
 
-On the class laptop, open the full local demo and sign into the fictional class account. Open its private Mushpot observation and attachment, then refresh. For an unfamiliar request, choose another catalog place, make a private search area, edit the radius and check that it persists.
+On the hosted map, open Mushpot Cave, choose Private files, sign in, upload a small text file and refresh to show it persists. Use the local class backup to demonstrate editing a private search area.
 
 A manageable live software modification is to change a map filter label or a private-observation form label, run its relevant check, and refresh the app. Each founder should explain a contribution and the reason for that change. Choose the modification during rehearsal and keep a verified copy for recovery.

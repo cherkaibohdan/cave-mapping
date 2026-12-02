@@ -60,21 +60,15 @@
       area.lon - longitudePadding <= bounds.getEast();
   }
 
-  function areaColor(area) {
-    return area.status === "public" ? "#e6aa3c" : "#8fb4cf";
-  }
-
   function drawArea(area, layer, selected = false) {
     if (!Number.isFinite(area.lat) || Math.abs(area.lat) > 85 ||
         !Number.isFinite(area.lon) || !Number.isFinite(area.radius_m)) return;
-    const color = areaColor(area);
-    const circle = L.circle([area.lat, area.lon], {
-      radius: area.radius_m, color, weight: selected ? 2 : 1, fillOpacity: selected ? .12 : .05,
-      interactive: false,
-    }).addTo(layer);
-    const marker = L.circleMarker([area.lat, area.lon], {
-      radius: selected ? 6 : 5, color, weight: 2, fillOpacity: 0,
-    }).addTo(layer);
+    const center = [area.lat, area.lon];
+    const circle = selected || map.getZoom() >= 10 ? L.circle(center, {
+      radius: area.radius_m, color: T.mapPoint.fillColor, weight: selected ? 2 : 1,
+      fillOpacity: selected ? .12 : .05, interactive: false,
+    }).addTo(layer) : null;
+    const marker = L.circleMarker(center, {...T.mapPoint, radius: selected ? 7 : T.mapPoint.radius}).addTo(layer);
     marker.bindTooltip(el("span", area.name + " · " + radiusLabel(area.radius_m) + " search radius"));
     marker.on("click", () => { location.hash = "/source/" + encodeURIComponent(area.id); });
     return circle;
@@ -82,9 +76,14 @@
 
   function drawAreaGroups(candidates) {
     const groups = new Map();
+    const wide = map.getZoom() < 9;
     for (const area of candidates) {
       if (!Number.isFinite(area.lat) || !Number.isFinite(area.lon) || !Number.isFinite(area.radius_m) || Math.abs(area.lat) > 85) continue;
-      const key = area.lat.toFixed(5) + "," + area.lon.toFixed(5);
+      let key = area.lat.toFixed(5) + "," + area.lon.toFixed(5);
+      if (wide) {
+        const pixel = map.project([area.lat, area.lon]);
+        key = Math.floor(pixel.x / 44) + "," + Math.floor(pixel.y / 44);
+      }
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(area);
     }
@@ -94,18 +93,19 @@
         continue;
       }
       const first = group[0];
-      const color = "#e6aa3c";
-      L.circle([first.lat, first.lon], {
-        radius: Math.max(...group.map(area => area.radius_m)), color, weight: 1,
-        fillOpacity: .025, interactive: false, dashArray: "4 4",
+      const spread = wide && group.some(area => area.lat !== first.lat || area.lon !== first.lon);
+      const bounds = spread ? L.latLngBounds(group.map(area => [area.lat, area.lon])) : null;
+      const marker = L.circleMarker(bounds ? bounds.getCenter() : [first.lat, first.lon], {
+        ...T.mapCluster, radius: Math.min(26, 9 + 3.4 * Math.log10(group.length + 1)),
       }).addTo(areasLayer);
-      const marker = L.circleMarker([first.lat, first.lon], {radius: 12, color, weight: 2, fillOpacity: 0}).addTo(areasLayer);
       marker.bindTooltip(el("span", String(group.length)), {
         permanent: true, direction: "center", className: "source-group-count", opacity: 1,
       });
+      if (spread) {
+        marker.on("click", () => map.fitBounds(bounds, {padding: [32, 32], maxZoom: 15}));
+        continue;
+      }
       const popup = el("div", undefined, "source-group-popup");
-      popup.append(el("strong", group.length + " source areas"),
-        el("p", "Shared landmark; open a source for its radius.", "meta"));
       for (const area of group) {
         const anchor = el("a", area.name);
         anchor.href = "#/source/" + encodeURIComponent(area.id);
@@ -120,20 +120,17 @@
     if (!target) return;
     const visible = ["", "mine"].includes(T.view());
     target.hidden = !visible;
-    if (!visible) return;
     target.replaceChildren();
+    if (!visible || (T.view() === "" && !T.hasMapFilter())) return;
     const filtered = currentFilters();
     const matching = $("search").value.trim() || T.view() === "mine" ? filtered : filtered.filter(insideView);
     if (!matching.length && !loading && !error) return;
-    const heading = el("div", undefined, "row source-area-heading");
-    heading.append(el("h3", "From sources"), el("span", matching.length.toLocaleString(), "pill"));
-    target.append(heading);
     if (error && !areas.length) {
-      target.append(el("p", error, "muted"), btn("Retry sources", load));
+      target.append(el("p", error, "muted search-feedback"), btn("Retry sources", load));
       return;
     }
     if (loading && !areas.length) {
-      target.append(el("p", "Loading sources…", "muted"));
+      target.append(el("p", "Loading search areas…", "muted search-feedback"));
       return;
     }
     for (const area of matching.slice(0, 30)) {
@@ -157,7 +154,7 @@
     areasLayer.clearLayers();
     if (visible) {
       const candidates = currentFilters().filter(insideView).filter(area => area.id !== opened?.site.id || T.view() !== "source");
-      drawAreaGroups(visibleSample(candidates));
+      drawAreaGroups(map.getZoom() < 9 ? candidates : visibleSample(candidates));
     }
     if (!["source", "new-area"].includes(T.view())) hide();
     renderList();
@@ -654,12 +651,12 @@
       if (!Number.isFinite(observation.lat) || Math.abs(observation.lat) > 85 ||
           !Number.isFinite(observation.lon)) continue;
       const marker = L.circleMarker([observation.lat, observation.lon], {
-        radius: 5, color: observation.approximate ? "#e6aa3c" : "#8fb4cf", fillOpacity: 1, weight: 1,
+        ...T.mapPoint,
       }).addTo(selectedLayer);
       marker.bindTooltip(el("span", OUTCOME[observation.kind] + (observation.owner ? " · yours" : "")));
       if (observation.approximate && observation.radius_m > 0) {
         L.circle([observation.lat, observation.lon], {
-          radius: observation.radius_m, color: "#e6aa3c", weight: 1, dashArray: "4 4", fillOpacity: .03,
+          radius: observation.radius_m, color: T.mapPoint.fillColor, weight: 1, dashArray: "4 4", fillOpacity: .03,
         }).addTo(selectedLayer);
       }
     }
@@ -683,12 +680,14 @@
       }
       evidence.append(card);
     }
-    target.append(evidence, areaEditor(site, stillCurrent, options.edit), reviewControls(site, path(site.id), site));
+    target.append(evidence);
+    if (T.hostedWorkspace) target.append(T.privateFilesButton());
+    else target.append(areaEditor(site, stillCurrent, options.edit), reviewControls(site, path(site.id), site));
     if (data.observations.length) {
       target.append(el("h3", "Observations"));
       for (const observation of data.observations) target.append(observationCard(site, observation));
     }
-    target.append(contributionForm(site, stillCurrent));
+    if (!T.hostedWorkspace) target.append(contributionForm(site, stillCurrent));
     sync();
   }
 

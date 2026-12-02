@@ -1,0 +1,21 @@
+{
+  "/api/workspace": {
+    "status": 200,
+    "type": "application/json",
+    "response": "{\"user\":null}"
+  },
+  "/api/workspace/files/not-a-file": {
+    "status": 401,
+    "type": "application/json",
+    "response": "{\"detail\":\"Sign in to access your private files.\"}"
+  },
+  "/app.js": {
+    "status": 200,
+    "type": "text/javascript"
+  },
+  "/data/sources.bin": {
+    "status": 200,
+    "type": "application/octet-stream"
+  },
+  "removedTestRoute": 404
+}

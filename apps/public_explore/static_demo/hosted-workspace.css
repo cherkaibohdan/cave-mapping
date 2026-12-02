@@ -1,0 +1,87 @@
+.workspace-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.workspace-controls > * {
+  white-space: nowrap;
+}
+
+#terra-workspace {
+  width: min(460px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  overscroll-behavior: contain;
+  font-size: 1rem;
+}
+
+.workspace-heading,
+.workspace-account-row,
+#workspace-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.workspace-heading h2 { margin: 0; }
+#workspace-close { min-width: 36px; min-height: 36px; font-size: 20px; line-height: 1; }
+#workspace-status:empty { display: none; }
+#workspace-status { margin: 12px 0; }
+#workspace-status.workspace-error { color: var(--red); }
+.workspace-muted,
+#workspace-list span { color: var(--muted); }
+.workspace-muted,
+#workspace-list span,
+#workspace-account-view p { font-size: .95rem; }
+
+#workspace-upload,
+#workspace-restore,
+#workspace-key-result {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+}
+
+#workspace-upload label,
+#workspace-key-result label,
+#workspace-restore label { display: block; margin: 0; }
+#workspace-upload input,
+#workspace-restore input,
+#workspace-key-result input { width: 100%; font-size: 1rem; }
+#workspace-upload button,
+#workspace-restore button,
+#workspace-key-result button { justify-self: start; margin: 2px 0 0; }
+#workspace-upload-file { padding: 6px; text-overflow: ellipsis; }
+#workspace-upload-file::file-selector-button { margin-right: 8px; font: inherit; }
+#workspace-code { font-family: var(--mono); }
+
+#workspace-list {
+  margin: 16px 0 0;
+  list-style: none;
+  padding: 0;
+}
+
+#workspace-list li {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+#workspace-list li > div { min-width: 0; }
+#workspace-list li span,
+#workspace-list li a { display: block; overflow-wrap: anywhere; }
+#workspace-list li button { flex-shrink: 0; }
+#workspace-empty { padding-top: 12px; border-top: 1px solid var(--line); }
+.workspace-account-row { margin: 16px 0; }
+#workspace-display-name { overflow-wrap: anywhere; min-width: 0; }
+#workspace-sign-out { white-space: nowrap; }
+#workspace-account-view details { border-top: 1px solid var(--line); padding: 10px 0; }
+#workspace-account-view summary { cursor: pointer; }
+#workspace-account-view details p { margin: 8px 0; }
+
+@media (max-width: 720px) {
+  #terra-workspace :is(button, .button, input, summary) { min-height: 40px; }
+  #terra-workspace summary { line-height: 40px; }
+  #terra-workspace input { font-size: 16px; }
+}

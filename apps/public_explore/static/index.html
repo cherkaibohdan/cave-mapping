@@ -31,7 +31,7 @@
       ><button id="account">Sign in</button>
     </header>
     <p id="message" role="status" hidden></p>
-    <main>
+    <main class="map-browse">
       <aside id="sidebar">
         <section id="browse">
           <input
@@ -62,13 +62,14 @@
               <option>Unknown</option>
             </select>
           </div>
-          <div class="row">
-            <h1 id="list-title">Places</h1>
+          <div class="row" id="list-tools" hidden>
+            <h1 id="list-title">Results</h1>
             <span id="count"></span><button id="fit">Fit map</button>
           </div>
           <div id="results"></div>
           <div id="source-areas-list" aria-live="polite"></div>
           <div id="catalog-list" aria-live="polite"></div>
+          <p id="empty-search" class="muted" role="status" hidden>No matching places.</p>
         </section>
         <section id="detail" hidden></section>
         <section id="editor" hidden></section>

@@ -13,8 +13,7 @@
     MOVE_DEBOUNCE = 250,
     SEARCH_DEBOUNCE = 300,
     ATTRIBUTION = "Catalog: © OpenStreetMap contributors, Wikidata, USGS, BRGM &amp; others",
-    SHOWN_VIEWS = ["", "catalog", "place", "source"],
-    INK = "#b8c9d4";
+    SHOWN_VIEWS = ["", "catalog", "place", "source"];
   const renderer = L.canvas({ padding: 0.25, tolerance: 5 }),
     layer = L.layerGroup(),
     highlight = L.layerGroup().addTo(map);
@@ -32,11 +31,9 @@
     flyOnOpen: true,
     sources: null,
     attributed: false,
-    featured: [], // best-documented places in view (Highlights cards)
   };
   const thumb = (file, width) =>
     "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file) + "?width=" + width;
-  const GLYPH = { Cave: "◆", "Lava tube": "◆", Tunnel: "■", Mine: "■", "Storm drain": "■", Catacomb: "▲", "Heritage site": "▲" };
   function photo(file, width, alt, onFail) {
     const img = el("img");
     img.loading = "lazy";
@@ -47,14 +44,7 @@
     img.onerror = () => (onFail ? onFail(img) : img.remove());
     return img;
   }
-  function kindLine(item) {
-    const kind = item.kind && item.kind.toLowerCase() !== item.type.toLowerCase() ? item.kind : item.type;
-    return [kind.charAt(0).toUpperCase() + kind.slice(1), item.region].filter(Boolean).join(" · ");
-  }
-
-  /* ---------- canvas symbols ---------- */
-  // Catalog items draw as small hollow shapes (Terra's own places are larger,
-  // filled DOM pins above them); clusters as soft discs with a count label.
+  // Keep viewport clusters on one canvas rather than creating a DOM node for each count.
   const Sym = L.CircleMarker.extend({
     _updatePath() {
       const r = this._renderer;
@@ -139,16 +129,9 @@
     st.loading = true;
     try {
       const params = viewParams();
-      const [data, feat] = await Promise.all([
-        getJSON("/catalog?" + params, controller.signal),
-        getJSON("/catalog/featured?limit=" + (map.getZoom() < 5 ? 30 : 40) + "&" + params, controller.signal).catch((e) => {
-          if (e.name === "AbortError") throw e;
-          return { items: [] };
-        }),
-      ]);
+      const data = await getJSON("/catalog?" + params, controller.signal);
       if (controller.signal.aborted) return;
       st.result = data;
-      st.featured = feat.items || [];
       st.error = "";
     } catch (e) {
       if (e.name === "AbortError") return;
@@ -167,16 +150,14 @@
     const r = st.result;
     if (!visible() || !r) return;
     if (r.clusters) {
+      // These server counts are grouped by type only.
+      if ($("access").value) return;
       for (const c of r.clusters) {
         const radius = Math.min(26, 9 + 3.4 * Math.log10(c.count + 1));
         new Sym([c.lat, c.lng], {
           renderer,
           radius,
-          color: "#8fb4cf",
-          weight: 1,
-          opacity: 0.75,
-          fillColor: "#3b5466",
-          fillOpacity: 0.62,
+          ...T.mapCluster,
           label: short(c.count),
           bubblingMouseEvents: false,
         })
@@ -190,12 +171,7 @@
       if (!accessOk(item) || (item.place_id && adopted.has(item.place_id))) continue;
       new Sym([item.lat, item.lng], {
         renderer,
-        radius: 4,
-        color: INK,
-        weight: 1.5,
-        opacity: 0.95,
-        fillColor: "#161b1e",
-        fillOpacity: 0.55,
+        ...T.mapPoint,
         bubblingMouseEvents: false,
       })
         .bindTooltip(() => el("span", [item.name, item.type].filter(Boolean).join(" · ")), { direction: "top", offset: [0, -4] })
@@ -230,61 +206,32 @@
     c.append(h, el("p", [item.type, item.kind && item.kind.toLowerCase() !== item.type.toLowerCase() ? item.kind : "", item.region || "", item.access !== "Unknown" ? item.access : "", item.source.toUpperCase()].filter(Boolean).join(" · ")));
     return c;
   }
-  function heading(text, count) {
-    const row = el("div", undefined, "row catalog-head");
-    row.append(el("h3", text));
-    if (count !== undefined) row.append(el("span", count, "pill"));
-    return row;
-  }
   function renderList() {
     setShown();
     const target = $("catalog-list");
-    if (target.hidden) return;
     target.replaceChildren();
+    if (target.hidden || !T.hasMapFilter()) return;
     const q = $("search").value.trim();
+    const feedback = text => target.append(el("p", text, "muted search-feedback"));
     if (q.length >= 2) {
-      const items = (st.search?.q === q ? st.search.items : []).filter(accessOk);
-      target.append(heading("Catalog", st.search?.q === q ? String(items.length) : "…"));
-      if (st.searchError) target.append(el("p", st.searchError, "muted"));
-      else if (st.search?.q !== q) target.append(el("p", "Searching the catalog…", "muted"));
-      else if (!items.length) target.append(el("p", "No catalog places match.", "muted"));
-      for (const item of items) target.append(card(item));
-      if (items.length >= 50) target.append(el("p", "Showing the top 50 name matches.", "muted"));
-      return;
-    }
-    const hl = st.featured.filter(accessOk).slice(0, 12);
-    if (hl.length) {
-      target.append(heading("Highlights in view", String(hl.length)));
-      const grid = el("div", undefined, "hl-grid");
-      for (const item of hl) {
-        const a = el("a", undefined, "hl-card");
-        a.href = "#/catalog/" + encodeURIComponent(item.id);
-        a.onclick = () => (st.flyOnOpen = true);
-        const pic = el("div", undefined, "hl-photo");
-        pic.append(item.image ? photo(item.image, 330, item.name) : el("span", GLYPH[item.type] || "●"));
-        a.append(pic, el("strong", item.name), el("small", kindLine(item)));
-        grid.append(a);
+      if (st.searchError) return feedback(st.searchError);
+      if (st.search?.q !== q) return feedback("Searching…");
+      const adopted = curatedIds();
+      for (const item of st.search.items.filter(accessOk)) {
+        if (!item.place_id || !adopted.has(item.place_id)) target.append(card(item));
       }
-      target.append(grid);
+      if (st.search.items.length >= 50) feedback("Showing the first 50 catalog matches.");
+      return;
     }
+    if (q) return;
+    if (st.error) return feedback(st.error);
     const r = st.result;
-    if (st.error && !r) {
-      target.append(heading("Catalog in view"), el("p", st.error, "muted"));
-      return;
-    }
-    if (!r) {
-      target.append(heading("Catalog in view", "…"));
-      return;
-    }
-    const items = r.items ? r.items.filter(accessOk) : null,
-      total = items ? items.length : r.total;
-    target.append(heading("Catalog in view", short(total) + " in view"));
-    if (st.error) target.append(el("p", st.error, "muted"));
-    if (!items || items.length > LIST_MAX)
-      target.append(el("p", `Catalog in view: ${fmt(total)} places — zoom in to list.`, "muted"));
-    else if (!items.length) target.append(el("p", "No catalog places in this view.", "muted"));
-    else for (const item of items) target.append(card(item));
-    target.append(el("p", "Open data, not reviewed by Terra. Hollow symbols on the map.", "meta"));
+    if (!r) return feedback("Loading places…");
+    if (r.clusters && r.total) return feedback("Zoom in to see individual places.");
+    const adopted = curatedIds();
+    const items = (r.items || []).filter(i => accessOk(i) && (!i.place_id || !adopted.has(i.place_id)));
+    for (const item of items.slice(0, LIST_MAX)) target.append(card(item));
+    if (items.length > LIST_MAX) feedback("Zoom in to narrow these results.");
   }
   function scheduleSearch() {
     clearTimeout(st.searchTimer);
@@ -375,7 +322,7 @@
       radius: 11, color: "#e6ebee", weight: 2, fill: false, interactive: false,
     }).addTo(highlight);
     L.circleMarker([rec.lat, rec.lng], {
-      radius: 4, color: INK, weight: 1.5, fillColor: "#161b1e", fillOpacity: 0.55, interactive: false,
+      ...T.mapPoint, interactive: false,
     }).addTo(highlight);
   }
   async function showDetail(rawId) {
@@ -411,7 +358,6 @@
     target.replaceChildren(
       top,
       el("p", [rec.type, kind, [rec.region, rec.country].filter(Boolean).join(", "), rec.access !== "Unknown" ? rec.access : "Access unknown"].filter(Boolean).join(" · "), "muted"),
-      el("span", "Open-data catalog · not reviewed by Terra", "status catalog"),
     );
     if (rec.image) {
       const fig = el("figure", undefined, "hero");
@@ -433,11 +379,12 @@
     warn.append(el("p", rec.rules || "Being on this map does not mean entry is legal or safe. Check ownership, access rules and conditions before visiting."));
     target.append(warn);
     const actions = el("div", undefined, "actions");
-    actions.append(
+    if (T.hostedWorkspace) actions.append(T.privateFilesButton());
+    else actions.append(
       btn("Save", () => saveRecord(rec), "primary"),
       btn("Add note", () => noteRecord(rec)),
     );
-    if (window.TerraSources && httpUrl(rec.source_url)) actions.append(btn("Make search area", () => {
+    if (!T.hostedWorkspace && window.TerraSources && httpUrl(rec.source_url)) actions.append(btn("Make search area", () => {
       window.TerraSources.beginCreate({
         name: rec.name.slice(0, 140), kind: rec.type, access: rec.access,
         lat: rec.lat, lon: rec.lng, radius_m: 500,
@@ -587,6 +534,11 @@
       else if (visible()) draw();
     },
     renderList,
+    searchPoints() {
+      const q = $("search").value.trim();
+      if (!st.on || T.view() !== "" || q.length < 2 || st.search?.q !== q) return [];
+      return st.search.items.filter(accessOk).map(item => [item.lat, item.lng]);
+    },
     showDetail,
   };
 })();

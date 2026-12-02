@@ -44,7 +44,7 @@ function site(extra = {}) {
     ...extra};
 }
 
-async function fixture({user = null, sites = [site()]} = {}) {
+async function fixture({user = null, sites = [site()], zoom = 12, hosted = false} = {}) {
   const elements = Object.fromEntries(["search", "type", "access", "source-areas-list", "detail"]
     .map(id => [id, new Element("div")]));
   const layers = [];
@@ -60,6 +60,8 @@ async function fixture({user = null, sites = [site()]} = {}) {
   let handler = async url => url.startsWith("/evidence-sites?") || url === "/evidence-sites"
     ? {sites, next_offset: null} : {site: sites[0], observations: []};
   const map = {
+    getZoom: () => zoom,
+    project: ([lat, lon]) => ({x: lon * 16, y: lat * 16}),
     hasLayer: layer => active.has(layer),
     removeLayer: layer => active.delete(layer),
     getBounds: () => ({getSouth: () => 0, getNorth: () => 85, getWest: () => -180, getEast: () => 180}),
@@ -68,9 +70,8 @@ async function fixture({user = null, sites = [site()]} = {}) {
     off: name => { delete mapEvents[name]; },
     fitBounds() { mapEvents.moveend?.(); },
   };
-  function bounds() {
-    const points = [];
-    return {points, extend(value) { points.push(value); return this; }, isValid: () => !!points.length};
+  function bounds(points = []) {
+    return {points, getCenter: () => ({lat:points[0][0], lng:points[0][1]}), extend(value) { points.push(value); return this; }, isValid: () => !!points.length};
   }
   function drawing(kind, coordinates, options) {
     return {kind, coordinates, options, attached: false, addTo(layer) { this.attached = true; layer.items.push(this); return this; },
@@ -92,6 +93,9 @@ async function fixture({user = null, sites = [site()]} = {}) {
     latLngBounds: bounds,
   };
   const T = {
+    mapPoint: {fillColor: "#60c9aa", radius: 5}, mapCluster: {fillColor: "#245c50", fillOpacity: .96},
+    hostedWorkspace: hosted, privateFilesButton: () => T.btn("Private files", () => {}),
+    hasMapFilter: () => Boolean(elements.search.value.trim() || elements.type.value || elements.access.value),
     map, el: (tag, text, cls) => new Element(tag, text, cls),
     api: async (...args) => { requests.push(args); return handler(...args); },
     guard(fn) { const job = Promise.resolve().then(fn).catch(error => notices.push(error.message)); jobs.push(job); return job; },
@@ -120,7 +124,11 @@ test("published sources appear on the map with their uncertainty radius and filt
   const f = await fixture({sites: [site(), site({id: "other", name: "Tunnel source", kind: "Tunnel", lat: 37})]});
   assert.equal(f.layers[0].items.filter(item => item.kind === "circle").length, 2);
   assert.equal(f.layers[0].items[0].options.radius, 1800);
+  assert.equal(content(f.elements["source-areas-list"]).trim(), "");
+  f.elements.search.value = "Published survey";
+  f.module.sync();
   assert.match(content(f.elements["source-areas-list"]), /Published survey/);
+  f.elements.search.value = "";
   f.elements.type.value = "Tunnel";
   f.module.sync();
   assert.equal(f.layers[0].items.length, 2);
@@ -173,6 +181,8 @@ test("selected circles survive map movement and disappear when leaving source de
 
 test("a logout clears cached private source rows before the replacement request", async () => {
   const f = await fixture({user: {id: "owner"}, sites: [site({status: "private", owner: true, name: "Private field note"})]});
+  f.location.hash = "#/mine";
+  f.module.sync();
   assert.match(content(f.elements["source-areas-list"]), /Private field note/);
   f.setUser(null);
   f.module.sync();
@@ -250,11 +260,9 @@ test("shared landmark sources use one count marker and links to each actual radi
   const f = await fixture({sites: [site(), site({id: "b", name: "Second cave", radius_m: 400}),
     site({id: "c", name: "Third cave", radius_m: 3200})]});
   const circles = f.layers[0].items.filter(item => item.kind === "circle");
-  assert.equal(circles.length, 1);
-  assert.equal(circles[0].options.radius, 3200);
+  assert.equal(circles.length, 0, "different search radii cannot share one outline");
   const marker = f.layers[0].items.find(item => item.kind === "marker");
   assert.equal(content(marker.tooltip).trim(), "3");
-  assert.match(content(marker.popup), /Shared landmark/);
   const links = walk(marker.popup).filter(node => node.tagName === "a");
   assert.equal(links.length, 3);
   assert.equal(links[1].href, "#/source/b");
@@ -343,4 +351,21 @@ test("new-area map picking survives a pan and is cancelled when leaving the edit
   f.location.hash = "#/journal";
   f.module.sync();
   assert.equal(f.mapEvents.click, undefined);
+});
+
+test("at regional zoom nearby source areas become a single count and keep individual radii on detail", async () => {
+  const f = await fixture({zoom: 4, sites: [site(), site({id: "neighbor", lat: 36.001})]});
+  assert.equal(f.layers[0].items.length, 1);
+  assert.equal(f.layers[0].items[0].tooltip.textContent, "2");
+  f.location.hash = "#/source/source-a";
+  await f.module.show("source-a");
+  assert.equal(f.layers[1].items[0].options.radius, 1800);
+});
+test("hosted source detail offers private files and retains original citations", async () => {
+  const f = await fixture({hosted: true});
+  f.location.hash = "#/source/source-a";
+  await f.module.show("source-a");
+  assert.match(content(f.elements.detail), /Private files/);
+  assert.doesNotMatch(content(f.elements.detail), /Sign in|Add observation|Edit search area/);
+  assert.ok(walk(f.elements.detail).some(node => node.tagName === "a" && node.href === site().sources[0].url));
 });
