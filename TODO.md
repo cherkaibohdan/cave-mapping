@@ -82,6 +82,7 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Stance on cave location sensitivity and whose scans we may use
 
 ## Claude
+- [ ] Continue the Crawford County review using the state park's current closure notices, tour calendar and published map. Check Cathedral and Onondaga against existing circles before adding either. [December 1 handoff](docs/terra-phelps-staging-20261201.md)
 - [x] 2026-10-04 Terra app merged to main (fast-forward of `claude/terra-app`) at Bohdan's request.
 - [ ] Lead model (docs/31): spot-check ~50 unmatched high-ranked dips on aerial imagery; add Kentucky; offer the model as an optional ranking in the app beside the current score.
 - [ ] Investigate the 2026-10-04 USGS 502 on a ~4 x 4 km Lexington box (2 km box worked, 63 candidates); large areas should tile.

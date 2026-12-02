@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Saltpeter Cave (Phelps County, MO)",
+    "kind": "Cave",
+    "lat": 37.95,
+    "lon": -91.77,
+    "radius_m": 22000,
+    "access": "Unknown",
+    "sensitive": false,
+    "summary": "Historic sources call this Friede's Cave and Saltpetre Cave. They describe visits from Rolla and damage to its formations. Current ownership and permission to enter are unverified.",
+    "uncertainty_method": "An 1866 account estimates ten miles from Rolla. The 2015 historical review gives eleven miles. The circle is centered on the rounded USGS community point. Its estimated 22 km radius allows about 4 km beyond the longer account for the unspecified starting point and historical distance estimate.",
+    "sources": [
+      {"title":"American Journal of Mining, August 11, 1866","url":"https://upload.wikimedia.org/wikipedia/commons/a/a4/American_Journal_of_Mining_1866-08-11-_Vol_1_Iss_20_%28IA_sim_engineering-and-mining-journal_1866-08-11_1_20%29.pdf#page=5","kind":"organization","source_id":"mo-ajm-1866-friede","locator":"PDF page 5. Contemporary notice identifies the cave, Phelps County and the approximate distance from Rolla.","excerpt":""},
+      {"title":"Old Settlers Gazette (2015), printed pp. 32–33","url":"https://www.oldstagecoachstop.org/webgeezer/Gazette15/pages%2030-43%20Social%20History%20of%20Some%20Caves.pdf#page=3","kind":"organization","source_id":"mo-osg-2015-friede","locator":"PDF pages 3–4. The historical account connects the names, describes earlier damage, and reports a distance from Rolla.","excerpt":""},
+      {"title":"USGS geographic names: Rolla","url":"https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_id%3D751949&outFields=gaz_name%2Cgaz_id%2Ccounty_name&returnGeometry=true&outSR=4326&f=geojson","kind":"government","source_id":"gnis-751949","locator":"First listed community point for Rolla, rounded to two decimal places.","excerpt":""}
+    ]
+  }
+]

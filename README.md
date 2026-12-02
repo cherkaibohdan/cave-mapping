@@ -28,6 +28,7 @@ Raw scans and live pilot records remain in Box; the old Box `Shared/` mirror is 
 - `data/processed`                Outputs (gitignored)
 
 ## Status log
+- 2026-12-01: The [hosted class map](https://terra-underground-map.cherishedmanta16.chatgpt.site/) contains 4,781 reviewed circles. A separate rehearsal verified one additional Phelps County circle. [Source and duplicate review](docs/terra-phelps-staging-20261201.md)
 - 2026-12-01: Finished the Pennsylvania bulletin's county queue. Five pending circles passed signed-out checks on the class backup. Began reviewing Pulaski County in Missouri's 1957 state cave catalogue.
 - 2026-11-28: Published 3,007 additional source-record circles from Irish, French, Italian and US agency sources, bringing the total to 3,040. Preserved source links/access uncertainty, reduced map-list payload by 76%, repaired Fit map and refreshed the class backup. [Release evidence](docs/terra_hundreds_release_20261128.md).
 - 2026-11-27: Prepared the final company report, editable beta financial model and local demo backup. Deployed the reviewed discovery workflow with six sourced public visitor areas, repaired export/private-draft deletion, and verified restart/restore. The crawl finished with 568 sources and seven extracted distance clues. [Class report](docs/terra_class_final_20261127.md).
