@@ -224,7 +224,7 @@ def import_wikidata(db, ctx):
 
 QLEVER_OSM = 'https://qlever.dev/api/osm-planet'
 OVERPASS = 'https://overpass-api.de/api/interpreter'
-OSM_TAGS = ['name', 'name:en', 'access', 'description', 'wikidata', 'wikipedia', 'image', 'wikimedia_commons', 'tourism', 'fee',
+OSM_TAGS = ['name', 'name:en', 'access', 'description', 'wikidata', 'wikipedia', 'image', 'wikimedia_commons', 'tourism', 'fee', 'highway', 'tunnel:name',
             'natural', 'man_made', 'historic', 'resource', 'ele', 'website', 'military', 'location', 'bunker_type', 'railway',
             'disused:man_made', 'abandoned:man_made', 'tunnel', 'waterway', 'leisure', 'ruins', 'start_date', 'end_date', 'operator', 'cave:ref']
 # name -> (list of (key, value) tags that must all match, way-only?)
@@ -309,6 +309,11 @@ def osm_record(osm_type, osm_id, lat, lng, tags, selector, retrieved):
         typ, kind = OSM_SURFACE[selector]
         if selector == 'bunker' and tags.get('bunker_type'): kind += f" ({tags['bunker_type'].replace('_', ' ')})"
     elif selector.endswith('rail_tunnel'):
+        # Former rail alignments can now carry ordinary pedestrian underpasses.
+        name = (tags.get('name:en') or tags.get('name') or '').lower()
+        if (tags.get('highway') in ('path', 'footway', 'cycleway') and 'underpass' in name
+                and not any(tags.get(k) for k in ('historic', 'tourism', 'tunnel:name', 'wikidata', 'wikipedia'))):
+            return None
         typ, kind = 'Tunnel', ('abandoned' if tags.get('railway') == 'abandoned' else 'disused') + ' railway tunnel'
     elif selector == 'underground_bunker':
         typ, kind = 'Other', 'underground bunker' + (f" ({tags['bunker_type'].replace('_', ' ')})" if tags.get('bunker_type') else '')

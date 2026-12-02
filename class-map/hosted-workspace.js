@@ -360,7 +360,7 @@
     let busyNow = false, keepForm = false, picking = false, pressed = null, layer = null;
     if (enabled) {
       map.createPane("caveLayer").style.zIndex = 620;
-      layer = L.layerGroup().addTo(map);
+      layer = L.layerGroup().addTo(app.userPinsLayer || map);
     }
 
     function signInLink() {
@@ -569,6 +569,8 @@
     }
 
     function reveal(pin) {
+      const toggle = document.getElementById("user-pins-toggle");
+      if (toggle && !toggle.checked) toggle.click();
       map.setView([pin.lat, pin.lng], Math.max(map.getZoom(), 12));
       const entry = marks.get(pin.id);
       if (entry) entry.marker.openPopup();

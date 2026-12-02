@@ -25,9 +25,22 @@ function precisionLabel(p) {
 }
 const map = L.map("map").setView(...(new URLSearchParams(location.search).get("area") === "austin" ? [[30.25, -97.84], 12] : [[38.7, -96], 4])),
   pins = L.layerGroup().addTo(map),
+  userPinsLayer = L.layerGroup(),
+  fieldPins = L.layerGroup().addTo(userPinsLayer),
   features = L.layerGroup().addTo(map),
   draftPin = L.layerGroup().addTo(map),
   sketch = L.layerGroup().addTo(map);
+const userPinsToggle = $("user-pins-toggle");
+try { userPinsToggle.checked = localStorage.getItem("terra.showUserPins") !== "off"; } catch {}
+function updateUserPinsLayer() {
+  if (userPinsToggle.checked) userPinsLayer.addTo(map);
+  else map.removeLayer(userPinsLayer);
+}
+userPinsToggle.addEventListener("change", () => {
+  updateUserPinsLayer();
+  try { localStorage.setItem("terra.showUserPins", userPinsToggle.checked ? "on" : "off"); } catch {}
+});
+updateUserPinsLayer();
 new ResizeObserver(() => map.invalidateSize({pan: false})).observe($("map"));
 const street = L.tileLayer(
   "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
@@ -411,7 +424,7 @@ function drawFieldPins(records, pin) {
     L.marker([first.lat, first.lng], {
       title, alt: title, zIndexOffset: 310,
       icon: L.divIcon({className: "user-pin-group", iconSize: [28, 28], html: "<span>" + group.records.length + "</span>"}),
-    }).addTo(pins).on("click", () => {
+    }).addTo(fieldPins).on("click", () => {
       if (drawMode) return;
       const bounds = L.latLngBounds(group.records.map(p => [p.lat, p.lng]));
       const nextZoom = Math.min(individualPinZoom, Math.max(zoom + 1, map.getBoundsZoom(bounds, false, [64, 64])));
@@ -429,6 +442,7 @@ map.on("zoomend", () => {
 });
 function renderMap(list = places) {
   pins.clearLayers();
+  fieldPins.clearLayers();
   const pin = (p) =>
     L.marker([p.lat, p.lng], {
       title: p.name + " · " + precisionLabel(p),
@@ -436,7 +450,7 @@ function renderMap(list = places) {
       icon: p.field_contribution ? userPinIcon : placeIcon,
       zIndexOffset: p.field_contribution ? 300 : 0,
     })
-      .addTo(pins)
+      .addTo(p.field_contribution ? fieldPins : pins)
       .on("click", () => {
         if (!drawMode) location.hash = "/place/" + p.id;
       });
@@ -1655,6 +1669,7 @@ async function route() {
 // Shared map controls for sourced areas and catalog records.
 window.TerraApp = {
   map,
+  userPinsLayer,
   mapPoint,
   mapCluster,
   sites,

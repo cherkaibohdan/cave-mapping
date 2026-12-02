@@ -11,6 +11,7 @@ import shutil
 import sqlite3
 import urllib.parse
 
+from filter_crossings import filter_crossings
 from austin_field_records import public_observations
 
 HERE = Path(__file__).resolve().parent
@@ -208,6 +209,7 @@ def main():
     (OUT / "index.html").write_text(html, encoding="utf-8")
     guest_data()
     export_catalog()
+    filter_crossings(DATA)
     payload = sum(f.stat().st_size for f in OUT.rglob("*") if f.is_file())
     print(f"{payload:,} bytes including all assets")
 

@@ -140,7 +140,7 @@
 }
 .cave-banner { top: 12px; }
 .cave-note { bottom: 44px; pointer-events: none; }
-.cave-banner[hidden], .cave-note[hidden] { display: none; }
+#map-area:has(#user-pins-toggle:not(:checked)) .cave-note, .cave-banner[hidden], .cave-note[hidden] { display: none; }
 .cave-popup { color: #1c2226; min-width: 160px; }
 .cave-popup h3 { margin: 0 0 2px; font-size: 15px; overflow-wrap: anywhere; text-transform: none; letter-spacing: normal; color: inherit; }
 .cave-popup p { margin: 4px 0; overflow-wrap: anywhere; }

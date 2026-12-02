@@ -9,7 +9,7 @@
   const invalid = message => Object.assign(new Error(message), {status: 422});
 
   async function loadFile(key) {
-    const result = await remoteFetch(new URL(key + ".bin", base), {credentials: "omit"});
+    const result = await remoteFetch(new URL(key + ".bin?v=crossings-1", base), {credentials: "omit"});
     if (!result.ok) throw new Error("Map data could not be loaded.");
     const bytes = new Uint8Array(await result.arrayBuffer());
     if (bytes[0] !== 31 || bytes[1] !== 139) return JSON.parse(new TextDecoder().decode(bytes));
