@@ -13,7 +13,9 @@
     MOVE_DEBOUNCE = 250,
     SEARCH_DEBOUNCE = 300,
     ATTRIBUTION = "Catalog: © OpenStreetMap contributors, Wikidata, USGS, BRGM &amp; others",
-    SHOWN_VIEWS = ["", "catalog", "place", "source"];
+    SHOWN_VIEWS = ["", "catalog", "place", "source"],
+    PAD_ZOOM = 12,
+    PAD_DEG = 0.01; // ~1 km, beyond the 600 m same-name link
   const renderer = L.canvas({ padding: 0.25, tolerance: 5 }),
     layer = L.layerGroup(),
     highlight = L.layerGroup().addTo(map);
@@ -89,14 +91,18 @@
   function viewParams() {
     const b = map.getBounds(),
       clamp = (v, m) => Math.max(-m, Math.min(m, v));
-    let w = b.getWest(),
-      e = b.getEast();
+    // Close in, fetch a margin around the view so a site whose records straddle
+    // the edge keeps all of them (and the same circle) at every zoom.
+    const pad = map.getZoom() >= PAD_ZOOM ? PAD_DEG : 0,
+      padLng = pad / Math.max(0.2, Math.cos((b.getSouth() + b.getNorth()) * Math.PI / 360));
+    let w = b.getWest() - padLng,
+      e = b.getEast() + padLng;
     if (e - w >= 360) {
       w = -180;
       e = 180;
     }
     const params = new URLSearchParams({
-      bbox: [clamp(w, 180), clamp(b.getSouth(), 90), clamp(e, 180), clamp(b.getNorth(), 90)]
+      bbox: [clamp(w, 180), clamp(b.getSouth() - pad, 90), clamp(e, 180), clamp(b.getNorth() + pad, 90)]
         .map((v) => v.toFixed(5))
         .join(","),
       zoom: String(Math.round(map.getZoom())),
@@ -166,10 +172,22 @@
       })
       .addTo(layer);
   }
+  // Loaded records that pass the filters; inView keeps only those on screen.
+  function eligible(items) {
+    const adopted = curatedIds();
+    return items.filter((item) => accessOk(item) && !(item.place_id && adopted.has(item.place_id)));
+  }
+  function inView(items) {
+    const b = map.getBounds();
+    return items.filter((item) => b.contains(L.latLng(item.lat, item.lng)));
+  }
   function draw() {
     layer.clearLayers();
     const r = st.result;
-    if (!visible() || !r || r.clusters) T.sites?.publish("catalog", []);
+    if (!visible() || !r || r.clusters) {
+      T.sites?.context("catalog", []);
+      T.sites?.publish("catalog", []);
+    }
     if (!visible() || !r) return;
     if (r.clusters) {
       // These server counts are grouped by type only.
@@ -188,9 +206,11 @@
       }
       return;
     }
-    const adopted = curatedIds();
-    const shown = r.items.filter((item) => accessOk(item) && !(item.place_id && adopted.has(item.place_id)));
+    const loaded = eligible(r.items),
+      shown = inView(loaded);
     if (!T.sites) return shown.forEach(symbol);
+    // Off-screen records in the margin still shape their site's circle.
+    T.sites.context("catalog", loaded.map(siteEntry));
     T.sites.publish("catalog", shown.map((item) => ({ ...siteEntry(item), target: layer, draw: () => symbol(item) })));
   }
   function setShown() {
@@ -292,8 +312,7 @@
     const r = st.result;
     if (!r) return feedback("Loading places…");
     if (r.clusters && r.total) return feedback("Zoom in to see individual places.");
-    const adopted = curatedIds();
-    const items = (r.items || []).filter(i => accessOk(i) && (!i.place_id || !adopted.has(i.place_id)));
+    const items = inView(eligible(r.items || []));
     if (cards(items, LIST_MAX) > LIST_MAX) feedback("Zoom in to narrow these results.");
   }
   function scheduleSearch() {
@@ -379,8 +398,10 @@
       return "";
     }
   }
-  function mark(rec) {
+  function mark(rec, self) {
     highlight.clearLayers();
+    // A site circle already draws (and emphasizes) this record; add nothing on top.
+    if (self && T.sites.covers(self)) return;
     L.circleMarker([rec.lat, rec.lng], {
       radius: 11, color: "#e6ebee", weight: 2, fill: false, interactive: false,
     }).addTo(highlight);
@@ -504,12 +525,13 @@
       const fill = () => {
         const others = T.sites.related(self);
         box.replaceChildren(...(others.length ? [sameSite(others, "Other records at this site: ")] : []));
+        mark(rec, self);
       };
+      T.sites.select(self);
       fill();
       const stop = T.sites.watch(() => (stillCurrent() ? fill() : stop()));
       target.append(box);
-    }
-    mark(rec);
+    } else mark(rec);
     const pt = L.latLng(rec.lat, rec.lng);
     if (fly && (!map.getBounds().contains(pt) || map.getZoom() < 12)) map.flyTo(pt, Math.max(map.getZoom(), 14), { duration: 0.8 });
     else if (!map.getBounds().pad(-0.1).contains(pt)) map.panTo(pt);
@@ -604,6 +626,7 @@
     // Called by app.js on every route change, before the view renders.
     route(v) {
       highlight.clearLayers();
+      T.sites?.select(null);
       setShown();
       if (visible() && !st.result) scheduleLoad(0);
       else if (visible()) draw();

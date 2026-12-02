@@ -1,7 +1,8 @@
 "use strict";
 // One map symbol per physical site. Catalog records, curated places and survey
-// areas that name the same site and sit close together are drawn as one circle;
-// opening it lists every record with its own source, access and deep link.
+// areas that name the same site and sit close together are drawn as one circle
+// covering their positions on the ground; opening it lists every record with its
+// own source, access and deep link, plus separately named records inside it.
 // Different names never merge; unnamed records merge only when they coincide.
 (function (root) {
   const NAMED_LINK_M = 600, // same name, separate entrances or a shifted source coordinate
@@ -9,7 +10,10 @@
     AREA_LINK_MAX_M = 2000,
     UNNAMED_LINK_M = 15, // generic labels such as "Cave" only when the points overlap
     CELL = 0.02, // spatial index cell in degrees latitude (~2.2 km), wider than any link
-    JOIN_ZOOM = 9; // below this, survey areas and catalog records draw as count clusters
+    JOIN_ZOOM = 9, // below this, survey areas and catalog records draw as count clusters
+    FOOTPRINT_MIN_M = 25, // a site circle is never smaller on the ground than this
+    FOOTPRINT_PAD_M = 10, // margin beyond the outermost record so its position sits inside
+    MIN_PX = 7; // or on screen than this, so it stays visible and clickable zoomed out
   // Words that do not identify a site by themselves.
   const GENERIC = new Set(("cave cavern grotto mine adit shaft tunnel lava tube storm drain catacomb heritage site other " +
     "sinkhole sink pit hole entrance prospect quarry unnamed unknown no name of the and").split(" "));
@@ -178,6 +182,18 @@
     };
   }
 
+  // Ground covered by a site's records: a circle around its point positions
+  // (survey-area centers only when there are no points; never an area's search radius).
+  function footprint(group) {
+    const points = group.filter((e) => e.layer !== "area"),
+      use = points.length ? points : group,
+      lats = use.map((e) => e.lat),
+      lngs = use.map((e) => e.lng),
+      center = { lat: (Math.min(...lats) + Math.max(...lats)) / 2, lng: (Math.min(...lngs) + Math.max(...lngs)) / 2 };
+    const reach = Math.max(...use.map((e) => meters(center, e)));
+    return { ...center, radius_m: Math.max(FOOTPRINT_MIN_M, reach + FOOTPRINT_PAD_M) };
+  }
+
   // Search text for places and survey areas: accents and apostrophes drop out
   // ("Pluto’s" reads "Plutos") and a trailing plural s is optional.
   function searchWords(value) {
@@ -198,8 +214,30 @@
   // callback; overlapping same-site records are drawn once here instead. Layers
   // may also provide context: every loaded record that passes the current
   // filters, so a site keeps its members when one is just off screen.
+  const AREA_FILL = 0.25;
+  // A site circle sized in metres on the ground that never draws smaller than
+  // MIN_PX; it fills solidly while it is that small and lightly once it covers ground.
+  function footprintLayer(L) {
+    return L.Circle?.extend?.({
+      _project() {
+        L.Circle.prototype._project.call(this);
+        const dot = !(this._radius >= MIN_PX);
+        if (dot) {
+          this._radius = this._radiusY = MIN_PX;
+          this._updateBounds();
+        }
+        if (dot !== this._dot) {
+          this._dot = dot;
+          this.options.fillOpacity = dot ? this.options.dotFill : AREA_FILL;
+          this._renderer?._updateStyle(this);
+        }
+      },
+    });
+  }
+
   function createSiteLayer({ map, L, el, style }) {
-    const layer = L.layerGroup().addTo(map),
+    const Footprint = footprintLayer(L),
+      layer = L.layerGroup().addTo(map),
       published = new Map(),
       context = new Map(),
       claims = new Map(),
@@ -207,6 +245,8 @@
       claimWatchers = new Set(),
       drawn = [];
     let groups = [],
+      covered = new Set(), // records drawn by a site circle
+      selected = null,
       shownIndex = spatialIndex([]),
       shownIds = new Set(),
       contextIndex = null;
@@ -232,11 +272,17 @@
       });
       return p;
     }
-    function popup(group, info) {
+    function popup(group, info, nearby) {
       const box = el("div", undefined, "site-group-popup");
-      box.append(el("strong", info.name), el("p", `${group.length} records at this site`, "meta"));
+      box.append(el("strong", info.name), el("p", `${group.length} records at this site`, "meta"), rows(group));
+      // Differently named records inside the circle keep their own names and links;
+      // sharing ground does not make them the same site.
+      if (nearby.length) box.append(el("p", "Nearby, recorded separately", "meta"), rows(nearby));
+      return box;
+    }
+    function rows(entries) {
       const list = el("ul");
-      for (const e of group) {
+      for (const e of entries) {
         const row = el("li"),
           a = el("a", e.name);
         a.href = e.href;
@@ -251,10 +297,20 @@
         }
         list.append(row);
       }
-      box.append(list);
-      return box;
+      return list;
+    }
+    // The site of the closest footprint containing this point record, if any.
+    function within(sites, e) {
+      let best = null, score = 1;
+      for (const s of sites) {
+        if (Math.abs(s.area.lat - e.lat) * 111320 > s.area.radius_m) continue;
+        const d = meters(s.area, e) / s.area.radius_m;
+        if (d <= score) [best, score] = [s, d];
+      }
+      return best;
     }
     function redraw() {
+      const openSite = layer.getLayers?.().find(marker => marker.isPopupOpen?.())?.options.siteMember;
       for (const [target, obj] of drawn.splice(0)) target?.removeLayer?.(obj);
       layer.clearLayers();
       const shown = [...published.values()].flat();
@@ -264,17 +320,36 @@
       const close = !(map.getZoom?.() < JOIN_ZOOM);
       const candidates = close && context.size ? expand(shown, contextNear, shown.length + 500) : shown;
       groups = groupSites(candidates).filter((g) => g.some((e) => shownIds.has(uid(e))));
+      const sites = groups.filter((g) => g.length > 1).map((group) => ({ group, info: summary(group), area: footprint(group), nearby: [] }));
+      covered = new Set();
       for (const group of groups) {
-        if (group.length === 1) {
-          const out = group[0].draw?.();
-          for (const obj of [].concat(out || [])) drawn.push([group[0].target, obj]);
+        if (group.length > 1) continue;
+        // A lone point inside a site's circle is drawn by that circle, not on top of it.
+        const home = group[0].layer !== "area" && within(sites, group[0]);
+        if (home) {
+          home.nearby.push(group[0]);
           continue;
         }
-        const info = summary(group);
-        L.circleMarker([info.lat, info.lng], { ...style, radius: 7, color: "#e6ebee", weight: 2, bubblingMouseEvents: false })
-          .bindTooltip(el("span", `${info.name} · ${group.length} records`), { direction: "top", offset: [0, -6] })
-          .bindPopup(popup(group, info), { maxHeight: 280 })
+        const out = group[0].draw?.();
+        for (const obj of [].concat(out || [])) drawn.push([group[0].target, obj]);
+      }
+      for (const { group, info, area, nearby } of sites) {
+        const members = group.concat(nearby).map(uid);
+        members.forEach((id) => covered.add(id));
+        const options = { ...style, color: "#e6ebee", weight: members.includes(selected) ? 3 : 2, fillOpacity: AREA_FILL,
+          dotFill: style.fillOpacity ?? 1, bubblingMouseEvents: false, radius: area.radius_m, siteMember: uid(group[0]) };
+        const marker = (Footprint ? new Footprint([area.lat, area.lng], options) : L.circle([area.lat, area.lng], options))
+          .bindTooltip(el("span", `${info.name} · ${group.length} records` + (nearby.length ? ` · ${nearby.length} nearby` : "")),
+            { direction: "top", offset: [0, -6] })
+          .bindPopup(popup(group, info, nearby), { maxHeight: Math.min(280, Math.max(70, (map.getSize?.().y ?? 400) - 85)) })
           .addTo(layer);
+        // Loading the viewport after Leaflet pans a popup into view redraws the layer.
+        if (openSite && members.includes(openSite)) {
+          const options = marker.getPopup().options;
+          options.autoPan = false;
+          marker.openPopup();
+          options.autoPan = true;
+        }
       }
       notify(watchers);
     }
@@ -292,6 +367,15 @@
         redraw();
       },
       groups: () => groups,
+      // Whether a site circle already draws this record, so a detail view adds no marker of its own.
+      covers: (entry) => covered.has(uid(entry)),
+      // Emphasize the circle that holds the opened record (null clears).
+      select(entry) {
+        const id = entry ? uid(entry) : null;
+        if (id === selected) return;
+        selected = id;
+        redraw();
+      },
       groupSites,
       groupOf,
       links,
@@ -323,7 +407,7 @@
     };
   }
 
-  const api = { siteKey, meters, groupSites, summary, createSiteLayer, textMatches, searchWords, wordMatches, spatialIndex, expand };
+  const api = { siteKey, meters, groupSites, summary, footprint, createSiteLayer, textMatches, searchWords, wordMatches, spatialIndex, expand };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.TerraSiteGroups = api;
 })(typeof window === "object" ? window : globalThis);

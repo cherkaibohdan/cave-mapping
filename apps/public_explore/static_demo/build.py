@@ -3,6 +3,7 @@ import argparse
 import ast
 from collections import defaultdict
 import gzip
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -184,7 +185,6 @@ def main():
         html = html.replace('<a href="#/saved">Saved</a>', '')
     html = html.replace('<script src="app.js"', '<script src="static-guest.js" defer></script>\n    <script src="app.js"')
     html = html.replace("</head>", '<link rel="stylesheet" href="demo.css"></head>')
-    (OUT / "index.html").write_text(html, encoding="utf-8")
     (OUT / "demo.css").write_text('header nav a:not([href="#/"]),header #account,header #add-place{display:none}header nav span{align-self:center;opacity:.7}\n', encoding="utf-8")
     app_script = (OUT / "app.js").read_text(encoding="utf-8")
     # The old read-only guest wrapper left a working login form visible from detail controls.
@@ -193,6 +193,14 @@ def main():
     app_script = app_script.replace('$("auth").showModal();', replacement)
     (OUT / "app.js").write_text(app_script, encoding="utf-8")
     shutil.copyfile(HERE / "static-guest.js", OUT / "static-guest.js")
+    # A refreshed map must load matching scripts, including on a previously visited device.
+    def version_asset(match):
+        attribute, filename = match.groups()
+        digest = hashlib.sha256((OUT / filename).read_bytes()).hexdigest()[:12]
+        return f'{attribute}="{filename}?v={digest}"'
+
+    html = re.sub(r'(src|href)="([\w/-]+\.(?:js|css))"', version_asset, html)
+    (OUT / "index.html").write_text(html, encoding="utf-8")
     guest_data()
     export_catalog()
     payload = sum(f.stat().st_size for f in OUT.rglob("*") if f.is_file())

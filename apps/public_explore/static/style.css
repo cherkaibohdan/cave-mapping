@@ -403,6 +403,9 @@ h2 {
   align-items: center;
   gap: 6px;
 }
+@media (max-width: 800px) {
+  #map-area:has(.leaflet-popup) #layers { visibility: hidden; }
+}
 #layers select {
   padding: 4px 6px;
   max-width: 170px;

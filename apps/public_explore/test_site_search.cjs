@@ -253,8 +253,9 @@ test("the source-area detail lists catalog records that loaded after it opened",
 });
 
 test("grouping with every survey area loaded stays local: no all-pairs scans per record or card", () => {
+  const symbol = () => ({bindTooltip() { return this; }, bindPopup() { return this; }, addTo() { return this; }});
   const {L, el} = {L: {layerGroup: () => ({addTo() { return this; }, clearLayers() {}, removeLayer() {}}),
-    circleMarker: () => ({bindTooltip() { return this; }, bindPopup() { return this; }, addTo() { return this; }})},
+    circleMarker: symbol, circle: symbol},
   el: (tag, t) => new Element(tag, t)};
   const sites = G.createSiteLayer({map: {getZoom: () => 16}, L, el, style: {}});
   // 4781 areas spread over the western US, the inventory's size.
