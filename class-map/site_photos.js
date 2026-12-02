@@ -31,7 +31,7 @@
     const fig = document.createElement("figure"),
       img = document.createElement("img"),
       cap = document.createElement("figcaption");
-    fig.className = "hero";
+    fig.className = "hero site-photo";
     img.src = r.src;
     img.alt = r.alt || "";
     img.loading = "lazy";

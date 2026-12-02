@@ -481,9 +481,9 @@
       top,
       el("p", [rec.type, kind, [rec.region, rec.country].filter(Boolean).join(", "), !cave && (rec.access !== "Unknown" ? rec.access : "Access unknown")].filter(Boolean).join(" · "), "muted"),
     );
-    if (cave) target.append(window.TerraAustinPins.card(cave));
-    const curated = !cave?.photo && !cave?.photoLink ? window.TerraPhotoFigure?.(rec.id) : null;
-    if (curated) target.append(curated);
+    const curated = window.TerraPhotoFigure?.(rec.id);
+    if (cave) target.append(window.TerraAustinPins.card(cave, curated));
+    else if (curated) target.append(curated);
     if (!curated && !cave?.photo && !cave?.photoLink && rec.image) {
       const fig = el("figure", undefined, "hero");
       fig.append(photo(rec.image, 960, rec.name, () => fig.remove()));

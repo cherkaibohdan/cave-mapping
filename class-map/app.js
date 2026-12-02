@@ -756,9 +756,9 @@ async function detail(id) {
     el("p", precisionLabel(p), "muted"),
   );
   if (p.status !== "public") target.append(statusTag(p.status));
-  if (cave) target.append(window.TerraAustinPins.card(cave));
-  const curated = p.status === "public" && !cave ? window.TerraPhotoFigure?.(p.id) : null;
-  if (curated) target.append(curated);
+  const curated = p.status === "public" ? window.TerraPhotoFigure?.(p.id) : null;
+  if (cave) target.append(window.TerraAustinPins.card(cave, curated));
+  else if (curated) target.append(curated);
   if (!curated && !cave && p.description) target.append(el("p", p.description));
   if (p.rules) target.append(el("p", p.rules, p.field_contribution ? "muted" : undefined));
   if (p.type === "Storm drain")

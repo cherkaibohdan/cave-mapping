@@ -27,7 +27,7 @@
     fig.append(imageLink, caption);
     return fig;
   }
-  function card(record) {
+  function card(record, curated) {
     const section = document.createElement("section");
     section.className = "austin-pin-card";
     const summary = document.createElement("p");
@@ -35,8 +35,8 @@
     const access = document.createElement("p");
     access.append(record.accessText);
     if (record.accessLink) access.append(" ", link(...record.accessLink));
-    section.append(summary, access);
-    if (record.photo) section.append(figure(record.photo));
+    section.append(curated || summary, access);
+    if (!curated && record.photo) section.append(figure(record.photo));
     const references = [record.photoLink, record.source].filter(Boolean);
     if (references.length) {
       const p = document.createElement("p");

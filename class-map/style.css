@@ -1384,6 +1384,10 @@ kbd {
   max-height: 300px;
   object-fit: cover;
 }
+#detail .site-photo img {
+  max-height: min(55vh, 440px);
+  object-fit: contain;
+}
 #detail .hero figcaption {
   font-size: 11px;
   padding: 4px 8px;
