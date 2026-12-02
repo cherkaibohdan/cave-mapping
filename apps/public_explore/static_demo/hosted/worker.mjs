@@ -46,6 +46,102 @@ async function workspace(db, owner) {
   return db.prepare("SELECT id FROM terra_workspaces WHERE owner=?").bind(owner).first();
 }
 
+// Cave pins. Private pins are returned only to their owner. Public pins carry no account identity.
+const PIN_LIMIT = 100, PUBLIC_PIN_LIMIT = 25, PUBLIC_PAGE = 200;
+const unsafeText = /[\p{Cc}؜‎‏‪-‮⁦-⁩]/u;
+const pinFields = "id,name,notes,lat,lng,visibility,created";
+
+async function readJson(request, limit = 4096) {
+  let data;
+  try { data = JSON.parse(await (await readBounded(request,limit)).text()); }
+  catch (e) { if (e instanceof RequestError) throw e; fail("Send a valid request.",400); }
+  if (!data || typeof data !== "object" || Array.isArray(data)) fail("Send a valid request.",400);
+  return data;
+}
+
+function pinText(value, label, max, {required = false, multiline = false} = {}) {
+  if (value === undefined || value === null) value = "";
+  if (typeof value !== "string") fail("The " + label + " must be text.",400);
+  let text = value.normalize("NFC").trim();
+  if (multiline) text = text.replace(/\r\n?/g,"\n");
+  if (unsafeText.test(multiline ? text.replace(/[\n\t]/g,"") : text)) fail("The " + label + " has unsupported characters.",400);
+  if (required && !text) fail("Enter a " + label + ".",400);
+  if ([...text].length > max) fail("The " + label + " is too long.",400);
+  return text;
+}
+
+function pinCoordinate(value, label, limit) {
+  if (typeof value !== "number" || !Number.isFinite(value) || Math.abs(value) > limit) {
+    fail("Enter a " + label + " between " + -limit + " and " + limit + ".",400);
+  }
+  return Math.round(value * 1e6) / 1e6 + 0;
+}
+
+function pinVisibility(value) {
+  if (value !== "private" && value !== "public") fail("Choose Private or Public.",400);
+  return value;
+}
+
+// Longitude ranges may wrap past +-180; return one or two [west,east] spans within it.
+function pinBounds(params) {
+  const parts = (params.get("bbox") || "").split(",");
+  const box = parts.length === 4 && parts.every(part => part.trim() !== "") ? parts.map(Number) : [];
+  if (!box.every(Number.isFinite) || box.length !== 4 || box[1] > box[3] || box[0] > box[2] ||
+      Math.abs(box[1]) > 90 || Math.abs(box[3]) > 90 || Math.abs(box[0]) > 1080 || Math.abs(box[2]) > 1080) {
+    fail("Invalid map bounds.",400);
+  }
+  let [west,south,east,north] = box;
+  if (east - west >= 360) return {south,north,spans:[[-180,180]]};
+  const shift = Math.floor((west + 180) / 360) * 360;
+  west -= shift; east -= shift;
+  return {south,north,spans:east > 180 ? [[west,180],[-180,east - 360]] : [[west,east]]};
+}
+
+async function publicPins(env, params) {
+  const {south,north,spans} = pinBounds(params), [a,b = a] = spans;
+  const rows = await env.DB.prepare(`SELECT id,name,notes,lat,lng FROM terra_pins WHERE visibility='public'
+    AND lat BETWEEN ? AND ? AND ((lng BETWEEN ? AND ?) OR (lng BETWEEN ? AND ?)) ORDER BY created DESC,id LIMIT ?`)
+    .bind(south,north,a[0],a[1],b[0],b[1],PUBLIC_PAGE + 1).all();
+  const pins = rows.results.slice(0,PUBLIC_PAGE).map(row => ({...row,contributed_by:"a Terra user"}));
+  return reply({pins,truncated:rows.results.length > PUBLIC_PAGE});
+}
+
+async function createPin(request, env, owner) {
+  const data = await readJson(request);
+  const name = pinText(data.name,"name",120,{required:true});
+  const notes = pinText(data.notes,"notes",1000,{multiline:true});
+  const lat = pinCoordinate(data.lat,"latitude",90), lng = pinCoordinate(data.lng,"longitude",180);
+  const visibility = pinVisibility(data.visibility ?? "private");
+  const holder = await workspace(env.DB,owner);
+  if (!holder) fail("Your workspace changed. Refresh and try again.",409);
+  const id = crypto.randomUUID(), created = new Date().toISOString();
+  const made = await env.DB.prepare(`INSERT INTO terra_pins(id,workspace,name,notes,lat,lng,visibility,created)
+    SELECT ?,?,?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM terra_workspaces WHERE id=? AND owner=?)
+    AND (SELECT COUNT(*) FROM terra_pins WHERE workspace=?) < ?
+    AND (? = 'private' OR (SELECT COUNT(*) FROM terra_pins WHERE workspace=? AND visibility='public') < ?)`)
+    .bind(id,holder.id,name,notes,lat,lng,visibility,created,holder.id,owner,holder.id,PIN_LIMIT,visibility,holder.id,PUBLIC_PIN_LIMIT).run();
+  if (!made.meta.changes) {
+    const count = await env.DB.prepare("SELECT COUNT(*) AS total FROM terra_pins WHERE workspace=?").bind(holder.id).first();
+    fail(count.total >= PIN_LIMIT ? "You have reached the limit of " + PIN_LIMIT + " pins. Remove one first."
+      : visibility === "public" ? "You can share up to " + PUBLIC_PIN_LIMIT + " public pins. Make one private or remove it first."
+      : "Your workspace changed. Refresh and try again.",409);
+  }
+  return reply({pin:{id,name,notes,lat,lng,visibility,created}},201);
+}
+
+async function changePin(request, env, owner, id) {
+  const visibility = pinVisibility((await readJson(request)).visibility);
+  const mine = "workspace IN (SELECT id FROM terra_workspaces WHERE owner=?)";
+  const pin = await env.DB.prepare(`SELECT workspace,${pinFields} FROM terra_pins WHERE id=? AND ${mine}`).bind(id,owner).first();
+  if (!pin) fail("Pin not found.",404);
+  const {workspace: ws, ...shown} = pin;
+  const changed = await env.DB.prepare(`UPDATE terra_pins SET visibility=? WHERE id=? AND ${mine}
+    AND (?='private' OR visibility='public' OR (SELECT COUNT(*) FROM terra_pins WHERE workspace=? AND visibility='public') < ?)`)
+    .bind(visibility,id,owner,visibility,ws,PUBLIC_PIN_LIMIT).run();
+  if (!changed.meta.changes) fail("You can share up to " + PUBLIC_PIN_LIMIT + " public pins. Make one private or remove it first.",409);
+  return reply({pin:{...shown,visibility}});
+}
+
 async function upload(request, env, owner) {
   const type = request.headers.get("Content-Type") || "";
   if (!type.startsWith("multipart/form-data;")) fail("Choose a file to upload.", 415);
@@ -95,6 +191,8 @@ async function api(request, env, path) {
   const owner = request.headers.get("oai-authenticated-user-id");
   const email = request.headers.get("oai-authenticated-user-email");
   const method = request.method;
+  // Public pins are readable without an account; they never include owner, workspace or email.
+  if (path === "/pins/public" && ["GET","HEAD"].includes(method)) return publicPins(env,new URL(request.url).searchParams);
   if (!owner || !email) {
     if (path === "" && method === "GET") return reply({user:null});
     return reply({detail:"Sign in to access your private files."},401);
@@ -108,9 +206,30 @@ async function api(request, env, path) {
       JOIN terra_workspaces w ON w.id=f.workspace WHERE w.owner=? AND f.state='ready' ORDER BY f.created DESC,f.id`)
       .bind(owner).all();
     const ws = await db.prepare("SELECT recovery_hash IS NOT NULL AS configured FROM terra_workspaces WHERE owner=?").bind(owner).first();
-    return reply({user:{name:email},files:files.results,recovery_configured:Boolean(ws?.configured)});
+    // Files keep working if the pins migration has not been applied yet; the count is then unknown (null).
+    let pins = null;
+    try {
+      pins = await db.prepare(`SELECT COUNT(*) AS total FROM terra_pins p JOIN terra_workspaces w ON w.id=p.workspace
+        WHERE w.owner=?`).bind(owner).first();
+    } catch {}
+    return reply({user:{name:email},files:files.results,recovery_configured:Boolean(ws?.configured),pin_count:pins ? pins.total : null});
   }
   if (path === "/files" && method === "POST") return upload(request,env,owner);
+  if (path === "/pins" && method === "GET") {
+    const rows = await db.prepare(`SELECT p.id,p.name,p.notes,p.lat,p.lng,p.visibility,p.created FROM terra_pins p JOIN terra_workspaces w ON w.id=p.workspace
+      WHERE w.owner=? ORDER BY p.created DESC,p.id LIMIT ?`).bind(owner,PIN_LIMIT).all();
+    return reply({pins:rows.results});
+  }
+  if (path === "/pins" && method === "POST") return createPin(request,env,owner);
+  const pinMatch = /^\/pins\/([0-9a-f-]{36})$/.exec(path);
+  if (pinMatch && method === "PATCH") return changePin(request,env,owner,pinMatch[1]);
+  if (pinMatch && method === "DELETE") {
+    const removed = await db.prepare(`DELETE FROM terra_pins WHERE id=?
+      AND workspace IN (SELECT id FROM terra_workspaces WHERE owner=?)`).bind(pinMatch[1],owner).run();
+    if (!removed.meta.changes) fail("Pin not found.",404);
+    return reply({ok:true});
+  }
+  if (path === "/pins" || path.startsWith("/pins/")) fail("Not found.",404);
   if (path === "/recovery-key" && method === "POST") {
     const code = hex(crypto.getRandomValues(new Uint8Array(24)));
     const hash = await digest(code);
@@ -130,6 +249,7 @@ async function api(request, env, path) {
     const ops = await db.batch([
       db.prepare(`DELETE FROM terra_workspaces WHERE owner=?
         AND NOT EXISTS(SELECT 1 FROM terra_files WHERE workspace=terra_workspaces.id)
+        AND NOT EXISTS(SELECT 1 FROM terra_pins WHERE workspace=terra_workspaces.id)
         AND EXISTS(SELECT 1 FROM terra_workspaces src WHERE src.recovery_hash=? AND src.owner<>?)`).bind(owner,hash,owner),
       db.prepare(`UPDATE terra_workspaces SET owner=?,recovery_hash=NULL WHERE recovery_hash=?
         AND owner<>? AND NOT EXISTS(SELECT 1 FROM terra_workspaces dst WHERE dst.owner=?)`).bind(owner,hash,owner,owner)

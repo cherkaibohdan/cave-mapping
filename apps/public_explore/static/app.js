@@ -22,7 +22,7 @@ const W = TerraWaypoints,
 function precisionLabel(p) {
   return PRECISION_LABELS[p.precision === "regional" ? "regional" : "exact"];
 }
-const map = L.map("map").setView([38.7, -96], 4),
+const map = L.map("map").setView(...(new URLSearchParams(location.search).get("area") === "austin" ? [[30.25, -97.84], 12] : [[38.7, -96], 4])),
   pins = L.layerGroup().addTo(map),
   features = L.layerGroup().addTo(map),
   draftPin = L.layerGroup().addTo(map),
@@ -390,7 +390,15 @@ function renderResults() {
       target.append(btn("Add place", () => (location.hash = "/new")));
   }
 }
+let fieldPinsVisible = map.getZoom() >= 10;
+map.on("zoomend", () => {
+  const visible = map.getZoom() >= 10;
+  if (fieldPinsVisible === visible) return;
+  fieldPinsVisible = visible;
+  if (!document.getElementById("browse").hidden) renderMap(filter());
+});
 function renderMap(list = places) {
+  if (!fieldPinsVisible && !hasMapFilter()) list = list.filter(p => !p.field_contribution);
   pins.clearLayers();
   const pin = (p) =>
     L.marker([p.lat, p.lng], {
@@ -409,7 +417,7 @@ function renderMap(list = places) {
 function placeEntry(p) {
   return {
     layer: "place", id: p.id, name: p.name, lat: p.lat, lng: p.lng, type: p.type, access: p.access,
-    label: "Terra place", href: "#/place/" + p.id,
+    label: p.field_contribution ? "Community pin" : "Terra place", href: "#/place/" + p.id,
     url: /^https?:\/\//.test(p.source_url || "") ? p.source_url : "",
   };
 }
@@ -612,7 +620,7 @@ async function detail(id) {
   );
   if (p.status !== "public") target.append(statusTag(p.status));
   if (p.description) target.append(el("p", p.description));
-  if (p.rules) target.append(el("p", p.rules));
+  if (p.rules) target.append(el("p", p.rules, p.field_contribution ? "muted" : undefined));
   if (p.type === "Storm drain")
     target.append(
       el(

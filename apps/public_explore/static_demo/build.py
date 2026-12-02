@@ -11,6 +11,8 @@ import shutil
 import sqlite3
 import urllib.parse
 
+from austin_field_records import public_observations
+
 HERE = Path(__file__).resolve().parent
 APP = HERE.parent / "terra-sales-integration-20261028/apps/public_explore"
 INPUT = HERE.parent / "terra-map-preview-dec1/public-phone"
@@ -50,7 +52,7 @@ def guest_data():
                 raise ValueError("Sensitive place in guest export")
             public = fields(doc, "name region type access lat lng description rules source_url permit_url sensitive precision geometry")
             places.append(public | fields(r, "id version updated") | {"status": "public"})
-        save("places", places)
+        save("places", places + public_observations())
         circles, details = [], []
         for r in db.execute("SELECT id,document,version FROM evidence_sites WHERE status='public' ORDER BY created DESC,id"):
             doc = json.loads(r["document"])
@@ -183,6 +185,9 @@ def main():
             shutil.copyfile(HERE / asset, OUT / asset)
     else:
         html = html.replace('<a href="#/saved">Saved</a>', '')
+    for asset in ("austin_caves_data.js", "austin_caves.js"):
+        shutil.copyfile(HERE / asset, OUT / asset)
+    html = html.replace("</head>", '<script src="austin_caves_data.js" defer></script><script src="austin_caves.js" defer></script></head>')
     html = html.replace('<script src="app.js"', '<script src="static-guest.js" defer></script>\n    <script src="app.js"')
     html = html.replace("</head>", '<link rel="stylesheet" href="demo.css"></head>')
     (OUT / "demo.css").write_text('header nav a:not([href="#/"]),header #account,header #add-place{display:none}header nav span{align-self:center;opacity:.7}\n', encoding="utf-8")

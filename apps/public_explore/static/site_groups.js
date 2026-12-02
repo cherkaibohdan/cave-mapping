@@ -413,7 +413,7 @@
     function links(entries, prefix) {
       const p = el("p", prefix, "meta");
       entries.forEach((e, i) => {
-        const a = el("a", e.layer === "catalog" ? e.label || e.name : e.layer === "area" ? "Survey area" : "Terra place");
+        const a = el("a", e.layer === "catalog" ? e.label || e.name : e.layer === "area" ? "Survey area" : e.label || "Terra place");
         a.href = e.href;
         a.title = e.name;
         if (i) p.append(", ");
