@@ -729,6 +729,7 @@ function noteControls(n, reload, available = true) {
   return controls;
 }
 async function detail(id) {
+  window.TerraProgress?.viewed("place", id);
   const stillCurrent = viewContext();
   let data;
   try {

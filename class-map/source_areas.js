@@ -661,6 +661,7 @@
 
   async function show(rawId, options = {}) {
     hide();
+    window.TerraProgress?.viewed("source", rawId);
     const ticket = selectionId;
     const stillCurrent = T.viewContext();
     const target = $("detail");
