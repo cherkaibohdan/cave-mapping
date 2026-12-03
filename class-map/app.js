@@ -1686,6 +1686,9 @@ $("finish-drawing").onclick = () => {
 };
 $("cancel-drawing").onclick = cancelDrawing;
 async function route() {
+  if (view() === "discover") {
+    history.replaceState(null, "", "#/");
+  }
   const generation = ++routeGeneration;
   cancelDrawing();
   features.clearLayers();
@@ -1704,10 +1707,9 @@ async function route() {
   if (!isRecord) browseViewport = null;
   previousView = v;
   document.querySelector("main").classList.toggle("map-browse", v === "");
-  if (["", "saved", "mine", "journal", "discover"].includes(v))
+  if (["", "saved", "mine", "journal"].includes(v))
     lastListHash = location.hash.slice(1) || "/";
   backHash = lastListHash;
-  window.TerraDiscover?.hide();
   window.TerraSources?.hide();
   window.TerraSources?.sync();
   window.TerraCatalog?.route(v);
@@ -1715,7 +1717,7 @@ async function route() {
     if (a.getAttribute("href").slice(2) === v)
       a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
-  for (const id of ["browse", "detail", "editor", "journal", "discover"])
+  for (const id of ["browse", "detail", "editor", "journal"])
     $(id).hidden = true;
   const id = location.hash.split("/")[2];
   renderMap();
@@ -1733,9 +1735,6 @@ async function route() {
   } else if (v === "new" || v === "edit") {
     $("editor").hidden = false;
     await edit(v === "edit" ? id : null, v === "new" && id === "example");
-  } else if (v === "discover") {
-    $("discover").hidden = false;
-    await window.TerraDiscover.show(id);
   } else if (v === "journal") {
     $("journal").hidden = false;
     await renderJournal();
@@ -1763,7 +1762,7 @@ async function route() {
     window.TerraSources?.sync();
   }
   if (generation !== routeGeneration) return;
-  document.title = v === "discover" ? "Discover — Terra" : selected ? selected.name + " — Terra" : "Terra";
+  document.title = selected ? selected.name + " — Terra" : "Terra";
   $("sidebar").scrollTop = 0;
   requestAnimationFrame(() => {
     if (generation !== routeGeneration) return;
