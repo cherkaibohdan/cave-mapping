@@ -731,7 +731,7 @@
     return {open, session, clear, reload: () => { if (state === "in") loadMine(); }};
   })();
 
-  window.TerraWorkspace = {openFiles: () => open("files"), openAccount: () => open("account"), openAddCave: () => pins.open()};
+  window.TerraWorkspace = {currentUser: () => snapshot?.user, openFiles: () => open("files"), openAccount: () => open("account"), openAddCave: () => pins.open()};
   window.addEventListener("pagehide", () => {
     ++loading;
     snapshot = null;

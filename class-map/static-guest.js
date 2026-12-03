@@ -256,7 +256,7 @@
   window.fetch = async (input, options = {}) => {
     const url = new URL(input instanceof Request ? input.url : input, location.href);
     if (url.origin !== location.origin || !url.pathname.startsWith("/api/")) return remoteFetch(input,options);
-    if ((url.pathname === "/api/workspace" || url.pathname.startsWith("/api/workspace/"))
+    if ((url.pathname === "/api/workspace" || url.pathname.startsWith("/api/workspace/") || url.pathname.startsWith("/api/leads/"))
         && document.documentElement?.dataset.hosted === "true") return remoteFetch(input,options);
     const method = (options.method || (input instanceof Request && input.method) || "GET").toUpperCase();
     const signal = options.signal || (input instanceof Request ? input.signal : undefined);

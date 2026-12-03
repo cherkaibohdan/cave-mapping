@@ -1,4 +1,4 @@
-header nav a:not([href="#/"]),header #account,header #add-place{display:none}header nav span{align-self:center;opacity:.7}
+header #account,header #add-place{display:none}header nav span{align-self:center;opacity:.7}
 
 /* The brand already returns to the map. */
 @media (max-width: 720px) {
