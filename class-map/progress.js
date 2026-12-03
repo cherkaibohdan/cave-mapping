@@ -12,8 +12,9 @@
 
   function load() {
     try {
-      const d = JSON.parse(localStorage.getItem(KEY) || "{}");
-      return { place: d.place || [], source: d.source || [] };
+      const d = JSON.parse(localStorage.getItem(KEY) || "{}") || {};
+      const list = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === "string") : []);
+      return { place: list(d.place), source: list(d.source) };
     } catch (e) {
       return { place: [], source: [] };
     }
