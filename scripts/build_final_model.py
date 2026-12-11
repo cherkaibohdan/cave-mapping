@@ -51,7 +51,7 @@ lines = [
     "HOW TO USE",
     "1. Pick a scenario in Assumptions!C3 (1 = Conservative, 2 = Base, 3 = Bullish). Every sheet recalculates.",
     "2. Blue cells with a light-blue fill are inputs you can change. Black cells are formulas. Do not overwrite them.",
-    "3. Green-filled cells on the Actuals sheet are things that happened and have a record. Blank amber cells are actual costs nobody has verified yet; they are blank on purpose, not zero.",
+    "3. Green-filled cells on the Actuals sheet are things that happened and have a record. Amber cells are actual costs: the two AI memberships are founder-stated ($200 a month each, no receipt filed); blank ones are unknown, not zero.",
     "",
     "WHAT IS ACTUAL AND WHAT IS NOT",
     "- Actuals sheet: counts from the repo and the live app, with the file that proves each one. Revenue to date is $0 and nobody has paid.",
@@ -100,9 +100,9 @@ ROWS = [
     ("price_grotto", "Grotto plan (private group sharing), per year", 120, 180, 300, "$/yr", "Assumption: about the price of 3-5 individual memberships. Untested.", "Low", "$#,##0.00"),
     ("churn", "Annual churn of paying accounts", 0.40, 0.30, 0.20, "%", "Assumption. No retention data beyond 3 of 3 seed cavers still storing pins privately after about 3 weeks.", "Low", "0.0%"),
     ("sec_cost", "COSTS (cash)", None, None, None, None, None, None, None),
-    ("ai_sub", "AI subscriptions per founder, per month (Claude Max 5x $100 + ChatGPT $20)", 120, 120, 120, "$/mo", "BUS_3221_Managing_AI_Fall_2026.docx (required materials, list prices). What each founder actually paid is unverified.", "Medium", "$#,##0.00"),
+    ("ai_sub", "AI membership per founder, per month", 200, 200, 200, "$/mo", "Founder-stated on 2026-12-10: each founder paid for a $200 AI membership. No receipt is filed with the project. Was unverified.", "Medium", "$#,##0.00"),
     ("founders", "Founders paying subscriptions", 2, 2, 2, "people", "Bohdan and Ian.", "High", "0"),
-    ("vps", "Server (VPS) per month", 20, 20, 20, "$/mo", "Assumption. Ian's VPS bill is unverified (see Actuals).", "Low", "$#,##0.00"),
+    ("vps", "Server (VPS) per month", 20, 20, 20, "$/mo", "Assumption. Ian's server bill is unknown (see Actuals).", "Low", "$#,##0.00"),
     ("domain", "Domain and hosting per year", 15, 15, 15, "$/yr", "Assumption. The chatgpt.site hosting has no known charge.", "Low", "$#,##0.00"),
     ("marketing", "Marketing spend per month", 0, 100, 250, "$/mo", "Assumption. No paid marketing has run.", "Low", "$#,##0.00"),
     ("fee_pct", "Card fee, percent of sale", 0.029, 0.029, 0.029, "%", STRIPE, "Medium", "0.0%"),
@@ -187,27 +187,34 @@ for label, val, unit, asof, rec, ok in ACT:
         ACT_REVIEW = f"Actuals!$B${r}"
     r += 1
 r += 1
-T.cell(row=r, column=1, value="ACTUAL COSTS (unverified: blank, not zero)").font = BOLD
+T.cell(row=r, column=1, value="ACTUAL COSTS (founder-stated where filled; blank means unknown, not zero)").font = BOLD
 r += 1
 header(T, r, ["Cost line", "Amount paid", "Period", "Terra share", "What is needed to verify"])
 r += 1
 COSTS = [
-    "Claude subscription (Bohdan)", "Claude subscription (Ian)", "ChatGPT / Codex subscription (Bohdan)",
-    "ChatGPT subscription (Ian)", "VPS (Ian)", "Domain / stable hosting", "Email / storage", "Other tools",
+    ("AI membership (Bohdan)", 200, "per month, Sep-Dec 2026", "Founder-stated 2026-12-10. No receipt filed."),
+    ("AI membership (Ian)", 200, "per month, Sep-Dec 2026", "Founder-stated by Bohdan 2026-12-10. No receipt filed."),
+    ("VPS (Ian)", None, None, "Invoice or receipt with amount and billing period"),
+    ("Domain / stable hosting", None, None, "Invoice or receipt with amount and billing period"),
+    ("Email / storage", None, None, "Invoice or receipt with amount and billing period"),
+    ("Other tools", None, None, "Invoice or receipt with amount and billing period"),
 ]
 COST_FIRST = r
-for line in COSTS:
+for line, amt, period, note in COSTS:
     T.cell(row=r, column=1, value=line).font = BLK
     for col in (2, 3, 4):
         c = T.cell(row=r, column=col)
         c.fill, c.border = WARNFILL, BOX
-    T.cell(row=r, column=5, value="Invoice or receipt with amount, billing period, and the share used for Terra").font = NOTE
+    if amt is not None:
+        T.cell(row=r, column=2, value=amt).number_format = "$#,##0.00"
+        T.cell(row=r, column=3, value=period)
+    T.cell(row=r, column=5, value=note).font = NOTE
     r += 1
 COST_LAST = r - 1
-T.cell(row=r, column=1, value="Total verified actual spend").font = BOLD
+T.cell(row=r, column=1, value="Total known actual spend, per month").font = BOLD
 tot = T.cell(row=r, column=2, value=f'=IF(COUNT(B{COST_FIRST}:B{COST_LAST})=0,"unverified",SUM(B{COST_FIRST}:B{COST_LAST}))')
 tot.font, tot.border = BOLD, BOX
-T.cell(row=r, column=5, value="Shows 'unverified' until at least one amount is entered. Enter amounts as numbers.").font = NOTE
+T.cell(row=r, column=5, value="Monthly total of the amounts entered. Server and other tools are still unknown.").font = NOTE
 T.freeze_panes = "A4"
 
 # ---------------------------------------------------------------- UnitEconomics
@@ -250,7 +257,7 @@ put(20, "ltvcac", "LTV to CAC", '=IF(AND(ISNUMBER(B17),B17>0),B19/B17,"no paid C
 
 U.cell(row=22, column=1, value="AI COST PER TRANSACTION").font = BOLD
 put(23, "ai_build", "Build-time AI cost per reviewed search area", f"={R['ai_sub']}*{R['founders']}*3/{ACT_CIRCLES}", None,
-    "Subscriptions x 2 founders x 3 months (Sep 18-Dec 10) / 4,781 areas. Subscription list price, not a verified bill")
+    "Subscriptions x 2 founders x 3 months (Sep 18-Dec 10) / 4,781 areas. Founder-stated $200 a month each; no receipt filed")
 put(24, "ai_run", "Runtime AI cost per reviewed search area", "=0", None, "The shipped app makes no model calls: $0 per transaction today")
 put(25, "ai_acc", "AI cost per paying account-month (if automated extraction added)", "=B8", "=C8", "From the placeholder above")
 
@@ -358,7 +365,7 @@ checks = [
     ("Class-report moderate scenario reconciles to $17.50 per area", "=ROUND(History!D12,2)=17.5"),
     ("Class-report large scenario reconciles to $40.00 per area", "=ROUND(History!D13,2)=40"),
     ("Actual revenue to date is 0 and actual orders are 0 (no paid orders recorded)", "=AND(Actuals!B4=0,Actuals!B5=0)"),
-    ("Actual cost total is 'unverified' until amounts are entered", f'=OR(Actuals!B{COST_LAST + 1}="unverified",ISNUMBER(Actuals!B{COST_LAST + 1}))'),
+    ("Actual cost total is a number, or 'unverified' when nothing is entered", f'=OR(Actuals!B{COST_LAST + 1}="unverified",ISNUMBER(Actuals!B{COST_LAST + 1}))'),
 ]
 for i, (label, f) in enumerate(checks, 4):
     C.cell(row=i, column=1, value=label).font = BLK
