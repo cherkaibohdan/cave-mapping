@@ -157,6 +157,18 @@ details>.src{padding:.6rem 1.2rem 0}
 .memo h3{font-family:"Archivo",sans-serif;font-stretch:112%;font-size:1.5rem;margin:0 0 1rem;color:#0c171c}
 .memo p{max-width:none;margin:0 0 .95rem}
 .memo .mine{border-left:3px solid #d28e05;padding-left:1rem;margin-left:-1rem}
+
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.6rem;margin:1.8rem 0 2rem}
+.flow .step{position:relative;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--line);border-radius:10px;padding:1rem 1.05rem 1.1rem}
+.flow .step.ai{border-top-color:var(--teal)}.flow .step.person{border-top-color:var(--amber)}
+.flow .step:not(:last-child)::after{content:"";position:absolute;right:-1.25rem;top:50%;width:.9rem;height:2px;background:var(--mute)}
+.flow small{display:block;font-size:.74rem;color:var(--mute);margin-bottom:.3rem}
+.flow .ai small{color:var(--teal)}.flow .person small{color:var(--amber)}
+.flow b{display:block;font-size:.95rem;color:#fff;line-height:1.25;margin-bottom:.35rem}
+.flow span{display:block;font-size:.8rem;line-height:1.4;color:var(--mute)}
+.card.pic{padding:0;overflow:hidden}.card.pic img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.card.pic .in{padding:1.1rem 1.5rem 1.3rem}
+@media (max-width:900px){.flow{grid-template-columns:1fr;gap:.9rem}.flow .step:not(:last-child)::after{display:none}}
 footer{padding:2.6rem 0 4rem;font-size:.84rem;color:var(--mute)}
 footer p{max-width:46rem}
 @media (max-width:900px){.hero .grid,.verdict{grid-template-columns:1fr;gap:1.6rem}.tl{grid-template-columns:1fr 1fr;row-gap:1.4rem}.tl::before{display:none}
@@ -418,6 +430,13 @@ def page():
 <h2>System map</h2>
 <p class="ask">The brief: every function of the business, the tool behind it, what AI does, where a person decides, and where each record lives.</p>
 <p class="pull">AI does the work. A person decides anything that reaches a customer or reveals a location.</p>
+<div class="flow" aria-label="How work moves through the company">
+<div class="step"><small>Sources</small><b>Public records and documents</b><span>OpenStreetMap, USGS, park service pages, survey PDFs</span></div>
+<div class="step ai"><small>AI</small><b>Collects and drafts</b><span>Imports records, finds distance clues, drafts each search area</span></div>
+<div class="step person"><small>Person</small><b>Reviews and approves</b><span>Nothing goes public until a reviewer signs off</span></div>
+<div class="step"><small>Product</small><b>The live map</b><span>262,221 records and 4,781 search areas, no AI at run time</span></div>
+<div class="step person"><small>Customer</small><b>Chooses private or public</b><span>Each pin stays private unless its owner shares it</span></div>
+</div>
 <div class="scroll"><table class="wide"><thead><tr><th>Function</th><th>Tool</th><th>What AI does</th><th>Where a person decides</th><th>Where the record lives</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 <h3>Where it runs</h3>
 <div class="scroll"><table><thead><tr><th>Piece</th><th>Runs on</th><th>Holds</th><th>Who controls it</th></tr></thead><tbody>
@@ -498,11 +517,11 @@ def page():
 <li><a href="files/Terra-Financial-Model.xlsx">Financial model</a> and <a href="files/Terra-Investor-Memo.docx">investor memo</a></li>
 <li>Records: <a href="data/reviewers.csv">reviewers</a>, <a href="data/funnel.csv">funnel</a>, <a href="data/orders.csv">orders</a>, <a href="data/campaigns.csv">campaigns</a>, <a href="data/feedback.csv">feedback</a>, <a href="data/ai_usage.csv">AI usage</a>, <a href="data/live_vs_repo.csv">live versus repository</a></li></ul></div>
 <div class="card"><h4>Inspect it</h4><ul>
-<li><a href="{REPO}">GitHub repository</a>. It is private, so access is by invitation from Bohdan</li>
+<li><a href="{REPO}">GitHub repository</a>. It is private because it holds cave locations, so source links on this page need an invitation from Bohdan</li>
 <li><a href="{REPO}/commits/{BR}">Version history</a>: 281 commits from September 18 to December 3, 2026</li>
 <li><a href="{REPO}/pulls?q=is%3Apr">All 17 pull requests</a>: 6 merged, 11 open</li>
 <li><a href="{REPO}/actions">Automated test runs</a> and the <a href="records/test-run-2026-12-10.txt">December 10 test run</a> and <a href="records/verification-2026-12-10.txt">verification notes</a></li>
-<li><a href="{REPO}/tree/{BR}/portfolio">This site's source and data</a></li></ul></div>
+<li><a href="https://github.com/cherkaibohdan/terra-portfolio">This site's source, records and build scripts</a> (public)</li></ul></div>
 </div>
 <div class="stats">
 <div class="stat"><b>281</b><span class="t">commits in eleven weeks</span>{REC}</div>
@@ -512,14 +531,14 @@ def page():
 </div>
 <h3>The work we are proud of</h3>
 <div class="cols">
-<div class="card"><h4>Terra public map</h4><p>Accounts, private pins and files, 262,221 records, 4,781 sourced search areas, karst and terrain layers.</p><p class="src">{blob("apps/public_explore", "apps/public_explore/")}, {blob("class-map", "class-map/")}, <a href="{APP}">live</a></p></div>
+<div class="card pic"><a href="{APP}"><img src="assets/terra-map.png" width="1400" height="875" alt="The Terra live map, zoomed out over North America." loading="lazy"></a><div class="in"><h4>Terra public map</h4><p>Accounts, private pins and files, 262,221 records, 4,781 sourced search areas, karst and terrain layers.</p><p class="src">{blob("apps/public_explore", "apps/public_explore/")}, {blob("class-map", "class-map/")}, <a href="{APP}">live</a></p></div></div>
 <div class="card"><h4>Sinkhole lead model</h4><p>Ranks terrain dips from public elevation data, and learns from each caver's accept and reject decisions.</p><p class="src">{blob("src/cavemap/leads", "src/cavemap/leads/")}, {pr(1)}, {pr(2)}, {pr(4)}</p></div>
 <div class="card"><h4>Terra field app</h4><p>Trips with flood watch and call-out time, survey entry with loop closure, route out, offline use, export to Gaia.</p><p class="src">{blob("apps/lead_review", "apps/lead_review/")}</p></div>
 <div class="card"><h4>Scan-to-map pipeline</h4><p>Turns a cave LiDAR scan into a centerline, cross-sections and an editable survey drawing in Therion and Survex formats.</p><p class="src">{blob("src/cavemap", "src/cavemap/")}, {blob("docs/29-registered-maps-and-topology.md")}</p></div>
 <div class="card"><h4>Raw LiDAR return scanner</h4><p>Finds laser returns that came back from below the ground surface.</p><p class="src">{blob("scripts/terra_raw_returns.py")}, {blob("docs/terra_raw_detector.md")}</p></div>
 <div class="card"><h4>Source crawler and search circles</h4><p>Collects public documents, extracts distance clues, and drafts a search area with a stated radius for review.</p><p class="src">{blob("notes/ian/public-source-pilot", "notes/ian/public-source-pilot/")}, {pr(12)}, {pr(16)}</p></div>
 <div class="card"><h4>Two AI agents that check each other</h4><p>Claude Code and Codex hand off work through a written mailbox. Decisions wait for a person.</p><p class="src">{blob("comms", "comms/")}</p></div>
-<div class="card"><h4>Where we started</h4><p>The September site: software that turns cave scans into survey maps, with a real scan beside a hand-drawn map.</p><p class="src"><a href="{OLD}">cave-mapping.cherkaibohdan.chatgpt.site</a></p></div>
+<div class="card pic"><a href="{OLD}"><img src="assets/terra-site.png" width="1400" height="875" alt="The September 2026 project website for scan-to-survey software." loading="lazy"></a><div class="in"><h4>Where we started</h4><p>The September site: software that turns cave scans into survey maps, with a real scan beside a hand-drawn map.</p><p class="src"><a href="{OLD}">cave-mapping.cherkaibohdan.chatgpt.site</a></p></div></div>
 </div>
 <h3>Run it yourself</h3>
 <div class="scroll"><table><thead><tr><th>To do this</th><th>Run this from the repository folder</th></tr></thead><tbody>
@@ -542,7 +561,7 @@ document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Terra: a map for people who go underground</title>
 <meta name="description" content="Terra company package: investor memo, financial model, traction records, system map, experiments, code and live links.">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark"><meta name="robots" content="noindex"><meta property="og:title" content="Terra: a map for people who go underground"><meta property="og:description" content="The full company package: memo, model, traction records, system map, experiments, code."><meta property="og:image" content="assets/terra-map.png"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230c171c%27/%3E%3Crect x=%2710%27 y=%2710%27 width=%2712%27 height=%2712%27 fill=%27none%27 stroke=%27%234cc3a4%27 stroke-width=%273%27 transform=%27rotate(45 16 16)%27/%3E%3C/svg%3E">
 {FONTS}<style>{CSS}</style></head><body>
 <header class="bar"><div class="in"><a class="brand" href="#top"><i></i>Terra</a><nav aria-label="Sections">{navhtml}</nav><a class="btn" href="{APP}">Open the live map</a></div></header>
 <main>{"".join(S)}</main>{js}</body></html>"""
