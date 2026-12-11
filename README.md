@@ -28,6 +28,7 @@ Raw scans and live pilot records remain in Box; the old Box `Shared/` mirror is 
 - `data/processed`                Outputs (gitignored)
 
 ## Status log
+- 2026-12-10: Final company package built in `portfolio/` (branch `claude/final-package`): portfolio site with the six required parts, two-page investor memo (call: continue, per Bohdan), editable financial model with live formulas, anonymized traction records as CSV, system map, experiments and failures, code and live links. Base case break-even: 15 grottos plus 55 paying individuals (assumptions). Actual costs remain unverified. Found: live site differs from the repo; 29 of 79 Node tests fail (CI red since 2026-12-02). Ian's draft memo says close; reconcile before submitting.
 - 2026-12-01: The [hosted class map](https://terra-underground-map.cherishedmanta16.chatgpt.site/) contains 4,781 reviewed circles. A separate rehearsal verified one additional Phelps County circle. [Source and duplicate review](docs/terra-phelps-staging-20261201.md)
 - 2026-12-01: Finished the Pennsylvania bulletin's county queue. Five pending circles passed signed-out checks on the class backup. Began reviewing Pulaski County in Missouri's 1957 state cave catalogue.
 - 2026-11-28: Published 3,007 additional source-record circles from Irish, French, Italian and US agency sources, bringing the total to 3,040. Preserved source links/access uncertainty, reduced map-list payload by 76%, repaired Fit map and refreshed the class backup. [Release evidence](docs/terra_hundreds_release_20261128.md).

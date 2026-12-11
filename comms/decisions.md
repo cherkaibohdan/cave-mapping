@@ -122,3 +122,12 @@ Ian explicitly requested removing Discover and the separate Search areas page, p
 The source-coordinate catalogue is refreshed using Bohdan's existing importer, with original sources/licences and access labels retained. Its points remain unreviewed source positions, not verified entrances. Document-derived circles retain their own stated radius and method; no radius is invented when a catalogue source gives no precision. Private cave/ranch data remains excluded from public commits and demos.
 
 CONFIRMED 2026-11-27 Ian (explicit direction in this Codex chat). Implementation and evidence: docs/terra_simple_map_release_20261127.md, docs/terra_catalog_refresh_20261127.md and docs/terra_karst_layers.md.
+
+## 2026-12-10 | directed by: Bohdan | Final package call is CONTINUE; portfolio site
+Bohdan said in Claude Code chat: "for this company, you're going to be bullish... we are continuing the business."
+The final package (portfolio/) therefore states CONTINUE with a 90-day test plan. Ian's memo draft of the same
+day (Terra-Investor-Memo-for-Bohdan.docx) recommends closing. The memo keeps Ian's concerns as the risk list
+(location secrecy, small market) and adds kill criteria. NEEDS: Ian review and agree, or the two founders
+reconcile the call, before the memo is submitted under both names.
+Open items found while building it: live chatgpt.site build differs from every branch (app.js, catalog.js);
+29 of 79 Node tests fail on team/class-map-dec2 and CI has been red since 2026-12-02; actual costs unverified.
