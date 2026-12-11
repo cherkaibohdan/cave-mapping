@@ -217,7 +217,7 @@ async function catalogAt(zoom, center, hash) {
     const id = decodeURIComponent(path.split("/")[2]);
     return {record: {...CATALOG.find(i => i.id === id), country: "US", license: "ODbL", attribution: "OSM", rules: "", extra: {}}};
   };
-  const T = {map, el, sites, mapPoint: STYLE, mapCluster: {}, places: () => [], view: () => hash.split("/")[1] || "",
+  const T = {overview: {active: () => false, set() {}}, map, el, sites, mapPoint: STYLE, mapCluster: {}, places: () => [], view: () => hash.split("/")[1] || "",
     hasMapFilter: () => false, btn: label => new Element("button", label), guard: fn => fn(), message() {},
     link: (label, url) => Object.assign(new Element("a", label), {href: url}), api: async p => api(p),
     viewContext: () => () => true, backHash: () => "/", hostedWorkspace: true, privateFilesButton: () => new Element("button")};

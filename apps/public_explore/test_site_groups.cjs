@@ -154,7 +154,7 @@ async function catalogFixture() {
     const id = decodeURIComponent(path.split("/")[2]);
     return {record: {...items.find(i => i.id === id), country: "US", license: "ODbL", attribution: "OSM", rules: "", extra: {}}};
   };
-  const T = {map, el, sites, mapPoint: {}, mapCluster: {}, places: () => [], view: () => hash.split("/")[1] || "",
+  const T = {overview: {active: () => false, set() {}}, map, el, sites, mapPoint: {}, mapCluster: {}, places: () => [], view: () => hash.split("/")[1] || "",
     hasMapFilter: () => Boolean(elements.search.value), btn: label => new Element("button", label), guard: fn => fn(),
     message() {}, link: (label, url) => Object.assign(new Element("a", label), {href: url}), api,
     viewContext: () => () => true, backHash: () => "/", hostedWorkspace: true, privateFilesButton: () => new Element("button")};
@@ -199,7 +199,7 @@ test("survey areas publish close-zoom singles to the shared site layer and keep 
   const sites = G.createSiteLayer({map, L, el, style: {}});
   const area = {id: "area-1", name: "Pluto’s Cave planning area", kind: "Lava tube", lat: LAT, lon: LNG, radius_m: 250,
     status: "public", access: "Trail", sources: [{url: "https://www.fs.usda.gov/x"}]};
-  const T = {map, el, sites, mapPoint: {}, mapCluster: {}, hasMapFilter: () => false, view: () => "", user: () => null,
+  const T = {overview: {active: () => false, set() {}}, map, el, sites, mapPoint: {}, mapCluster: {}, hasMapFilter: () => false, view: () => "", user: () => null,
     api: async () => ({sites: [area], next_offset: null}), guard: fn => Promise.resolve().then(fn), btn: () => new Element("button"),
     link: () => new Element("a"), message() {}, viewContext: () => () => true, backHash: () => "/"};
   const context = {window: {TerraApp: T}, L: {...L, latLngBounds: () => ({getCenter: () => ({})})},

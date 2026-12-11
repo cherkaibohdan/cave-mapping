@@ -93,6 +93,7 @@ async function fixture({user = null, sites = [site()], zoom = 12, hosted = false
     latLngBounds: bounds,
   };
   const T = {
+    overview: {active: () => false, set() {}},
     mapPoint: {fillColor: "#60c9aa", radius: 5}, mapCluster: {fillColor: "#245c50", fillOpacity: .96},
     hostedWorkspace: hosted, privateFilesButton: () => T.btn("Private files", () => {}),
     hasMapFilter: () => Boolean(elements.search.value.trim() || elements.type.value || elements.access.value),

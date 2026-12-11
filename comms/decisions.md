@@ -131,3 +131,12 @@ day (Terra-Investor-Memo-for-Bohdan.docx) recommends closing. The memo keeps Ian
 reconcile the call, before the memo is submitted under both names.
 Open items found while building it: live chatgpt.site build differs from every branch (app.js, catalog.js);
 29 of 79 Node tests fail on team/class-map-dec2 and CI has been red since 2026-12-02; actual costs unverified.
+
+### 2026-12-10 (later) | directed by: Bohdan | Final call is CLOSE; supersedes the entry above
+Bohdan said in Claude Code chat: "we are actually closing the business" and "keep the memo as is, just add my section."
+The final memo is Ian's text unchanged, with Bohdan's financial section in place of the placeholder
+(portfolio/files/Terra-Investor-Memo.docx, built by scripts/build_final_memo.py). Both founders now agree on CLOSE.
+Corrections to the entry above: (1) the live chatgpt.site build DOES match the repo. 12 of 12 sampled files are
+identical to team/class-map-dec2 after normalizing Windows line endings (portfolio/data/live_vs_repo.csv); the
+earlier "differs" reading compared raw bytes. (2) Node tests: a test-setup fix in PR #17 takes them from 50/79 to
+76/79 passing; three remain (portfolio/records/test-run-2026-12-10.txt). Actual costs are still unverified.

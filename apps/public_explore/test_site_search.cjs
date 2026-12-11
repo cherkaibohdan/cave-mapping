@@ -131,7 +131,7 @@ function world({areas = [AREA], items = CATALOG, type = ""} = {}) {
     const id = decodeURIComponent(path.split("/")[2]);
     return {record: {...items.find(i => i.id === id), country: "US", license: "ODbL", attribution: "OSM", rules: "", extra: {}}};
   };
-  const T = {map, el, sites, mapPoint: {}, mapCluster: {}, places: () => [], view: () => view, user: () => null,
+  const T = {overview: {active: () => false, set() {}}, map, el, sites, mapPoint: {}, mapCluster: {}, places: () => [], view: () => view, user: () => null,
     hasMapFilter: () => Boolean(elements.search.value || elements.type.value), btn: label => new Element("button", label),
     guard: fn => Promise.resolve().then(fn), message() {}, link: (label, url) => Object.assign(new Element("a", label), {href: url}),
     viewContext: () => { const h = hash; return () => hash === h; }, backHash: () => "/", hostedWorkspace: true,
@@ -298,7 +298,7 @@ test("hosted catalog search finds Pluto's Cave for 'Pluto', 'Plutos Cave' and 'P
     names: rows.map((r, pos) => [r[1], 0, pos, r[4], r[7], r[20]]),
     sources: {sources: [{source: "osm", priority: 1}, {source: "usmin", priority: 2}]}};
   const window = {fetch: async url => ({ok: true, arrayBuffer: async () => new TextEncoder().encode(JSON.stringify(files[String(url).match(/data\/(.+)\.bin/)[1]])).buffer})};
-  const context = {window, document: {currentScript: {src: "https://example.test/static-guest.js"}, documentElement: {dataset: {}}},
+  const context = {window, document: {currentScript: {src: "https://example.test/static-guest.js", dataset: {}}, documentElement: {dataset: {}}},
     location: {href: "https://example.test/", origin: "https://example.test"}, URL, Response, TextDecoder, Request, setTimeout, console};
   vm.runInNewContext(readFileSync(join(__dirname, "static_demo/static-guest.js"), "utf8"), context);
   for (const q of ["Pluto", "Plutos Cave", "Pluto's", "pluto’s cave"]) {

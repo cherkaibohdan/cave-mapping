@@ -45,7 +45,7 @@ ws.title = "README"
 ws["A1"] = "Terra financial model"
 ws["A1"].font = TITLE
 lines = [
-    "Company: Terra, a free underground-exploration map (BUS 3221 final package). Decision: CONTINUE.",
+    "Company: Terra, a free underground-exploration map (BUS 3221 final package). Decision: CLOSE. The model shows what continuing would have required.",
     "As of 2026-12-10. Built by scripts/build_final_model.py; every number is a live formula or a labelled input.",
     "",
     "HOW TO USE",
@@ -162,7 +162,7 @@ ACT = [
     ("Campaign page-visit rows", 1, "rows", "2026-11-27", "Same. A visit row is not a unique visitor or a conversion.", True),
     ("Campaign responses and qualified responses", 0, "responses", "2026-11-27", "docs/terra_current_state.md", True),
     ("Python tests passing (apps/public_explore), my run", 297, "tests", "2026-12-10", "pytest apps/public_explore on branch claude/final-package (from team/class-map-dec2 at 6d16aa6)", True),
-    ("JavaScript tests passing / failing, my run", "50 pass / 29 fail", "tests", "2026-12-10", "node --test apps/public_explore/test_*.cjs. CI on this branch has been red since 2026-12-02. See Experiments page, failure F9.", True),
+    ("JavaScript tests passing / failing", "76 pass / 3 fail", "tests", "2026-12-10", "portfolio/records/test-run-2026-12-10.txt (was 50 pass / 29 fail before the test-setup fix in PR #17)", True),
     ("Commits across all branches", 281, "commits", "2026-12-03", "git rev-list --all --count (Bohdan 179, Codex 92, Ian 3 by author line)", True),
     ("Pull requests opened / merged", "16 / 6", "PRs", "2026-12-10", "gh pr list on cherkaibohdan/cave-mapping", True),
     ("Measured Claude Code tokens, this Mac, Dec 2026: input", 312, "tokens", "2026-12-10", "~/.claude/projects/*Cave-Mapping*/*.jsonl, model claude-haiku-5-5, 156 calls. Earlier months are not on this Mac.", True),
