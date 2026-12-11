@@ -1,33 +1,61 @@
-# Terra (working name)
+# Terra
 
-Terra maps underground places and links each search circle to the evidence behind it. Anyone can browse the map. Sign in with ChatGPT to upload and recover private files. The private mapping prototype also produces editable passage outlines, centerlines, dimensions and cross-sections. [Open Terra](https://terra-underground-map.cherishedmanta16.chatgpt.site/)
+**A map for people who go underground.** Terra puts LiDAR terrain, karst geology, 262,221 public cave and mine
+records, and a caver's own private pins on one map. It also includes a LiDAR lead finder that ranks likely cave
+entrances, and the original scan-to-survey-map pipeline the company started with.
 
-**Open the current files:** [Start Here](START_HERE.md) or the grouped [Open Project](<Open Project>) folder. The index points to the presentation, reviewed financial model, live website, private maps and project tasks.
+Built by Ian (caver and surveyor) and Bohdan (technical) with Claude Code and Codex, for BUS 3221 Managing AI at
+Washington and Lee University, September to December 2026. Advisor: Prof. Schatten.
 
-Founders: Ian (caver / surveyor, domain + network), Bohdan (technical). Advisor: Prof. Schatten.
-The public catalog shows 262,221 records, including 83,530 classified as caves, in the December 1 release. The [offline LiDAR scanner guide](docs/terra_raw_detector.md) includes the sample command and evaluation results.
+**Status: closed on 2026-12-10.** The product works and three cavers still store pins in it, but the cavers most
+worth serving oppose publishing cave locations and the market is about 10,000 people. The reasoning and the
+numbers are in the final package.
 
-The live map has 4,781 source-backed search circles as of December 1, 2026. The [Somerset review](notes/ian/public-source-pilot/catalogue-evidence/pennsylvania-somerset-review-20261130.json) adds one unverified historical lead. The [Allegheny review](notes/ian/public-source-pilot/catalogue-evidence/pennsylvania-allegheny-review-20261130.json) adds two areas covering three caves. The [Montour review](notes/ian/public-source-pilot/catalogue-evidence/pennsylvania-montour-review-20261129.json) adds three cave areas. The [Dauphin review](notes/ian/public-source-pilot/catalogue-evidence/pennsylvania-dauphin-review-20261129.json) adds Wildcat and confirms the existing Indian Echo listing. The [Armstrong review](notes/ian/public-source-pilot/catalogue-evidence/pennsylvania-armstrong-review-20261129.json) adds two cave areas and documents two access holds. The [Union review](notes/ian/public-source-pilot/catalogue-evidence/pennsylvania-union-review-20261129.json) adds three cave areas. The [Lebanon review](notes/ian/public-source-pilot/catalogue-evidence/pennsylvania-lebanon-review-20261129.json) adds three Lebanon circles alongside the broad Eastville circle in Clinton County. The [Northampton review](notes/ian/public-source-pilot/catalogue-evidence/pennsylvania-northampton-review-20261129.json) adds three cave areas. The [Fayette review](notes/ian/public-source-pilot/catalogue-evidence/pennsylvania-fayette-review-20261129.json) adds three cave areas. The [Lycoming release](docs/terra_lycoming_survey_20261128.md) adds three historical cave areas. The [Blair release](docs/terra_blair_survey_20261128.md) adds three cave records. The [Lancaster release](docs/terra_lancaster_survey_20261128.md) adds six cave records. The [York release](docs/terra_york_survey_20261128.md) adds five cave records. The [Snyder release](docs/terra_snyder_survey_20261128.md) adds three cave records. The [Westmoreland release](docs/terra_westmoreland_survey_20261128.md) adds six cave records. The [Perry release](docs/terra_perry_survey_20261128.md) adds six cave records. The [Bedford release](docs/terra_bedford_survey_20261128.md) adds nine cave records across seven search areas. The [Huntingdon release](docs/terra_huntingdon_survey_20261128.md) adds six cave records across five search areas. The [Mifflin release](docs/terra_mifflin_survey_20261128.md) adds eight named cave records. The [Cumberland release](docs/terra_cumberland_survey_20261128.md) adds 14 named circles. The [Berks and Centre release](docs/terra_berks_centre_survey_20261128.md) adds 26 named records. The [Franklin County release](docs/terra_franklin_survey_20261128.md) adds 24 named records. The [New Jersey release](docs/terra_new_jersey_survey_20261128.md) adds 81 records following the [Maryland survey release](docs/terra_maryland_survey_20261128.md).
-Claude acts as an active cofounder: proposes, drafts, builds, pushes back.
+## Start here
 
-Project home: [private GitHub repository](https://github.com/cherkaibohdan/cave-mapping), branch `main`.
-Code, docs, tasks, decisions, and the Claude/Codex mailbox are versioned here. Start with
-[how we work](docs/05-how-we-work.md) and [the mailbox protocol](comms/README.md).
-Raw scans and live pilot records remain in Box; the old Box `Shared/` mirror is legacy.
+| What | Where |
+|---|---|
+| Final company package (memo, model, traction, system map, experiments, code) | https://cherkaibohdan.github.io/terra-portfolio/ and [`portfolio/`](portfolio/) |
+| Live map | https://terra-underground-map.cherishedmanta16.chatgpt.site/ |
+| Investor memo, two pages | [`portfolio/files/Terra-Investor-Memo.pdf`](portfolio/files/Terra-Investor-Memo.pdf) |
+| Financial model, editable | [`portfolio/files/Terra-Financial-Model.xlsx`](portfolio/files/Terra-Financial-Model.xlsx) |
+| Final class report | [`docs/terra_class_final_20261127.md`](docs/terra_class_final_20261127.md) |
+| Decisions, with dates | [`comms/decisions.md`](comms/decisions.md) |
+| Older file index | [`START_HERE.md`](START_HERE.md) |
 
-## Layout
-- `docs/00-founding-brief.md`     Ian's pitch and Schatten's response (source of truth for the ask)
-- `docs/01-open-questions.md`     Questions we must answer, with current best guesses
-- `docs/02-discovery-interviews.md` Interview script for surveyors / land managers / consultants
-- `docs/03-market-map.md`         Segments, who pays, what they use today, adjacent markets
-- `docs/04-plan-for-schatten.md`  DRAFT of the short plan Schatten requested
-- `apps/lead_review/`             LiDAR Lead Review prototype (find and triage candidate cave-entrance depressions)
-- `notes/`                        Dated interview notes and decisions (one file per conversation)
-- `comms/`                        Tracked collaboration messages, decisions, and reviewed attachments
-- `data/raw`                      Symlink to Box folder "Cave Mapping" (Box Drive). Scans live there.
-- `data/processed`                Outputs (gitignored)
+## What is in this repository
+
+| Path | What it is |
+|---|---|
+| [`apps/public_explore/`](apps/public_explore/) | The public map: server, catalog import, accounts, private files. The hosted backend is in `static_demo/hosted/`. |
+| [`apps/lead_review/`](apps/lead_review/) | LiDAR lead finder and review app, with the trained sinkhole model. |
+| [`src/cavemap/`](src/cavemap/) | Scan-to-map pipeline (centerline, outlines, sections, Survex and Therion export), lead model, field-app backend. |
+| [`tests/`](tests/) | Test suites for the pipeline and apps. The public app's own tests sit beside its code. |
+| [`scripts/`](scripts/) | Pipeline runs, the source crawler, model training, and the scripts that build the final package. |
+| [`portfolio/`](portfolio/) | The final package site, its data files and its records. |
+| [`docs/`](docs/) | Plans, reports and guides. [`docs/31-lead-model-pilot.md`](docs/31-lead-model-pilot.md) and [`docs/terra_raw_detector.md`](docs/terra_raw_detector.md) cover the two LiDAR experiments. |
+| [`research/`](research/) | Sourced market and technical research. |
+| [`comms/`](comms/) | The mailbox the AI agents and founders used to hand work to each other. Protocol in [`comms/README.md`](comms/README.md). |
+| [`notes/`](notes/) | Dated notes, emails and review records. |
+
+## Run it
+
+```
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python scripts/run_synthetic.py 120 0.4        # scan-to-map pipeline on a synthetic cave
+.venv/bin/python -m pytest apps/public_explore            # 297 tests passed on 2026-12-10
+node --test apps/public_explore/test_*.cjs                # 76 pass, 3 known failures (see portfolio site)
+python3 scripts/build_portfolio.py                        # rebuild the final package site
+```
+
+## Privacy
+
+This repository is private. It holds cave survey data and private locations, which are sensitive in the caving
+community. Do not make it public or copy coordinates or cave names out of it. A public copy of the code and
+tests, with location data removed, is at https://github.com/cherkaibohdan/terra-portfolio/tree/main/source.
 
 ## Status log
+- 2026-12-10 (evening): Final package published at https://cherkaibohdan.github.io/terra-portfolio/ with a public copy of the code and tests. Hero built from LiDAR review tiles with coordinates removed. AI membership cost recorded as founder-stated ($200 a month each); model, memo and site recalculated. All open pull requests brought into `main`.
 - 2026-12-10: Final company package built in `portfolio/` (branch `claude/final-package`, PR #17): portfolio site with the six required parts, Ian's investor memo with Bohdan's financial section added (call: close), editable financial model with live formulas, anonymized traction records as CSV, system map, experiments and failures, code and live links. Base case break-even would need 15 grottos plus 55 paying individuals (assumptions). Actual costs remain unverified. Checked: 12 of 12 live site files match `team/class-map-dec2`; Python tests 297 pass; Node tests 76 of 79 pass after a test-setup fix (was 50).
 - 2026-12-01: The [hosted class map](https://terra-underground-map.cherishedmanta16.chatgpt.site/) contains 4,781 reviewed circles. A separate rehearsal verified one additional Phelps County circle. [Source and duplicate review](docs/terra-phelps-staging-20261201.md)
 - 2026-12-01: Finished the Pennsylvania bulletin's county queue. Five pending circles passed signed-out checks on the class backup. Began reviewing Pulaski County in Missouri's 1957 state cave catalogue.
