@@ -50,9 +50,8 @@ python3 scripts/build_portfolio.py                        # rebuild the final pa
 
 ## Privacy
 
-This repository is private. It holds cave survey data and private locations, which are sensitive in the caving
-community. Do not make it public or copy coordinates or cave names out of it. A public copy of the code and
-tests, with location data removed, is at https://github.com/cherkaibohdan/terra-portfolio/tree/main/source.
+This repository was made public on 2026-12-10 so the course instructor can review it. Cave locations are sensitive in
+the caving community: please do not republish coordinates or survey maps from it.
 
 ## Status log
 - 2026-12-10 (evening): Final package published at https://cherkaibohdan.github.io/terra-portfolio/ with a public copy of the code and tests. Hero built from LiDAR review tiles with coordinates removed. AI membership cost recorded as founder-stated ($200 a month each); model, memo and site recalculated. All open pull requests brought into `main`.
