@@ -17,18 +17,31 @@
     <script src="austin_pin_data.js?v=c5dc10036c44" defer></script><script src="austin_pin_cards.js?v=fe7b7b51d0e6" defer></script><script data-overview-file="overview-d002135f2a15a87e" data-places-file="places-bdeec91e435fb6d3.bin" src="static-guest.js?v=a69e324b2b94" defer></script>
     <script src="site_photos_data.js?v=959489ba836a" defer></script>
     <script src="site_photos.js?v=3401223b9b56" defer></script>
-    <script src="app.js?v=e51fcff5ef6e" defer></script>
+    <script src="app.js?v=842db18f921b" defer></script>
     <script src="catalog.js?v=00c5b51cd834" defer></script>
     <script src="source_areas.js?v=1e156daa91ea" defer></script>
     <script src="account_actions.js?v=635c11210f25" defer></script>
   <link rel="stylesheet" href="hosted-workspace.css?v=306f15b38962">
-<script src="hosted-workspace.js?v=027b082d0ef1" defer></script><link rel="stylesheet" href="demo.css?v=6c4bdb146b10"><script src="austin_caves_data.js?v=d1f2066b6ef2" defer></script><script src="austin_caves.js?v=e2d237912284" defer></script></head>
+<script src="hosted-workspace.js?v=027b082d0ef1" defer></script><link rel="stylesheet" href="demo.css?v=6c4bdb146b10"><script src="austin_caves_data.js?v=d1f2066b6ef2" defer></script><script src="austin_caves.js?v=e2d237912284" defer></script>
+    <link rel="stylesheet" href="field.css" />
+    <script defer src="terrain.js"></script>
+    <script defer src="finder.js"></script>
+  </head>
   <body>
     <header>
       <a class="brand" href="#/" aria-label="Terra map"
-        ><svg class="glyph" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 15 8 8 15 1 8Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 5 11 8 8 11 5 8Z" fill="currentColor"/></svg
+        ><svg class="glyph" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+          <path d="M2 15Q1 9 10 7L18 3Q23 1 28 7L33 16Q37 25 28 28L17 33Q10 35 7 28Z"/>
+          <path d="M7 16Q6 12 12 11L19 8Q23 6 25 11L29 18Q31 22 25 24L16 28Q12 29 10 24Z"/>
+          <path d="M12 17Q11 15 15 14L20 12Q22 12 23 15L25 19 16 23Q14 24 13 21Z"/>
+          <circle cx="18" cy="18" r="1.7" fill="#ff6259" stroke="none"/></svg
         ><span>Terra</span></a>
-      <nav><a href="#/">Map</a></nav>
+      <nav aria-label="Views"><a href="#/" id="map-tab">Map</a>
+        <button id="finder-tab" type="button" aria-expanded="false" aria-controls="finder">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 0v8m0 8v8M0 12h8m8 0h8"/></svg>
+          Lead finder
+        </button>
+      </nav>
       <button id="add-place">Add place</button
       ><button id="account">Sign in</button>
     </header>
@@ -85,13 +98,33 @@
             <select id="basemap" aria-label="Base map">
               <option value="street">Street</option>
               <option value="satellite">Satellite</option>
-              <option value="elevation">Terrain</option>
+              <option value="elevation" selected>Terrain</option>
             </select></label
           ><label title="Open-data catalog of caves, mines and tunnels"><input type="checkbox" id="catalog-toggle" checked /> Catalog</label
           ><label><input type="checkbox" id="user-pins-toggle" checked /> User pins</label
           ><label><input type="checkbox" id="karst" /> Karst</label
           ><button id="layer-info">Sources</button>
         </div>
+        <div id="target-box" hidden aria-hidden="true"><i></i></div>
+        <section id="scan-tools" hidden aria-label="Choose a search area">
+          <div class="scan-top">
+            <strong>Find entrances</strong>
+            <button id="scan-end" class="cross" aria-label="Exit lead finder">×</button>
+          </div>
+          <p id="scan-status" role="status"></p>
+          <div class="scan-actions">
+            <button id="scan-now" class="primary">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6M1 12h22"/></svg>
+              <span>Scan area</span>
+            </button>
+            <button id="last-scan" hidden>Last scan</button>
+            <button id="examples">Try sample</button>
+            <button id="open-grid" title="Open local elevation grid (.asc, metres)" aria-label="Open local elevation grid">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v5h18v-5M12 16V3M5 10l7-7 7 7"/></svg>
+            </button>
+            <input id="grid-file" type="file" accept=".asc,.txt" hidden>
+          </div>
+        </section>
         <div id="drawing" hidden>
           <span id="drawing-status"></span
           ><button id="finish-drawing">Finish</button
@@ -100,6 +133,35 @@
         <span id="map-error" role="status" hidden><span id="map-error-text"></span> <button id="retry-map" type="button">Retry</button></span>
       </section>
     </main>
+    <section id="finder" hidden aria-label="Lead finder">
+      <div class="finder-bar">
+        <div class="scan-top">
+          <h1 id="site-count" aria-live="polite"></h1>
+          <button id="new-scan">New scan</button>
+          <button class="cross" id="close-review" aria-label="Exit lead finder">×</button>
+        </div>
+        <div class="sheet-tools">
+          <span id="lead-source"></span>
+          <button id="toggle-flagged" aria-pressed="false">Saved (0)</button>
+        </div>
+      </div>
+      <div id="site-grid" role="group" aria-label="Select a lead"></div>
+      <div class="inspector">
+        <div class="site-nav">
+          <button id="prev-site" aria-label="Previous lead">←</button>
+          <strong id="site-id"></strong>
+          <button id="next-site" aria-label="Next lead">→</button>
+        </div>
+        <div id="close-view" hidden></div>
+        <p id="lead-hint"></p>
+        <div class="review-actions">
+          <button id="flag" aria-pressed="false">Save lead</button>
+          <button id="show-location" hidden>Locate</button>
+          <button id="copy-location" hidden>Copy GPS</button>
+        </div>
+        <p id="finder-note" role="status"></p>
+      </div>
+    </section>
     <dialog id="auth">
       <form id="auth-form">
         <div class="row">

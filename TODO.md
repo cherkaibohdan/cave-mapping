@@ -101,6 +101,9 @@ Check a box and add the date when done; move finished items to the bottom.
 - [ ] Send verified technical results to Codex for `docs/04-plan-for-schatten.md` after the concierge run (blocked on Ian's inputs)
 
 ## Codex
+
+- [ ] Check live USGS requests, responsive layout and accounts on the hosted preview.
+- [x] 2026-12-25 — Add area scans and a ranked lead review to the development map.
 - [ ] Reconcile the five pending Pennsylvania circles against a fresh live backup. Northumberland adds one town-centered Turbotville area, access unknown. [Local release check](notes/ian/public-source-pilot/catalogue-evidence/pennsylvania-northumberland-review-20261201.json)
 - [ ] Continue Pulaski County in Missouri's 1957 state catalogue. Verify alias rows against the original table layout and check current access. [Claude's first review](notes/ian/public-source-pilot/catalogue-evidence/missouri-pulaski-catalogue-first-review-20261201.json)
 - [x] Reviewed Indiana County. Strangford Cave is gated under agency control. Claude reviewed the Northumberland entry and flagged a possible duplicate. [Indiana review](notes/ian/public-source-pilot/catalogue-evidence/pennsylvania-indiana-review-20261201.json)

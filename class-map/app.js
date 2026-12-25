@@ -80,6 +80,7 @@ const Elevation = L.TileLayer.extend({
   },
 });
 const elevation = new Elevation("", {
+  className: "relief-tiles",
   maxZoom: 18,
   attribution: "USGS 3DEP / GMTED2010 — elevation; resolution varies",
 });
@@ -95,7 +96,7 @@ const karst = TerraKarst.create(map, (names) => {
   updateKarstInfo();
 });
 const bases = { street, satellite, elevation };
-let base = street.addTo(map);
+let base = elevation.addTo(map);
 const tileRecovery = TerraTiles.watch(map, [
   { layer: street, name: "Street" }, { layer: satellite, name: "Imagery" },
   { layer: elevation, name: "Elevation" },
@@ -137,8 +138,8 @@ function statusTag(status) {
   return el("span", STATUS_LABELS[known] || String(status), "status " + known);
 }
 // Points share a symbol across data sources. A radius represents an estimated area.
-const mapPoint = {radius: 5, color: "#123b32", weight: 1.5, fillColor: "#60c9aa", fillOpacity: 1};
-const mapCluster = {color: "#b0dfcf", weight: 1, fillColor: "#245c50", fillOpacity: .96};
+const mapPoint = {radius: 5, color: "#10191c", weight: 1.5, fillColor: "#ebffff", fillOpacity: 1};
+const mapCluster = {color: "#d7e9e8", weight: 1, fillColor: "#111a1d", fillOpacity: .96};
 const userPinIcon = L.divIcon({className: "gaia-user-pin", html: "<span></span>", iconSize: [26, 26]});
 const placeIcon = L.divIcon({className: "place-pin", iconSize: [20, 20]});
 // Build from the closest view outward. A parent always contains whole children.

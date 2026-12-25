@@ -4,6 +4,8 @@ This folder is the editable public map used in the December 2 class release. The
 
 ## Run on your computer
 
+To try [Lead finder](../docs/terra-field-finder.md), run `python3 class-map/build_preview.py` from the repository root and open `class-map/Terra.local.html`. Choose **Try sample** for a walkthrough with all locations hidden.
+
 From the root of the cloned repository, run:
 
 ```sh

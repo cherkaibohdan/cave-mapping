@@ -56,6 +56,7 @@ This repository was made public on 2026-12-10 so the course instructor can revie
 the caving community: please do not republish coordinates or survey maps from it.
 
 ## Status log
+- 2026-12-25 — Added a [terrain lead finder](docs/terra-field-finder.md) to the development map. The shared site is unchanged.
 - 2026-12-10 (evening): Final package published at https://cherkaibohdan.github.io/terra-portfolio/ with a public copy of the code and tests. Hero built from LiDAR review tiles with coordinates removed. AI membership cost recorded as founder-stated ($200 a month each); model, memo and site recalculated. All open pull requests brought into `main`.
 - 2026-12-10: Final company package built in `portfolio/` (branch `claude/final-package`, PR #17): portfolio site with the six required parts, Ian's investor memo with Bohdan's financial section added (call: close), editable financial model with live formulas, anonymized traction records as CSV, system map, experiments and failures, code and live links. Base case break-even would need 15 grottos plus 55 paying individuals (assumptions). Actual costs remain unverified. Checked: 12 of 12 live site files match `team/class-map-dec2`; Python tests 297 pass; Node tests 76 of 79 pass after a test-setup fix (was 50).
 - 2026-12-01: The [hosted class map](https://terra-underground-map.cherishedmanta16.chatgpt.site/) contains 4,781 reviewed circles. A separate rehearsal verified one additional Phelps County circle. [Source and duplicate review](docs/terra-phelps-staging-20261201.md)
