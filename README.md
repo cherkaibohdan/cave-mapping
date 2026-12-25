@@ -1,5 +1,7 @@
 # Terra
 
+**[Open the live map ↗](https://terra-underground-map.cherishedmanta16.chatgpt.site/)**
+
 **A map for people who go underground.** Terra puts LiDAR terrain, karst geology, 262,221 public cave and mine
 records, and a caver's own private pins on one map. It also includes a LiDAR lead finder that ranks likely cave
 entrances, and the original scan-to-survey-map pipeline the company started with.
